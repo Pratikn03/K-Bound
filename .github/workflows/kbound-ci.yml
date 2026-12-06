@@ -55,7 +55,7 @@ env:
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
@@ -73,7 +73,7 @@ jobs:
         run: ruff format --check ${{ env.APLUS_PATHS }}
 
   kga-package:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       PYTHONPATH: ${{ github.workspace }}
     steps:
@@ -99,7 +99,7 @@ jobs:
         run: pytest tests/test_kga_package.py -q
 
   unit-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/src
     steps:
@@ -133,7 +133,7 @@ jobs:
           if-no-files-found: error
 
   hermetic-smoke:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/src
     steps:
@@ -149,7 +149,7 @@ jobs:
         run: bash scripts/smoke_kbound.sh
 
   theorem-validators:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
@@ -190,7 +190,7 @@ jobs:
           done
 
   lean-formal:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -211,7 +211,7 @@ jobs:
           python3 formal_audit.py --build --strict-core
 
   kbound-research-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       PYTHONPATH: >-
         ${{ github.workspace }}:${{ github.workspace }}/src:${{ github.workspace }}/docs/research/kbound/kbound_pkg:${{ github.workspace }}/docs/research/kbound/edge/src
