@@ -4,7 +4,7 @@ The user explicitly approves all six improvements in the academic audit, impleme
 
 ## Design and authority
 
-Work in /Users/pratik_n/.codex/worktrees/kbound-nextphase-20260921 on codex/kbound-nextphase-20260921, based on artifact commit 102ceecc04d8c6a9272059277bb4f215cf495ec6. The Desktop release is an immutable reference. Never overwrite its source, result authorities, raw data, or reviewer ZIP. New outputs are under this worktree's output/next_phase or /Volumes/T9/kbound_next_phase_20260921. The tested Python is /Users/pratik_n/.cache/kbound-release-verify.MsziU5/venv/bin/python; MPS is available; Docker engine 28.5.1 responds.
+Work in <home>/.codex/worktrees/kbound-nextphase-20260921 on codex/kbound-nextphase-20260921, based on artifact commit 102ceecc04d8c6a9272059277bb4f215cf495ec6. The Desktop release is an immutable reference. Never overwrite its source, result authorities, raw data, or reviewer ZIP. New outputs are under this worktree's output/next_phase or /Volumes/T9/kbound_next_phase_20260921. The tested Python is <home>/.cache/kbound-release-verify.MsziU5/venv/bin/python; MPS is available; Docker engine 28.5.1 responds.
 
 Three independent tracks feed a revised manuscript: (1) calibration-value comparisons with honest group hold-outs; (2) a constructive paired-benefit uncertainty model with explicit structural assumptions; (3) a newly locked natural-shift evaluation and measured deployment behavior. Existing immutable histories retain their original scientific status.
 

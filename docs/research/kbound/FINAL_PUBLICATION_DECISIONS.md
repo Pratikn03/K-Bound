@@ -50,7 +50,7 @@ inconsistent result, substantive reviewer feedback or venue requirement.
 
 ## Authority and permissions
 
-- Working source: `/Users/pratik_n/.codex/worktrees/kbound-nextphase-20260921`,
+- Working source: `<home>/.codex/worktrees/kbound-nextphase-20260921`,
   branch `codex/kbound-journal-20260922`, base commit
   `16f705a0c1f8658b8e5e760daf2c37f2ee91e716`.
 - Published baseline: `Pratikn03/K-Bound`, release

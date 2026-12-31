@@ -1,4 +1,4 @@
-# Editing pass, 2026-07-23 (Claude session)
+# Editing pass, 2026-07-23
 
 > **KEEP THIS FILE. Annotated 2026-07-26.**
 >

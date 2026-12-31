@@ -113,7 +113,7 @@ No unsupported claim was strengthened. No withdrawn claim was restored. Camelyon
 > Confirm the exact per-seed filenames/flags against your closure runner; the script names below are the repository's real entrypoints. Run from repo root. Do **not** run until PACS seeds 1–2 and ImageNet-R seed-3 have finished writing.
 
 ```bash
-cd /Users/pratik_n/Documents/AutoML_Flagship_V8
+cd <home>/Documents/AutoML_Flagship_V8
 K=docs/research/kbound
 
 # 1. Validate each completed closure seed (fails closed on partial/mislabeled output)

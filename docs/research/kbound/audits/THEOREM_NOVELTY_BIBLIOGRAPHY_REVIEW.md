@@ -21,7 +21,7 @@ At the original review stage, only this report was added; no manuscript, PDF, Wo
 
 ## 1. Reviewed artifact and limits
 
-The reviewed artifact is the 35-page [maintained long PDF](/Users/pratik_n/Documents/AutoML_Flagship_V8/docs/research/kbound/kbound_tmlr.pdf), titled *K-Bound: When Is Label-Free Adaptation Knowable?* Page numbers below refer to this PDF.
+The reviewed artifact is the 35-page [maintained long PDF](<home>/Documents/AutoML_Flagship_V8/docs/research/kbound/kbound_tmlr.pdf), titled *K-Bound: When Is Label-Free Adaptation Knowable?* Page numbers below refer to this PDF.
 
 ```text
 SHA-256: 7c100a60d4dc9de8c62b094d504b2008d3b80b1045b67545cfb7ef733a0d3c27
@@ -32,10 +32,10 @@ The review combined a manual proof audit, an independent mathematical review, a 
 
 The following maintained sources were still marked `compressed,dataless` by macOS during this review:
 
-- [Shared manuscript body](/Users/pratik_n/Documents/AutoML_Flagship_V8/docs/research/kbound/kbound_submission_body.tex).
-- [Population-theory source](/Users/pratik_n/Documents/AutoML_Flagship_V8/docs/research/kbound/paper/sections/theory_core_main.tex).
-- [Certificate source](/Users/pratik_n/Documents/AutoML_Flagship_V8/docs/research/kbound/paper/sections/theory_certificate.tex).
-- [Bibliography source](/Users/pratik_n/Documents/AutoML_Flagship_V8/docs/research/kbound/paper/references_kbound_expanded.tex).
+- [Shared manuscript body](<home>/Documents/AutoML_Flagship_V8/docs/research/kbound/kbound_submission_body.tex).
+- [Population-theory source](<home>/Documents/AutoML_Flagship_V8/docs/research/kbound/paper/sections/theory_core_main.tex).
+- [Certificate source](<home>/Documents/AutoML_Flagship_V8/docs/research/kbound/paper/sections/theory_certificate.tex).
+- [Bibliography source](<home>/Documents/AutoML_Flagship_V8/docs/research/kbound/paper/references_kbound_expanded.tex).
 
 Consequently, this review does not certify the current TeX-to-PDF correspondence, an updated short PDF, a Word export, a Lean build, or an end-to-end release rebuild. Bibliographic metadata was checked for every printed entry; the proofs and empirical claims of all 60 cited papers were not independently reproduced. Novelty conclusions are judgments based on the closest literature checked, not a guarantee that no related result exists elsewhere.
 

@@ -1,13 +1,36 @@
-# K-Bound: When Is Label-Free Adaptation Knowable?
+# K-Bound: An Exact Frontier for When Label-Free Test-Time Adaptation Is Knowable
 
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
 [![Lean 4](https://img.shields.io/badge/formal_audit-150_registered_checks-purple.svg)](docs/research/kbound/formal/)
-[![Target Venue](https://img.shields.io/badge/venue-TMLR-orange.svg)](docs/research/kbound/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 **K-Bound** studies a decision that comes before committing a test-time adaptation (TTA) update: **When target labels are unavailable, does the available evidence support adaptation, freezing, or abstention?** Its population result is class-dependent; its practical interval rule requires a justified coverage premise.
 
-## Paper and supporting evidence
+## Revised manuscript (December 2026)
+
+The folder [`paper/`](paper/) holds the revised manuscript and its Supplementary Materials as clean and
+highlighted PDFs. With them are a [table map](paper/TABLE_MAP.md) that names the result files and scripts
+behind each of the 132 tables, the table files of the supplement, and
+[`check_tables.py`](paper/check_tables.py), which compares their numbers with the generated tables in this
+repository.
+
+The records added for the revision are under `experiments/kbound/`:
+
+| Folder | Content |
+|---|---|
+| `cifar100c_second_benchmark/` | Second benchmark on CIFAR-100-C, with its plan and analysis |
+| `natural_imagenet_r/` | Study on ImageNet-R |
+| `replication_cifar10c_sources/` | Main panel repeated on two further source models |
+| `published_baselines_cifar10c/` | Comparison with published accuracy estimators |
+| `rerun_cifar10c_15types/` | Grid of 15 corruption types |
+| `main_panel_corrected_v1/` | Recomputed main CIFAR-10-C panel and the results built on it (see its README) |
+| `officehome_recomputed_v1/` | Recomputed Office-Home records |
+
+Result files of the earlier release remain under their old paths. Where a number of the revised paper
+depends on a recomputed panel, the table map names the recomputed file. Data sets, model weights and raw
+run archives are not part of this repository.
+
+## Earlier release (September 2026)
 
 The [2026-09-23 frozen publication release](https://github.com/Pratikn03/K-Bound/releases/tag/kbound-frozen-2026-09-23)
 provides the full and appendix-free PDF/Word manuscripts, the TMLR companion,

@@ -9,10 +9,10 @@
 
 ## 1. Panel and Checkpoint Identity (Predeclared Prior to Execution)
 
-- **Source Checkpoint Path:** `/Users/pratik_n/.cache/torch/hub/checkpoints/resnet50-11ad3fa6.pth`
+- **Source Checkpoint Path:** `<home>/.cache/torch/hub/checkpoints/resnet50-11ad3fa6.pth`
 - **Source Checkpoint SHA-256:** `11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca`
 - **Architecture:** Torchvision ResNet-50 (`torchvision.models.resnet50(weights=ResNet50_Weights.IMAGENET1K_V2)`)
-- **Dataset Root / Version:** `/Users/pratik_n/imagenetc_local` (ImageNet-C extracted group structure, 50,000 validation images per corruption)
+- **Dataset Root / Version:** `<home>/imagenetc_local` (ImageNet-C extracted group structure, 50,000 validation images per corruption)
 - **Corruption Names (3 noise corruptions):** `["gaussian_noise", "shot_noise", "impulse_noise"]`
 - **Severity Levels (3 representative severities):** `[1, 3, 5]`
 - **Compositions (3 stream shift regimes):** `["iid", "imbalanced", "single_class"]`
@@ -140,7 +140,7 @@ AUTHENTICATED STUDY:
 experiments/kbound/results/task4_matched_sar_v1/ (MANIFEST: TASK4_MATCHED_SAR_MANIFEST.json)
 
 SOURCE CHECKPOINT:
-/Users/pratik_n/.cache/torch/hub/checkpoints/resnet50-11ad3fa6.pth
+<home>/.cache/torch/hub/checkpoints/resnet50-11ad3fa6.pth
 SHA-256: 11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca
 
 PANEL:

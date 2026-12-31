@@ -1,7 +1,7 @@
 # PROTOCOL — Gap-Closure Wave 5 (v1)
 
 **Pre-registered: 2026-07-02, BEFORE any Wave-5 retro-result was computed.**
-Author: Pratik + Claude (method implementation session).
+Author: Pratik (method implementation session).
 Companion code: `gapclose_wave5/*.py`. Results will be written to `RESULTS_WAVE5.md`
 only after this file is frozen. An honest negative on any criterion is a valid outcome
 and will be reported as FAILS.

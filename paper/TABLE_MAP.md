@@ -7,9 +7,9 @@ repository and the script that makes the result or the table, and it says how th
 - Part A: main Tables 1 to 13 and supplement Tables S1 to S60.
 - Part B: supplement Tables S61 to S119.
 
-Summary: for 110 tables the numbers were found in the named result file; 18 tables are descriptive and hold
-no data; for one table the link was established by reading the script; three are not established (Table S1
-is a closed formula, and the sources of Tables S3 and S6 are not in this repository).
+Summary: for 112 tables the numbers were found in the named result file; 18 tables are descriptive and hold
+no data; for one table the link was established by reading the script; Table S1 is a closed formula and
+needs no file.
 
 `paper/tables/` holds the table files of the supplement as they are in the paper source, and
 `paper/check_tables.py` compares their numbers with the generated tables in this repository
@@ -56,10 +56,10 @@ How to read this part:
 | 13 | `tab:transfer` | Interval inclusion and wrong decisions by held-out unit | recomputed results: `experiments/kbound/main_panel_corrected_v1/results_new/core/docs/research/kbound/paper/generated/current_policy_interval_diagnostics.json`, `experiments/kbound/main_panel_corrected_v1/results_new/transfer/experiments/kbound/revision_r1/results/e8_heldout_family_reliability.json`, `experiments/kbound/main_panel_corrected_v1/results_new/transfer/experiments/kbound/revision_r2_controls/results/c3_heldout_severity.json`, `experiments/kbound/main_panel_corrected_v1/results_new/transfer/experiments/kbound/revision_r3_transfer_map/results/t1_transfer_map.json`, `experiments/kbound/main_panel_corrected_v1/results_new/unseen_types/experiments/kbound/revision_r5_paper_support/results/s7_unseen_type_designs.json`; CIFAR-10-C rows: `experiments/kbound/main_panel_corrected_v1/OLD_VS_NEW.json` (field "corrected"); records: `experiments/kbound/main_panel_corrected_v1/panel/raw/`; source model: `experiments/kbound/revision_r1/results/e12_heldout_checkpoint.json`, `docs/research/kbound/next_phase/table_sources/calibration_value_summary.json`; source model, full grid: `experiments/kbound/replication_cifar10c_sources/results/analysis.json`; ImageNet-R: `experiments/kbound/natural_imagenet_r/results/analysis.json`; CCT-20: `experiments/kbound/revision_r1/results/e3_cct20_calibration.json`; both Office-Home rows: `experiments/kbound/officehome_recomputed_v1/analysis/OLD_VS_NEW.json` (entries M18, M19, field "new") | assembled by hand; an earlier version of the table is recomputed by `experiments/kbound/revision_r5_paper_support/make_tables.py` | numbers found in the file |
 | S1 | `tab:hoeffding` | Sampling error radius by sample size | no data: closed form sqrt(2 ln(2/0.05) / m) | none (computed by hand) | not established by a file; two entries recomputed from the formula |
 | S2 | `tab:nonoracle` | Simulation with an imperfect benefit predictor | result file not in the repository; the script makes it by simulation, without input data | `experiments/kbound/nonoracle_population_diagnostic.py`; table typed by hand | script writes the result file; the numbers were compared with a local copy of it, which is not public |
-| S3 | `tab:synthetic-oracle` | Simulation with an exact benefit predictor | not in the repository (local simulation output) | not in the repository | not established: neither script nor result file is public |
+| S3 | `tab:synthetic-oracle` | Simulation with an exact benefit predictor | `experiments/kbound/results/synthetic_diagnostic/diagnostic_summary.json` | `experiments/kbound/synthetic_population_diagnostic.py` | numbers found in the file (coverage and abstention rate of two cells) |
 | S4 | `tab:acc-rows` | Regret rows for Office-Home and CIFAR-10.1 | CIFAR-10.1 row: `experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json` (its Office-Home entries hold older values); both Office-Home rows: `experiments/kbound/officehome_recomputed_v1/analysis/OLD_VS_NEW.json` (entries S1, S2, field "new"); records: `experiments/kbound/officehome_recomputed_v1/results/` | `scripts/reconcile_result_panels.py`, `docs/research/kbound/scripts/make_tables.py`; Office-Home refit: `experiments/kbound/officehome_recomputed_v1/analysis/refit_sk18.py` | numbers found in the file |
 | S5 | `tab:bal-rows` | Regret for a choice between frozen networks on ImageNet-R | `experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json` | `scripts/reconcile_result_panels.py`, `docs/research/kbound/scripts/make_tables.py` | numbers found in the file |
-| S6 | `tab:sar27` | 27 SAR cells on ImageNet-C under two calibration protocols | not in the repository (records of a local SAR run on ImageNet-C) | not found; launch script of the run: `docs/research/kbound/runbooks/run_sar_official_control.sh` | not established: records are not public and no script for the table was found |
+| S6 | `tab:sar27` | 27 SAR cells on ImageNet-C under two calibration protocols | `experiments/kbound/sar27_imagenetc_seed0_records/per_condition_imagenetc_sar_seed0.json` (copy with machine paths replaced) | none; the table was written from the records. Launch script of the run: `docs/research/kbound/runbooks/run_sar_official_control.sh` | numbers found in the file (27 cells; counts of helpful, harmful and neutral cells) |
 | S7 | `tab:sar-arms` | Five SAR variants on 27 ImageNet-C conditions | `experiments/kbound/results/task4_matched_sar_v1/TASK4_MATCHED_SAR_KGA_SUMMARY.json`, `experiments/kbound/results/task4_matched_sar_v1/TASK4_MATCHED_SAR_MANIFEST.json`, `docs/research/kbound/paper/generated/tab_task4_matched_sar.tex`; records: `experiments/kbound/results/task4_matched_sar_v1/raw/` | `docs/research/kbound/scripts/kga_task4_matched_sar.py`, `docs/research/kbound/scripts/generate_task4_matched_sar_artifacts.py` | numbers found in the file |
 | S8 | `tab:nine-rules` | Nine decision rules, CIFAR-10-C Tent: regret and counts | recomputed results: `experiments/kbound/main_panel_corrected_v1/results_new/core/experiments/kbound/results/task3_decision_rules_v1/task3_part_a_decision_rules.json`; `experiments/kbound/main_panel_corrected_v1/OLD_VS_NEW.json` (field "corrected"); records: `experiments/kbound/main_panel_corrected_v1/panel/raw/` | `docs/research/kbound/scripts/evaluate_task3_decision_rules.py` | numbers found in the file |
 | S9 | `tab:nine-rules-err` | Nine decision rules, CIFAR-10-C Tent: errors and benefit captured | recomputed results: `experiments/kbound/main_panel_corrected_v1/results_new/core/experiments/kbound/results/task3_decision_rules_v1/task3_part_a_decision_rules.json`; `experiments/kbound/main_panel_corrected_v1/OLD_VS_NEW.json` (field "corrected"); records: `experiments/kbound/main_panel_corrected_v1/panel/raw/` | `docs/research/kbound/scripts/evaluate_task3_decision_rules.py` | numbers found in the file |
@@ -119,8 +119,8 @@ How to read this part:
 
 No public source for the printed numbers:
 
-- S3: script and output of the simulation are not in the repository.
-- S6: the records of this SAR run on ImageNet-C are not in the repository, and no script that makes the table was found.
+- S3: the script and the saved output of the simulation are in the repository (see its row).
+- S6: a copy of the records is in the repository (see its row); no script generates the table.
 
 Some rows without a public source:
 

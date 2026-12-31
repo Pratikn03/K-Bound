@@ -1,0 +1,46 @@
+{
+  "schema": "kbound_sar_reference_config_receipt_v1",
+  "status": "SEED0_COMPLETE_SEEDS_REMAIN",
+  "repository": "<home>/Documents/AutoML_Flagship_V8 2",
+  "runner": {
+    "path": "docs/research/kbound/scripts/cifar_tent_mps_v2.py",
+    "sha256": "4de7e44d67627418c08f4d4a7261b8745514536d6749f0ee8c9c3b7207c29466"
+  },
+  "runbook": {
+    "path": "docs/research/kbound/runbooks/run_sar_official_control.sh",
+    "sha256": "cbaf68f3e04040c694ee1dc18dedbbcb3f536a2011430b883835dae4c4014285"
+  },
+  "source_model": {
+    "constructor": "torchvision.models.resnet50",
+    "weights": "ResNet50_Weights.IMAGENET1K_V2",
+    "checkpoint": "<home>/torch_cache/hub/checkpoints/resnet50-11ad3fa6.pth",
+    "checkpoint_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+    "torch": "2.9.0",
+    "torchvision": "0.24.0"
+  },
+  "data": {
+    "root": "<home>/imagenetc_local",
+    "corruptions": ["gaussian_noise", "shot_noise", "impulse_noise"],
+    "severities": [1, 3, 5],
+    "compositions": ["iid", "imbalanced", "single_class"],
+    "max_images_per_condition": 4000
+  },
+  "adaptation": {
+    "method": "sar",
+    "device": "mps",
+    "batch_regime": "small",
+    "aggressiveness": "aggressive",
+    "adapt_lr": 0.004,
+    "sar_lr": 0.00025,
+    "sar_freeze_layer4": true
+  },
+  "grid": {
+    "requested_seeds": [0, 1, 2],
+    "reference_grid_seeds": [0, 1, 2, 3, 4],
+    "cells_per_seed": 27,
+    "seed0_cells_done_at_receipt": 27,
+    "seed0_last_completed": "impulse_noise|s5|small|aggressive|single_class",
+    "seed0_last_result": "sar a0=0.083 aa=0.148 dB=+0.065"
+  },
+  "interpretation": "This receipt authenticates the completed seed-0 configuration and outputs only; seeds 1-4 and full calibration validity remain open."
+}
