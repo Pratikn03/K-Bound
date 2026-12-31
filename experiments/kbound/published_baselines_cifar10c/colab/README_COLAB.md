@@ -2,7 +2,7 @@
 
 This run computes the main CIFAR-10-C grid again on the original checkpoint and stores published label-free accuracy estimates with every cell. `PLAN.md` says what is computed; `METHODS.md` explains the estimates.
 
-You need the folder `bundle_parts`, `0_prepare_bundle_baselines.ipynb` and `KBound_published_baselines_colab.ipynb`. You bring back one file: `kbound_published_baselines_results.zip`.
+You need the file `colab_bundle_baselines.zip` (release file `kbound_published_baselines_colab_bundle.zip`, renamed), or the same file split into the folder `bundle_parts`, `0_prepare_bundle_baselines.ipynb` and `KBound_published_baselines_colab.ipynb`. The run produces one file: `kbound_published_baselines_results.zip`.
 
 ## Prepare (once)
 
@@ -26,7 +26,7 @@ You need the folder `bundle_parts`, `0_prepare_bundle_baselines.ipynb` and `KBou
 11. Google asks for permission to use your Drive. Allow it. After that the notebook needs no more input.
 12. The first run downloads about 3 GB of images. This can take from a few minutes to more than an hour.
 13. The notebook then checks the files, the GPU, 24 cells against the original study, the speed, and a small rehearsal. On every new Colab machine it repeats the GPU check and the 24 cells; that is intended.
-14. If a check fails, the notebook stops and says why. Copy that message and the lines above it, and bring them back.
+14. If a check fails, the notebook stops and says why. Keep that message and the lines above it.
 15. The timing cell prints "WORKERS TO BE USED" and "EXPECTED TIME FOR THE WHOLE RUN". Read this number before you leave the computer.
 
 ## How long it takes
@@ -64,16 +64,16 @@ You need the folder `bundle_parts`, `0_prepare_bundle_baselines.ipynb` and `KBou
         Bring back this one file: .../kbound_published_baselines/results/kbound_published_baselines_results.zip
 
 32. Your browser also downloads this zip. If it does not, take it from the folder `results` inside your Drive folder.
-33. Bring back this one file: `kbound_published_baselines_results.zip`. It contains all records, logs and check reports.
+33. The result is this one file: `kbound_published_baselines_results.zip`. It contains all records, logs and check reports.
     A line "score values are not finite numbers" is only a count. It is not an error.
-    A line "score(s) finite in no record" is an error: an estimate failed in a whole job. "Run all" does not repair it. Bring back the zip.
+    A line "score(s) finite in no record" is an error: an estimate failed in a whole job. "Run all" does not repair it.
 34. Do not delete the Drive folder until the zip has been checked.
 
 ## If something goes wrong
 
 35. "Image files are missing": the download failed. Try "Run all" again later. You can also put the files on Drive yourself; the message says which files and where.
-36. "NOT_CLOSE": this machine gives clearly different results from the original study. Do not go on. Bring back the zip or the message.
+36. "NOT_CLOSE": this machine gives clearly different results from the original study. Do not go on. Keep the message.
 37. "NOT FINISHED YET": choose "Run all" again.
-38. "A job stopped with an error" that comes back after "Run all": run the last cell and bring back the zip. The logs are inside.
+38. "A job stopped with an error" that comes back after "Run all": run the last cell. The logs are in the zip.
 39. "Another Colab session seems to be writing": close the other session, then choose "Run all" again.
 40. "WARNING: nothing has been copied to Drive": free space on Drive, or press the stop button of the long-run cell, run the second cell again, then the long-run cell. The run itself goes on meanwhile.

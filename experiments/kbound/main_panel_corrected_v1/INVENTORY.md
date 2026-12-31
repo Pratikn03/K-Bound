@@ -1,5 +1,8 @@
 # Inventory: every place of the paper that rests on the two CIFAR-10-C panels
 
+> Working record of the revision, kept unchanged. Table numbers, file names and line numbers are those of an earlier
+> version of the paper sources, which are not in this repository. `paper/TABLE_MAP.md` holds the present numbers.
+
 Made on 28 December 2026 by `build/make_inventory.py`; machine-readable copy in `INVENTORY.json`. Nothing in `mainsrc/` or `supp/` was changed.
 
 **Panels.** "Main panel" is the grid with 6 corruption types (2,160 cells per adapter); input `results/reconciled_panels_v1/source/cifar10c/`. "15-type grid" has 1,350 cells per adapter; input `results/win_hunt_v5/cifar10c_aggr/`. Both paths are relative to `experiments/kbound/` of `tree_new/` or `tree_old/`.

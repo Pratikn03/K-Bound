@@ -37,15 +37,6 @@ services:
       - /data
     command: ["redis-server", "--save", "", "--appendonly", "no"]
 
-  streamlit:
-    profiles:
-      - legacy
-    image: python:3.11-slim-bookworm@sha256:8dca233de9f3d9bb410665f00a4da6dd06f331083137e0e98ccf227236fcc438
-    working_dir: /app
-    volumes:
-      - ./archive/legacy_elara:/app/legacy:ro
-    command: bash -c "echo 'ELARA Streamlit dashboard archived under archive/legacy_elara/dashboard'; exit 1"
-
   mlflow:
     profiles:
       - research

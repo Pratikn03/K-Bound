@@ -12,6 +12,8 @@ from collections.abc import Mapping
 from pathlib import Path
 
 SCHEMA_VERSION = 3
+# Location of each upstream checkout; external/poem is the Git submodule of that name.
+METHOD_SOURCE_PATHS = {"aetta": "external/aetta_official", "poem": "external/poem"}
 EXPECTED_CONDITION_COUNT = 432
 OFFICIAL_LABEL = "official_implementation_under_protocol_adapter"
 NATIVE_EXECUTION_ATTESTATION_SCHEMA = "kbound-official-native-attestation-v1"
@@ -309,7 +311,7 @@ def validate_promotable_audit(
     # to an otherwise authentic run.  The argv is authenticated as recorded;
     # deciding whether it executes the official method remains the witness's job.
     invocation = logs.get("invocation")
-    expected_source_path = f"external/{method}_official"
+    expected_source_path = METHOD_SOURCE_PATHS.get(method, f"external/{method}_official")
     if (
         not isinstance(invocation, dict)
         or set(invocation) != {"command", "method", "producer", "schema", "source", "working_directory"}

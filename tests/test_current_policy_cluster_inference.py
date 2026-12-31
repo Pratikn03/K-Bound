@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from tests.clone_requirements import needs_scikit_learn_1_8
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "docs/research/kbound/scripts/analyze_current_policy_cluster_inference.py"
@@ -80,6 +81,7 @@ def test_canonical_tent_uses_family_grain_and_positive_sign_convention() -> None
     assert row["comparisons"]["always_freeze"]["point"] > 0
 
 
+@needs_scikit_learn_1_8
 def test_replayed_actions_match_canonical_panel_exactly() -> None:
     canonical = json.loads(
         (

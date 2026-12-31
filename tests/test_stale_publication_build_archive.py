@@ -5,6 +5,8 @@ import json
 import subprocess
 from pathlib import Path
 
+from tests.clone_requirements import require_commit
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_COMMIT = "660d893caede49c3b7daa8c18e43bb6cbbce5480"
 ARCHIVE = Path("docs/research/kbound/archive/stale_publication_builds_2026-09-02")
@@ -13,6 +15,14 @@ CANONICAL_OUTPUTS = (
     "docs/research/kbound/kbound_short_final_draft.pdf",
     "docs/research/kbound/kbound_tmlr.pdf",
 )
+# The PDFs above are build products and are not in Git. Git holds the Word draft and
+# one dated Word file with appendices. The PDFs of the revised manuscript are in paper/.
+TRACKED_OUTPUTS = {
+    "docs/research/kbound/kbound_short_final_draft.docx",
+    "docs/research/kbound/theorem_assumption_completion/deliverables/KBound_With_Appendices.docx",
+}
+# Git holds the archived Word file; the archived PDFs exist only in the Git history.
+ARCHIVED_IN_TREE = {"docs/research/kbound/kbound_short.docx"}
 STALE_OUTPUTS = (
     "docs/research/kbound/kbound.pdf",
     "docs/research/kbound/kbound_edited.pdf",
@@ -90,16 +100,17 @@ def test_publication_output_classifier_excludes_only_office_lock_prefix(tmp_path
     assert _is_active_publication_output(publication_root / "~draft.pdf")
 
 
-def test_only_three_canonical_publication_outputs_remain_active() -> None:
-    for relative_path in CANONICAL_OUTPUTS:
+def test_only_word_files_remain_tracked_as_active_output() -> None:
+    for relative_path in TRACKED_OUTPUTS:
         assert (ROOT / relative_path).is_file(), relative_path
     for relative_path in STALE_OUTPUTS:
         assert not (ROOT / relative_path).exists(), relative_path
 
-    assert _tracked_publication_outputs() == set(CANONICAL_OUTPUTS)
+    assert _tracked_publication_outputs() == TRACKED_OUTPUTS
 
 
 def test_stale_publication_builds_are_byte_preserved_and_manifested() -> None:
+    require_commit(SOURCE_COMMIT)
     manifest_path = ROOT / ARCHIVE / "MANIFEST.json"
     readme_path = ROOT / ARCHIVE / "README.md"
     assert manifest_path.is_file()
@@ -121,15 +132,16 @@ def test_stale_publication_builds_are_byte_preserved_and_manifested() -> None:
         assert record["archive_path"] == archive_path
         assert record["category"] == "stale_publication_build"
         assert record["replacement_outputs"] == list(CANONICAL_OUTPUTS)
-        archived_bytes = (ROOT / archive_path).read_bytes()
-        assert archived_bytes == _git_bytes(original_path)
+        archived_bytes = _git_bytes(original_path)
+        if original_path in ARCHIVED_IN_TREE:
+            assert (ROOT / archive_path).read_bytes() == archived_bytes
         assert record["bytes"] == len(archived_bytes)
         assert record["sha256"] == _sha256(archived_bytes)
 
     archived_files = {
         path.relative_to(ROOT).as_posix() for path in (ROOT / ARCHIVE / "tree").rglob("*") if path.is_file()
     }
-    assert archived_files == {record["archive_path"] for record in records}
+    assert archived_files == {(ARCHIVE / "tree" / path).as_posix() for path in ARCHIVED_IN_TREE}
 
     canonical = json.dumps(manifest, indent=2, sort_keys=True, ensure_ascii=True) + "\n"
     assert manifest_text == canonical

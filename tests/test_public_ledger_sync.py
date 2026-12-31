@@ -3,6 +3,8 @@ import importlib.util
 import sys
 from pathlib import Path
 
+from tests.clone_requirements import require_commit
+
 spec = importlib.util.spec_from_file_location(
     "public_ledger_sync", Path(__file__).resolve().parents[1] / "scripts/sync_reconciled_panels.py"
 )
@@ -37,6 +39,7 @@ def test_public_ledger_sync_preserves_natural_claims_without_reading_authorities
 
 
 def test_public_cli_runs_all_sync_stages_without_natural_authority_access(monkeypatch):
+    require_commit("660d893caede49c3b7daa8c18e43bb6cbbce5480")
     original_load = sync._load
     writes = {}
     def forbidden(*args, **kwargs):

@@ -10,6 +10,7 @@ import numpy as np
 import pytest
 
 from kga.crossfit import controlled_grid_crossfit
+from tests.clone_requirements import needs_scikit_learn_1_8
 
 ROOT = Path(__file__).resolve().parents[1]
 PANEL_ROOT = ROOT / "experiments/kbound/results/reconciled_panels_v1"
@@ -96,6 +97,7 @@ def test_reconciled_conflicts_and_negative_panels_are_locked() -> None:
     assert np.isclose(imagenetc["radius_diagnostics"]["eps_mean"], 0.1267331219651026)
 
 
+@needs_scikit_learn_1_8
 def test_imagenetc_source_replays_through_canonical_rule() -> None:
     source = load("source/imagenetc/per_condition_imagenetc_sar_seed0.json")
     records = source["records"]
@@ -620,7 +622,7 @@ def test_phase1_release_keeps_long_manuscript_synchronized() -> None:
     build = (kbound / "scripts/build_pdfs.sh").read_text()
     assert 'BUILD_LONG_TMLR="${BUILD_LONG_TMLR:-${BUILD_HISTORICAL_TMLR:-0}}"' in build
 
-    result_audit = (kbound / "KBOUND_SHORT_RESULT_AUDIT.md").read_text()
+    result_audit = (kbound / "archive/audits/KBOUND_SHORT_RESULT_AUDIT.md").read_text()
     assert "adjustment over the six prospectively named contrasts gives 0.09375" in result_audit
     assert "earlier KGA policy" in result_audit
     assert "confidence intervals are unadjusted" in result_audit

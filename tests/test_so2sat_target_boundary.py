@@ -16,6 +16,8 @@ import pytest
 import torch
 from torch import nn
 
+pytest.importorskip("torchvision")
+
 from experiments.kbound.so2sat import target_inference, target_runner, target_seal
 from experiments.kbound.so2sat.adapters import (
     SAR_CANDIDATE_ID,
@@ -87,6 +89,7 @@ from experiments.kbound.so2sat.target_scorer import (
     target_scorer_code_identity,
     target_scorer_environment_identity,
 )
+from tests.clone_requirements import needs_tent_submodule
 
 FIT_CITIES = [f"fitcity{index:02d}" for index in range(9)]
 CAL_CITIES = [f"calcity{index:02d}" for index in range(19)]
@@ -927,6 +930,7 @@ def _score(fixture: dict[str, Any], label_factory: _LabelFactory, output: Path) 
     )
 
 
+@needs_tent_submodule
 def test_live_runner_is_label_blind_and_offline_scorer_opens_testing_labels_once(
     tmp_path: Path,
 ) -> None:
@@ -1012,6 +1016,7 @@ def test_live_runner_is_label_blind_and_offline_scorer_opens_testing_labels_once
     assert copied_factory.tracker == {"opens": 0, "requests": 0, "full_reads": 0}
 
 
+@needs_tent_submodule
 def test_incomplete_or_tampered_bundle_fails_before_any_outcome_open(tmp_path: Path) -> None:
     fixture = _fixture(tmp_path)
     master = strict_json_load(fixture["bundle"])
@@ -1023,6 +1028,7 @@ def test_incomplete_or_tampered_bundle_fails_before_any_outcome_open(tmp_path: P
     assert label_factory.tracker == {"opens": 0, "requests": 0, "full_reads": 0}
 
 
+@needs_tent_submodule
 @pytest.mark.parametrize("state", ("missing", "incomplete", "private_staging", "wrong_inventory"))
 def test_unpublished_bundle_fails_before_reveal_authorization(tmp_path: Path, state: str) -> None:
     fixture = _fixture(tmp_path)
@@ -1051,6 +1057,7 @@ def test_unpublished_bundle_fails_before_reveal_authorization(tmp_path: Path, st
     assert not (tmp_path / "score.json.reservation.json").exists()
 
 
+@needs_tent_submodule
 def test_source_acceptance_tamper_fails_before_any_outcome_open(
     tmp_path: Path,
 ) -> None:
@@ -1066,6 +1073,7 @@ def test_source_acceptance_tamper_fails_before_any_outcome_open(
     assert label_factory.tracker == {"opens": 0, "requests": 0, "full_reads": 0}
 
 
+@needs_tent_submodule
 def test_prediction_tamper_and_container_tamper_fail_before_outcome_open(tmp_path: Path) -> None:
     fixture = _fixture(tmp_path)
     master = strict_json_load(fixture["bundle"])
@@ -1117,6 +1125,7 @@ def test_prediction_tamper_and_container_tamper_fail_before_outcome_open(tmp_pat
     assert label_factory4.tracker["opens"] == 0
 
 
+@needs_tent_submodule
 def test_bad_score_output_parent_fails_before_reveal(tmp_path: Path) -> None:
     fixture = _fixture(tmp_path)
     parent_file = tmp_path / "not-a-directory"
@@ -1128,6 +1137,7 @@ def test_bad_score_output_parent_fails_before_reveal(tmp_path: Path) -> None:
     assert not list(tmp_path.glob("so2sat_target_outcome_reveal_*.json"))
 
 
+@needs_tent_submodule
 def test_failed_post_reveal_validation_permanently_blocks_a_second_open(
     tmp_path: Path,
 ) -> None:
@@ -1142,6 +1152,7 @@ def test_failed_post_reveal_validation_permanently_blocks_a_second_open(
     assert retry_factory.tracker == {"opens": 0, "requests": 0, "full_reads": 0}
 
 
+@needs_tent_submodule
 def test_near_one_hot_testing_labels_are_rejected_exactly(tmp_path: Path) -> None:
     fixture = _fixture(tmp_path)
     factory = _NearOneHotLabelFactory(np.zeros(10, dtype=np.int64))
@@ -1169,6 +1180,7 @@ def test_target_seal_import_does_not_import_offline_scorer_process() -> None:
     subprocess.run([sys.executable, "-c", command], check=True)
 
 
+@needs_tent_submodule
 def test_production_core_rejects_injected_live_dependencies(tmp_path: Path) -> None:
     fixture = _fixture(tmp_path)
     with pytest.raises(IntegrityError, match="production target core rejects injected"):
@@ -1302,6 +1314,7 @@ def test_production_runner_and_seal_stop_on_action_unit_mismatch_before_io(
     assert not (tmp_path / "must-not-seal.json").exists()
 
 
+@needs_tent_submodule
 def test_precalibration_seal_predates_and_is_extended_by_target_seal(
     tmp_path: Path,
 ) -> None:
@@ -1338,6 +1351,7 @@ def test_precalibration_seal_predates_and_is_extended_by_target_seal(
     assert execution["seal_creation_audit"]["extends_precalibration_seal"] is True
 
 
+@needs_tent_submodule
 def test_production_cell_executor_uses_firewall_pixels_and_fresh_checkpoint(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -1473,6 +1487,7 @@ def test_label_firewall_rejects_a_non_target_split_before_dataset_access(
     assert factory.requests == [("validation", "sen2")]
 
 
+@needs_tent_submodule
 def test_production_cli_builds_the_firewall_and_all_50_cells(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
@@ -1600,6 +1615,7 @@ def test_production_cli_builds_the_firewall_and_all_50_cells(
     assert str(bundle_path) in capsys.readouterr().out
 
 
+@needs_tent_submodule
 def test_seal_cli_writes_a_receipted_test_only_seal_without_hdf5_access(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,

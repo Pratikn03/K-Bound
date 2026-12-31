@@ -40,9 +40,11 @@ depends on a recomputed panel, the table map names the recomputed file. The weig
 source models are in `experiments/kbound/replication_cifar10c_sources/checkpoints/`, and the raw records of the
 replication and of the comparison with published methods are unpacked in their `colab_results/unpacked/`
 folders; those of the CIFAR-100-C run are in `experiments/kbound/cifar100c_second_benchmark/colab_results/unpacked/`.
-The per-image predictions of the CIFAR-100-C run and its two trained models (about 1.5 GB) are too large for Git;
-they are attached to the release
-[`kbound-revision-r1-data`](https://github.com/Pratikn03/K-Bound/releases/tag/kbound-revision-r1-data).
+The per-image predictions of the CIFAR-100-C run with its two trained models (two archives of 798 MB and 658 MB) are
+too large for Git; they are attached to the release
+[`kbound-revision-r1-data`](https://github.com/Pratikn03/K-Bound/releases/tag/kbound-revision-r1-data), together with
+the upload bundles of the CIFAR-10-C runs. [`paper/REPLICATE.md`](paper/REPLICATE.md) says, for each study, what can be
+rebuilt from this repository and which release file is needed.
 Data sets are not part of this repository; [DATA.md](DATA.md) says where to obtain them.
 
 ## Earlier release (September 2026)
@@ -80,8 +82,8 @@ graph LR
 ## Installation
 
 ```bash
-# Clone the repository
-git clone https://github.com/Pratikn03/K-Bound.git
+# Clone the repository with its submodules
+git clone --recurse-submodules https://github.com/Pratikn03/K-Bound.git
 cd K-Bound
 
 # Create virtual environment & install dependencies
@@ -89,6 +91,25 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -e .
 ```
+
+The submodules under `external/` hold the published code of Tent, SAR and POEM. The package works without them; the
+tests that need them are skipped if they are missing. `git submodule update --init` fetches them later.
+
+## Checking the installation
+
+Run these commands from the root of the repository.
+
+```bash
+pip install pytest
+python -m pytest tests/test_kga_package.py -q     # tests of the package
+bash scripts/smoke_kbound.sh                      # short end-to-end run on synthetic data
+python paper/check_tables.py                      # tables of the paper against the generated tables
+python -m pytest tests -q                         # full test suite, about five minutes
+```
+
+The full suite also needs the packages in `requirements-research.txt`. Tests skip with a reason if an optional
+package, a submodule, a data set or the full Git history is missing. How to rerun the analyses of the paper is
+described in [`paper/REPLICATE.md`](paper/REPLICATE.md).
 
 ## Quickstart
 
@@ -159,7 +180,7 @@ names the result files and scripts behind each table, and the folder table above
 ## Repository layout
 
 ```text
-paper/                     Revised manuscript, supplement, table map and table check
+paper/                     Revised manuscript, supplement, table map, table check and replication guide
 kga/                       Python package of the decision rule
 experiments/kbound/        Experiment code, records and results
 docs/research/kbound/      Lean 4 proofs (formal/), sources of earlier versions, scripts

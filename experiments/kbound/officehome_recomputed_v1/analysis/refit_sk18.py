@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The rows that the submitted paper printed from scikit-learn 1.8.0, refitted with that version (NumPy 2.4.4).
 
-    ~/.pyenv/versions/3.12.7/bin/python -B refit_sk18.py        (after prepare.py)
+    python -B refit_sk18.py        (after run_all.sh; Python 3.12 with scikit-learn 1.8.0, NumPy 2.4.4, SciPy 1.17.1)
 
 Rows: Tables S44 and S45 (e10_natural_heldout.py, unchanged) and the two single-candidate rows of online SAR
 (_transfer_panel of scripts/reconcile_result_panels.py, unchanged). Same folds, same seed 0, nothing tuned.
@@ -11,7 +11,7 @@ trees18/new504  the same with all 504 test cells"""
 import hashlib, importlib.util, json, os, platform, shutil, subprocess, sys
 from pathlib import Path
 sys.dont_write_bytecode = True
-A = Path(__file__).resolve().parent; ROOT = A.parents[4]; KB = ROOT / "experiments/kbound"
+A = Path(__file__).resolve().parent; ROOT = A.parents[3]; KB = ROOT / "experiments/kbound"
 import numpy as np, sklearn, scipy
 from parity import cmp
 assert (sklearn.__version__, np.__version__) == ("1.8.0", "2.4.4"), (sklearn.__version__, np.__version__)
@@ -23,6 +23,7 @@ rt = dict(python=platform.python_version(), numpy=np.__version__, scipy=scipy.__
 SCRIPTS = J(A / "scripts_used.json")["scripts"]
 CAN, E10 = "results/reconciled_panels_v1/canonical_panel_results.json", "revision_r1/results/e10_natural_heldout.json"
 shutil.rmtree(A / "trees18", ignore_errors=True)
+(A / "logs").mkdir(exist_ok=True)
 for t in ("old", "new", "new504"):
     src, T = A / f"trees/{t}/experiments/kbound", A / f"trees18/{t}"
     k = T / "experiments/kbound"

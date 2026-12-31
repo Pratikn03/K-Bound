@@ -1,4 +1,4 @@
-# Scout notes for the CIFAR-100-C run
+# Preliminary technical notes for the CIFAR-100-C run
 
 Written 28 December 2026, before any design choice and before any CIFAR-100 image was opened. These are facts for the plan, not the plan.
 Paths are relative to the repository root. `KB` = `experiments/kbound`, `GEN` = `docs/research/kbound/scripts/cifar_tent_mps_v2.py`
@@ -50,7 +50,7 @@ Check worth adding: each block of `labels.npy` equals the CIFAR-100 test labels,
 ### 1.3 Evaluation pool and streams
 
 CIFAR-100 has 100 test images per class (CIFAR-10: 1,000). The pool takes 2,000 images: **20 per class** (CIFAR-10: 200). So 80 per class are left for the stream.
-The stream is four batches and never shares an image with the pool. I ran `build_stream_and_eval`, unchanged, on made-up labels, 20 draws for each row [ran]:
+The stream is four batches and never shares an image with the pool. `build_stream_and_eval` was run, unchanged, on made-up labels, 20 draws for each row [ran]:
 
 | Batch | Stream | Images | Main class, 10 classes | Main class, **100 classes** | Classes present, 100 | Different images, 100 (10 classes) |
 |---|---|---|---|---|---|---|
@@ -187,7 +187,7 @@ alone can run beside it on the 48 cores. That was not measured.
 | batch 16 only, 5 seeds | 5,400 | 1.5 h | 3.4 h | 5.3 h |
 
 - TTA/ALine, MORPHEUS and POEM come on top. The last column is an example of a larger cost, **not a measurement**.
-- 100 classes hardly change the network's work [inferred]. They do change some estimates: for one 2,000 x 100 table COT took about 0.06 s on this Mac against 0.003 s with 10 classes, and the nuclear norm 0.004 s [ran, invented outputs]. COT is computed twice per model.
+- 100 classes hardly change the network's work [inferred]. They do change some estimates: for one 2,000 x 100 table COT took about 0.06 s on an Apple computer (processor only) against 0.003 s with 10 classes, and the nuclear norm 0.004 s [ran, invented outputs]. COT is computed twice per model.
 - Training: from the slope of the Tent times, the GPU passes about 13,700 images per second forward and backward with fixed convolutions. An epoch may
   therefore take roughly 5 seconds, 12 epochs one or two minutes, 200 epochs perhaps 20 minutes [inferred; full gradients and augmentation are not in the measurement]. The timing cell must measure it.
 - The download of 2.9 GB and the copy to Drive are not included; no time for them is on record.

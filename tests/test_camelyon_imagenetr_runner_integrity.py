@@ -16,6 +16,8 @@ WILDS = ROOT / "experiments/kbound/wilds"
 if str(WILDS) not in sys.path:
     sys.path.insert(0, str(WILDS))
 
+pytest.importorskip("torchvision")
+
 import run_camelyon17_kbound as cam  # noqa: E402
 import run_imagenetr_kbound as imagenetr  # noqa: E402
 import run_integrity as ri  # noqa: E402

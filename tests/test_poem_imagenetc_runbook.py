@@ -18,12 +18,13 @@ def test_poem_imagenetc_runbook_uses_pinned_official_source() -> None:
     task3_runbook = (repo / "docs/research/kbound/runbooks/run_task3_natural.sh").read_text(encoding="utf-8")
     native_runner = (repo / "docs/research/kbound/scripts/run_official_native.py").read_text(encoding="utf-8")
 
-    assert 'P="${POEM_SOURCE:-$R/external/poem_official}"' in runbook
-    assert 'P="$R/external/poem"' not in runbook
+    assert 'P="${POEM_SOURCE:-$R/external/poem}"' in runbook
+    assert "external/poem_official" not in runbook
     assert "external/poem/main.py line 40 import guarded" not in runbook
-    assert 'local poem_source="${POEM_SOURCE:-$ROOT/external/poem_official}"' in task3_runbook
-    assert 'Path("external/poem_official")' in native_runner
-    assert 'Path("external/poem")' not in native_runner
+    assert 'local poem_source="${POEM_SOURCE:-$ROOT/external/poem}"' in task3_runbook
+    assert "external/poem_official" not in task3_runbook
+    assert 'Path("external/poem")' in native_runner
+    assert "path = external/poem\n" in (repo / ".gitmodules").read_text(encoding="utf-8")
     assert 'POEM_OUTPUT' in runbook
     assert 'poem_imagenetc_native' in runbook
     assert 'output directory must be fresh' in runbook

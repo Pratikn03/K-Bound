@@ -5,10 +5,9 @@
 This document records the version, split, licence and source of every data set used in the project. No data set
 is stored in this repository.
 
-**Authoring rule.** Every version string, split definition, corruption list, and grid shape below
-was read from a committed artifact or script in this repository; the source file is named in the
-right-hand column. Where a fact is not recoverable from the release, the row reads **UNPINNED**.
-A checksum that was not recorded reads **NOT RECORDED**.
+**Sources.** Every version string, split definition, corruption list and grid shape below was read from a file of this
+repository, named in the right-hand column. **UNPINNED** means that the revision of the source is not known.
+**NOT RECORDED** means that no checksum was recorded.
 
 Current retrospective hash coverage is recorded in
 `docs/research/kbound/archive/audits/KBOUND_PHASE1_PROVENANCE_AUDIT_2026-08-27.md` and its machine-readable
@@ -19,19 +18,27 @@ experiment is explicitly a post-hoc snapshot, not proof of the bytes used at exe
 
 ## 0. Summary: Dataset Roles and Evidence Status
 
+Terms used in the table:
+
+- *Locked*: the evaluation rules were written to `research_lock/` before the evaluation (internal, not publicly
+  pre-registered).
+- *Diagnostic*: reported as a description only; no claim of the paper rests on it.
+- *Archived diagnostic*: a diagnostic of the earlier version whose files are in an archive folder.
+- *Outcomes not seen before the run*: no result on the target data was known when the rules were fixed.
+
 | Dataset | Maintained artifact or role | Evidence status |
 |---|---|---|
 | CIFAR-10 + CIFAR-10-C | `tab:primary-numeric`; panel rows CIFAR-10-C Tent / EATA; `tab:gates`; all ablations | Main study of the paper; recomputed panel in `experiments/kbound/main_panel_corrected_v1/` |
 | CIFAR-100-C | Second benchmark of the paper, two source models | `experiments/kbound/cifar100c_second_benchmark/` (§2b) |
 | ImageNet-C | Panel row ImageNet-C SAR; `tab:imagenetc-perseed` | Locked — point-estimate claim only after the radius fix |
-| CIFAR-10.1 v6 | Panel row CIFAR-10.1 K (declared negative result) | Diagnostic fail — no claim |
-| WILDS Camelyon17 | Archived Camelyon diagnostics | Opened/archived diagnostic evidence; the historical OOD row is sealed but not recomputable (§4b) |
+| CIFAR-10.1 v6 | Panel row CIFAR-10.1 K (declared negative result) | Diagnostic; negative result, no claim |
+| WILDS Camelyon17 | Archived Camelyon diagnostics | Archived diagnostic; the row for the out-of-distribution hospital cannot be recomputed (§4b) |
 | WILDS iWildCam | iWildCam H v2 diagnostic | Source record is tracked, but numerical promotion is withheld because the archived scorer does not implement the official WILDS macro-F1 contract (§4c) |
 | WILDS RxRx1 | Panel row RxRx1 J | Locked |
 | Office-Home | Canonical primary row, 54-cell replication, and later five-checkpoint candidate audit | Primary and replication evidence remain descriptive; only the later five-checkpoint route is invalid (§4c, §5) |
 | PACS | Panel row PACS (null diagnostic) | Locked diagnostic; cannot be re-scored from the release (§6) |
 | ImageNet-R | Study of the revised paper on unseen types; earlier panel row ImageNet-R D | Study in `experiments/kbound/natural_imagenet_r/`; the earlier row is a diagnostic only |
-| CCT-20 | Locked natural-location stress test on the official `trans_test` cameras | Execution was outcome-unopened before model execution; archive, population, protocol, and source-training inputs were sealed (§8a) |
+| CCT-20 | Locked natural-location stress test on the official `trans_test` cameras | Locked; outcomes not seen before the run (§8a) |
 | So2Sat LCZ42 v4.2 | Acquisition, label-free population manifest, structural protocol, and source-data preflight | Official repository revision and archive bytes are pinned; this document states no empirical outcome (§8b) |
 
 ImageNet-1k (source-domain training data for the ImageNet-C / ImageNet-R backbones) is **not
@@ -45,8 +52,8 @@ downloaded by this project**: all ImageNet backbones use torchvision pretrained 
 |---|---|---|
 | **Version** | Canonical CIFAR-10 python batches | `docs/research/kbound/scripts/cifar_tent_mps_v2.py` |
 | **Acquisition** | `torchvision.datasets.CIFAR10(download=True)` | Same |
-| **Split used** | 10 000-image test split only; source model `f0` is a pretrained CIFAR-10 classifier | `cifar_tent_mps_v2.py` |
-| **Licence** | MIT-style research use (Krizhevsky 2009); not redistributed in this repository | Upstream |
+| **Split used** | 10 000-image test split only; source model `f0` is a pretrained CIFAR-10 classifier | `docs/research/kbound/scripts/cifar_tent_mps_v2.py` |
+| **Licence** | No licence is recorded in this repository; see the source page and cite Krizhevsky (2009). Not redistributed here | Upstream |
 | **URL** | `https://www.cs.toronto.edu/~kriz/cifar.html` | Upstream |
 | **Archive checksum** | **NOT RECORDED** — torchvision verifies its own md5 on download | — |
 
@@ -56,26 +63,25 @@ downloaded by this project**: all ImageNet backbones use torchvision pretrained 
 
 | Field | Value | Source |
 |---|---|---|
-| **Canonical URL** | `https://zenodo.org/records/2535967/files/CIFAR-10-C.tar` | `docs/research/kbound/scripts/run_decisive_cifar.sh:19` |
+| **Canonical URL** | `https://zenodo.org/records/2535967/files/CIFAR-10-C.tar` | `docs/research/kbound/scripts/run_decisive_cifar.sh` |
 | **Zenodo record** | 2535967 (Hendrycks & Dietterich, ICLR 2019) | Same |
 | **Licence** | CC BY 4.0 (Zenodo record) | Upstream |
-| **Local layout** | `$KBOUND_DATA_ROOT/CIFAR-10-C/<corruption>.npy` + `labels.npy` | `run_decisive_cifar.sh` |
+| **Local layout** | `$KBOUND_DATA_ROOT/CIFAR-10-C/<corruption>.npy` + `labels.npy` | `docs/research/kbound/scripts/run_decisive_cifar.sh` |
 | **Archive checksum** | **NOT RECORDED** — Zenodo publishes a per-file md5; record it at release | — |
 
-The Phase-1 audit does not claim a complete current CIFAR-10-C content seal: the promoted-subset
-`defocus_blur.npy` and `contrast.npy` files are macOS dataless placeholders in this working copy.
-The SAR labels and source-checkpoint digests match their predeclared protocol values. Other
-currently readable corruption-array hashes are post-hoc snapshots only.
+The audit of August 2026 does not hold a complete set of checksums for CIFAR-10-C: `defocus_blur.npy` and
+`contrast.npy` were not readable when it was made. The labels and the source checkpoint of the SAR runs match the
+values in their protocol. The other array checksums were computed after the runs.
 
 ### 2a. Operating Point
 
-The promoted 432-cell-per-seed grid is the driver's `--quick` mode. Its exact specification,
+The grid used in the paper, 432 cells per seed, is the driver's `--quick` mode. Its exact specification,
 verified by decomposing the `condition` strings in
 `experiments/kbound/results/mixed_headtohead_v1/per_condition_cifar10c_tent_primary_kga_seed0.json`
 (864 rows = 432 Tent + 432 EATA):
 
 - **Corruptions (6 of the standard 15):** `gaussian_noise`, `defocus_blur`, `fog`, `contrast`,
-  `pixelate`, `jpeg_compression` (constant `CIFAR_C_QUICK` in `cifar_tent_mps_v2.py`).
+  `pixelate`, `jpeg_compression` (constant `CIFAR_C_QUICK` in `docs/research/kbound/scripts/cifar_tent_mps_v2.py`).
 - **Severities:** {1, 5} only — not the full range 1–5.
 - **Cell factors:** batch regime {`large_iid`, `small`, `tiny`} × label regime {`iid`,
   `imbalanced`, `single_class`} × aggressiveness {`mild`, `aggressive`} × replicate {`r0`, `r1`}.
@@ -99,30 +105,30 @@ Any description of this track as "the official CIFAR-10-C corruptions" is incorr
 
 | Field | Value | Source |
 |---|---|---|
-| **Canonical URL** | `https://zenodo.org/records/2235448/files/<group>.tar?download=1`, groups `blur noise weather digital` (and `extra`) | `docs/research/kbound/scripts/download_all_datasets.sh:74` |
+| **Canonical URL** | `https://zenodo.org/records/2235448/files/<group>.tar?download=1`, groups `blur noise weather digital` (and `extra`) | `docs/research/kbound/scripts/download_all_datasets.sh` |
 | **Zenodo record** | 2235448 (Hendrycks & Dietterich, ICLR 2019) | Same |
 | **Licence** | CC BY 4.0 (Zenodo record) | Upstream |
-| **Local layout** | `<root>/<corruption>/<severity 1–5>/<class>/*.JPEG` | `download_all_datasets.sh:78` |
+| **Local layout** | `<root>/<corruption>/<severity 1–5>/<class>/*.JPEG` | `docs/research/kbound/scripts/download_all_datasets.sh` |
 | **Checksum tooling** | `docs/research/kbound/scripts/verify_imagenetc_tars.sh` — md5-verifies each tar against `_zenodo_md5sums.txt`, which the replicator must place next to the tars | That script |
 | **Archive checksum** | **NOT RECORDED in the repository** — the verifier script exists; the reference sums are not committed | — |
 | **Path in run manifests** | A local path of the original machine; pass `--imagenetc-root` with your own path | Run manifests |
 
 ### 3a. Operating Point
 
-The promoted 27-cell-per-seed grid, verified by decomposing the `condition` strings in
+The grid of 27 cells per seed, verified by decomposing the `condition` strings in
 `experiments/kbound/results/win_hunt_v5_imagenetc_ms/pooled_5seed/per_condition_imagenetc_sar_seed1.json`:
 
 - **Corruptions (3 of the standard 15):** `gaussian_noise`, `shot_noise`, `impulse_noise` — all
-  from the *noise* family. The corruption-family clustering in `NUMBERS_PACK.md §0.1` therefore
-  contains only 3 clusters and must not be used as the primary confidence interval.
+  from the *noise* family. An interval over corruption
+  types therefore rests on 3 clusters only.
 - **Severities:** {1, 3, 5}.
 - **Cell factors:** batch regime `small` only × aggressiveness `aggressive` only × label regime
   {`iid`, `imbalanced`, `single_class`}.
 - **Total:** 3 × 3 × 1 × 1 × 3 = **27 cells per seed; 135 rows across 5 seeds.**
 
-> **Note:** `IMAGENET_C_QUICK` in `cifar_tent_mps_v2.py` names a different 6-corruption subset
+> **Note:** `IMAGENET_C_QUICK` in `docs/research/kbound/scripts/cifar_tent_mps_v2.py` names a different 6-corruption subset
 > (`gaussian_noise`, `defocus_blur`, `snow`, `contrast`, `elastic_transform`, `jpeg_compression`).
-> The promoted run did not use it; do not cite `IMAGENET_C_QUICK` as the ImageNet-C grid.
+> It is a different subset and was not used for the reported ImageNet-C runs.
 
 ---
 
@@ -130,10 +136,10 @@ The promoted 27-cell-per-seed grid, verified by decomposing the `condition` stri
 
 | Field | Value | Source |
 |---|---|---|
-| **Library version** | `wilds==2.0.0` | `experiments/kbound/wilds/READINESS.md:5`; `experiments/kbound/results/iwildcam_streaming_pilot/PREREG.md:125`; `run_rxrx1_kbound.py:56` |
-| **PyTorch version** | 2.5.1 (virtual env `~/.venv_wilds`, MPS) | `READINESS.md:5` |
+| **Library version** | `wilds==2.0.0` | `docs/research/kbound/scripts/download_all_datasets.sh`; `experiments/kbound/results/iwildcam_streaming_pilot/PREREG.md`; `experiments/kbound/wilds/run_rxrx1_kbound.py` |
+| **PyTorch version** | 2.5.1 (Apple GPU) | `docs/research/kbound/archive/internal_dev_notes/WILDS_CAMELYON17_RUN_NOTES_2026-06-09.md` |
 | **Dataset versions** | `camelyon17_v1.0`, `iwildcam_v2.0`, `rxrx1_v1.0` | [Archived v1 dataset census](docs/research/kbound/archive/superseded_empirical_authorities_2026-09-02/retired_tree/research_lock/KBOUND_6_DATASET_PANEL_v1.yaml); historical provenance, not a current execution lock |
-| **Acquisition** | `from wilds import get_dataset; get_dataset(dataset="camelyon17", download=True, root_dir=...)` | `download_all_datasets.sh:57–62` |
+| **Acquisition** | `from wilds import get_dataset; get_dataset(dataset="camelyon17", download=True, root_dir=...)` | `docs/research/kbound/scripts/download_all_datasets.sh` |
 | **Licence** | Camelyon17: CC0 1.0; iWildCam: CC BY 4.0; RxRx1: CC BY-NC-SA 4.0 (per WILDS dataset cards) | Upstream |
 | **Citation** | Koh et al., "WILDS: A Benchmark of in-the-Wild Distribution Shifts," ICML 2021 | Upstream |
 
@@ -143,15 +149,15 @@ a natural-shift win. Current work and access boundaries are recorded in
 `docs/research/kbound/archive/internal_dev_notes/ACTIVE_NATURAL_STUDY_PLAN.md` (internal working notes) and the
 accepted study manifest.
 
-`download_all_datasets.sh:52` is pinned to `wilds==2.0.0` (updated 2026-08-17). Every committed
+`docs/research/kbound/scripts/download_all_datasets.sh` is pinned to `wilds==2.0.0` (updated 2026-08-17). Every committed
 manifest was produced under this version.
 
 ### 4a. Camelyon17 — Data Completeness Disclosure
 
-`experiments/kbound/wilds/READINESS.md:18–20` records that the runs used an **internal copy that
-was 90.9% complete**: 414 389 of 455 954 patches. Center 2 (the `test` split, the hardest OOD
+The run notes (`docs/research/kbound/archive/internal_dev_notes/WILDS_CAMELYON17_RUN_NOTES_2026-06-09.md`)
+record that the runs used a **local copy that was 90.9% complete**: 414 389 of 455 954 patches. Center 2 (the `test` split, the hardest OOD
 hospital) is recorded as 100% present; the ~41 565 missing patches are in other centers, and the
-loader's disk-filter drops them with a logged warning. The runs used this internal copy, not the
+loader's disk-filter drops them with a logged warning. The runs used this local copy, not the
 complete one.
 
 A third party downloading the complete `camelyon17_v1.0` will not reproduce the non-test-center
@@ -163,10 +169,10 @@ The historical panel row is `0.0000 / 0.0000 / 0.1381 (n = 18, FA_u = 0)`. Its s
 precisely:
 
 - **The regret triple is recorded on disk**, in exactly one place:
-  `research_lock/CAMELYON17_PROTOCOL_G_RECONCILED_v2.yaml:29` —
+  `research_lock/CAMELYON17_PROTOCOL_G_RECONCILED_v2.yaml` —
   `OOD_test_only: {n_test: 18, regret_kga: 0.0, regret_adapt: 0.0, regret_freeze: 0.1381,
   beats_both: false}`. This file is sealed in `LOCK_SEAL.json` and its hash verifies
-  byte-for-byte. A grep restricted to `*.json` misses it; it is a `.yaml`.
+  byte-for-byte.
 - **The historical `FA_u = 0` is not recorded anywhere.** The YAML's only false-adapt figure for
   Camelyon is `idval_only: {false_adapt: 0.80}`. The `OOD_test_only` entry has no false-adapt
   field.
@@ -178,15 +184,12 @@ precisely:
   different subsets: `camelyon17_protocol_G_v1` gives `false_adapt` 0.0256 at n = 54 (the
   contaminated pooled split); `camelyon17_richZ_F_v1` gives 0.0329 at n = 324.
 
-**Correct label:** opened/archived diagnostic with restored reconciliation outputs, not untouched
-prospective evidence. Restoration improves auditability but does not strengthen the scientific
-claim.
+**Status:** archived diagnostic. It is not prospective evidence.
 
 ### 4c. Source Record Files
 
 `docs/research/kbound/scripts/bootstrap_win_cis.py` loads four record files used by the historical
-Office-Home, iWildCam, and Camelyon17 bootstrap intervals. All four are present on disk
-and tracked in Git (verified 2026-08-21):
+Office-Home, iWildCam, and Camelyon17 bootstrap intervals. All four are in the repository:
 
 ```
 experiments/kbound/results/officehome_full_targetval/result_target_val_361a1e8c.json   (2.3 MB)
@@ -194,10 +197,6 @@ experiments/kbound/results/officehome_full_targettest/result_target_test_6605675
 experiments/kbound/results/iwildcam_full_test/result_e40faf29.json                     (2.2 MB)
 experiments/kbound/results/camelyon17_richZ_F_v1/result_884129ba.json                  (999 KB)
 ```
-
-These files were previously listed as absent because the local working copy was on an external
-drive that could not be read during the 2026-07-26 audit. They were already
-committed to Git at that time. The warning is retracted.
 
 ---
 
@@ -207,13 +206,12 @@ committed to Git at that time. The warning is retracted.
 |---|---|---|
 | **Version** | Hugging Face mirror `flwrlabs/office-home`; repository revision **UNPINNED** | `experiments/kbound/officehome/materialize_officehome.py` |
 | **Domains** | Art, Clipart, Product, Real_World (4 domains, 65 classes) | `experiments/kbound/officehome/oh_data.py` |
-| **Split definition** | Deterministic per-class split, seed 20260615: Real_World 70% train / 30% validation; each target domain (Art, Clipart, Product) 50% validation / 50% test | `experiments/kbound/officehome/oh_data.py:49–78` |
+| **Split definition** | Deterministic per-class split, seed 20260615: Real_World 70% train / 30% validation; each target domain (Art, Clipart, Product) 50% validation / 50% test | `experiments/kbound/officehome/oh_data.py` |
 | **Acquisition** | `python experiments/kbound/officehome/materialize_officehome.py --out <root>`; downloads the `flwrlabs/office-home` mirror and writes `<root>/<Domain>/<Class>/*.jpg` | `experiments/kbound/officehome/materialize_officehome.py` |
 | **Licence** | Research use only, by request from the dataset authors (Venkateswara et al., CVPR 2017) | Upstream |
 
 The active materializer, split code, runner, and two source records are readable and tracked.
-The former exploratory analysis was moved to
-`archive/legacy_kbound/officehome/oh_analyze.py`; it is not an active publication path. A clean
+A clean
 third-party materialization is possible, but exact archive-level reproducibility remains incomplete
 until the Hugging Face dataset revision and materialized-image checksum are pinned. The maintained
 manuscript retains the canonical primary row and the 54-cell replication as descriptive evidence.
@@ -232,11 +230,11 @@ execution identity.
 | Field | Value | Source |
 |---|---|---|
 | **Acquisition** | HuggingFace dataset `flwrlabs/pacs`, exported to DomainBed `ImageFolder` layout | `docs/research/kbound/scripts/export_pacs_hf.py` (docstring) |
-| **Acquisition command** | `python export_pacs_hf.py` | Same |
-| **Reason for HF mirror** | DomainBed Google Drive link is quota-blocked | `export_pacs_hf.py:4` |
-| **Local layout** | `<root>/PACS/{art_painting,cartoon,photo,sketch}/<class>/*.jpg` | `scripts/pacs_vlcs_runner.py:21` |
+| **Acquisition command** | `python docs/research/kbound/scripts/export_pacs_hf.py` | Same |
+| **Reason for HF mirror** | DomainBed Google Drive link is quota-blocked | `docs/research/kbound/scripts/export_pacs_hf.py` |
+| **Local layout** | `<root>/PACS/{art_painting,cartoon,photo,sketch}/<class>/*.jpg` | `docs/research/kbound/scripts/pacs_vlcs_runner.py` |
 | **Protocol** | Leave-one-domain-out; 4 targets × 3 seeds × 18 cells | `PACS_MULTISEED_RESULTS.json` |
-| **Revision** | **UNPINNED** — `load_dataset("flwrlabs/pacs")` takes no revision argument; the HuggingFace commit SHA must be pinned before release | `export_pacs_hf.py:28` |
+| **Revision** | **UNPINNED** — `load_dataset("flwrlabs/pacs")` takes no revision argument; the HuggingFace commit SHA must be pinned before release | `docs/research/kbound/scripts/export_pacs_hf.py` |
 | **Licence** | Research use (Li et al., ICCV 2017); the HuggingFace mirror inherits this restriction | Upstream |
 
 **Re-scoring limitation.** The released per-cell dumps (`results/per_cell/pacs_*_percell.json`)
@@ -257,12 +255,6 @@ from the release; only the aggregate rates in `PACS_MULTISEED_RESULTS.json` are 
 | **Licence** | MIT (`github.com/hendrycks/imagenet-r/blob/main/LICENSE`) | Upstream |
 | **Panel shape** | 10 backbones × 4 seeds × 12 conditions | `imagenetr_protocol_d_multiseed_v1/MULTISEED_ANALYSIS_RESULTS.json` |
 
-> **Correction to prior manifest.** `STORAGE_MANIFEST.json` previously listed
-> `bash scripts/download_data.py --dataset imagenet-r` as the acquisition command. This is not a
-> valid invocation: `scripts/download_data.py` is the parent monorepo's data downloader and
-> accepts only `--enron`, `--cifar10`, `--all`, and `--no-kaggle`. The manifest has been corrected
-> to reference this section.
-
 The current complete 30,000-image materialization has post-hoc content-tree SHA-256
 `3f1bbfb98fe6fcaea3f2cf4ac22071330d5bee3ce3ba7ff2e86e84860ed62409`. The historical Protocol-D
 run did not record that digest, so it must not be presented as a pre-run population seal.
@@ -273,12 +265,12 @@ run did not record that digest, so it must not be presented as a pre-run populat
 
 | Field | Value | Source |
 |---|---|---|
-| **Version** | v6 (~2 000-image release) | `cifar_tent_mps_v2.py:471,1186` |
-| **Data URL** | `https://github.com/modestyachts/CIFAR-10.1/raw/master/datasets/cifar10.1_v6_data.npy` | `cifar_tent_mps_v2.py:467` |
-| **Labels URL** | `https://github.com/modestyachts/CIFAR-10.1/raw/master/datasets/cifar10.1_v6_labels.npy` | `cifar_tent_mps_v2.py:468` |
-| **Acquisition** | Automatic — the runner downloads to `<root>/CIFAR-10.1/` on first run | `cifar_tent_mps_v2.py:475–483` |
-| **Split used** | v6 set split approximately half eval / half adapt-stream by the runner | `cifar_tent_mps_v2.py:1181` |
-| **Source model** | CIFAR-10 classifier reused without modification | `cifar_tent_mps_v2.py:465` |
+| **Version** | v6 (~2 000-image release) | `docs/research/kbound/scripts/cifar_tent_mps_v2.py` |
+| **Data URL** | `https://github.com/modestyachts/CIFAR-10.1/raw/master/datasets/cifar10.1_v6_data.npy` | `docs/research/kbound/scripts/cifar_tent_mps_v2.py` |
+| **Labels URL** | `https://github.com/modestyachts/CIFAR-10.1/raw/master/datasets/cifar10.1_v6_labels.npy` | `docs/research/kbound/scripts/cifar_tent_mps_v2.py` |
+| **Acquisition** | Automatic — the runner downloads to `<root>/CIFAR-10.1/` on first run | `docs/research/kbound/scripts/cifar_tent_mps_v2.py` |
+| **Split used** | v6 set split approximately half eval / half adapt-stream by the runner | `docs/research/kbound/scripts/cifar_tent_mps_v2.py` |
+| **Source model** | CIFAR-10 classifier reused without modification | `docs/research/kbound/scripts/cifar_tent_mps_v2.py` |
 | **Licence** | MIT (Recht et al. 2019 repository) | Upstream |
 | **Archive checksum** | **NOT RECORDED** | — |
 
@@ -317,7 +309,7 @@ all 57,864 records supplied by those files and discloses the four-image differen
 added, removed, or substituted. Archive-wide membership checks passed. Full decode-and-hash checks
 passed for all 13,553 source-training images and all 23,275 locked target images.
 
-The target is **outcome-unopened before model execution, not literally label-unopened**. During
+No outcome on the target was seen before the models were run, but the target labels were not entirely unseen. During
 candidate ranking, aggregate target annotation metadata was inspected to establish feasibility;
 that inspection is recorded in
 `research_lock/KBOUND_CCT20_TARGET_SELECTION_v1_ADDENDUM.yaml`. At candidate-ranking and
@@ -364,7 +356,7 @@ target image-container or target-outcome-array access.
 ## 9. Pretrained Backbones
 
 No ImageNet-1k training data is downloaded or required. All ImageNet-side backbones use
-torchvision pretrained weights, cached by `download_all_datasets.sh:84–89`:
+torchvision pretrained weights, cached by `docs/research/kbound/scripts/download_all_datasets.sh`:
 
 | Backbone | Weight constant |
 |---|---|
@@ -373,7 +365,7 @@ torchvision pretrained weights, cached by `download_all_datasets.sh:84–89`:
 | `convnext_base`, `convnext_tiny`, `efficientnet_b0`, `efficientnet_b3`, `resnet101`, `resnet152`, `resnext101_32x8d`, `swin_b`, `swin_t` | ImageNet-R panel only (10 backbones total, named in `MULTISEED_ANALYSIS_RESULTS.json`) |
 
 WILDS-side source models `f0` are trained in-repository: 4 DenseNet-121 seeds,
-`results/wilds/f0_seed{0..3}.pt`, 28 MB each (`experiments/kbound/wilds/READINESS.md:21`).
+four files of 28 MB each (`docs/research/kbound/archive/internal_dev_notes/WILDS_CAMELYON17_RUN_NOTES_2026-06-09.md`). The weights are not in this repository.
 
 ---
 
@@ -381,19 +373,19 @@ WILDS-side source models `f0` are trained in-repository: 4 DenseNet-121 seeds,
 
 | Dataset | Obtainable from this release? |
 |---|---|
-| CIFAR-10, CIFAR-10-C | **Yes** — Zenodo 2535967; command in `run_decisive_cifar.sh` |
+| CIFAR-10, CIFAR-10-C | **Yes** — Zenodo 2535967; command in `docs/research/kbound/scripts/run_decisive_cifar.sh` |
 | CIFAR-100-C | **Yes** — Zenodo 3555552 (§2b) |
 | CIFAR-10.1 v6 | **Yes** — automatic download; URLs pinned in the runner |
-| ImageNet-C | **Yes** — Zenodo 2235448; command in `download_all_datasets.sh`; md5 reference file not committed (see §3) |
+| ImageNet-C | **Yes** — Zenodo 2235448; command in `docs/research/kbound/scripts/download_all_datasets.sh`; md5 reference file not committed (see §3) |
 | WILDS Camelyon17, iWildCam, RxRx1 | **Yes for the data** (requires `wilds==2.0.0`); **no for the exact Camelyon17 patch set** (90.9% copy, §4a) |
-| PACS | **Yes** — `flwrlabs/pacs` via `export_pacs_hf.py`; HuggingFace revision unpinned (§6) |
+| PACS | **Yes** — `flwrlabs/pacs` via `docs/research/kbound/scripts/export_pacs_hf.py`; HuggingFace revision unpinned (§6) |
 | ImageNet-R | **Yes** — tarball URL recorded in §7 (updated 2026-08-17) |
 | Office-Home | **Yes, with an unpinned mirror revision** — materializer and deterministic split are in the release; pin the Hugging Face revision and materialized-image checksum for exact byte-level reproduction (§5) |
 | CCT-20 | **Yes** — official LILA benchmark archives, exact URLs, md5 values, SHA-256 values, split hashes, and population contract are recorded in §8a |
 | So2Sat LCZ42 | **Yes** — the official Hugging Face repository revision, archive byte counts, SHA-256 values, split counts, and source-container receipt are recorded in §8b |
 
 All entries have an acquisition path. Exact byte-level reproduction is still incomplete
-where archive revisions or checksums are explicitly marked unpinned, and the internal Camelyon17
+where archive revisions or checksums are explicitly marked unpinned, and the local Camelyon17
 copy cannot be reconstructed exactly (§4a).
 
 ---

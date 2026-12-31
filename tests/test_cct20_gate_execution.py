@@ -11,6 +11,8 @@ import torch
 import torch.nn as nn
 import yaml
 
+pytest.importorskip("torchvision")
+
 from experiments.kbound.cct20 import label_free_traces as trace_module
 from experiments.kbound.cct20.integrity import IntegrityError, file_sha256, stable_sha256
 from experiments.kbound.cct20.label_free_traces import (
@@ -53,6 +55,7 @@ from experiments.kbound.cct20.tent_official import (
     verify_official_tent,
 )
 from experiments.kbound.cct20.two_way_inference import analyze_score_document
+from tests.clone_requirements import needs_tent_submodule
 
 ROOT = Path(__file__).resolve().parents[1]
 TENT_REPO = ROOT / "external" / "tent_official"
@@ -101,6 +104,7 @@ class _TinyHybridBN(nn.Module):
         return self.classifier(self.pool(self.bn2(value)).flatten(1))
 
 
+@needs_tent_submodule
 def test_official_tent_binding_is_exact_and_scoped_to_checkpoint_location() -> None:
     provenance = verify_official_tent(TENT_REPO)
     assert provenance["git_commit"] == OFFICIAL_TENT_COMMIT
@@ -192,6 +196,7 @@ def test_stable_gaussian_kl_handles_exact_cancellation_case_without_clipping() -
         )
 
 
+@needs_tent_submodule
 @pytest.mark.skipif(
     not torch.backends.mps.is_available(),
     reason="MPS regression requires Apple Silicon acceleration",

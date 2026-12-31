@@ -5,7 +5,6 @@ adapt, and the KGA gate. These are timings, not accuracy.
 
 - `run_timing.py`: the measurement. It imports the generator `docs/research/kbound/scripts/cifar_tent_mps_v2.py`
   by path and does not change it.
-- `start_after_officehome.sh`: waits for another GPU job to end, then starts the measurement.
 - `results/timing.json`: every single reading, the device, library versions, settings and file hashes.
 - `results/timing.md`: the table for the supplement, made from `timing.json`.
 - `results/run.log`: the log.
@@ -33,11 +32,18 @@ gradients on Apple GPUs without it.
 
 ## Run
 
+The measurement needs a GPU, the CIFAR-10-C arrays in `experiments/kbound/cifar/CIFAR-10-C/`, and the weights of the
+original source model at `experiments/kbound/cifar/resnet18_cifar.pt`. The weights are in the repository. From the root
+of the repository:
+
+    mkdir -p experiments/kbound/cifar
+    cp experiments/kbound/replication_cifar10c_sources/checkpoints/resnet18_cifar.pt experiments/kbound/cifar/
+
+[DATA.md](../../../DATA.md) says where to obtain CIFAR-10-C.
+
     python -B run_timing.py --device mps
 
 Short test on the CPU, written to another folder:
 
     python -B run_timing.py --device cpu --repeats 1 --conditions "gaussian_noise|5|iid" \
         --batches tiny --strengths mild --skip-loo --out OTHER_FOLDER
-
-This folder is covered by a `.gitignore` rule; use `git add -f` to add it.

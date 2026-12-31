@@ -8,6 +8,8 @@ from pathlib import Path
 
 import pytest
 
+from tests.clone_requirements import require_commit
+
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / 'docs/research/kbound/scripts/seal_nine_track_lock.py'
 
@@ -32,6 +34,7 @@ def test_no_mode_refuses_before_creating_any_evidence(tmp_path):
 
 
 def test_historical_verification_never_rewrites_files(monkeypatch):
+    require_commit("660d893caede49c3b7daa8c18e43bb6cbbce5480")
     module = load_verifier()
     before = {p: p.read_bytes() for p in (module.SEAL_JSON, module.SEAL_SHA, module.LOCK_YAML)}
     def forbid_write(*args, **kwargs):

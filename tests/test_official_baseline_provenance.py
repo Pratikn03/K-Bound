@@ -79,7 +79,7 @@ def test_tree_hash_authenticates_dataset_loader_code_not_image_payloads(tmp_path
 
 
 def test_native_runner_does_not_attest_changed_dataset_loader(tmp_path: Path) -> None:
-    source = tmp_path / "external/poem_official"
+    source = tmp_path / "external/poem"
     (source / "dataset").mkdir(parents=True)
     loader = source / "dataset/loader.py"
     loader.write_text("ORDER = 'locked'\n", encoding="utf-8")
@@ -296,7 +296,7 @@ def witnessed_native_audit(tmp_path: Path, monkeypatch, request):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     method = request.param
-    source = tmp_path / "external" / f"{method}_official"
+    source = tmp_path / {"aetta": "external/aetta_official", "poem": "external/poem"}[method]
     source.mkdir(parents=True)
     # This is a tiny synthetic command, never a native-method reproduction.
     (source / "main.py").write_text(

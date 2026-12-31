@@ -10,6 +10,8 @@ from pathlib import Path
 
 import pytest
 
+pytest.importorskip("torchvision")
+
 from docs.research.kbound.scripts import build_cct20_release as release
 from experiments.kbound.cct20.integrity import IntegrityError, stable_sha256
 from experiments.kbound.cct20.protocol_seal import (

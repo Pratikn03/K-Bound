@@ -6,8 +6,8 @@ They decide nothing. Choices for the run belong in `PLAN.md` and `METHODS.md`.
 
 **How to read the marks.**
 
-- No mark: I read it myself in the source named, page by page.
-- **(auto)**: I read it only through an automatic summary of a web page. I did not see the words myself.
+- No mark: read page by page in the source named.
+- **(auto)**: read only through an automatic summary of a web page; the original words were not seen.
 - **(assumed)**: not read in any source. It is a guess or a common convention.
 - **(ours)**: a fact about our own code or records, or our own calculation. Checked here, not taken from a paper.
 
@@ -15,7 +15,7 @@ No code was copied. Nothing from the web was run. No formula below is quoted; al
 
 ## 1. Sources
 
-| # | Source | Public identifier | What I read | How |
+| # | Source | Public identifier | Parts read | How |
 |---|---|---|---|---|
 | A | Baek, Jiang, Raghunathan, Kolter, "Agreement-on-the-Line: Predicting the Performance of Neural Networks under Distribution Shift", NeurIPS 2022 (vol. 35, pp. 19274-19289) | arXiv 2206.13089 (v1 June 2022, v2 May 2023); NeurIPS proceedings paper `7a8d388b7a17df480856dff1cc079b08` | Proceedings PDF, 16 pages: all of the main text (Sections 1 to 6, Tables 1 to 3, Algorithm 1) and the reference list | Page by page |
 | A-app | The appendices A to G of the same paper. They are only in the arXiv version | arXiv 2206.13089v2, HTML copy at ar5iv | Appendices A, C, D, E, F, G | **(auto)** only. The arXiv PDF was too large for the reading tool |

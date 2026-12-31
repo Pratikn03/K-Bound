@@ -121,7 +121,7 @@ def test_reader_facing_surfaces_name_regret_in_two_baseline_comparisons() -> Non
         KBOUND / "kbound_submission_body.tex",
         KBOUND / "kbound_submission_supplement.tex",
         KBOUND / "KBOUND_SHORT_CLAIM_MANIFEST.md",
-        KBOUND / "KBOUND_SHORT_RESULT_AUDIT.md",
+        KBOUND / "archive/audits/KBOUND_SHORT_RESULT_AUDIT.md",
         KBOUND / "paper/generated/kbound_result_manifest.json",
         KBOUND / "results_source.json",
     )

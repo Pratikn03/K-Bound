@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare the numbers in the table files of the paper with the generated tables in this repository.
 
-Run from the repository root (takes a few minutes):
+Run from the repository root (takes a few seconds):
     python3 paper/check_tables.py
 
 paper/tables/ holds the table files of the revised supplement as they are in the paper source. Captions,
@@ -37,6 +37,8 @@ def main():
     generated = [p for root in SEARCH for p in sorted(root.rglob("*.tex"))]
     counts = {p: numbers(p) for p in generated}
     by_name = collections.defaultdict(list)
+    # results_reading_1 is an earlier reading of the CIFAR-100-C run; the paper uses results_reading_2.
+    generated.sort(key=lambda p: "results_reading_1" in p.parts)
     for p in generated:
         by_name[p.name].append(p)
     rows = []

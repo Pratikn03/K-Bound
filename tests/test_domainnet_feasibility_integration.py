@@ -13,6 +13,10 @@ from types import SimpleNamespace
 import torch
 from PIL import Image
 from torch import nn
+import pytest
+
+pytest.importorskip("torchvision")
+
 from torchvision.transforms import ToTensor
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "docs/research/kbound/scripts"))

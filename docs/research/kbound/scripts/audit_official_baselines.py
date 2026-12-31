@@ -161,7 +161,7 @@ def verify_method_artifacts(
     This is an artifact-verification command, not a native benchmark executor or
     a converter. The schema-3 audit and its witness must already exist.
     """
-    from official_baseline_provenance import load_json_strict, validate_promotable_audit
+    from official_baseline_provenance import METHOD_SOURCE_PATHS, load_json_strict, validate_promotable_audit
 
     result: dict[str, Any] = {"official_label_allowed": False, "blockers": []}
     try:
@@ -183,7 +183,7 @@ def verify_method_artifacts(
         record = audit.get("methods", {}).get(method)
         if not isinstance(record, dict):
             raise ValueError(f"official audit has no record for {method}")
-        source = _checked_path(repo / "external" / f"{method}_official", repo)
+        source = _checked_path(repo / METHOD_SOURCE_PATHS.get(method, f"external/{method}_official"), repo)
         current_source_hash = tree_hash(source)
         if current_source_hash is None or record.get("source_tree_sha256") != current_source_hash:
             raise ValueError("current native source tree does not match the audited execution")

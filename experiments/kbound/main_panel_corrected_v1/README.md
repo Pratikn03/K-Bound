@@ -31,10 +31,23 @@ The 15-type grid itself is in `experiments/kbound/rerun_cifar10c_15types/`.
 
 Each group ran in its own working copy of the repository (several gigabytes together), and those copies
 are not published. `build/collect_outputs.py` copied the results from them; it can be rerun only where
-the working copies exist. `build/make_panel.py` reads the raw records of the runs, which are
-not in this repository. The scripts are here so that the procedure can be read and repeated
-with new runs.
+the working copies exist.
 
-Table 7 of the main text and several other tables were computed with scikit-learn 1.8.0 and
-NumPy 2.4.4; `TREES.md` says which. With another version of scikit-learn a few decisions near the
-boundary can differ.
+`build/make_panel.py` makes `panel/` from the raw records. It reads
+`../replication_cifar10c_sources/colab_results/kbound_replication_results.zip`, which is in this repository, and
+`../replication_cifar10c_sources/colab/colab_bundle.zip`, which is the release file
+`kbound_replication_colab_bundle.zip` (see the README of that study). It also needs the full Git history, because it
+reads the gate code of the original run from commit 6a237ed4. It does not write over an existing `panel/`. After `panel/` is moved,
+
+```bash
+python3.11 experiments/kbound/main_panel_corrected_v1/build/make_panel.py --workers 3
+```
+
+makes the same files again in about six minutes (versions in `paper/requirements-analysis-py311.txt`).
+
+## Software versions
+
+Main Tables 7 to 9 and 12 and supplement Tables S8, S9, S15, S16, S25 to S30, S36, S37, S41, S56 and S62 were
+computed with scikit-learn 1.8.0 and NumPy 2.4.4 (`paper/requirements-main-panel-py312.txt`). The other tables built on
+these panels use scikit-learn 1.9.0 and NumPy 2.3.5 (`paper/requirements-analysis-py311.txt`). With another version of
+scikit-learn a few decisions near a threshold can differ.

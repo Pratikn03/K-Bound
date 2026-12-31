@@ -13,7 +13,7 @@
 #
 # Prereqs for a native run:
 #   - the pinned upstream checkout is selected with POEM_SOURCE (default:
-#     external/poem_official), and its native dependencies are installed
+#     external/poem), and its native dependencies are installed
 #   - the pinned environment exposes CUDA; the upstream implementation uses
 #     unconditional CUDA calls and cannot be relabelled as native on MPS/CPU
 #   - clean ImageNet is available at IMAGENET_ROOT/val (the upstream loader
@@ -36,7 +36,7 @@ KB_REPO_ROOT="${KBOUND_REPO_ROOT:-$(_kb_find_root)}" || exit 1
 
 set -euo pipefail
 R="$KB_REPO_ROOT"
-P="${POEM_SOURCE:-$R/external/poem_official}"
+P="${POEM_SOURCE:-$R/external/poem}"
 SAR="${SAR_SOURCE:-$R/external/sar_official}"
 BOOTSTRAP="$R/docs/research/kbound/scripts/poem_dependency_bootstrap.py"
 OUT="${POEM_OUTPUT:-$R/experiments/kbound/results/official_repro_v1/poem_imagenetc_native}"

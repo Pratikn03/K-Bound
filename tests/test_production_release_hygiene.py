@@ -12,7 +12,7 @@ def test_production_compose_defaults_to_api_only_service():
 
     assert "depends_on" not in services["api"]
     assert "profiles" not in services["api"]
-    assert "legacy" in services["streamlit"]["profiles"]
+    assert set(services) == {"api", "redis", "mlflow"}
     assert "research" in services["mlflow"]["profiles"]
 
 

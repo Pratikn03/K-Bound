@@ -3,12 +3,12 @@
 import glob, json
 from pathlib import Path
 import numpy as np
-A = Path(__file__).resolve().parent; ROOT = A.parents[4]; X = ROOT / "experiments/kbound/results"
+A = Path(__file__).resolve().parent; ROOT = A.parents[3]; X = ROOT / "experiments/kbound/results"
 J = lambda p: json.loads(Path(p).read_text())
 PAIRS = dict(full_target_test="officehome_full_targettest/result_target_test_6605675d.json", full_target_test_504="officehome_full_targettest/result_target_test_00fed417.json", full_target_val="officehome_full_targetval/result_target_val_361a1e8c.json",
              repl_target_test="officehome_protocol_m_repl_targettest/result_target_test_f761540b.json", repl_target_val="officehome_protocol_m_repl_targetval/result_target_val_eb504dd6.json")
 key = lambda r: (r["seed"], r["domain"], r["comp"], r["regime"], r["candidate"])
-PATHS = {"splits", "ckpt", "results_root", "run_name"}
+PATHS = {"splits", "ckpt", "results_root", "run_name", "data_root"}
 out = {}
 for n, old in PAIRS.items():
     f, = glob.glob(str(A.parent / "results" / n.replace("_504", "") / "result_*.json"))

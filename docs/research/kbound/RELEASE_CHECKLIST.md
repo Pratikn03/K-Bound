@@ -28,9 +28,16 @@ checks and a larger set of tests.
 Download all files of one release into an empty folder and compare them with the SHA-256 list of that release. Do not
 mix files of different releases.
 
-[`KBOUND_RELEASE_SHA256SUMS.txt`](KBOUND_RELEASE_SHA256SUMS.txt) lists the maintained files of the earlier version.
-Some entries name PDF files and audit notes that are part of the releases or of the archive, not of the Git tree at the
-listed path. `scripts/verify_release_checksums.py` reports them as missing on a plain clone.
+[`KBOUND_RELEASE_SHA256SUMS.txt`](KBOUND_RELEASE_SHA256SUMS.txt) lists 74 maintained files of the earlier version:
+
+```bash
+shasum -a 256 -c docs/research/kbound/KBOUND_RELEASE_SHA256SUMS.txt
+```
+
+On a clone 69 entries agree and five files are reported as missing. Two of them, `KBOUND_SHORT_RESULT_AUDIT.md` and
+`KBOUND_SHORT_THEORY_AUDIT.md`, are now in `archive/audits/`. The other three, `kbound_short_final_draft.pdf`,
+`kbound_tmlr.pdf` and `cct20_public_evidence_bundle.zip`, are not in Git. `scripts/verify_release_checksums.py` is
+the check of a complete release folder; on a clone it stops with an error at the first missing file.
 
 ## What the checks do not show
 

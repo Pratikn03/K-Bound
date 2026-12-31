@@ -9,6 +9,8 @@ import pytest
 
 from docs.research.kbound.scripts import seal_nine_track_lock as historical
 
+from tests.clone_requirements import require_commit
+
 spec = importlib.util.spec_from_file_location(
     "sync_historical_routes", Path(__file__).resolve().parents[1] / "scripts/sync_reconciled_panels.py"
 )
@@ -17,6 +19,7 @@ spec.loader.exec_module(sync)
 
 
 def test_relocation_preserves_all_numerical_and_nonhistorical_fields():
+    require_commit("660d893caede49c3b7daa8c18e43bb6cbbce5480")
     table = {"tracks": {"example": {"regret": [0.1, 0.2], "n": 3}},
              "nine_track_lock_seal": {"path": "old", "research_lock": "old",
                                       "note": "keep this qualification"}}
@@ -41,6 +44,7 @@ def test_failed_authentication_never_mutates_manifest(monkeypatch):
 
 
 def test_metadata_cli_never_loads_panel_or_other_authorities(tmp_path, monkeypatch):
+    require_commit("660d893caede49c3b7daa8c18e43bb6cbbce5480")
     table = tmp_path / "table.json"
     table.write_text(json.dumps({"tracks": {"held": 42}, "nine_track_lock_seal": {}}))
     monkeypatch.setattr(sync, "TABLE_PATH", table)

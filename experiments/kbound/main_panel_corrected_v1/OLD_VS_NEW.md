@@ -1,5 +1,8 @@
 # CIFAR-10-C panels: every paper number, printed against corrected
 
+> Working record of the revision, kept unchanged. Table numbers, file names and line numbers are those of an earlier
+> version of the paper sources, which are not in this repository. `paper/TABLE_MAP.md` holds the present numbers.
+
 Merged on 28 December 2026 by `merge_groups.py` from the six files `groups/*/OLD_VS_NEW.json`; machine-readable copy: `OLD_VS_NEW.json`. Main panel = 6 corruption types, 2,160 cells per adapter. 15-type grid = 1,350 cells per adapter. Both are retrospective, with one source checkpoint.
 
 - *Printed*: the present source. *Saved records*: the same scripts run again on the saved records. *Corrected*: the same scripts on the recomputed records. No number mixes old and recomputed cells.

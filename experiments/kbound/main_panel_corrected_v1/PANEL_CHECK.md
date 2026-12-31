@@ -1,15 +1,17 @@
 # Recomputed main CIFAR-10-C panel: checks
 
+Working record of the revision. Table numbers are those of an earlier version of the paper.
+
 Made on 28 December 2026 by `build/make_panel.py` and `build/check_panel.py`; all numbers below are in `panel_check.json` and `panel/gate_fields_check.json`.
 
 ## Which records, and which rule was followed
 
 - The panel holds the 6,480 records of the model called "original" (the paper's checkpoint) of the NVIDIA run, all five stream seeds, Tent, EATA and SAR. **The whole saved panel is replaced; no saved cell is in it.**
-- Rule: section C1 and the task of this pass ask for this. The documents written before the results do not fix another rule:
-  - The replication protocol (section 3.4) keeps this rerun free of saved cells, and section 4.7 says: "This protocol does not decide whether the published panel is replaced; that is left to the authors, and both versions are kept."
-  - The notes in `corrected_main_panel/` describe an earlier repair that replaces only stream seed 0 of Tent and EATA by Apple-GPU records of June. They are a build log and contain no rule. The audit report recommended that repair before the complete NVIDIA run existed. It was not used here; it mixes PyTorch versions across seeds and adapters.
-- The decision to replace the whole panel was therefore taken after the results of the rerun were known. The protocol asks that a changed sign, a changed resolved/unresolved status or a changed verdict be reported in the main text; the finished analysis lists none (`replication_cifar10c_sources/results/VERDICTS.md`, section 4.7).
-- "One platform" means NVIDIA GPUs with PyTorch 2.14.1 (cu130). The cells come from four GPU models: RTX PRO 6000 6,014, L4 457, T4 7, A100 2.
+- The replication protocol (section 4.7) left open whether the published panel is replaced. The whole panel was replaced, and
+  the decision was taken after the results of the rerun were known. The protocol asks that a changed sign, a changed
+  resolved/unresolved status or a changed verdict be reported in the main text; the finished analysis lists none
+  (`replication_cifar10c_sources/results/VERDICTS.md`, section 4.7).
+- All cells were computed on NVIDIA GPUs with PyTorch 2.14.1 (cu130). The cells come from four GPU models: RTX PRO 6000 6,014, L4 457, T4 7, A100 2.
 
 ## Agreement with the saved records
 
@@ -39,7 +41,7 @@ The paper's cross-fit (`kga.crossfit.controlled_grid_crossfit`, scikit-learn 1.9
 | EATA | 1,199 / 107 / 854 | 0.172 |
 | SAR | 1,432 / 0 / 728 | 0.164 |
 
-These are scikit-learn 1.9.0 values. Tables 6 and 7 of the paper were printed with 1.8.0, so they must not be set beside the printed values as "old against new"; see `TREES.md`, section 3.
+These are scikit-learn 1.9.0 values. The primary tables of the paper use 1.8.0 (see `README.md`), so these values are not directly comparable with them.
 
 ## Three fields that are fitted, not measured
 

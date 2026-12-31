@@ -3,7 +3,7 @@
 > **SUPERSEDED HISTORICAL PROTOCOL (2026-08-29).** The record below is preserved as a dated
 > preregistration, not current evidence. Its expected natural no-harm wording and baseline status
 > predate the exact-rank reconciliation, iWildCam withholding, and policy-synchronized comparison
-> requirements. Use `KBOUND_SHORT_RESULT_AUDIT.md` for current results.
+> requirements. The results of the revised paper are named in `paper/TABLE_MAP.md`.
 
 
 Extends `MIXED_BENCHMARK_PROTOCOL.md` (KGA vs POEM vs AETTA) from the CIFAR-10-C

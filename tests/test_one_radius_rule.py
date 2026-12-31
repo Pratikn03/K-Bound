@@ -328,7 +328,6 @@ INTERPOLATED_RADIUS_ALLOWLIST: dict[str, str] = {
     #    SOURCE statistic tau, which the K-Bound rule does not govern.
     "experiments/kbound/wilds/analyze_camelyon_kbound.py": "route_b baseline tau threshold, not a K-Bound radius",
     "experiments/kbound/wilds/analyze_iwildcam_kbound.py": "route_b baseline tau threshold, not a K-Bound radius",
-    "docs/research/kbound/panel_review_2026-07-25/recompute/kb_common.py": "archived panel-review recompute helper script",
 }
 
 _RADIUS_NAMES = frozenset(

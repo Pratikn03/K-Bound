@@ -20,6 +20,8 @@ def _load_runner():
     return module
 
 
+pytest.importorskip("torchvision")
+
 ROUTER = _load_runner()
 
 

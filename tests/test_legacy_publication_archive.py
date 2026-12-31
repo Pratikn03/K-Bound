@@ -7,6 +7,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from tests.clone_requirements import require_commit
+
 ROOT = Path(__file__).resolve().parents[1]
 KBOUND_ROOT = ROOT / "docs/research/kbound"
 ARCHIVE_RELATIVE = Path("docs/research/kbound/archive/legacy_publication_surfaces_2026-09-02")
@@ -181,6 +183,7 @@ EXPECTED_ACTIVE_CLOSURE = (
 
 
 def _git_bytes(relative_path: str) -> bytes:
+    require_commit(BASE_COMMIT)
     return subprocess.run(
         ["git", "show", f"{BASE_COMMIT}:{relative_path}"],
         cwd=ROOT,
@@ -304,10 +307,10 @@ def test_release_and_anonymous_source_inventories_exclude_the_legacy_archive() -
 def test_unique_formal_protocol_and_raw_evidence_surfaces_remain_live() -> None:
     retained = (
         "docs/research/kbound/manuscript/theory_spine/theory_beta_estimable.tex",
-        "docs/research/kbound/panel_review_2026-07-25/NUMBERS_PACK.json",
-        "docs/research/kbound/panel_review_2026-07-25/recompute/11_build_numbers_pack.py",
-        "docs/research/kbound/panel_review_2026-07-25/theory_beta_estimable.tex",
-        "docs/research/kbound/panel_review_2026-07-25/THEORY_BETA_ESTIMABLE.md",
+        "docs/research/kbound/archive/reviews_and_rebuttals/panel_review_2026-07-25/NUMBERS_PACK.json",
+        "docs/research/kbound/archive/reviews_and_rebuttals/panel_review_2026-07-25/recompute/11_build_numbers_pack.py",
+        "docs/research/kbound/archive/reviews_and_rebuttals/panel_review_2026-07-25/theory_beta_estimable.tex",
+        "docs/research/kbound/archive/reviews_and_rebuttals/panel_review_2026-07-25/THEORY_BETA_ESTIMABLE.md",
         "docs/research/kbound/runbooks/release_candidate.sh",
         "docs/research/kbound/scripts/build_anonymous_supplement.py",
         "docs/research/kbound/scripts/verify_release_toolchain.py",

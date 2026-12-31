@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from tests.clone_requirements import needs_poem_submodule
 
 
 def _bootstrap():
@@ -218,9 +219,10 @@ def test_single_corruption_authenticates_dependency_before_derivation_output(syn
     assert not output.exists()
 
 
+@needs_poem_submodule
 def test_pinned_driver_derivation_changes_only_the_native_list_literal():
     module = _bootstrap()
-    source = Path(__file__).resolve().parents[1] / "external/poem_official/main.py"
+    source = Path(__file__).resolve().parents[1] / "external/poem/main.py"
     payload = module.authenticated_bytes(source, module.MAIN_SHA256)
     assert payload.count(NATIVE_LITERAL) == 1
     # Preserve the authenticated upstream bytes, including legacy docstring escapes.

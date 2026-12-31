@@ -7,6 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from tests.clone_requirements import needs_torchvision
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "docs/research/kbound/scripts"))
 
@@ -68,6 +69,7 @@ def run(fake, output):
     )
 
 
+@needs_torchvision
 def test_exact_epochs_queue_and_no_evaluation_before_completion():
     fake = Session()
     progress = []
@@ -80,6 +82,7 @@ def test_exact_epochs_queue_and_no_evaluation_before_completion():
     assert direct == [1] * 4096 and refined == [2] * 4096
 
 
+@needs_torchvision
 @pytest.mark.parametrize("fault", ["step", "queue", "mutation", "warning"])
 def test_bad_update_or_inference_stops_without_scoring(fault):
     with pytest.raises((ValueError, RuntimeWarning)):
@@ -87,6 +90,7 @@ def test_bad_update_or_inference_stops_without_scoring(fault):
             run(Session(fault), lambda item: None)
 
 
+@needs_torchvision
 @pytest.mark.parametrize("fault", ["missing_loss", "loss_count", "loss_nonfinite", "loss_mean"])
 def test_incomplete_or_invalid_loss_summary_stops_before_evaluation(fault):
     fake = Session(fault)
@@ -118,6 +122,7 @@ def test_known_native_deprecation_is_visible_and_explicit(capsys):
     assert "weight_norm" in capsys.readouterr().err
 
 
+@needs_torchvision
 @pytest.mark.parametrize("unit", ["single", "whole_episode"])
 def test_all_schedule_operations_are_invariant_to_scored_outcomes(unit, monkeypatch):
     m = module()
@@ -134,6 +139,7 @@ def test_all_schedule_operations_are_invariant_to_scored_outcomes(unit, monkeypa
     assert before == after and calls[:15] == calls[15:]
 
 
+@needs_torchvision
 def test_runtime_identity_changes_fail_before_payload(monkeypatch):
     m = module()
     with pytest.raises(ValueError):
@@ -206,6 +212,7 @@ def test_worker_inputs_require_external_inventory_binding(tmp_path):
         m.validate_stage_inputs("collect", {}, "manifest")
 
 
+@needs_torchvision
 def test_final_inference_serialization_roundtrip_and_tamper(tmp_path, monkeypatch):
     import domainnet_reference_source as source
     import torch
@@ -402,6 +409,7 @@ def bound_panel(root):
     return manifest, inventory, completion, truth
 
 
+@needs_torchvision
 def test_bound_complete_evidence_scores_all_three(tmp_path):
     m = module()
     manifest, inventory, completion, truth = bound_panel(tmp_path)
@@ -411,6 +419,7 @@ def test_bound_complete_evidence_scores_all_three(tmp_path):
     assert len(completion["episodes"][0]["files"]) == 20
 
 
+@needs_torchvision
 @pytest.mark.parametrize(
     "fault",
     [
@@ -454,6 +463,7 @@ def test_tampered_closed_evidence_stops_before_any_truth(tmp_path, fault):
     assert not opened
 
 
+@needs_torchvision
 @pytest.mark.parametrize(
     "field,value",
     [

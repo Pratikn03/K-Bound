@@ -1,5 +1,9 @@
 # R5: support for numbers quoted in the revised paper
 
+> Table numbers on this page (S50 to S68, main Table 12) are those of an earlier version of the supplement.
+> [`paper/TABLE_MAP.md`](../../../paper/TABLE_MAP.md) gives the present numbers and says which tables use the results
+> recomputed on the corrected main panel.
+
 Scripts and saved results behind numbers that the revised manuscript quotes for the first time, and the generators of
 supplement Tables S50 to S68.
 
@@ -80,6 +84,4 @@ under varying load.
 and the `kga` package. `make_tables.py` also reads two files under `docs/research/kbound`.
 
 **Other files.** `FINDINGS_part1.md` (s1, s2), `FINDINGS_part2.md` (s3, s4) and `FINDINGS_s5.md` to `FINDINGS_s13.md` give designs, results and differences from
-stored values. `TABLE_MAP.md` lists the script, inputs and publication status of every table of the paper.
-
-The working copy of `.gitignore` has an exception for this folder and for `revision_r4_rule_comparison`. The files are not committed yet.
+stored values. [`paper/TABLE_MAP.md`](../../../paper/TABLE_MAP.md) lists the script and the result files of every table of the paper.

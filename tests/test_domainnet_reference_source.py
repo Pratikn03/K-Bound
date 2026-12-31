@@ -9,6 +9,7 @@ import textwrap
 
 import pytest
 import torch
+from tests.clone_requirements import needs_torchvision
 
 SCRIPTS = Path(__file__).resolve().parents[1] / 'docs/research/kbound/scripts'
 sys.path.insert(0, str(SCRIPTS))
@@ -138,6 +139,7 @@ def test_weight_norm_cached_effective_weight_is_refreshed_without_forward():
     assert torch.allclose(model[0].weight, torch.tensor([[6., 8.], [0., 6.], [4., 0.]]))
 
 
+@needs_torchvision
 def test_full_reference_factory_is_cpu_fp32_and_preserves_rng_and_default_dtype():
     loader = load_module()
     old_dtype = torch.get_default_dtype()
@@ -158,6 +160,7 @@ def test_full_reference_factory_is_cpu_fp32_and_preserves_rng_and_default_dtype(
     finally: torch.set_default_dtype(old_dtype)
 
 
+@needs_torchvision
 def test_factory_restores_rng_and_dtype_on_constructor_failure(monkeypatch):
     loader = load_module()
     import torchvision.models
@@ -174,6 +177,7 @@ def test_factory_restores_rng_and_dtype_on_constructor_failure(monkeypatch):
     assert torch.get_default_dtype() == dtype
 
 
+@needs_torchvision
 def test_reference_model_exposes_native_optimizer_groups_without_state_changes():
     with pytest.warns(FutureWarning, match="weight_norm.*deprecated"):
         model = load_module().build_reference_classifier()
@@ -201,6 +205,7 @@ def test_public_official_loader_rejects_fixture_without_model_construction(tmp_p
     with pytest.raises(ValueError): loader.load_clipart2020(path)
 
 
+@needs_torchvision
 @pytest.mark.parametrize('entrypoint', ['factory', 'public_first_import'])
 def test_fresh_import_is_cpu_isolated_and_restores_caller_state(entrypoint):
     # A fresh interpreter is essential: already-imported torchvision hides the bug.

@@ -16,8 +16,8 @@
 | Document | Description |
 |:---|:---|
 | [`README.md`](README.md) | Content of this folder |
-| [`REPRODUCE.md`](REPRODUCE.md) | Reproduction notes of the earlier release |
-| [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | Reproducibility statement of the earlier release |
+| [`REPRODUCE.md`](REPRODUCE.md) | Guide to the software checks and the reruns |
+| [`paper/REPLICATE.md`](../../../paper/REPLICATE.md) | Commands, versions and inputs of each study of the revised paper |
 | [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) | How to verify the repository and a release |
 | [`KBOUND_RELEASE_SHA256SUMS.txt`](KBOUND_RELEASE_SHA256SUMS.txt) | SHA-256 list |
 | [`EXTERNAL_STORAGE_POLICY.md`](EXTERNAL_STORAGE_POLICY.md) | Data sets, weights and large arrays that are not in Git |

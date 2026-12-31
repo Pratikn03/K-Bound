@@ -18,7 +18,7 @@ Needed: Python 3.11.14 with NumPy 2.3.5, SciPy 1.17.1 and scikit-learn 1.9.0 (ot
 
    `python3.11 analysis/analyze_cifar100c.py --results kbound_cifar100c_results.zip --predictions kbound_cifar100c_predictions_*.zip --out results_reading_1 --workers 8 --cache FOLDER`
 
-   In a hurry: add `--gate-only` and another `--out` folder. Then only Part A is computed (the gate, the simpler rules, the eleven results). With the same `--cache` folder the full analysis does not compute it again.
+   For the gate analysis only, add `--gate-only` and another `--out` folder. Then only Part A is computed (the gate, the simpler rules, the eleven results). With the same `--cache` folder the full analysis does not compute it again.
 
 With `--cache` an interrupted analysis goes on where it stopped. The cache knows the content of the zips and of all code files, so the same folder can be used again with new zips. Outputs are never overwritten.
 
@@ -93,8 +93,8 @@ New functions replace the old ones only where six types are written into them (l
 
 ## Time
 
-Measured once on invented records of the full size (five stream seeds of both models, all parts), with 4 worker processes, on a Mac on which other programs were using most of the processor:
+Measured once on invented records of the full size (five stream seeds of both models, all parts), with 4 worker processes, on an Apple computer on which other programs were using most of the processor:
 59 minutes in all. For one source model: about 7 minutes for Part A, 18 to 26 minutes for Part B. The last step, both models together, took about one minute. Memory: about 1.1 GB for the largest process.
 This was the program as it stood just before the change for several sessions. The changed program was timed with small fits only (7.5 minutes for five and three stream seeds). Checking the real zips will take longer than checking the invented ones, because they are larger.
 **Part C is much slower:** the form P alone needs 150 jobs of 13 fits for each model, and
-one fit has about a million rows if a third of the predictions change. Expect many hours. Use `--cache`.
+one fit has about a million rows if a third of the predictions change. The computation takes many hours. Use `--cache`.

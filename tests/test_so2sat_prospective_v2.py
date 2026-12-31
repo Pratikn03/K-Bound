@@ -15,6 +15,7 @@ from experiments.kbound.so2sat.integrity import (
     stable_sha256,
     strict_json_load,
 )
+from tests.clone_requirements import needs_tent_submodule, needs_torchvision
 
 _DIGEST = "a" * 64
 _V1_RESULT = Path(
@@ -246,6 +247,7 @@ def test_v1_negative_result_remains_the_immutable_scientific_record() -> None:
     assert result["target_labels_read"] == 0
 
 
+@needs_torchvision
 def test_reviewed_v2_runtime_module_closure_covers_every_relative_import() -> None:
     from experiments.kbound.so2sat import prospective_v2
 
@@ -277,6 +279,7 @@ def test_reviewed_v2_runtime_module_closure_covers_every_relative_import() -> No
     assert tuple(sorted(observed)) == tuple(sorted(prospective_v2.PROSPECTIVE_V2_RUNTIME_MODULES))
 
 
+@needs_torchvision
 def test_v2_code_identity_is_deterministic_and_names_the_reviewed_closure() -> None:
     from experiments.kbound.so2sat import prospective_v2
 
@@ -296,6 +299,7 @@ def test_v2_code_identity_is_deterministic_and_names_the_reviewed_closure() -> N
     assert first["code_identity_sha256"] == stable_sha256(first["files_sha256"])
 
 
+@needs_torchvision
 @pytest.mark.parametrize("kind", ["protocol", "controller"])
 def test_v2_configuration_loaders_consume_one_receipt_verified_snapshot(
     monkeypatch: pytest.MonkeyPatch,
@@ -350,6 +354,7 @@ def test_v2_configuration_loaders_consume_one_receipt_verified_snapshot(
     assert secure_calls == [expected_path, expected_path]
 
 
+@needs_torchvision
 def test_precalibration_seal_validation_uses_one_snapshot_per_configuration_pair(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -397,6 +402,7 @@ def test_precalibration_seal_validation_uses_one_snapshot_per_configuration_pair
     ]
 
 
+@needs_torchvision
 def test_precalibration_seal_builder_reuses_its_verified_configuration_snapshots(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -444,6 +450,7 @@ def test_precalibration_seal_builder_reuses_its_verified_configuration_snapshots
     ]
 
 
+@needs_torchvision
 @pytest.mark.parametrize(
     "module_name",
     [
@@ -480,6 +487,7 @@ def test_v2_code_identity_changes_when_transitive_runtime_module_changes(
     assert mutated["code_identity_sha256"] != baseline["code_identity_sha256"]
 
 
+@needs_torchvision
 def test_v2_protocol_and_controller_are_receipted_and_fully_fixed() -> None:
     from experiments.kbound.so2sat.prospective_v2 import (
         CONTROLLER_ID,
@@ -566,6 +574,8 @@ def test_v2_protocol_and_controller_are_receipted_and_fully_fixed() -> None:
     assert verify_controller_v2_receipt()["artifact_basename"] == ("tent_citymean5_checkpoint_ridge_v2.json")
 
 
+@needs_torchvision
+@needs_tent_submodule
 def test_controller_replays_exactly_from_the_receipted_gate_fit_bundle() -> None:
     from experiments.kbound.so2sat.integrity import verify_artifact_receipt
     from experiments.kbound.so2sat.prospective_v2 import (
@@ -601,6 +611,7 @@ def test_controller_replays_exactly_from_the_receipted_gate_fit_bundle() -> None
     )
 
 
+@needs_torchvision
 def test_city_features_are_equal_weight_means_over_all_five_checkpoints() -> None:
     from experiments.kbound.so2sat.prospective_v2 import (
         load_controller_v2,
@@ -628,6 +639,7 @@ def test_city_features_are_equal_weight_means_over_all_five_checkpoints() -> Non
     )
 
 
+@needs_torchvision
 @pytest.mark.parametrize("bad", [math.nan, math.inf, -math.inf, "not-a-number"])
 def test_missing_or_nonfinite_probe_features_abstain_and_retain_frozen_model(
     bad: object,
@@ -656,6 +668,7 @@ def test_missing_or_nonfinite_probe_features_abstain_and_retain_frozen_model(
     assert action["upper"] is None
 
 
+@needs_torchvision
 def test_supported_interval_rule_uses_strict_bounds_and_abstain_is_frozen() -> None:
     from experiments.kbound.so2sat.prospective_v2 import (
         load_controller_v2,
@@ -689,6 +702,7 @@ def test_supported_interval_rule_uses_strict_bounds_and_abstain_is_frozen() -> N
     assert boundary["realized_action"] == "FREEZE"
 
 
+@needs_torchvision
 def test_invalid_checkpoint_identity_is_an_error_not_a_resigned_abstention() -> None:
     from experiments.kbound.so2sat.prospective_v2 import (
         load_controller_v2,
@@ -706,6 +720,7 @@ def test_invalid_checkpoint_identity_is_an_error_not_a_resigned_abstention() -> 
         )
 
 
+@needs_torchvision
 def test_precalibration_template_is_explicitly_blocked_and_not_a_seal() -> None:
     from experiments.kbound.so2sat.prospective_v2 import (
         load_precalibration_template_v2,
@@ -724,6 +739,7 @@ def test_precalibration_template_is_explicitly_blocked_and_not_a_seal() -> None:
     assert template["target_access_authorized"] is False
 
 
+@needs_torchvision
 def test_precalibration_seal_is_pure_portable_and_binds_every_required_identity() -> None:
     from experiments.kbound.so2sat.prospective_v2 import (
         validate_precalibration_seal_v2,
@@ -750,6 +766,7 @@ def test_precalibration_seal_is_pure_portable_and_binds_every_required_identity(
     assert "/private/" not in rendered
 
 
+@needs_torchvision
 def test_precalibration_seal_rejects_duplicate_checkpoints_paths_and_opened_hdf5() -> None:
     from experiments.kbound.so2sat.prospective_v2 import (
         build_precalibration_seal_v2,
@@ -784,6 +801,7 @@ def test_precalibration_seal_rejects_duplicate_checkpoints_paths_and_opened_hdf5
         )
 
 
+@needs_torchvision
 def test_precalibration_seal_rejects_unique_but_gate_fit_unbound_checkpoint() -> None:
     from experiments.kbound.so2sat.prospective_v2 import (
         build_precalibration_seal_v2,
@@ -806,6 +824,7 @@ def test_precalibration_seal_rejects_unique_but_gate_fit_unbound_checkpoint() ->
         )
 
 
+@needs_torchvision
 def test_precalibration_seal_rejects_stale_code_or_configuration_identity() -> None:
     from experiments.kbound.so2sat.prospective_v2 import (
         build_precalibration_seal_v2,
@@ -852,6 +871,7 @@ def test_precalibration_seal_rejects_stale_code_or_configuration_identity() -> N
         )
 
 
+@needs_torchvision
 def test_gate_screen_is_city_clustered_and_requires_seven_cities_per_direct_action() -> None:
     from experiments.kbound.so2sat.prospective_v2 import build_gate_screen_v2
 
@@ -875,6 +895,7 @@ def test_gate_screen_is_city_clustered_and_requires_seven_cities_per_direct_acti
     assert screen["checkpoint_only_baseline"]["role"] == ("required_secondary_diagnostic")
 
 
+@needs_torchvision
 def test_gate_calibration_rejects_naked_unhashed_feature_values() -> None:
     from experiments.kbound.so2sat.prospective_v2 import build_gate_screen_v2
 
@@ -892,6 +913,7 @@ def test_gate_calibration_rejects_naked_unhashed_feature_values() -> None:
         )
 
 
+@needs_torchvision
 def test_all_abstain_gate_screen_fails_and_resigned_pass_flag_cannot_authorize() -> None:
     from experiments.kbound.so2sat.prospective_v2 import (
         authorize_target_execution_v2,
@@ -935,6 +957,7 @@ def test_all_abstain_gate_screen_fails_and_resigned_pass_flag_cannot_authorize()
         )
 
 
+@needs_torchvision
 def test_passing_gate_authorization_still_discloses_zero_target_access() -> None:
     from experiments.kbound.so2sat.prospective_v2 import (
         authorize_target_execution_v2,
@@ -962,6 +985,7 @@ def test_passing_gate_authorization_still_discloses_zero_target_access() -> None
     assert authorization["target_labels_read_before_authorization"] == 0
 
 
+@needs_torchvision
 def test_target_authorization_schema_rejects_resigned_semantic_drift() -> None:
     from experiments.kbound.so2sat.prospective_v2 import (
         authorize_target_execution_v2,
@@ -1068,6 +1092,7 @@ def _target_inference_inputs(*, malformed_abstain: bool = False) -> tuple[dict[s
     return bundle, authorization
 
 
+@needs_torchvision
 def test_target_inference_uses_ten_city_clusters_and_fixed_randomness() -> None:
     from experiments.kbound.so2sat.prospective_v2 import summarize_target_inference_v2
 
@@ -1092,6 +1117,7 @@ def test_target_inference_uses_ten_city_clusters_and_fixed_randomness() -> None:
     }
 
 
+@needs_torchvision
 def test_target_inference_rejects_abstain_that_does_not_retain_frozen_model() -> None:
     from experiments.kbound.so2sat.prospective_v2 import summarize_target_inference_v2
 
@@ -1100,6 +1126,7 @@ def test_target_inference_rejects_abstain_that_does_not_retain_frozen_model() ->
         summarize_target_inference_v2(bundle, authorization=authorization)
 
 
+@needs_torchvision
 def test_target_inference_requires_the_bound_semantic_authorization() -> None:
     from experiments.kbound.so2sat.prospective_v2 import (
         authorize_target_execution_v2,

@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pytest
 
+pytest.importorskip("torchvision")
+
 from experiments.kbound.so2sat import target_runner
 from experiments.kbound.so2sat.integrity import (
     ARTIFACT_RECEIPT_SCHEMA_V1,
@@ -18,6 +20,7 @@ from experiments.kbound.so2sat.integrity import (
 )
 from experiments.kbound.so2sat.protocol import default_protocol_path, load_protocol
 from tests.test_so2sat_target_boundary import _fixture as _synthetic_target_fixture
+from tests.clone_requirements import needs_tent_submodule
 
 
 def _fixture(tmp_path: Path) -> dict[str, object]:
@@ -134,6 +137,7 @@ def test_receipted_mapping_consumes_the_verified_bytes_if_path_changes_later(
     assert observed_reads == [artifact, artifact.with_name(artifact.name + ".receipt.json")]
 
 
+@needs_tent_submodule
 def test_authorization_consumes_protocol_and_receipt_without_legacy_reopens(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
@@ -161,6 +165,7 @@ def test_authorization_consumes_protocol_and_receipt_without_legacy_reopens(
     assert authorization["status"] == "AUTHORIZED_AFTER_CANONICAL_95_CELL_SCREEN"
 
 
+@needs_tent_submodule
 def test_authorization_recomputes_the_receipted_canonical_95_cell_screen(
     tmp_path: Path,
 ) -> None:
@@ -180,6 +185,7 @@ def test_authorization_recomputes_the_receipted_canonical_95_cell_screen(
     assert authorization["gate_screen_sha256"] == screen["gate_screen_sha256"]
 
 
+@needs_tent_submodule
 def test_resigned_forged_screen_cannot_self_authorize(tmp_path: Path) -> None:
     from experiments.kbound.so2sat.v2_target import recompute_gate_screen
 
@@ -196,6 +202,7 @@ def test_resigned_forged_screen_cannot_self_authorize(tmp_path: Path) -> None:
         _authorize(fixture, forged_path)
 
 
+@needs_tent_submodule
 def test_receipted_failed_all_tie_screen_never_authorizes(tmp_path: Path) -> None:
     from experiments.kbound.so2sat.v2_target import recompute_gate_screen
 
@@ -249,6 +256,7 @@ def test_receipted_failed_all_tie_screen_never_authorizes(tmp_path: Path) -> Non
         )
 
 
+@needs_tent_submodule
 @pytest.mark.parametrize("changed_part", ["master", "cell"])
 def test_two_pass_bundle_mismatch_never_publishes_partial_output(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, changed_part: str
@@ -279,6 +287,7 @@ def test_two_pass_bundle_mismatch_never_publishes_partial_output(
     assert len(list(tmp_path.glob(".kbound-*.reservation/payload"))) == 1
 
 
+@needs_tent_submodule
 def test_successful_target_bundle_has_verified_publication_inventory(tmp_path: Path) -> None:
     from experiments.kbound.so2sat.integrity import verify_complete_directory_publication
 

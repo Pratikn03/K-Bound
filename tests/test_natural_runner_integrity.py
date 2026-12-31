@@ -22,6 +22,8 @@ def _load(name: str, relative: str):
     return module
 
 
+pytest.importorskip("torchvision")
+
 OH = _load("officehome_integrity_runner", "experiments/kbound/officehome/run_officehome_kbound.py")
 IWC = _load("iwildcam_integrity_runner", "experiments/kbound/wilds/run_iwildcam_kbound.py")
 

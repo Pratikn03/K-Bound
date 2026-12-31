@@ -38,7 +38,7 @@ task3_args() {
   [[ -n "${TTALINE_SOURCE:-}" ]] || { echo "FATAL: set TTALINE_SOURCE to a pinned clean official TTA/ALine checkout" >&2; return 2; }
   [[ -n "${POEM_PYTHON:-}" ]] || { echo "FATAL: set POEM_PYTHON to the pinned official POEM environment" >&2; return 2; }
   [[ -n "${AETTA_PYTHON:-}" ]] || { echo "FATAL: set AETTA_PYTHON to the pinned official AETTA environment" >&2; return 2; }
-  local poem_source="${POEM_SOURCE:-$ROOT/external/poem_official}"
+  local poem_source="${POEM_SOURCE:-$ROOT/external/poem}"
   local aetta_source="${AETTA_SOURCE:-$ROOT/external/aetta_official}"
   TASK3_ARGS=( \
     --task3 --repo "$ROOT" \

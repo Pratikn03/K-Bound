@@ -108,12 +108,18 @@ An empirical abstention does not diagnose its own cause. It can reflect structur
 non-identifiability, a weak estimator, finite calibration size, failed transfer, or
 a deliberately conservative radius.
 
-### Multicandidate routing (Wave 4)
+### Multicandidate routing
 
 For **K adapter candidates** per condition, use ``kga.routing``:
 
 ```python
+import numpy as np
 from kga.routing import route_panel, AnytimeMulticandidatePanel
+
+rng = np.random.default_rng(0)
+cal_truth = rng.normal(0.02, 0.05, size=(4, 60))  # benefit of 4 candidates in 60 calibration units
+cal_scores = cal_truth + rng.normal(0, 0.02, size=(4, 60))  # their predicted benefits
+deploy_scores = np.array([0.20, -0.10, 0.05, 0.00])  # predicted benefits at deployment
 
 # Batch Bonferroni control from valid per-candidate lower bounds
 dec = route_panel(deploy_scores, cal_scores, cal_truth, alpha=0.1)
@@ -125,7 +131,7 @@ chosen = panel.update([0.2, -0.1, 0.05, 0.0])
 ```
 
 Training hook: ``docs/research/kbound/scripts/multicandidate_decide_kga.py`` (LOO GBR +
-Bonferroni panel). Repro: ``bash kbtrain.sh theory-v2``.
+Bonferroni panel). Repro: ``bash docs/research/kbound/scripts/kbtrain.sh theory-v2``.
 
 ---
 
@@ -208,6 +214,9 @@ can certify whether to deploy it. This is composition, not a change to KGA's
 certificate: ELARA proposes the candidate; KGA returns `ADAPT`, `FREEZE`, or
 `ABSTAIN`. Tent, EATA, SAR, and other candidates remain independent alternatives.
 
+In the example, `Sval`, `yval`, `Stest` and `ytest` stand for the detector scores and labels of the validation and
+target units; they have to be supplied.
+
 ```python
 import numpy as np
 
@@ -233,22 +242,23 @@ The information boundary is explicit:
 - `label_free` rejects `y_test` and requires a schema- and protocol-bound
   `FrozenLinearBenefitEstimator` calibrated on disjoint conditions.
 
-Run the current opened-cache audit with:
+Run the retrospective audit with:
 
 ```bash
 bash docs/research/kbound/scripts/kbtrain.sh kga-elara-integrated
 ```
 
-Its result is retrospective evidence, not a label-free or headline win.
+It needs the score caches of the earlier project, which are not in this repository. Its result is retrospective and is
+not label-free evidence.
 
 ---
 
 ## Notes
 
-- **Deterministic & torch-free.** Only `numpy`/`scipy` are required. No randomness
+- **Deterministic & torch-free.** `numpy`, `scipy`, `scikit-learn` and `PyYAML` are required. No randomness
   in the estimators (the e-process is a deterministic recursion over the stream).
 - **Provenance.** A frozen benefit artifact includes its protocol digest,
   evidence schema, feature normalization, residuals, and self-check SHA-256.
-- See `examples/kga_quickstart.py` for a runnable demo and
-  `tests/test_kga_package.py` for the behavioural contract (including an empirical
+- `scripts/smoke_kbound.sh` is a runnable demo, and
+  `tests/test_kga_package.py` holds the behavioural contract (including an empirical
   false-adapt-rate ≤ α check over thousands of synthetic trials).

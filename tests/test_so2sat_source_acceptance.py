@@ -12,6 +12,8 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
+pytest.importorskip("torchvision")
+
 from experiments.kbound.so2sat import source_acceptance
 from experiments.kbound.so2sat.integrity import (
     IntegrityError,

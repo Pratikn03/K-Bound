@@ -110,7 +110,7 @@ def test_release_profile_and_lock_include_every_python_release_gate_tool() -> No
         "build": "1.3.0",
         "mypy": "2.1.0",
         "pre-commit": "4.6.0",
-        "ruff": "0.15.13",
+        "ruff": "0.16.8",
         "twine": "6.2.0",
     }
     profile = (ROOT / "requirements-release.txt").read_text(encoding="utf-8")

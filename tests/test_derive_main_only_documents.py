@@ -8,6 +8,10 @@ import unittest
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
+import pytest
+
+pytest.importorskip("lxml")
+
 from lxml import etree
 
 SCRIPT = Path(__file__).resolve().parents[1] / "docs/research/kbound/scripts/derive_main_only_documents.py"

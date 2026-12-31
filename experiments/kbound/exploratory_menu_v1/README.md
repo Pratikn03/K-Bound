@@ -11,3 +11,11 @@ its interval if that end is above zero, and keeps the frozen model otherwise.
 Result in short: with the corruption types represented in calibration the rule had lower regret than every fixed single policy
 (resolved, both models) with 0 to 10 harmful choices in 4,800 cells. With the type held out the difference to the best fixed policy
 was not resolved. On ImageNet-R it did not beat always using EATA.
+
+Command for the ImageNet-R part, from the repository root (about one minute; versions in
+`paper/requirements-analysis-py311.txt`):
+
+    python3.11 experiments/kbound/exploratory_menu_v1/menu_check_imagenet_r.py \
+        experiments/kbound/natural_imagenet_r/records/confirmatory.jsonl /tmp/menu_check_imagenet_r.json
+
+The CIFAR-100-C part reads the archive of the results that `../cifar100c_second_benchmark/README.md` describes.

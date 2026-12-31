@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 import torch
+from tests.clone_requirements import needs_torchvision
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "docs/research/kbound/scripts"
 sys.path.insert(0, str(SCRIPTS))
@@ -191,6 +192,7 @@ def test_worker_rejects_wrong_parent_and_review_identity(diagnostic, tmp_path):
     diagnostic.check_supervisor(m, args)
 
 
+@needs_torchvision
 def test_full_worker_persists_all_predictions_before_truth_and_preserves_outcome_exclusion(
     diagnostic, tmp_path, monkeypatch
 ):

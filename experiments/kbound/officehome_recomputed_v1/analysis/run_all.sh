@@ -2,7 +2,8 @@
 # The paper's Office-Home scripts, unchanged, on the three trees of prepare.py. At most 3 worker processes.
 cd "${0:A:h}"
 export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1
-ROOT=../../../../..
+ROOT=../../../..
+mkdir -p logs
 trees=($@); (( $#trees )) || trees=(old new new504)
 for t in $trees; do
   K=trees/$t/experiments/kbound; R=$K/revision_r1/results; S=$K/revision_r5_paper_support

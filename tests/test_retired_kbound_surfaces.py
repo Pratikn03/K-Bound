@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 
 from docs.research.kbound.scripts import run_repository_verification as repository_inventory
+from tests.clone_requirements import require_commit
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_COMMIT = "660d893caede49c3b7daa8c18e43bb6cbbce5480"
@@ -72,6 +73,20 @@ ADDITIONAL_REROUTED = (
     "docs/research/kbound/scripts/run_full_panel.sh",
     "research_lock/KBOUND_HEADLINE_FINDINGS_v3.json",
 )
+
+# Rerouting notes that were later moved out of the active document folder.
+RELOCATED_NOTES = {
+    "docs/research/kbound/RUN_FINAL_SHOWCASE.md": (
+        "docs/research/kbound/archive/internal_dev_notes/RUN_FINAL_SHOWCASE.md"
+    ),
+    "docs/research/kbound/RUNSHEET_WAVE7.md": "docs/research/kbound/archive/internal_dev_notes/RUNSHEET_WAVE7.md",
+    "docs/research/kbound/gapclose_wave5/RUNSHEET_WAVE6.md": (
+        "docs/research/kbound/archive/internal_dev_notes/RUNSHEET_WAVE6.md"
+    ),
+    "docs/research/kbound/g5_finalize/G5_STATUS_AND_FINALIZE.md": (
+        "docs/research/kbound/archive/internal_dev_notes/G5_STATUS_AND_FINALIZE.md"
+    ),
+}
 
 ALL_ARCHIVED = frozenset(ARCHIVED_ONLY + ADDITIONAL_ARCHIVED)
 ALL_REROUTED = frozenset(REPLACED_ACTIVE + ADDITIONAL_REROUTED)
@@ -152,6 +167,7 @@ def _authored_executable_sources():
 
 
 def test_retired_surfaces_are_byte_preserved_and_manifested() -> None:
+    require_commit(SOURCE_COMMIT)
     manifest_path = ROOT / RETIRED_MANIFEST
     manifest_text = manifest_path.read_text(encoding="utf-8")
     manifest = json.loads(manifest_text)
@@ -183,7 +199,8 @@ def test_retired_surfaces_are_byte_preserved_and_manifested() -> None:
         else:
             assert original_path in ALL_REROUTED
             assert record["disposition"] == "retired_or_rerouted_active_stub"
-            assert (ROOT / original_path).is_file(), original_path
+            current_path = RELOCATED_NOTES.get(original_path, original_path)
+            assert (ROOT / current_path).is_file(), current_path
 
     archived_files = {
         path.relative_to(ROOT).as_posix() for path in (ROOT / ARCHIVE / "retired_tree").rglob("*") if path.is_file()
@@ -194,6 +211,7 @@ def test_retired_surfaces_are_byte_preserved_and_manifested() -> None:
 
 
 def test_historical_nine_track_verifier_is_read_only_and_passes() -> None:
+    require_commit(SOURCE_COMMIT)
     script = VERIFIER
     script_text = script.read_text(encoding="utf-8")
     assert "build_seal" not in script_text
@@ -240,6 +258,7 @@ def test_historical_verifier_rejects_tampered_yaml_receipt(
     tmp_path: Path,
     monkeypatch,
 ) -> None:
+    require_commit(SOURCE_COMMIT)
     verifier = _load_verifier_module()
     tampered = tmp_path / "NINE_TRACK_LOCK_SEAL_v1.yaml"
     tampered.write_bytes(verifier.LOCK_YAML.read_bytes() + b"\n# forged metadata\n")
@@ -279,6 +298,7 @@ def test_historical_verifier_rejects_malformed_checksum_sidecar(
     tmp_path: Path,
     monkeypatch,
 ) -> None:
+    require_commit(SOURCE_COMMIT)
     verifier = _load_verifier_module()
     sidecar = tmp_path / "LOCK_SEAL.sha256"
     sidecar.write_text(
@@ -508,10 +528,10 @@ def test_current_reproduction_surfaces_route_to_the_canonical_release() -> None:
         "docs/research/kbound/README.md",
         "docs/research/kbound/REPRODUCE.md",
         "docs/research/kbound/RELEASE_CHECKLIST.md",
-        "docs/research/kbound/RUN_FINAL_SHOWCASE.md",
-        "docs/research/kbound/RUNSHEET_WAVE7.md",
-        "docs/research/kbound/gapclose_wave5/RUNSHEET_WAVE6.md",
-        "docs/research/kbound/g5_finalize/G5_STATUS_AND_FINALIZE.md",
+        "docs/research/kbound/archive/internal_dev_notes/RUN_FINAL_SHOWCASE.md",
+        "docs/research/kbound/archive/internal_dev_notes/RUNSHEET_WAVE7.md",
+        "docs/research/kbound/archive/internal_dev_notes/RUNSHEET_WAVE6.md",
+        "docs/research/kbound/archive/internal_dev_notes/G5_STATUS_AND_FINALIZE.md",
         "docs/research/kbound/notebooks/README.md",
         "docs/research/kbound/notebooks/00_KBound_Master_Guide.ipynb",
         "docs/research/kbound/notebooks/05_TTA_CIFAR_and_Online.ipynb",
@@ -528,10 +548,10 @@ def test_current_reproduction_surfaces_route_to_the_canonical_release() -> None:
         assert not [token for token in forbidden if token in text], relative_path
 
     for relative_path in (
-        "docs/research/kbound/RUN_FINAL_SHOWCASE.md",
-        "docs/research/kbound/RUNSHEET_WAVE7.md",
-        "docs/research/kbound/gapclose_wave5/RUNSHEET_WAVE6.md",
-        "docs/research/kbound/g5_finalize/G5_STATUS_AND_FINALIZE.md",
+        "docs/research/kbound/archive/internal_dev_notes/RUN_FINAL_SHOWCASE.md",
+        "docs/research/kbound/archive/internal_dev_notes/RUNSHEET_WAVE7.md",
+        "docs/research/kbound/archive/internal_dev_notes/RUNSHEET_WAVE6.md",
+        "docs/research/kbound/archive/internal_dev_notes/G5_STATUS_AND_FINALIZE.md",
         "docs/research/kbound/reports/READINESS_85PLUS.md",
     ):
         text = (ROOT / relative_path).read_text(encoding="utf-8")

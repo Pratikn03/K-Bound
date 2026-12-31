@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from tests.clone_requirements import needs_torchvision
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "docs/research/kbound/scripts"
 sys.path.insert(0, str(SCRIPTS))
@@ -79,6 +80,7 @@ def test_warnings_are_persisted_even_on_failure(tmp_path):
     assert notice["message"] == "retained probe warning" and notice["category"] == "UserWarning"
 
 
+@needs_torchvision
 def test_synthetic_update_uses_native_session_without_outcomes(tmp_path, monkeypatch):
     # A real tiny session tests the wrapper's update, not full-model costing.
     import domainnet_reference_adapter as adapter
@@ -88,7 +90,8 @@ def test_synthetic_update_uses_native_session_without_outcomes(tmp_path, monkeyp
 
     m = probe()
     reference = os.environ.get("KBOUND_ADACONTRAST_REFERENCE")
-    assert reference, "supply authenticated source for native test"
+    if not reference:
+        pytest.skip("KBOUND_ADACONTRAST_REFERENCE does not name an AdaContrast source checkout")
     args = tiny_args()
     args.learn.epochs = args.learn.full_progress = 1
     session = adapter.ReferenceSession(TinyClassifier, args, reference_root=reference)
@@ -120,6 +123,7 @@ def test_synthetic_update_uses_native_session_without_outcomes(tmp_path, monkeyp
     assert "accuracy" not in result and "predictions" not in result
 
 
+@needs_torchvision
 def test_partial_update_cannot_be_reported_as_complete():
     m = probe()
     record = {

@@ -42,7 +42,7 @@ Two reviewers read the code of the run and of the analysis. No CIFAR-100-C cell 
 | **Note.** Clock times in the timing table | Added, with 40 seconds for each start (a guess) |
 | **Note.** Advice for the night | In the README |
 
-## 3. What was tested after the fixes (this Mac, processor, PyTorch 2.5.1)
+## 3. What was tested after the fixes (an Apple computer (processor only), processor, PyTorch 2.5.1)
 
 - **Unit tests:** run code 118 of 118 (`test_out/pytest.log`), analysis 80 of 80 (`test_out/analysis_tests.log`). New tests cover: Drive away during the jobs, a lost connection, Drive almost full, a job that fails three times, a failed second and a failed first model, lost checkpoints, a lost session and a living one, lists that cannot be read, a download that breaks off, a damaged archive.
 - **Four sessions at the same time** on invented images with a very small network (`test_out/rehearsal.log`), with the first version of the fixed code: B, C and D waited for A; all programs of A were killed and A went on; the machine of D was lost, and a second one waited and took over by itself (the 15 minutes were simulated). All jobs of all 15 parts were complete.

@@ -19,6 +19,8 @@ import pytest
 import torch
 from torch import nn
 from torch.nn import functional as F
+pytest.importorskip("torchvision")
+
 from torchvision import transforms
 from PIL import Image, ImageFilter
 

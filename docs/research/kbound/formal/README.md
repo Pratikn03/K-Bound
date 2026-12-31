@@ -30,10 +30,8 @@ The random-radius revision audit is recorded in
 `../theorem_assumption_revision/formal_random_radius_strict_receipt.json`.
 Its scope includes the new module and all previous registered declarations.
 The earlier journal audit is recorded in
-`formal_strict_core_receipt_journal_2026_09_22.json` and
-`formal_strict_core_journal_2026_09_22.log`;
-the full-scope receipt and log use `formal_full_scope_receipt_journal_2026_09_22.json`
-and `formal_full_scope_journal_2026_09_22.log`. Command scope, hashes, and
+`formal_strict_core_receipt_journal_2026_09_22.json`, and the full-scope audit in
+`formal_full_scope_receipt_journal_2026_09_22.json`. The build logs are not in the repository. Command scope, hashes, and
 limitations are in `../journal_revision/theory_task_report.md` and
 `../journal_revision/theory_source_snapshot_journal_2026_09_22.json`.
 The older dated receipt is preserved unchanged. These receipts bind to the

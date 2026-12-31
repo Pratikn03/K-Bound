@@ -11,6 +11,7 @@ import zipfile
 
 from PIL import Image, PngImagePlugin
 import pytest
+from tests.clone_requirements import needs_torchvision
 
 SCRIPTS = Path(__file__).resolve().parents[1] / 'docs/research/kbound/scripts'
 sys.path.insert(0, str(SCRIPTS))
@@ -206,6 +207,7 @@ def fake_collection(monkeypatch, tmp_path, fail=False):
     return m, proposal, seen
 
 
+@needs_torchvision
 def test_collection_is_label_free_and_never_adapts_evaluation_images(tmp_path, monkeypatch):
     m, proposal, seen = fake_collection(monkeypatch, tmp_path)
     result = m.collect_payload(proposal)
@@ -216,6 +218,7 @@ def test_collection_is_label_free_and_never_adapts_evaluation_images(tmp_path, m
     assert result['benchmark_complete'] is False and result['study_locked'] is False
 
 
+@needs_torchvision
 def test_native_warning_survives_failed_collection(tmp_path, monkeypatch, capsys):
     m, proposal, _ = fake_collection(monkeypatch, tmp_path, fail=True)
     with pytest.raises(ValueError, match='native failure'): m.collect_payload(proposal)

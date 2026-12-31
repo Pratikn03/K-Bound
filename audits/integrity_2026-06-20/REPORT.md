@@ -1,5 +1,8 @@
 # K-Bound Integrity Cleanup Pass — 2026-06-20
 
+> Dated internal log of 20 June 2026, kept as written. Its verdicts are superseded by the revised paper; see
+> [`paper/TABLE_MAP.md`](../../paper/TABLE_MAP.md).
+
 > Redaction note (2026-07-03): the name of the legacy companion project is redacted as
 > "legacy-project" throughout this audit trail for the standalone public release.
 > No verdict, number, or finding was altered.

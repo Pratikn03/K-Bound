@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 import torch
 from torch import nn
+from tests.clone_requirements import needs_sar_submodule, needs_torchvision
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -50,6 +51,8 @@ def test_default_still_optimizes_all_batch_norm_affines():
     assert any(p is model.layer4[0].bias for p in params)
 
 
+@needs_torchvision
+@needs_sar_submodule
 def test_full_resnet50_bn_optimizer_and_statistics_match_pinned_native_sar():
     """Configuration parity only: no pretrained weights or benchmark claims."""
     from torchvision.models import resnet50

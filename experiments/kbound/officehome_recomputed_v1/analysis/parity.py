@@ -3,7 +3,7 @@
 import json, sys
 from pathlib import Path
 A = Path(__file__).resolve().parent
-KB = A.parents[4] / "experiments/kbound"
+KB = A.parents[3] / "experiments/kbound"
 T = A / "trees/old/experiments/kbound"
 J = lambda p: json.loads(Path(p).read_text())
 def flat(x, p=""):

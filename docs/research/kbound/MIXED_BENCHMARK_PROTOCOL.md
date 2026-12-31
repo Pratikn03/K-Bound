@@ -1,3 +1,7 @@
+> Protocol of 19 June 2026, fixed before the comparison was computed. It is internal and was not publicly
+> pre-registered. The text below is kept as written. The optional arm of section 1.3, with outputs of the official
+> POEM and AETTA code, was not carried out.
+
 # MIXED HARMFUL+HELPFUL HEAD-TO-HEAD PROTOCOL — KGA vs POEM vs AETTA
 # Pre-registration (research_lock style). REGISTERED: 2026-06-19, BEFORE any
 # KGA-vs-POEM and KGA-vs-AETTA number is computed on the real cached scores.

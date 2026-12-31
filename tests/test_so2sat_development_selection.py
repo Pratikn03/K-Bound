@@ -14,6 +14,8 @@ import pytest
 import torch
 from torch import nn
 
+pytest.importorskip("torchvision")
+
 from experiments.kbound.so2sat import adapters as adapters_module
 from experiments.kbound.so2sat import development as development_module
 from experiments.kbound.so2sat.adapters import (
@@ -61,6 +63,7 @@ from experiments.kbound.so2sat.integrity import (
     write_immutable_json_with_receipt,
 )
 from experiments.kbound.so2sat.protocol import PROTOCOL_ID
+from tests.clone_requirements import needs_sar_submodule, needs_tent_submodule
 
 SOURCE_ACCEPTANCE_BINDING = {
     "source_postrun_acceptance_artifact_basename": (
@@ -282,6 +285,7 @@ def test_phase_specific_data_authority_rejects_gate_cal_before_hdf5_read() -> No
         list(data.pixel_batches(partition, half="probe"))
 
 
+@needs_tent_submodule
 def test_gate_fit_bundles_bind_one_self_hashed_runtime() -> None:
     binding = _binding()
     effects = [-0.04, -0.03, -0.02, -0.01, 0.01, 0.02, 0.03, 0.04, 0.05]
@@ -338,6 +342,7 @@ def test_candidate_output_state_rejects_incomplete_and_unknown_files(
         _inspect_candidate_output_state(non_regular)
 
 
+@needs_tent_submodule
 def test_complete_candidate_pair_is_reusable_only_with_exact_live_bindings(
     tmp_path: Path,
 ) -> None:
@@ -435,6 +440,8 @@ def test_candidate_output_rejects_untrusted_publication_residue(tmp_path: Path, 
     assert residue.exists(), "rejection must not remove unknown user state"
 
 
+@needs_tent_submodule
+@needs_sar_submodule
 def test_frozen_tent_and_sar_specs_are_hash_pinned_and_probe_only() -> None:
     for candidate_id in CANDIDATE_IDS:
         spec = candidate_spec(candidate_id)
@@ -449,6 +456,8 @@ def test_frozen_tent_and_sar_specs_are_hash_pinned_and_probe_only() -> None:
         }
 
 
+@needs_tent_submodule
+@needs_sar_submodule
 @pytest.mark.parametrize("candidate_id", [TENT_CANDIDATE_ID, SAR_CANDIDATE_ID])
 def test_adapter_updates_only_probe_then_becomes_fixed(candidate_id: str) -> None:
     torch.manual_seed(11)
@@ -558,6 +567,7 @@ def test_so2sat_runtime_uses_mps_safe_cpu_float64_conversions() -> None:
     assert unsafe == [], f"MPS-unsafe float64 conversions: {unsafe}"
 
 
+@needs_tent_submodule
 def test_mixed_effect_feasibility_and_deterministic_selection_use_gate_fit_only() -> None:
     binding = _binding()
     strong = [-0.040, -0.030, -0.020, -0.010, 0.010, 0.020, 0.030, 0.040, 0.050]
@@ -582,6 +592,7 @@ def test_mixed_effect_feasibility_and_deterministic_selection_use_gate_fit_only(
         validate_candidate_bundle(tampered, study_binding=binding)
 
 
+@needs_tent_submodule
 def test_all_one_direction_effects_seal_honest_stop_before_gate_calibration() -> None:
     binding = _binding()
     all_helpful = [0.010 + index * 0.001 for index in range(9)]
@@ -600,6 +611,7 @@ def test_all_one_direction_effects_seal_honest_stop_before_gate_calibration() ->
         calibrate_selected_candidate(selection, {}, {}, study_binding=binding)
 
 
+@needs_tent_submodule
 def test_gate_authorization_binds_selection_candidate_bundles_and_gate() -> None:
     binding = _binding()
     fit_effects = [-0.040, -0.030, -0.020, -0.010, 0.010, 0.020, 0.030, 0.040, 0.050]
@@ -738,6 +750,7 @@ def test_incomplete_output_stops_before_source_rehash(
     assert calls == {"acceptance": 0}
 
 
+@needs_tent_submodule
 def test_no_candidate_stops_gate_calibration_before_source_rehash(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

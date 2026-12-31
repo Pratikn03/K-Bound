@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """OLD_VS_NEW (every row with the library version the paper prints it with, see LIB below): printed value, value in the stored result files, rerun of the same scripts on the June records, new value.
-    python3.11 compare.py            writes OLD_VS_NEW.json and OLD_VS_NEW.md (needs run_all.sh finished; judgements from holds.json)"""
-import glob, json, re, sys
+    python3.11 compare.py [--sources FOLDER]   writes _rows.json (needs run_all.sh, refit_sk18.py and run_s6_sk18.sh finished; judgements from holds.json)
+FOLDER is optional: the LaTeX sources of the submitted paper (folders baseline_mainsrc and baseline_supp), which are not in the repository.
+With it, the script also counts how often each quoted passage occurs in them; without it, that count is null."""
+import argparse, glob, json, re, sys
 from collections import defaultdict
 from pathlib import Path
 import numpy as np
@@ -9,9 +11,8 @@ sys.dont_write_bytecode = True
 A = Path(__file__).resolve().parent
 sys.path.insert(0, str(A))
 import entries
-ROOT = A.parents[4]
+ROOT = A.parents[3]
 KB = ROOT / "experiments/kbound"
-PW = ROOT / "KBound_Revision_R1_Final/_work_backup/paper_work"
 J = lambda p: json.loads(Path(p).read_text())
 
 
@@ -92,11 +93,14 @@ def contexts():
 
 
 if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--sources", type=Path, help="LaTeX sources of the submitted paper (not in the repository)")
+    PW = ap.parse_args().sources
     ctx = contexts()
     holds = J(A / "holds.json") if (A / "holds.json").exists() else {}
     rows = []
     for i, f, quote, printed, fn in entries.E:
-        n = (PW / f.replace("mainsrc/", "baseline_mainsrc/").replace("supp/", "baseline_supp/")).read_text().count(quote)
+        n = None if PW is None else (PW / f.replace("mainsrc/", "baseline_mainsrc/").replace("supp/", "baseline_supp/")).read_text().count(quote)
         v = {k: fn(c) for k, c in ctx.items()}
         rows.append(dict(id=i, file=f, quotation=quote, quotation_found=n, printed=printed, stored_result_file=v["stored"],
                          printed_equals_stored=printed == v["stored"] if not printed.startswith("(") else None, june_rerun_here=v["june_rerun"], new=v["new"], new504=v["new504"],

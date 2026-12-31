@@ -70,7 +70,7 @@ The four last rows of this table are fits with 1.9.0 and are shown for compariso
 | canonical test_stream_seed_replication | 958 | 0 |
 
 - **Reproduced exactly:** the two single-candidate rows (S5, S14, S19, S29) with 1.8.0 on macOS/arm64; Table S60, all ranges over seeds, matched exposure of the rerun, t intervals and Section S24.4 with 1.9.0.
-- **Not reproduced by any refit on this Mac:** Tables S44 and S45, their text values, Table 12 and the 14-candidate row of Table S19. The stored file gives every printed number, and the generators give the printed tables byte for byte. But the stored run was made on Linux/x86-64 (captions of S44 and S45). With the same scikit-learn, NumPy and SciPy versions on macOS/arm64 the KGA columns differ in the rows below. Columns that need no fit (+/-, Adapt, Freeze, Fixed) are equal in every row. No Linux environment was available here, so the platform is the likely cause and not a shown one.
+- **Not reproduced by any refit on macOS/arm64:** Tables S44 and S45, their text values, Table 12 and the 14-candidate row of Table S19. The stored file gives every printed number, and the generators give the printed tables byte for byte. But the stored run was made on Linux/x86-64 (captions of S44 and S45). With the same scikit-learn, NumPy and SciPy versions on macOS/arm64 the KGA columns differ in the rows below. Columns that need no fit (+/-, Adapt, Freeze, Fixed) are equal in every row. No Linux environment was available here, so the platform is the likely cause and not a shown one.
 - For these rows the change from printed to new therefore still contains the change of platform. The clean comparison is "June, refit here" against "New": same machine, same versions, only the records differ.
 - The interval over the 35 cells in the note of Table S29 is printed as [0.0032, 0.0612]. No script was found; 20,000 resamples with seed 0 give [0.0033, 0.0619], a Monte Carlo difference. The upper end 15.5% of the matched-exposure share is 15.45% in the file.
 
@@ -226,10 +226,8 @@ All rows below: "June, refit here" and both "New" columns use the version in the
 
 Statements without a number that hold: abstract (coverage below nominal for held-out domains; KGA mostly kept the frozen model), introduction finding (iii), conclusion (regret below always-freeze and above the fixed policy).
 
-Not recomputed: the 15-cell five-checkpoint audit (Table S14, second row, and two paragraphs of Section S2.4). No PyTorch version is recorded for it. It is removed from the paper (packet entries O48 to O53).
+Not recomputed: the 15-cell five-checkpoint audit (Table S14, second row, and two paragraphs of Section S2.4). No PyTorch version is recorded for it. It is removed from the paper.
 
 ## How to repeat
 
-    python3.11 prepare.py; ./run_all.sh; python3.11 parity.py; ~/.pyenv/versions/3.12.7/bin/python -B refit_sk18.py; ./run_s6_sk18.sh; python3.11 replication_cells.py; python3.11 compare.py; python3.11 make_holds.py; python3.11 make_new_tables.py; python3.11 write_report.py
-
-The first version of this comparison, with 1.9.0 for every new value, is kept in `superseded_all_sk19/`.
+    python3.11 prepare.py; zsh run_all.sh; python3.11 parity.py; python -B refit_sk18.py  (Python 3.12, scikit-learn 1.8.0, NumPy 2.4.4); zsh run_s6_sk18.sh; python3.11 replication_cells.py; python3.11 make_holds.py; python3.11 compare.py; python3.11 make_new_tables.py; python3.11 write_report.py

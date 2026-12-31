@@ -11,6 +11,8 @@ import torch
 import torch.nn as nn
 from PIL import Image
 
+pytest.importorskip("torchvision")
+
 from experiments.kbound.cct20 import audit_checkpoints as audit
 from experiments.kbound.cct20 import prospective_data as target
 from experiments.kbound.cct20 import train_source as train

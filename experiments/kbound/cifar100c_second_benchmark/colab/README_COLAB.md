@@ -7,7 +7,7 @@ You start four notebooks at the same time: A, B, C and D. Each one runs on its o
 1. In Google Drive, in "My Drive", make a folder with the name `kbound_cifar100c`.
 2. Upload into it: `cifar100c_code.zip` (do not unpack it) and the five notebooks `KBound_cifar100c_A.ipynb`, `_B`, `_C`, `_D`, `_FINISH`.
 3. You need **15 GB of free space** on Drive. The images count as part of this. Empty the trash of Drive too.
-4. **To save time:** make a folder `data` inside `kbound_cifar100c` and upload the two image archives from your Mac:
+4. **To save time:** make a folder `data` inside `kbound_cifar100c` and upload the two image archives from your computer:
    - `cifar-100-python.tar.gz` (169 MB), from `experiments/kbound/cifar/_download_cifar100`
    - `CIFAR-100-C.tar` (2.9 GB), from `experiments/kbound/cifar/_download_cifar100c`
 
@@ -15,7 +15,7 @@ You start four notebooks at the same time: A, B, C and D. Each one runs on its o
 
 **After session A has started, never replace `cifar100c_code.zip`.** A run with two versions of the code cannot be used.
 
-## Start (evening)
+## Start
 
 5. Open `KBound_cifar100c_A.ipynb` with a double-click. If Colab does not open, right-click it and choose "Open with", "Google Colaboratory".
 6. Choose "Runtime", "Change runtime type". Choose the GPU **G4** and switch **High-RAM** on. Save. Check this in every notebook.
@@ -23,7 +23,7 @@ You start four notebooks at the same time: A, B, C and D. Each one runs on its o
 8. Open B, C and D in new browser tabs and do steps 6 and 7 there too. You can do this at once. They print "Waiting for session A" once a minute until A has stored the images and the models. That is normal.
 9. Stay until every notebook shows its GPU and session A shows training epochs.
 10. Look at "Runtime", "View resources" for your compute units. Four machines use them four times as fast. If they run out, Colab stops the machines.
-11. Look at all four notebooks once more before you go to sleep, best when the timing tables are there. The table shows for each job at what time it should be finished. If a notebook says "disconnected", choose "Reconnect", then "Run all".
+11. Check all four notebooks again after the timing tables have appeared. The table shows for each job at what time it should be finished. If a notebook says "disconnected", choose "Reconnect", then "Run all".
 
 Keep the computer awake and the four tabs open if you can. Nothing in Colab starts a notebook again by itself after a disconnect.
 
@@ -48,11 +48,11 @@ Keep the computer awake and the four tabs open if you can. Nothing in Colab star
 
    Before that, session A needs about 1 to 2 hours for images, training and checks (less if you uploaded the images), and the other sessions wait. Trust the table that the timing cell prints.
 
-## In the morning
+## Collecting the results
 
-13. Open `KBound_cifar100c_FINISH.ipynb` about one hour before you need the results. Choose "Runtime", "Change runtime type", "CPU". Then "Run all".
+13. Open `KBound_cifar100c_FINISH.ipynb` when the other notebooks are finished; it takes about one hour. Choose "Runtime", "Change runtime type", "CPU". Then "Run all".
 14. It lists what is complete and what is missing, and packs what is complete. You can run it at any time and again later, also while A to D are working. Jobs that are not complete are reported as "not run".
-15. **Bring back all zips of the same FINISH.** They belong together; zips of two different FINISH runs do not fit:
+15. **Download all archives of the same FINISH run.** They belong together; zips of two different FINISH runs do not fit:
    - `kbound_cifar100c_results.zip` (small; the browser downloads it by itself)
    - `kbound_cifar100c_predictions_resnet18_s201.zip` (up to about 1 GB)
    - `kbound_cifar100c_predictions_vgg16bn_s202.zip` (up to about 0.8 GB; only if jobs of the second model are complete)
@@ -82,14 +82,14 @@ Keep the computer awake and the four tabs open if you can. Nothing in Colab star
 | only ... GB are free on Google Drive | Make space, empty the trash of Drive, then "Run all" |
 | Another Colab session with the same letter seems to be running | Close the other one, then "Run all" |
 | Google Drive is not connected; nothing has been copied to Drive for ... minutes | The computing goes on. Press the stop button of the long-run cell, run the second cell (it connects Drive), then the long-run cell again. Do not close the session before the warning is gone |
-| The training of vgg16bn_s202 DID NOT SUCCEED | The run goes on with the first model. Bring this text back. Session D then says it has nothing to do; that is right |
-| The training (or the source pass) of resnet18_s201 did not succeed | Nothing can run. Bring the text back at once |
+| The training of vgg16bn_s202 DID NOT SUCCEED | The run goes on with the first model. Keep the message. Session D then says it has nothing to do; that is right |
+| The training (or the source pass) of resnet18_s201 did not succeed | Nothing can run. Keep the message; the run cannot be continued |
 | this machine did not pass the gradient check | This machine must not be used. "Runtime", "Disconnect and delete runtime", then "Run all" gives another one |
-| SELF-TEST FAILED | Do not go on with this machine. Bring the text back. The other sessions are not affected |
-| this session does not reproduce the stored cells | The same. Bring the text back |
+| SELF-TEST FAILED | Do not go on with this machine. Keep the message. The other sessions are not affected |
+| this session does not reproduce the stored cells | The same. Keep the message |
 | this is not the code zip that session A used | Put the right `cifar100c_code.zip` into the Drive folder, then "Run all" |
 | these image files are not the published ones; wrong MD5 | Do what the message says. Only session A can fill the folder `data` |
-| NOT ALL JOBS OF THIS SESSION ARE FINISHED | "Run all" again. If it stops at the same place, bring the text back |
+| NOT ALL JOBS OF THIS SESSION ARE FINISHED | "Run all" again. If it stops at the same place, keep the message; it names the cause |
 | Another machine is packing the results at this moment | Run the cell again in 10 minutes |
 | Google Drive did not give all lists of finished work | Run the cell again |
-| WRONG in ... (FINISH) | A finished job has a damaged file. It is left out. Bring the list back |
+| WRONG in ... (FINISH) | A finished job has a damaged file. It is left out. Keep the list |

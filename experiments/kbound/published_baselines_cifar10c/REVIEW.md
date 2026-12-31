@@ -180,7 +180,7 @@ READY. colab_bundle_baselines.zip was written to test_out/fake_drive and its che
 Next: open KBound_published_baselines_colab.ipynb in the same folder, choose the GPU, and choose Run all.
 READY. colab_bundle_baselines.zip is already in the folder and its checksum is right.
 Next: open KBound_published_baselines_colab.ipynb in the same folder, choose the GPU, and choose Run all.
-damaged part: STOP. The part colab_bundle_baselines.zip.part_aa is damaged or incomplete. Tell the person who prepared the bundle.
+damaged part: STOP. The part colab_bundle_baselines.zip.part_aa is damaged or incomplete. [...]
 ```
 
 **Timing and self-test of the launcher** (`launcher_check.sh`). This used a copy whose default was changed to ONE dropout pass. The 236 hours only show that the line prints. They come from cheap cells on a busy laptop CPU and say nothing about Colab.

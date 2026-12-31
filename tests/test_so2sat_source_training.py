@@ -15,6 +15,8 @@ import pytest
 torch = pytest.importorskip("torch")
 nn = torch.nn
 
+pytest.importorskip("torchvision")
+
 from experiments.kbound.so2sat.integrity import (
     IntegrityError,
     file_sha256,

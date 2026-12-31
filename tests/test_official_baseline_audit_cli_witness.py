@@ -32,7 +32,7 @@ def signed_cli_evidence(tmp_path: Path, monkeypatch, request):
     cli = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(cli)
     method = request.param
-    source = tmp_path / "external" / f"{method}_official"
+    source = tmp_path / {"aetta": "external/aetta_official", "poem": "external/poem"}[method]
     source.mkdir(parents=True)
     (source / "main.py").write_text(
         "import json\nprint(json.dumps({f'condition_{i}': 'adapt' for i in range(432)}))\n",

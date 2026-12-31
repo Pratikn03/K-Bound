@@ -14,6 +14,8 @@ import torch
 import torch.nn as nn
 from PIL import Image
 
+pytest.importorskip("torchvision")
+
 from experiments.kbound.cct20 import runner_runtime as runtime_module
 from experiments.kbound.cct20.integrity import IntegrityError, stable_sha256
 from experiments.kbound.cct20.label_free_traces import (
@@ -56,6 +58,7 @@ from experiments.kbound.cct20.tent_official import (
     OFFICIAL_TENT_TREE,
     FrozenBatchNormMomentAccumulator,
 )
+from tests.clone_requirements import needs_tent_submodule
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -521,6 +524,7 @@ def test_execution_batch_size_is_one_shared_runtime_contract() -> None:
     assert expected_backend_strategy()["sequence_atomic_max_images"] == TARGET_BATCH_SIZE
 
 
+@needs_tent_submodule
 def test_runtime_addendum_and_explicit_device_fail_closed(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

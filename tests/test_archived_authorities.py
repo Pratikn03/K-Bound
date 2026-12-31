@@ -5,6 +5,8 @@ import json
 import subprocess
 from pathlib import Path
 
+from tests.clone_requirements import require_commit
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_COMMIT = "660d893caede49c3b7daa8c18e43bb6cbbce5480"
 ARCHIVE = Path("docs/research/kbound/archive/superseded_empirical_authorities_2026-09-02")
@@ -48,6 +50,7 @@ ACTIVE_IMMUTABLE = {
 
 
 def _git_bytes(relative_path: str) -> bytes:
+    require_commit(SOURCE_COMMIT)
     return subprocess.run(
         ["git", "show", f"{SOURCE_COMMIT}:{relative_path}"],
         cwd=ROOT,

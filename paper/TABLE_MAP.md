@@ -7,27 +7,32 @@ repository and the script that makes the result or the table, and it says how th
 - Part A: main Tables 1 to 13 and supplement Tables S1 to S60.
 - Part B: supplement Tables S61 to S119.
 
-Summary: for 112 tables the numbers were found in the named result file; 18 tables are descriptive and hold
-no data; for one table the link was established by reading the script; Table S1 is a closed formula and
-needs no file.
+Summary: for 113 tables the numbers were found in the named result file; 18 tables are descriptive and hold
+no data; Table S1 is a closed formula and needs no file. How to rerun the analyses is described in
+[`REPLICATE.md`](REPLICATE.md).
 
 `paper/tables/` holds the table files of the supplement as they are in the paper source, and
 `paper/check_tables.py` compares their numbers with the generated tables in this repository
 (report: `paper/TABLE_CHECK.md`).
 
-Two things to keep in mind when reading the map:
+Four things to keep in mind when reading the map:
 
 1. Result files of the first submission are still in this repository under their old paths. Where a table of
    the revised paper depends on the main CIFAR-10-C panel, the 15-type grid or Office-Home, the map names the
    recomputed file (under `experiments/kbound/main_panel_corrected_v1/results_new/` or
    `experiments/kbound/officehome_recomputed_v1/`).
-2. Data sets are not in this repository. The raw run records of the CIFAR-100-C run are unpacked in
-   `experiments/kbound/cifar100c_second_benchmark/colab_results/unpacked/`; its per-image predictions and its two
-   trained models are attached to the release `kbound-revision-r1-data`, because they are too large for Git. The weights of the
-   three CIFAR-10 source models are in `experiments/kbound/replication_cifar10c_sources/checkpoints/`, and the raw
-   records of the replication and of the comparison with published methods are unpacked in the `colab_results/unpacked/`
-   folders of those studies. Where a note further down says that a rerun needs an archive that is not public, the
-   unpacked records and the weights now take its place. Rerunning the GPU experiments still needs the data sets.
+2. Raw run records. The cell records of the recomputed main panel and of the runs added for the revision are in this
+   repository. "Limits" at the end of Part A names the tables with an input that is missing. The records of the Colab
+   runs are unpacked in the `colab_results/unpacked/` folders of `cifar100c_second_benchmark/`, `replication_cifar10c_sources/`,
+   `published_baselines_cifar10c/` and `rerun_cifar10c_15types/` under `experiments/kbound/`. The weights of the three
+   CIFAR-10 source models are in `experiments/kbound/replication_cifar10c_sources/checkpoints/`.
+3. Release files. Five archives are attached to the release
+   [`kbound-revision-r1-data`](https://github.com/Pratikn03/K-Bound/releases/tag/kbound-revision-r1-data) and are not in
+   Git: the per-image predictions of the CIFAR-100-C run with the trained models (798 MB for ResNet-18, 658 MB for
+   VGG-16), and the three upload bundles of the CIFAR-10-C runs (125 MB, 42 MB and 42 MB), which hold the code as run and
+   the reference hashes. `REPLICATE.md` says which analysis reads which archive.
+4. Data sets are not in this repository and not in the release. `DATA.md` says where to obtain them. Rerunning an
+   experiment also needs a GPU.
 
 ---
 
@@ -60,7 +65,7 @@ How to read this part:
 | 12 | `tab:calibvalue` | Weighted loss of four rules with whole groups held out | recomputed results: `experiments/kbound/main_panel_corrected_v1/results_new/core/docs/research/kbound/next_phase/table_sources/calibration_value_summary.json`; CIFAR rows: `experiments/kbound/main_panel_corrected_v1/OLD_VS_NEW.json` (field "corrected"); records: `experiments/kbound/main_panel_corrected_v1/panel/raw/`; the two "Mixed Tent" rows: `docs/research/kbound/next_phase/table_sources/calibration_value_summary.json` | `docs/research/kbound/scripts/run_calibration_value.py`, `docs/research/kbound/scripts/make_next_phase_tables.py` | numbers found in the file |
 | 13 | `tab:transfer` | Interval inclusion and wrong decisions by held-out unit | recomputed results: `experiments/kbound/main_panel_corrected_v1/results_new/core/docs/research/kbound/paper/generated/current_policy_interval_diagnostics.json`, `experiments/kbound/main_panel_corrected_v1/results_new/transfer/experiments/kbound/revision_r1/results/e8_heldout_family_reliability.json`, `experiments/kbound/main_panel_corrected_v1/results_new/transfer/experiments/kbound/revision_r2_controls/results/c3_heldout_severity.json`, `experiments/kbound/main_panel_corrected_v1/results_new/transfer/experiments/kbound/revision_r3_transfer_map/results/t1_transfer_map.json`, `experiments/kbound/main_panel_corrected_v1/results_new/unseen_types/experiments/kbound/revision_r5_paper_support/results/s7_unseen_type_designs.json`; CIFAR-10-C rows: `experiments/kbound/main_panel_corrected_v1/OLD_VS_NEW.json` (field "corrected"); records: `experiments/kbound/main_panel_corrected_v1/panel/raw/`; source model: `experiments/kbound/revision_r1/results/e12_heldout_checkpoint.json`, `docs/research/kbound/next_phase/table_sources/calibration_value_summary.json`; source model, full grid: `experiments/kbound/replication_cifar10c_sources/results/analysis.json`; ImageNet-R: `experiments/kbound/natural_imagenet_r/results/analysis.json`; CCT-20: `experiments/kbound/revision_r1/results/e3_cct20_calibration.json`; both Office-Home rows: `experiments/kbound/officehome_recomputed_v1/analysis/OLD_VS_NEW.json` (entries M18, M19, field "new") | assembled by hand; an earlier version of the table is recomputed by `experiments/kbound/revision_r5_paper_support/make_tables.py` | numbers found in the file |
 | S1 | `tab:hoeffding` | Sampling error radius by sample size | no data: closed form sqrt(2 ln(2/0.05) / m) | none (computed by hand) | not established by a file; two entries recomputed from the formula |
-| S2 | `tab:nonoracle` | Simulation with an imperfect benefit predictor | result file not in the repository; the script makes it by simulation, without input data | `experiments/kbound/nonoracle_population_diagnostic.py`; table typed by hand | script writes the result file; the numbers were compared with a local copy of it, which is not public |
+| S2 | `tab:nonoracle` | Simulation with an imperfect benefit predictor | `experiments/kbound/results/synthetic_diagnostic/nonoracle_diagnostic_summary.json` | `experiments/kbound/nonoracle_population_diagnostic.py`; table typed by hand | numbers found in the file; a new run differs in 7 of 213 values by 0.001 (other library versions) |
 | S3 | `tab:synthetic-oracle` | Simulation with an exact benefit predictor | `experiments/kbound/results/synthetic_diagnostic/diagnostic_summary.json` | `experiments/kbound/synthetic_population_diagnostic.py` | numbers found in the file (coverage and abstention rate of two cells) |
 | S4 | `tab:acc-rows` | Regret rows for Office-Home and CIFAR-10.1 | CIFAR-10.1 row: `experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json` (its Office-Home entries hold older values); both Office-Home rows: `experiments/kbound/officehome_recomputed_v1/analysis/OLD_VS_NEW.json` (entries S1, S2, field "new"); records: `experiments/kbound/officehome_recomputed_v1/results/` | `scripts/reconcile_result_panels.py`, `docs/research/kbound/scripts/make_tables.py`; Office-Home refit: `experiments/kbound/officehome_recomputed_v1/analysis/refit_sk18.py` | numbers found in the file |
 | S5 | `tab:bal-rows` | Regret for a choice between frozen networks on ImageNet-R | `experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json` | `scripts/reconcile_result_panels.py`, `docs/research/kbound/scripts/make_tables.py` | numbers found in the file |
@@ -120,24 +125,13 @@ How to read this part:
 | S59 | `tab:fur-severity-cover` | A severity covered only through other corruption types | recomputed results: `experiments/kbound/main_panel_corrected_v1/results_new/transfer/experiments/kbound/revision_r5_paper_support/results/s13_severity_cover_test.json`, `experiments/kbound/main_panel_corrected_v1/results_new/transfer/experiments/kbound/revision_r5_paper_support/tables/tab_n20.tex`; `experiments/kbound/main_panel_corrected_v1/OLD_VS_NEW.json` (field "corrected"); records: `experiments/kbound/main_panel_corrected_v1/panel/raw/` | `experiments/kbound/revision_r5_paper_support/s13_severity_cover_test.py`, `experiments/kbound/revision_r5_paper_support/make_tables.py` | numbers found in the file |
 | S60 | `tab:random-gate` | KGA beside random gates with equal exposure | `experiments/kbound/added_controls_v1/results.json`, `experiments/kbound/added_controls_v1/tables/tab_random_gate.tex` | `experiments/kbound/added_controls_v1/run_controls.py`, `experiments/kbound/added_controls_v1/controls.py` | numbers found in the file |
 
-## Tables whose source is not in the repository or could not be established
+## Limits
 
-No public source for the printed numbers:
-
-- S3: the script and the saved output of the simulation are in the repository (see its row).
-- S6: a copy of the records is in the repository (see its row); no script generates the table.
-
-Some rows without a public source:
-
+- S6: the fixed policies can be recomputed from the 27 cell records; no script writes the two KGA rows or the table.
 - S10: the rows of the AETTA-based rule are only in the saved table file; the records behind them are not in the repository.
-
-Other limits:
-
-- S39, S40, S52: the tables, the comparison of old and new numbers and the cell records are in the repository; the complete result files of the refits on these records are not.
-- S2: the result file is not in the repository; the public script makes it by simulation.
+- S39, S40, S52: the tables, the comparison of old and new numbers and the cell records are in the repository. The scripts in `experiments/kbound/officehome_recomputed_v1/analysis/` make the complete result files of the refits again; S39 and S40 need scikit-learn 1.8.0 (see the README of that folder).
 - S1: closed form, no file.
 - S31, S33, S34: the saved result files are in the repository, but a new run of the scripts for S31 and S33 (S34 reads the result of S33) needs the CCT-20 evidence bundle, which is not in the repository.
-- S60: the result file is in the repository; a new run also needs the archive with the cell records of the two further source models, which is not in the repository.
 - S24: the rows on three source models are differences of values of Table S10 and were not recomputed for this map.
 - S49: the ranges over seeds and folds are in the list of old and new numbers, marked there as "held". On the recomputed records the check inside the public script (at most ten cells difference between library versions) fails and the script writes no result; the ranges come from a separate run of the same refits, whose script and result file are not in the repository.
 
@@ -212,16 +206,18 @@ Other limits:
 Notes.
 
 1. **Table S62.** The table was recomputed on the corrected main panel (panel records: `experiments/kbound/main_panel_corrected_v1/panel/raw/`). The recomputed result is `experiments/kbound/main_panel_corrected_v1/results_new/rules/experiments/kbound/revision_r5_paper_support/results/s11_cost_weighted_rule.json`; the old and new values are listed side by side in `experiments/kbound/main_panel_corrected_v1/OLD_VS_NEW.json` (rows with "file" = supp/tab_n21.tex; old table number S68). The file `experiments/kbound/revision_r5_paper_support/results/s11_cost_weighted_rule.json` holds the saved result of the first submission: it differs from Table S62 and must not be used to check it. The ImageNet-C rows in both versions of the file are not in the table of the revised paper.
-2. **Raw run records that are not in the repository.** The saved results named above can be checked, but these scripts cannot be run again from the repository alone:
-   - the result archives of the replication run and of the published-baselines run on CIFAR-10-C (needed for Tables S71 to S74 and S76 to S79, and for the rows "6 types" of Table S61);
-   - the result archive of the CIFAR-100-C run (needed for Tables S85 to S117 and S119) and the per-image predictions of that run, about 1.3 GB per source model.
+2. **What a new run of the scripts needs.** The raw records are in the repository. In addition:
+   - Tables S71 to S74: the bundle `kbound_replication_colab_bundle.zip` of the release;
+   - Tables S76 to S79: the bundle `kbound_published_baselines_colab_bundle.zip` of the release;
+   - Tables S85 to S115: both prediction archives of the release; with `--gate-only` the program also asks for them;
+   - Table S119: both prediction archives of the release;
+   - Tables S60, S61, S116 and S117: no release file.
 
-   The records behind the other rows of Table S61 are in the repository: `experiments/kbound/rerun_cifar10c_15types/colab_results/new_panel/` (15 types) and `experiments/kbound/natural_imagenet_r/records/confirmatory.jsonl` (ImageNet-R).
+   The commands and the paths are in [`REPLICATE.md`](REPLICATE.md) and in the README of each study.
 3. **Names and layout.** The rule called "confidence-map gate" (Conf. map) in the paper is called "ATC-style gate" in the result files of the ImageNet-R and replication studies. "VGG-16" in the CIFAR-100-C tables is "VGG-16 with batch normalization" in the files. The ImageNet-R tables and Tables S71 to S74 have another layout in the paper than in the files; the script gives the numbers, not the printed table. The CIFAR-100-C table files hold the same rows as the paper, up to layout and the model name.
 4. For CIFAR-100-C use `experiments/kbound/cifar100c_second_benchmark/results_reading_2/`. The folder `experiments/kbound/cifar100c_second_benchmark/results_reading_1/` is an earlier reading and covers ResNet-18 only.
 
-## Tables whose source is not in the repository or could not be established
+## Limits
 
-None.
-
-For every table with data, the result file is in the repository. For the tables of note 2 the raw run records are not. Tables S63, S75 and S80 to S84 are descriptive and have no data source.
+For every table of this part with data, the result file and the raw run records are in the repository. Tables S63, S75
+and S80 to S84 are descriptive and have no data source.

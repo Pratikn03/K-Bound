@@ -10,6 +10,8 @@ from typing import Any
 
 import pytest
 
+pytest.importorskip("torchvision")
+
 from experiments.kbound.so2sat.integrity import (
     IntegrityError,
     stable_sha256,

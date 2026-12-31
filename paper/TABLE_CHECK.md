@@ -10,18 +10,18 @@ occurs in one generated table of this repository.
 
 | Paper table file | Numbers | Found | Best generated table |
 |---|---|---|---|
-| `c100/tab_aline_iid_m1.tex` | 51 | 51 | `experiments/kbound/cifar100c_second_benchmark/results_reading_1/full/tables/tab_aline_iid_m1.tex` |
+| `c100/tab_aline_iid_m1.tex` | 51 | 51 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_aline_iid_m1.tex` |
 | `c100/tab_aline_iid_m2.tex` | 51 | 51 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_aline_iid_m2.tex` |
-| `c100/tab_choice_m1.tex` | 108 | 108 | `experiments/kbound/cifar100c_second_benchmark/results_reading_1/full/tables/tab_choice_m1.tex` |
+| `c100/tab_choice_m1.tex` | 108 | 108 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_choice_m1.tex` |
 | `c100/tab_choice_m2.tex` | 108 | 108 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_choice_m2.tex` |
 | `c100/tab_clean_m1.tex` | 30 | 30 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_clean_m1.tex` |
 | `c100/tab_clean_m2.tex` | 30 | 30 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_clean_m2.tex` |
 | `c100/tab_cost_c100.tex` | 108 | 108 | `experiments/kbound/cifar100c_second_benchmark/extra_after_plan/out/tab_cost_c100.tex` |
 | `c100/tab_cost_outcome_c100.tex` | 158 | 158 | `experiments/kbound/cifar100c_second_benchmark/extra_after_plan/out/tab_cost_outcome_c100.tex` |
 | `c100/tab_counts.tex` | 100 | 0 | no generated table file; see `paper/TABLE_MAP.md` |
-| `c100/tab_designs_m1.tex` | 245 | 245 | `experiments/kbound/cifar100c_second_benchmark/results_reading_1/full/tables/tab_designs_m1.tex` |
+| `c100/tab_designs_m1.tex` | 245 | 245 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_designs_m1.tex` |
 | `c100/tab_designs_m2.tex` | 245 | 245 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_designs_m2.tex` |
-| `c100/tab_gate_m1.tex` | 90 | 90 | `experiments/kbound/cifar100c_second_benchmark/results_reading_1/full/tables/tab_gate_m1.tex` |
+| `c100/tab_gate_m1.tex` | 90 | 90 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_gate_m1.tex` |
 | `c100/tab_gate_m2.tex` | 90 | 90 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_gate_m2.tex` |
 | `c100/tab_long_aline_m1.tex` | 352 | 352 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_long_aline_m1.tex` |
 | `c100/tab_long_batch4_m1.tex` | 173 | 173 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_long_batch4_m1.tex` |
@@ -29,7 +29,7 @@ occurs in one generated table of this repository.
 | `c100/tab_long_morpheus_m1.tex` | 140 | 140 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_long_morpheus_m1.tex` |
 | `c100/tab_long_rates_other_m1.tex` | 542 | 542 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_long_rates_other_m1.tex` |
 | `c100/tab_long_rates_poem_m1.tex` | 362 | 362 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_long_rates_poem_m1.tex` |
-| `c100/tab_poem_grid_m1.tex` | 175 | 175 | `experiments/kbound/cifar100c_second_benchmark/results_reading_1/full/tables/tab_poem_grid_m1.tex` |
+| `c100/tab_poem_grid_m1.tex` | 175 | 175 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_poem_grid_m1.tex` |
 | `c100/tab_poem_grid_m2.tex` | 175 | 175 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_poem_grid_m2.tex` |
 | `c100/tab_poem_replay_m1.tex` | 42 | 42 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_poem_replay_m1.tex` |
 | `c100/tab_published_represented_m1.tex` | 1452 | 1452 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_published_represented_m1.tex` |
@@ -38,9 +38,9 @@ occurs in one generated table of this repository.
 | `c100/tab_published_unseen_m2.tex` | 1695 | 1695 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_published_unseen_m2.tex` |
 | `c100/tab_separate_images_c100.tex` | 216 | 216 | `experiments/kbound/cifar100c_second_benchmark/extra_after_plan/out/tab_separate_images_c100.tex` |
 | `c100/tab_short.tex` | 148 | 148 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_short.tex` |
-| `c100/tab_simpler_D1_m1.tex` | 378 | 378 | `experiments/kbound/cifar100c_second_benchmark/results_reading_1/full/tables/tab_simpler_D1_m1.tex` |
+| `c100/tab_simpler_D1_m1.tex` | 378 | 378 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_simpler_D1_m1.tex` |
 | `c100/tab_simpler_D1_m2.tex` | 378 | 378 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_simpler_D1_m2.tex` |
-| `c100/tab_simpler_D3_m1.tex` | 324 | 324 | `experiments/kbound/cifar100c_second_benchmark/results_reading_1/full/tables/tab_simpler_D3_m1.tex` |
+| `c100/tab_simpler_D3_m1.tex` | 324 | 324 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_simpler_D3_m1.tex` |
 | `c100/tab_simpler_D3_m2.tex` | 324 | 324 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_simpler_D3_m2.tex` |
 | `c100/tab_transfer.tex` | 162 | 162 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_transfer.tex` |
 | `c100/tab_verdicts.tex` | 69 | 69 | `experiments/kbound/cifar100c_second_benchmark/results_reading_2/tables/tab_verdicts.tex` |
@@ -61,7 +61,7 @@ occurs in one generated table of this repository.
 | `tab_end_to_end.tex` | 70 | 70 | `experiments/kbound/timing_cost_v2/results/tab_end_to_end.tex` |
 | `tab_n10.tex` | 114 | 114 | `experiments/kbound/main_panel_corrected_v1/results_new/unseen_types/experiments/kbound/revision_r5_paper_support/tables/tab_n10.tex` |
 | `tab_n11.tex` | 289 | 289 | `experiments/kbound/main_panel_corrected_v1/results_new/rules/experiments/kbound/revision_r5_paper_support/tables/tab_n11.tex` |
-| `tab_n13.tex` | 110 | 110 | `experiments/kbound/officehome_recomputed_v1/analysis/superseded_all_sk19/packet/tab_n13.tex` |
+| `tab_n13.tex` | 110 | 110 | `experiments/kbound/officehome_recomputed_v1/analysis/tables/new/tab_n13.tex` |
 | `tab_n14.tex` | 407 | 407 | `experiments/kbound/main_panel_corrected_v1/results_new/unseen_types/experiments/kbound/revision_r5_paper_support/tables/tab_n14.tex` |
 | `tab_n15.tex` | 407 | 407 | `experiments/kbound/main_panel_corrected_v1/results_new/unseen_types/experiments/kbound/revision_r5_paper_support/tables/tab_n15.tex` |
 | `tab_n16.tex` | 105 | 105 | `experiments/kbound/revision_r5_paper_support/tables/tab_n16.tex` |

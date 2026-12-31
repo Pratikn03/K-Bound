@@ -14,7 +14,7 @@ import hashlib, importlib.util, json, os, platform, shutil, sys
 from pathlib import Path
 sys.dont_write_bytecode = True
 A = Path(__file__).resolve().parent
-ROOT = A.parents[4]
+ROOT = A.parents[3]
 KB = ROOT / "experiments/kbound"
 NEW = A.parent / "results"
 spec = importlib.util.spec_from_file_location("reconcile", ROOT / "scripts/reconcile_result_panels.py")

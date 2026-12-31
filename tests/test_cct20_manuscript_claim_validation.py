@@ -87,6 +87,10 @@ VALIDATOR = _load_validator()
             r"\section{CCT-20 result} The calibration provides finite-sample guarantees across trans locations.",
             "does not establish formal trans-location conformal coverage",
         ),
+        (
+            r"\section{CCT-20 result} The binomial construction's finite-sample coverage holds across trans locations.",
+            "does not establish formal trans-location conformal coverage",
+        ),
     ],
 )
 def test_rejects_cct20_overclaims(snippet: str, expected: str, tmp_path: Path) -> None:

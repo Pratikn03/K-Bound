@@ -118,7 +118,7 @@ All four sessions at the same time on invented images with a very small network;
 
 Real images, processor: `../test_out/real_check100.py` (CIFAR-100-C, both real networks, 100 classes) and `../test_out/real_check.py` (CIFAR-10-C with the old checkpoint, compared with the earlier records).
 
-## 8. What was tested on 28 December 2026 (this Mac, processor, PyTorch 2.5.1)
+## 8. What was tested on 28 December 2026 (an Apple computer, processor only, PyTorch 2.5.1)
 
 Nothing here was run on an NVIDIA GPU or on Google Drive. A folder on the disk took the place of Drive. The speed on Colab was not measured.
 
@@ -130,7 +130,7 @@ Nothing here was run on an NVIDIA GPU or on Google Drive. A folder on the disk t
 - **Against the earlier Colab records**, CIFAR-10-C with the old checkpoint (`../test_out/compare_with_colab.py`, `.log`): 12 cells with all batch sizes, strengths and candidates. Same draws in all. The benefit is equal in 10 cells and differs by one image of 2,000 in two. The largest difference of a feature is 0.0013 (norm of the update).
 - **Not tested on real images:** batch 200 with the aggressive strength (too slow here; it ran on invented images), a long stream of full length, R5x and R6.
 
-**Speed on this Mac**, 4 threads, other programs running: ResNet-18, seconds per cell without extra passes: 168 (batch 200, mild, EATA), 75 to 116 (batch 16, aggressive), 28 (batch 8, mild); extra passes over 15,000 images 110 to 150. VGG-16: 54 to 95, 35 to 42, 15 to 16; extra passes 39; POEM 15 to 21. The earlier Colab run needed 0.4 to 1.9 seconds for the same ResNet-18 cells, 50 to 180 times less.
+**Speed on an Apple computer (processor only)**, 4 threads, other programs running: ResNet-18, seconds per cell without extra passes: 168 (batch 200, mild, EATA), 75 to 116 (batch 16, aggressive), 28 (batch 8, mild); extra passes over 15,000 images 110 to 150. VGG-16: 54 to 95, 35 to 42, 15 to 16; extra passes 39; POEM 15 to 21. The earlier Colab run needed 0.4 to 1.9 seconds for the same ResNet-18 cells, 50 to 180 times less.
 
 **After the review** (same day, about 21:20 to 22:00): see `../REVIEW.md`, "What was tested". The tests above were made before the review.
 

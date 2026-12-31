@@ -2,7 +2,7 @@
 
 Written 28 December 2026, before any cell of the new run was computed.
 
-**How to read this note.** A statement without a mark is something I read in the named source. A statement marked
+**How to read this note.** A statement without a mark was read in the named source. A statement marked
 **(assumed)** is not in any source: it is our inference or our choice. Section 5 is our proposal as a whole. Quotes
 are in quotation marks and are kept to a few words.
 
@@ -14,7 +14,7 @@ are in quotation marks and are kept to a few words.
   accuracy after adaptation for each method. The method with the highest predicted accuracy is chosen.
 - The paper is a four-page workshop paper. It gives **no formula for any of its five geometry features, no setting
   of the forests, and no description of one training example**. Its main text and its appendix describe the first
-  feature differently. I found no public code.
+  feature differently. No public code was found.
 - So MORPHEUS **cannot be implemented faithfully from public information**. What can be built is a
   "MORPHEUS-style" rule: the published kind of evidence, the published kind of regressor, the published selection
   rule, with every missing detail filled by a choice that is written down. A later preprint did the same and
@@ -24,7 +24,7 @@ are in quotation marks and are kept to a few words.
 
 ## 1. Sources
 
-| # | Source | Public identifier | What I read |
+| # | Source | Public identifier | Parts read |
 |---|---|---|---|
 | 1 | Danilowski, Murphy, Kwon, Ghosh, "MORPHEUS: Meta Test-Time Adaptation via Neural Collapse Geometry", ICLR 2026 Workshop on Test-Time Updates (the 3rd TTU workshop) | OpenReview forum `YfyApJH1Rj`; ICLR page `iclr.cc/virtual/2026/10020242`; PDF on a co-author's page, `theyoungkwon.github.io/papers/articles/danilowski_morpheus_iclr-ttu26.pdf` | The whole PDF from the co-author's page: 12 pages (4 of text, 2 of references, 6 of appendix), every page as an image and as extracted text. The PDF was made on 17 March 2026; SHA-256 `c9aaf6308fe8973e49d66315c2352b5561ae42679b92e4271bb0f75d56d5fc22`. Also the ICLR page (title, authors, abstract) and the co-author's publication list. |
 | 2 | Jhawar, Wang, "When is Test-Time Adaptation Identifiable From Unlabeled Evidence?" | arXiv:2609.11235, version 1, 10 September 2026 (the only version) | The abstract page and the full arXiv HTML text with both appendices, in five question-and-answer passes. |
@@ -33,22 +33,22 @@ are in quotation marks and are kept to a few words.
 | 5 | Murphy, Danilowski, Chatterjee, Ghosh, "NEO: No-Optimization Test-Time Adaptation through Latent Re-Centering" | arXiv:2510.05635, version 1 | The HTML text, one pass, to see whether the same group had defined the features earlier. |
 
 **How the sources were read.** Source 1 was read directly: the fetch tool kept a temporary copy of the PDF outside
-the project, and I read that copy; nothing from the web was saved in the repository and no code from the web was run.
+the project, and that copy was read; nothing from the web was saved in the repository and no code from the web was run.
 Sources 2 to 5 are HTML pages. For HTML the fetch tool returns answers to questions about the page, not the page
-itself. I asked narrow questions and repeated them in other words, but I did not see the raw text of sources 2 to 5.
-For sources 3 and 4 some of my questions named the formula I expected. The answers confirmed these formulas and
-added details I had not named (equation and figure numbers, definitions of the symbols). A reader of this kind can
+itself. The questions were narrow and were repeated in other words, but the raw text of sources 2 to 5 was not seen.
+For sources 3 and 4 some questions named the expected formula. The answers confirmed these formulas and
+added details that had not been named (equation and figure numbers, definitions of the symbols). A reader of this kind can
 lean toward agreeing, so the formulas of sources 3 and 4 should be checked once more against the papers when the
 code is written.
 
-**What I could not open.**
-- The OpenReview forum page and the OpenReview PDF of source 1 (a browser check blocks automatic readers). So I did
-  not read the reviews or any discussion, and I could not check that the OpenReview PDF is the same file as the one
+**Sources that were not accessible.**
+- The OpenReview forum page and the OpenReview PDF of source 1 (a browser check blocks automatic readers). So the
+  reviews and the discussion were not read, and it could not be checked that the OpenReview PDF is the same file as the one
   on the co-author's page.
 - A third-party web page about MORPHEUS in Chinese, which search results say contains code, returned "not found".
   It was not read and nothing from it is used here.
 
-**What I looked for and did not find.** An arXiv version of source 1 (two searches). Public code for source 1 (three
+**Searched for and not found.** An arXiv version of source 1 (two searches). Public code for source 1 (three
 searches; the ICLR page links only OpenReview, and the co-author's page the PDF, a BibTeX file and OpenReview). Public code for source 2 (its
 reproducibility statement promises code with the final submission; the page links none).
 
@@ -72,7 +72,7 @@ reproducibility statement promises code with the final submission; the page link
 7. *Sources 3 and 1, NC3.* Source 3 measures the squared norm. The appendix of source 1 prints the norm without a
    square, and prints a transpose on both matrices.
 8. *Sources 3 and 4, equal angles.* Source 3 adds 1/(C-1) to the cosine. The reader rendered Eq. (3) of source 4 with
-   1/(C-1) inside the numerator of the cosine. I did not see the raw equation, so this may be a rendering error.
+   1/(C-1) inside the numerator of the cosine. The raw equation was not seen, so this may be a rendering error.
 
 ## 2. The method, step by step
 

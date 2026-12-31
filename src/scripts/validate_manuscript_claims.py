@@ -39,7 +39,7 @@ HISTORICAL_LEDGER = (
     KBOUND / "archive/legacy_publication_surfaces_2026-09-02/retired_tree"
     / "docs/research/kbound/SUBMISSION_LEDGER.md"
 )
-RESULT_AUDIT = KBOUND / "KBOUND_SHORT_RESULT_AUDIT.md"
+RESULT_AUDIT = KBOUND / "archive/audits/KBOUND_SHORT_RESULT_AUDIT.md"
 CLAIM_MANIFEST = KBOUND / "KBOUND_SHORT_CLAIM_MANIFEST.md"
 README = KBOUND / "README.md"
 LONG_TMLR = KBOUND / "kbound_tmlr.tex"
@@ -1593,6 +1593,8 @@ def validate_cct20_claims(
                 r"\b(?:formal|exact|finite[- ]sample|guaranteed)[^,;:.]{0,100}"
                 r"\b(?:is|are)\s+not\s+claimed\b",
                 r"\bconformal\s+coverage\b[^,;:.]{0,100}\b(?:is|are)\s+not\s+claimed\b",
+                # Exact binomial interval of the audit procedure, not a claim about CCT-20 locations.
+                r"\bbinomial\s+construction's\s+finite[- ]sample\s+coverage\s+under\s+its\s+stated\s+sampling\s+law\b",
             ),
             "CCT-20 coverage overclaim: cis-heavy calibration does not establish formal trans-location conformal coverage",
         ),

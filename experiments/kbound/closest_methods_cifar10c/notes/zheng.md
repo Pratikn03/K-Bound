@@ -363,7 +363,7 @@ minutes to a few hours is likely **(assumed)**. No GPU is needed. If rows must b
 8. **Dependence.** Many conditions share a type, images and settings. The conformal rank treats them as exchangeable units.
 9. **Different aims.** The rule controls the frequency of harm; the gate reports an interval for the benefit, and is judged here by regret. A rule can win on one and lose on the other. Show both columns.
 10. **Not blind.** We know the authors' results, and that ours will be compared. Fix the variants, splits, seeds and the main row in `PLAN.md` before any cell is computed, and report all rows.
-11. **Preprint.** Version 1, not peer reviewed as far as the arXiv page shows. Check for a new version before resubmission.
+11. **Preprint.** Version 1, not peer reviewed as far as the arXiv page shows. Version 1 of the preprint was used.
 
 **What a result would show.** Form W: whether per-image evidence with a harm-rate calibration decides better or worse than an interval on 11 summary numbers, on this grid. Form P: how much is gained by keeping
 single predictions, which the gate cannot do. If P is better, the paper should say so.

@@ -8,6 +8,8 @@ import subprocess
 from pathlib import Path
 
 import pytest
+pytest.importorskip("docx")
+
 from docx import Document
 from docx.enum.style import WD_STYLE_TYPE
 from docx.oxml import OxmlElement

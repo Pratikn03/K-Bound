@@ -10,7 +10,7 @@ None found.
 ## Should fix (can be done while the run is going on)
 
 **S1. The analysis after the run is not written, and the plan does not name it.** PLAN.md section 5 says "the same analysis scripts" without naming them. According to
-`revision_r5_paper_support/TABLE_MAP.md` they are `s7_unseen_type_designs.py` (S62), `s10_few_cluster_intervals.py` (S65) and `s12_interval_value_by_type.py` (S66), then `make_tables.py`.
+the table map of that time they were `s7_unseen_type_designs.py` (S62), `s10_few_cluster_intervals.py` (S65) and `s12_interval_value_by_type.py` (S66), then `make_tables.py`.
 `s7` reads `per_condition_cifar10c_{adapter}_seed{s}.json` and `result_manifest.json` from the old folder; the new run writes `records/original/seed{s}/cells.jsonl`. It cannot read the new results as it stands.
 Fix: before the results zip is opened, add a dated entry to PLAN.md that names the scripts, their hashes and the scikit-learn version (1.9.0 in TABLE_MAP), and write the converter and the comparison script
 (test them on the old records). The converter must read `records/` only: the zip also holds repeat cells under `short_test/` and `self_test/`. An entry in the repository copy of PLAN.md does not require a new zip.

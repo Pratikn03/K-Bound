@@ -1,8 +1,8 @@
 # Comparison with published label-free accuracy estimators on the main CIFAR-10-C panel
 
 Written 28 December 2026, before any cell of this run was computed (section 3 completed the same night, after the
-definitions had been checked against the papers and still before any cell). It follows a request made in review
-and compares KGA with closely related published methods.
+definitions had been checked against the papers and still before any cell). It answers Reviewer 2, comment 4
+("more comprehensive comparisons with closely related published methods").
 
 ## 1. Why a new run is needed
 
