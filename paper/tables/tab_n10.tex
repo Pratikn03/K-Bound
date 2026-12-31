@@ -1,0 +1,39 @@
+\begin{tabular}{@{}c@{}}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & Copied & Assign- & \multicolumn{2}{c}{Fixed policies: regret} & \multicolumn{3}{c}{KGA} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-8}
+Panel & cells & ments & Always adapt & Always freeze & Stored regret (percentile) & Mean regret [central 95\% range] & Below both (\%) \\
+\midrule
+CIFAR-10-C Tent & 0 & 100 & 0.792 & 12.409 & 0.181 (46.0) & 0.181 [0.166, 0.196] & 100.0 \\
+CIFAR-10-C EATA & 0 & 100 & 0.326 & 13.138 & 0.171 (93.0) & 0.160 [0.149, 0.172] & 100.0 \\
+CIFAR-10-C SAR & 0 & 100 & 0.034 & 14.047 & 0.164 (4.0) & 0.176 [0.162, 0.188] & 0.0 \\
+\bottomrule
+\end{tabular}
+\\
+\noalign{\vskip 10pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{KGA: mean [min, max] over assignments} & \multicolumn{2}{c}{Point rule: mean} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+Panel & \ADAPT{} & False \ADAPT{} & None false (\% of assignments) & Inclusion (\%) & Regret & False \ADAPT{} \\
+\midrule
+CIFAR-10-C Tent & 1096.1 [1081, 1113] & 0.37 [0, 3] & 71.0 & 90.4 [88.5, 91.9] & 0.038 & 87.4 \\
+CIFAR-10-C EATA & 1210.8 [1194, 1229] & 0.40 [0, 2] & 66.0 & 90.4 [88.7, 91.8] & 0.027 & 71.8 \\
+CIFAR-10-C SAR & 1418.1 [1398, 1447] & 0.13 [0, 2] & 88.0 & 90.4 [88.6, 91.9] & 0.030 & 138.9 \\
+\bottomrule
+\end{tabular}
+\\
+\noalign{\vskip 10pt}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Always freeze minus KGA [95\% interval]} & \multicolumn{2}{c}{Always adapt minus KGA [95\% interval]} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Panel & Conditions & Corruption types & Conditions & Corruption types \\
+\midrule
+CIFAR-10-C Tent & $+12.228$ [$+10.782$, $+13.707$] & $+12.228$ [$+6.331$, $+17.774$] & $+0.610$ [$+0.463$, $+0.766$] & $+0.610$ [$+0.223$, $+0.946$] \\
+CIFAR-10-C EATA & $+12.978$ [$+11.477$, $+14.500$] & $+12.978$ [$+6.909$, $+18.747$] & $+0.166$ [$+0.086$, $+0.250$] & $+0.166$ [$-0.127$, $+0.435$] \\
+CIFAR-10-C SAR & $+13.872$ [$+12.340$, $+15.429$] & $+13.872$ [$+7.976$, $+19.686$] & $-0.142$ [$-0.170$, $-0.115$] & $-0.142$ [$-0.287$, $-0.025$] \\
+\bottomrule
+\end{tabular}
+\end{tabular}

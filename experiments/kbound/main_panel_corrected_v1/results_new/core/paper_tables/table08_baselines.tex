@@ -1,0 +1,18 @@
+% mainsrc/sec8_results.tex, label tab:baselines: present table with the numbers of the corrected CIFAR-10-C records; 6 lines differ. All other lines are as in the present source.
+\begin{table}[t]
+\centering\small
+\caption{Current outcome-disjoint saved-feature comparison on 2,160 CIFAR-10-C Tent rows, computed from the same paired scores. All rows have the same oracle and weights; both fitted gates use identical predictions. Lower regret is better. $\FAu$ is the fraction of all rows with \ADAPT{} and $B \le 0$; commitment is $(A+F)/n$.}
+\label{tab:baselines}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrrr}
+\toprule
+Policy & Regret & Mean acc. & $\FAu$ & Commitment & \ADAPT & \FREEZE & \ABSTAIN \\
+\midrule
+Always Adapt & 0.0079 & 0.7871 & 0.333 & 1.000 & 2160 & 0 & 0 \\
+Always Freeze & 0.1241 & 0.6709 & 0.000 & 1.000 & 0 & 2160 & 0 \\
+Confidence increase & 0.0079 & 0.7871 & 0.250 & 1.000 & 1833 & 327 & 0 \\
+Entropy decrease & 0.0081 & 0.7870 & 0.248 & 1.000 & 1812 & 348 & 0 \\
+Point benefit (same prediction) & 0.0004 & 0.7946 & 0.042 & 1.000 & 1467 & 693 & 0 \\
+Current KGA & 0.0018 & 0.7932 & 0.000 & 0.658 & 1094 & 328 & 738 \\
+\bottomrule
+\end{tabular}}
+\end{table}

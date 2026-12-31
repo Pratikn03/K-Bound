@@ -1,0 +1,246 @@
+{
+  "bootstrap": "1000 paired resamples of whole corruption or checkpoint units with RNG seed 20260921; descriptive low-N intervals only",
+  "compact_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+  "comparison": "constant radius is a threshold on the common point score, so matched-exposure selected sets must be identical; scaled radius may change ranking",
+  "config": {
+    "alphas": [
+      0.1,
+      0.05,
+      0.2
+    ],
+    "gbrt": {
+      "learning_rate": 0.05,
+      "max_depth": 2,
+      "n_estimators": 100,
+      "random_state": 20260921,
+      "subsample": 1.0
+    },
+    "harm_weights": [
+      1,
+      5,
+      20
+    ],
+    "margin_grid": [
+      0,
+      0.005,
+      0.01,
+      0.02,
+      0.03,
+      0.05,
+      0.075,
+      0.1,
+      0.15,
+      0.2,
+      0.3,
+      0.5,
+      2
+    ],
+    "risk_budgets": [
+      0.1,
+      0.2
+    ],
+    "risk_delta": 0.05,
+    "scale_floor": 0.001
+  },
+  "estimand": "equal recorded-cell mean paired-oracle regret; false ADAPT includes B <= 0; ABSTAIN deploys frozen fallback",
+  "information": "all arms share one predictor fitted without held-out outcomes; decision records reject all outcome fields; all decisions precede scoring",
+  "inputs": [
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "role": "manifest",
+      "sha256": "e40b780c8e8b92ea0d336ec52bb931d0436d73c47960a0b4bb05ec46291c8e7d"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/cifar10c/per_condition_cifar10c_tent_seed0.json",
+      "role": "compact_panel",
+      "sha256": "7aade2a97cf8882bf2b75b36f5c5beee69778a8836bb6a670b1a991e2d5a2331"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/cifar10c/per_condition_cifar10c_tent_seed1.json",
+      "role": "compact_panel",
+      "sha256": "1802951ec370bc6cbbacd62d7929be818878428f0c26baafe9e561d25300b3da"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/cifar10c/per_condition_cifar10c_tent_seed2.json",
+      "role": "compact_panel",
+      "sha256": "098a065a44913fd6ec85b57c266c88bcb7ebee9a476a770c944409852d6f624b"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/cifar10c/per_condition_cifar10c_tent_seed3.json",
+      "role": "compact_panel",
+      "sha256": "60367ba1235ac0c3fb1be4041915fae11756b0f340a17fb5a2a4d040a17a1cd7"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/cifar10c/per_condition_cifar10c_tent_seed4.json",
+      "role": "compact_panel",
+      "sha256": "73d86e3fae6d40012e1c233a68a844161d138af471af7a18c1f1a35716447c2b"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/cifar10c/per_condition_cifar10c_eata_seed0.json",
+      "role": "compact_panel",
+      "sha256": "5235f319f298b646d3092f9341f6f571acb408dd6bfc718654fec2e8d3f2af02"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/cifar10c/per_condition_cifar10c_eata_seed1.json",
+      "role": "compact_panel",
+      "sha256": "4469b539bacf4d6ec4a8715557baabe60dfd51eaea741d618dec49bd4f5ef848"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/cifar10c/per_condition_cifar10c_eata_seed2.json",
+      "role": "compact_panel",
+      "sha256": "0207022309456c1b9872642f2ab4f818db48d4930888f608500e6d0552740003"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/cifar10c/per_condition_cifar10c_eata_seed3.json",
+      "role": "compact_panel",
+      "sha256": "10c27b82bb2abdbdd10254f61557b726a4d7fad597c18396bcfa28ca45eb0861"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/cifar10c/per_condition_cifar10c_eata_seed4.json",
+      "role": "compact_panel",
+      "sha256": "a2f279170e9cfb15b83dbca71e7f89c9bafd79e4b0d831e7b4ba0c2c3b6e7197"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/cifar10c/per_condition_cifar10c_sar_seed0.json",
+      "role": "compact_panel",
+      "sha256": "855984c5afda20101f328111717f4560214028c6be0ae5a17593cbe6f51f64bb"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/cifar10c/per_condition_cifar10c_sar_seed1.json",
+      "role": "compact_panel",
+      "sha256": "100bd340c145ba75c6289409299dc94540a2e695456777e02b03280febb36803"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/cifar10c/per_condition_cifar10c_sar_seed2.json",
+      "role": "compact_panel",
+      "sha256": "a0b11b75dda8c3dd0b99a6f19905efb1c94412ea219554496bcaf3984874fb0c"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/cifar10c/per_condition_cifar10c_sar_seed3.json",
+      "role": "compact_panel",
+      "sha256": "3c97b2885e903161af26eb7ed6ae554c890ab5bfb0a8d302e7629e4e445f26e8"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/cifar10c/per_condition_cifar10c_sar_seed4.json",
+      "role": "compact_panel",
+      "sha256": "9924a6bb3e9bf3fd5f63d4e3cbbaf515f96e5c361caaa6fa8d4af9a964ea937c"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/imagenetc/per_condition_imagenetc_tent_seed0.json",
+      "role": "compact_panel",
+      "sha256": "0884ad454a30ab17b2e007ced933f0329a03fc826fb1fafa632b3a76f4553d4f"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/imagenetc/per_condition_imagenetc_tent_seed1.json",
+      "role": "compact_panel",
+      "sha256": "d2e5d3b6b280ebd1aac1462ff5335073a184e84b395ddc7b8b5b541434cc3558"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/imagenetc/per_condition_imagenetc_tent_seed2.json",
+      "role": "compact_panel",
+      "sha256": "09c70677fc24baf87bf2f179ec13db14dc13f76ff2c0c9fdd6517e9344b8706f"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/imagenetc/per_condition_imagenetc_tent_seed3.json",
+      "role": "compact_panel",
+      "sha256": "c493a43e89fb19f029eca0bf53ac2cf110f639b2d2fafcf46096ea236061130c"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/imagenetc/per_condition_imagenetc_tent_seed4.json",
+      "role": "compact_panel",
+      "sha256": "15a21929d42dd4be4538530879063d76e3c309e1b4becae01c45e8e94bc979ab"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/imagenetc/per_condition_imagenetc_eata_seed0.json",
+      "role": "compact_panel",
+      "sha256": "be1f1c4ca2851edd4623f117dd0a40a0aab8bc7a4b8271b7cd41a0dec2768ab2"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/imagenetc/per_condition_imagenetc_eata_seed1.json",
+      "role": "compact_panel",
+      "sha256": "760a7350eb080fce22bea82c937fceaba355188f3ab6f1cf4c4bed11198c5027"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/imagenetc/per_condition_imagenetc_eata_seed2.json",
+      "role": "compact_panel",
+      "sha256": "3035f01b8481890f5fb010505e2036917a6bb6957d4e6f8e9d1fada7fa623d83"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/imagenetc/per_condition_imagenetc_eata_seed3.json",
+      "role": "compact_panel",
+      "sha256": "dd015da39dd3bdb48ebae467c56a72f0652e3d08d67e10c96ca9aa47f9e56018"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/imagenetc/per_condition_imagenetc_eata_seed4.json",
+      "role": "compact_panel",
+      "sha256": "4977f9d0311ec9182c3efeb57ececa56ba57f9f828c5fa9006079f878a47a93e"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/imagenetc/per_condition_imagenetc_sar_seed0.json",
+      "role": "compact_panel",
+      "sha256": "d56e84b551b2820790d08e757a891a34fa9a6bf788f2540ba7d157ab00260765"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/imagenetc/per_condition_imagenetc_sar_seed1.json",
+      "role": "compact_panel",
+      "sha256": "41e641e63eb290dccd68a81edd19afff014937cd64e4704eef9018ab00dacb31"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/imagenetc/per_condition_imagenetc_sar_seed2.json",
+      "role": "compact_panel",
+      "sha256": "095a081eec28fd9170a75465565cda4ea3901abdb2dc38c512d8dbca8588e017"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/imagenetc/per_condition_imagenetc_sar_seed3.json",
+      "role": "compact_panel",
+      "sha256": "6dbb3dad038b7f26fc60009b006c768c0961a6375a425c4ac9f506b659e92b6b"
+    },
+    {
+      "path": "experiments/kbound/results/reconciled_panels_v1/source/imagenetc/per_condition_imagenetc_sar_seed4.json",
+      "role": "compact_panel",
+      "sha256": "ed8649bfbee92351ee70f8445908200b63708f1e0e28e61b5e84979bfb8405bf"
+    },
+    {
+      "path": "experiments/kbound/results/task1_independent_models_replication/task1_mixed_sign_records_checkpoint.json",
+      "role": "mixed_checkpoint_panel",
+      "sha256": "5455978be011e46899ed2358b0ee1e2ab1a87998f3bc7b257f0855d70c51b0d5"
+    }
+  ],
+  "limitations": [
+    "All inputs are historically opened retrospective panels; this protocol is not prospective preregistration.",
+    "Stream seeds, repeated conditions, related corruptions and three models are not independent deployments.",
+    "Finite cell/group radii are calculations, not established coverage for a new natural environment: exchangeability and domain transport are not established.",
+    "Environment-max calibration excludes all environments represented in fit or tune. The grouped-cell design generally leaves zero such environments and cannot supply a finite new-environment radius; this unavailable result must remain explicit.",
+    "Conditional-risk binomial guarantees require independent exchangeable semantic groups; that assumption is not established for these historical panels. The upper bounds are descriptive under this study.",
+    "Conditional-risk group harm differs from cell-level false-ADAPT conditional rate; both are explicitly reported and cannot be substituted.",
+    "Mixed-checkpoint records retain missing original execution evidence and historic outcome-based panel selection; B6 remains descriptive.",
+    "Saved aggregate features may derive from in-sample, reused, or related images; this study establishes held-out record arithmetic and grouping only, not new raw-data execution provenance.",
+    "Feature replay timing excludes candidate adaptation, neural inference, dataset reading, calibration maintenance in production and image-level memory.",
+    "No delayed-label adaptive-conformal arm, native TTALine/AETTA rerun, Mondrian sweep, bootstrap significance test, prospective claim, or deployment count is added here.",
+    "Scores are accuracies on [0,1]; equal recorded-cell weighting is not deployment-frequency weighting. Strictly zero-benefit ADAPT is counted as nonpositive harm event with zero harm magnitude."
+  ],
+  "locked_design_at": "2026-09-21T05:56:54.845744+00:00",
+  "policies": {
+    "conditional_risk": "fixed threshold family; group harm means any nonpositive ADAPT in a semantic group conditional on any ADAPT in that group; one-sided Clopper-Pearson delta/M bound; choose among eligible thresholds by tune harm-weight-5 loss; no eligible threshold => ABSTAIN",
+    "constant_cell": "exact finite-sample residual rank ceil((n+1)*(1-alpha)); rank > n gives infinity",
+    "constant_group": "one worst absolute residual per semantic calibration group; exact rank or infinity",
+    "environment_max": "one worst absolute residual per calibration corruption environment absent from BOTH fit and tune; only those environments count; exact rank or infinity. Reused fit/tune environments cannot supply independent calibration units.",
+    "fixed_margin": "select each harm-weight margin by tune loss only; tied loss chooses highest margin; strict inequalities and ABSTAIN between +/-margin",
+    "point": "ADAPT iff common predicted benefit > 0; FREEZE otherwise",
+    "scaled_cell": "same exact rank on abs(calibration residual)/fit-only learned scale"
+  },
+  "schema": "kbound-calibration-value-v1",
+  "source_root": ".",
+  "splits": {
+    "fit_tune_cal": "SHA256([fold name,semantic group]) order; floor(n_groups/4) calibration, next same number tune, rest fit",
+    "outer_checkpoint": "leave one checkpoint out and rotate four held-out semantic-group partitions; every row scored once",
+    "outer_cifar": "leave one complete corruption type out, separate method",
+    "outer_imagenet": "leave one complete noise type out, separate method",
+    "outer_joint": "hold out one checkpoint and one corruption; fit/tune/cal exclude both",
+    "scale_fit": "three grouped OOF folds within fit only; GBRT predicts log abs OOF residual; exp clipped to exp([-7,0]) then floor .001",
+    "semantic_group": "condition with terminal repeat component removed; all stream seeds and repeats kept together"
+  },
+  "status": "RETROSPECTIVE_PROTOCOL_FROZEN_BEFORE_NEW_FITTING",
+  "utility": "positive benefit forgone + harm_weight * magnitude of accepted negative benefit; harm weights 1,5,20 prespecified",
+  "version": 1
+}

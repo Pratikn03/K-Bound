@@ -1,0 +1,72 @@
+
+==============================================================================
+cifar10c
+==============================================================================
+  n_cells=6480  frac sign(+)=0.7404  mean B=0.1205  sd B=0.1647
+  noise floor r* = 0.3734 (median of 29160 replicate pairs); frac of cross-cell pairs below r* = 0.0272
+  [P1] predictive ceiling for sign(Delta) from Z:
+    loco     logreg  AUC=0.962 acc=0.901 (base 0.740) bal=0.852 Ep(1-p)=0.063
+    loco     gbm     AUC=0.970 acc=0.910 (base 0.740) bal=0.886 Ep(1-p)=0.033
+    loco     rf      AUC=0.970 acc=0.909 (base 0.740) bal=0.881 Ep(1-p)=0.067
+    loso     logreg  AUC=0.967 acc=0.911 (base 0.740) bal=0.870 Ep(1-p)=0.064
+    loso     gbm     AUC=0.961 acc=0.908 (base 0.740) bal=0.871 Ep(1-p)=0.029
+    loso     rf      AUC=0.972 acc=0.914 (base 0.740) bal=0.879 Ep(1-p)=0.051
+    grouped  logreg  AUC=0.975 acc=0.917 (base 0.740) bal=0.882 Ep(1-p)=0.064
+    grouped  gbm     AUC=0.983 acc=0.929 (base 0.740) bal=0.908 Ep(1-p)=0.028
+    grouped  rf      AUC=0.983 acc=0.931 (base 0.740) bal=0.916 Ep(1-p)=0.049
+    BEST: grouped|rf AUC=0.9830 acc=0.9313 ECE=0.0031
+  [P1-null] permuted labels (grouped protocol):
+    null AUC mean=0.5041 max=0.5184
+  cross-fit M: R^2=0.9959  global q90|gamma|=0.0155
+  [P3] r=0.2295 (p25): eval 3771/6480 (med 62 nbrs / 20 cells)  AMB=0.3248 AMBstrong=0.1628 DETrelax=0.4216 band_B=0.0106 band_g=0.0093
+  [P3] r=0.3734 (r_star): eval 4949/6480 (med 135 nbrs / 28 cells)  AMB=0.2940 AMBstrong=0.2023 DETrelax=0.5427 band_B=0.0130 band_g=0.0108
+  [P3] r=0.7022 (p75): eval 5929/6480 (med 270 nbrs / 40 cells)  AMB=0.3378 AMBstrong=0.2301 DETrelax=0.5622 band_B=0.0180 band_g=0.0123
+  [P3-strict] exclude same base condition across methods: eval 4879/6480 AMB=0.2941 DET=0.0000 band_g=0.0108
+  [P5] neighbourhood null (labels permuted, geometry fixed):
+    frac_ambiguous_certified                 real=0.2940  null=0.8543+-0.0088  p(real<null)=0.0476 p(real>null)=1.0000
+    frac_ambiguous_certified_strong_25_75    real=0.2023  null=0.0005+-0.0007  p(real<null)=1.0000 p(real>null)=0.0476
+    frac_ambiguous_point                     real=0.3482  null=0.9964+-0.0014  p(real<null)=0.0476 p(real>null)=1.0000
+    frac_ambiguous_strict_25_75              real=0.2625  null=0.5964+-0.0793  p(real<null)=0.0476 p(real>null)=1.0000
+    frac_determined_certified                real=0.0000  null=0.0000+-0.0000  p(real<null)=1.0000 p(real>null)=1.0000
+    frac_determined_certified_relaxed_25_75  real=0.5427  null=0.0001+-0.0002  p(real<null)=1.0000 p(real>null)=0.0476
+    band_B_median                            real=0.0130  null=0.3022+-0.0026  p(real<null)=0.0476 p(real>null)=1.0000
+    regret_mean                              real=0.0005  null=0.0074+-0.0002  p(real<null)=0.0476 p(real>null)=1.0000
+  [op] ambiguous 0.2940 of evaluated (0.2245 of all cells); |Delta| mass in ambiguous region = 0.009075818971745923; irreducible regret = 0.00053; yield ceiling in [0.543, 0.706]
+  [pairs] within r=0.1480 (p10 of replicate noise): 72254 pairs, 22129 with opposite sign AND different base condition
+    strongest: d(Z)=0.0615  B=+0.0140 vs -0.0190  gap=0.0330
+
+==============================================================================
+imagenetc
+==============================================================================
+  n_cells=405  frac sign(+)=0.7556  mean B=0.0028  sd B=0.0915
+  noise floor r* = 0.3945 (median of 810 replicate pairs); frac of cross-cell pairs below r* = 0.0819
+  [P1] predictive ceiling for sign(Delta) from Z:
+    loco     logreg  AUC=0.853 acc=0.810 (base 0.756) bal=0.679 Ep(1-p)=0.130
+    loco     gbm     AUC=0.970 acc=0.911 (base 0.756) bal=0.880 Ep(1-p)=0.042
+    loco     rf      AUC=0.961 acc=0.874 (base 0.756) bal=0.835 Ep(1-p)=0.098
+    loso     logreg  AUC=0.757 acc=0.822 (base 0.756) bal=0.684 Ep(1-p)=0.114
+    loso     gbm     AUC=0.954 acc=0.881 (base 0.756) bal=0.812 Ep(1-p)=0.033
+    loso     rf      AUC=0.959 acc=0.877 (base 0.756) bal=0.802 Ep(1-p)=0.097
+    grouped  logreg  AUC=0.851 acc=0.817 (base 0.756) bal=0.701 Ep(1-p)=0.128
+    grouped  gbm     AUC=0.964 acc=0.909 (base 0.756) bal=0.878 Ep(1-p)=0.042
+    grouped  rf      AUC=0.959 acc=0.884 (base 0.756) bal=0.845 Ep(1-p)=0.089
+    BEST: loco|gbm AUC=0.9698 acc=0.9111 ECE=0.0274
+  [P1-null] permuted labels (grouped protocol):
+    null AUC mean=0.5157 max=0.5817
+  cross-fit M: R^2=0.8228  global q90|gamma|=0.0452
+  [P3] r=0.0971 (p25): eval 160/405 (med 20 nbrs / 5 cells)  AMB=0.0000 AMBstrong=0.0000 DETrelax=0.0000 band_B=0.0100 band_g=0.0014
+  [P3] r=0.3945 (r_star): eval 213/405 (med 71 nbrs / 17 cells)  AMB=0.0000 AMBstrong=0.0000 DETrelax=0.6432 band_B=0.0172 band_g=0.0022
+  [P3] r=3.8829 (p75): eval 398/405 (med 228 nbrs / 55 cells)  AMB=0.7638 AMBstrong=0.0377 DETrelax=0.2714 band_B=0.0657 band_g=0.0232
+  [P3-strict] exclude same base condition across methods: eval 165/405 AMB=0.0000 DET=0.0000 band_g=0.0023
+  [P5] neighbourhood null (labels permuted, geometry fixed):
+    frac_ambiguous_certified                 real=0.0000  null=0.7256+-0.0911  p(real<null)=0.0476 p(real>null)=1.0000
+    frac_ambiguous_certified_strong_25_75    real=0.0000  null=0.0000+-0.0000  p(real<null)=1.0000 p(real>null)=1.0000
+    frac_ambiguous_point                     real=0.0657  null=0.9995+-0.0020  p(real<null)=0.0476 p(real>null)=1.0000
+    frac_ambiguous_strict_25_75              real=0.0000  null=0.4136+-0.1967  p(real<null)=0.0476 p(real>null)=1.0000
+    frac_determined_certified                real=0.0000  null=0.0000+-0.0000  p(real<null)=1.0000 p(real>null)=1.0000
+    frac_determined_certified_relaxed_25_75  real=0.6432  null=0.0002+-0.0010  p(real<null)=1.0000 p(real>null)=0.0476
+    band_B_median                            real=0.0172  null=0.0671+-0.0029  p(real<null)=0.0476 p(real>null)=1.0000
+    regret_mean                              real=0.0027  null=0.0208+-0.0025  p(real<null)=0.0476 p(real>null)=1.0000
+  [op] ambiguous 0.0000 of evaluated (0.0000 of all cells); |Delta| mass in ambiguous region = None; irreducible regret = 0.00268; yield ceiling in [0.643, 1.000]
+
+wrote /root/kb/experiments/kbound/necessity_v1/necessity_ceiling_results.json

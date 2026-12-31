@@ -1,0 +1,2640 @@
+{
+  "schema_version": 2,
+  "generated_for": "maintained drivers: kbound_submission.tex, kbound_tmlr.tex, kbound_short_main.tex, kbound_short_supplement.tex, and kbound_full.tex",
+  "alpha": 0.1,
+  "policy_order": [
+    "kga",
+    "always_adapt",
+    "always_freeze"
+  ],
+  "definitions": {
+    "population_benefit": "Delta = R_T(f_0) - R_T(f_a)",
+    "measured_cell_benefit": "Delta^cell = S(f_a; E) - S(f_0; E), the observed adapt-minus-frozen score difference for one measured cell",
+    "false_adapt_unconditional": "FA_u^cell = (# measured cells with g=ADAPT and Delta^cell<=0)/(# measured cells); this empirical fraction is not population risk",
+    "false_adapt_conditional": "FA_c^cell = (# measured ADAPT cells with Delta^cell<=0)/(# measured ADAPT cells), when the denominator is nonzero; descriptive only",
+    "population_certificate_target": "The interval and action must concern the same declared scalar target B; measured-cell coverage alone does not establish population-risk coverage"
+  },
+  "quantile_provenance": {
+    "current_policy_rule": "Unclamped exact empirical rank k=ceil((n+1)(1-alpha)); an infeasible rank forces abstention rather than clamping.",
+    "current_policy_scope": "Current rows use the per-track calibration and quantile_rule recorded in the source-hashed canonical panel. Corruption panels use per-candidate/per-run-seed leave-one-condition-out residual calibration; natural panels use the recorded calibration-record leave-one-out transfer radius.",
+    "historical_artifacts": "Earlier clamped/interpolated policies are not exposed as current rows. When kept for audit, they appear only inside explicitly historical, non-release-eligible blocks with artifact hashes and policy_synchronized=false."
+  },
+  "tracks": {
+    "cifar10c_tent": {
+      "regret": [
+        0.0018057868436530784,
+        0.007915277806697069,
+        0.12409374973288288
+      ],
+      "false_adapt": 0.0,
+      "false_adapt_count": 0,
+      "decision_counts": {
+        "ADAPT": 1094,
+        "FREEZE": 328,
+        "ABSTAIN": 738
+      },
+      "n_cells": 2160,
+      "cp95_upper_fa_c": 0.002734583513826605,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "conditions_per_seed": 432,
+      "verdict": "Current exact-rank point estimate has lower regret than both fixed policies. In a retrospective current-policy sensitivity over six corruption families, both ordinary family-bootstrap intervals are positive; however, p-values from retrospective Holm adjustment over the six prospectively named contrasts are 0.09375, so no cluster-robust, confirmatory, or independent-checkpoint win is claimed.",
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "status": "current_policy_exact_rank_replay",
+      "quantile_rule": "per-candidate/per-run-seed exact-rank leave-one-condition-out empirical residual calibration",
+      "point_beats_both": true,
+      "ci_robust_beats_both": false,
+      "run_seed_inference": {
+        "ci_robust_beats_both": false,
+        "descriptive_seed_bootstrap": {
+          "both_lower_bounds_positive": true,
+          "gaps": {
+            "always_adapt": {
+              "ci95": [
+                0.005629629779745031,
+                0.006589352146342949
+              ],
+              "mean_gap_baseline_minus_kga": 0.00610949096304399
+            },
+            "always_freeze": {
+              "ci95": [
+                0.12211504653786068,
+                0.12246087924059894
+              ],
+              "mean_gap_baseline_minus_kga": 0.1222879628892298
+            }
+          },
+          "random_seed": 20260809,
+          "replicates": 20000,
+          "unit": "run-seed mean conditional on the archived checkpoint/protocol"
+        },
+        "per_seed": [
+          {
+            "adapt_rate": 0.5185185185185185,
+            "decision_coverage": 0.6712962962962963,
+            "fa_u": 0.0,
+            "n": 432,
+            "point_beats_both": true,
+            "regret": {
+              "always_adapt": 0.008317130445330232,
+              "always_freeze": 0.12399421239064799,
+              "kga": 0.0014317130876912011
+            },
+            "seed": 0
+          },
+          {
+            "adapt_rate": 0.5162037037037037,
+            "decision_coverage": 0.6921296296296297,
+            "fa_u": 0.0,
+            "n": 432,
+            "point_beats_both": true,
+            "regret": {
+              "always_adapt": 0.008184026926755905,
+              "always_freeze": 0.12374884048821749,
+              "kga": 0.0016296287929570233
+            },
+            "seed": 1
+          },
+          {
+            "adapt_rate": 0.5023148148148148,
+            "decision_coverage": 0.6412037037037037,
+            "fa_u": 0.0,
+            "n": 432,
+            "point_beats_both": true,
+            "regret": {
+              "always_adapt": 0.007552083029791161,
+              "always_freeze": 0.12390046466693834,
+              "kga": 0.001850694555927206
+            },
+            "seed": 2
+          },
+          {
+            "adapt_rate": 0.5069444444444444,
+            "decision_coverage": 0.6550925925925926,
+            "fa_u": 0.0,
+            "n": 432,
+            "point_beats_both": true,
+            "regret": {
+              "always_adapt": 0.007747685053834209,
+              "always_freeze": 0.12391782438175546,
+              "kga": 0.0016805553049952895
+            },
+            "seed": 3
+          },
+          {
+            "adapt_rate": 0.48842592592592593,
+            "decision_coverage": 0.6319444444444444,
+            "fa_u": 0.0,
+            "n": 432,
+            "point_beats_both": true,
+            "regret": {
+              "always_adapt": 0.0077754635777738355,
+              "always_freeze": 0.12490740673685516,
+              "kga": 0.002436342476694672
+            },
+            "seed": 4
+          }
+        ],
+        "reason": "independent checkpoint identities are not recorded for these run seeds; the percentile interval is descriptive and cannot promote a CI-robust claim"
+      },
+      "inference_scope": "run-seed summaries are conditional on one archived checkpoint/protocol; they are not independent model-seed inference",
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.0061094909630439904,
+            "ci95": [
+              0.005629629779745031,
+              0.006589352146342949
+            ]
+          },
+          "always_freeze": {
+            "point": 0.1222879628892298,
+            "ci95": [
+              0.12211504653786068,
+              0.12246087924059894
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "current_policy_authority": true,
+      "historical_audit_seal": "experiments/kbound/results/nine_track_lock_v1/LOCK_SEAL.json#cifar10c_tent_eata",
+      "historical_cluster_resampling": {
+        "status": "historical_policy_only",
+        "policy_synchronized": false,
+        "current_policy_authority": false,
+        "release_eligible": false,
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "artifact_path": "research_lock/CIFAR10C_TENT_CORRUPTION_UNIT_CI_v1.json",
+        "artifact_sha256": "abffb54be0d9d79c282ebca70866ec7fb05c957242b724a059ec2b07369ed0d8",
+        "artifact_bytes": 3043,
+        "historical_method_caveat": "The archived artifact used an earlier KGA policy/radius implementation, including a clamped exact-rank rule. Its values are retained for audit and cannot support a current-policy Tent claim.",
+        "as_shipped_cell_out": {
+          "epsilon_mean": 0.020882,
+          "adapt_rate_mean": 0.516204,
+          "false_adapts_total": 0,
+          "comparisons": {
+            "always_adapt": {
+              "point": 0.00635,
+              "ci95": [
+                0.002629,
+                0.009516
+              ],
+              "excludes_zero": true
+            },
+            "always_freeze": {
+              "point": 0.122524,
+              "ci95": [
+                0.063639,
+                0.178069
+              ],
+              "excludes_zero": true
+            }
+          }
+        },
+        "leave_one_corruption_out": {
+          "epsilon_mean": 0.098815,
+          "adapt_rate_mean": 0.413426,
+          "false_adapts_total": 0,
+          "comparisons": {
+            "always_adapt": {
+              "point": 0.001891,
+              "ci95": [
+                -0.007725,
+                0.00899
+              ],
+              "excludes_zero": false
+            },
+            "always_freeze": {
+              "point": 0.118066,
+              "ci95": [
+                0.059881,
+                0.174258
+              ],
+              "excludes_zero": true
+            }
+          }
+        }
+      },
+      "current_policy_family_sensitivity": {
+        "status": "retrospective_current_policy_family_sensitivity",
+        "current_policy_authority": true,
+        "retrospective": true,
+        "confirmatory": false,
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "artifact_path": "experiments/kbound/results/reconciled_panels_v1/current_policy_cluster_inference.json",
+        "artifact_sha256": "b1327b302b50a25010242b08581430631dcfb506bbe4e30c308334a93e733af0",
+        "artifact_bytes": 19517,
+        "artifact_schema": "kbound-current-policy-cluster-inference-v3",
+        "generated_utc": "2026-12-28T14:46:51.355369+00:00",
+        "git_head": "c70aea5f7b14f48cabcc22afe556a5ae6f02b342",
+        "analysis_script": "docs/research/kbound/scripts/analyze_current_policy_cluster_inference.py",
+        "analysis_script_sha256": "41a6a188ad11d5878902a630053002b2cf3a2b76e0a99fe90481646bd1d36df3",
+        "runtime": {
+          "python": "3.12.7",
+          "numpy": "2.4.4",
+          "platform": "macOS-26.6.2-arm64-arm-64bit"
+        },
+        "live_code_bindings": {
+          "crossfit": {
+            "path": "kga/crossfit.py",
+            "sha256": "a82b16337e12f469f09b732caaa7c8305ff05edac8713fe2f4b2d12ff33ec5ac"
+          },
+          "policy": {
+            "path": "kga/policy.py",
+            "sha256": "93152a5b1e8c66d392b9e09b3f28e490591da8f187497d1ef5a4826d5f0d4fce"
+          },
+          "certificate": {
+            "path": "kga/certificate.py",
+            "sha256": "900fc37c4a9c8774e5f092bf359bea931e469ac66566eaa3ef3e5a1350f1bdc5"
+          },
+          "numeric_validation": {
+            "path": "kga/_validation.py",
+            "sha256": "937e21419b8335c24fde86de74ecc67c65e63c5ae41a960bfefa493cc291ef9f"
+          },
+          "preregistered_protocol": {
+            "path": "research_lock/STRESS_GRID_MULTISEED_PROTOCOL_A_v1.yaml",
+            "sha256": "ee6caac547c32c0fb23bc21c2a319cbf166961f50ddc2d8c4bd2cca0626167ca"
+          }
+        },
+        "grain": {
+          "record": "candidate x run_seed x stress-grid condition",
+          "inference_unit": "corruption_family",
+          "nested_repetitions": "run seeds and condition cells are averaged within family",
+          "n_records": 2160,
+          "n_run_seeds": 5,
+          "n_conditions_per_seed": 432,
+          "n_inference_units": 6,
+          "families": [
+            "contrast",
+            "defocus_blur",
+            "fog",
+            "gaussian_noise",
+            "jpeg_compression",
+            "pixelate"
+          ]
+        },
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.0061094909630439904,
+            "ci95_unadjusted_family_bootstrap": [
+              0.0021918983923064337,
+              0.00946342663632499
+            ],
+            "family_effects": {
+              "contrast": 0.008244444264305963,
+              "defocus_blur": 0.010544443627198537,
+              "fog": 0.010276389618714651,
+              "gaussian_noise": -0.002391667167345683,
+              "jpeg_compression": 0.002552778356605106,
+              "pixelate": 0.007430557078785366
+            },
+            "p_value_one_sided_exact_sign_flip": 0.03125,
+            "p_value_holm_within_candidate_posthoc": 0.03125,
+            "p_value_retrospective_holm_six_prospectively_named_contrasts": 0.09375,
+            "retrospective_holm_six_contrasts_reject_at_0_05": false
+          },
+          "always_freeze": {
+            "point": 0.12228796288922983,
+            "ci95_unadjusted_family_bootstrap": [
+              0.06319236076540417,
+              0.17772847248448265
+            ],
+            "family_effects": {
+              "contrast": 0.22872500038809246,
+              "defocus_blur": 0.12037083291345173,
+              "fog": 0.06362083289358351,
+              "gaussian_noise": 0.17355277869436475,
+              "jpeg_compression": 0.006013888617356618,
+              "pixelate": 0.14144444382852978
+            },
+            "p_value_one_sided_exact_sign_flip": 0.015625,
+            "p_value_holm_within_candidate_posthoc": 0.03125,
+            "p_value_retrospective_holm_six_prospectively_named_contrasts": 0.09375,
+            "retrospective_holm_six_contrasts_reject_at_0_05": false
+          }
+        },
+        "pointwise_family_intervals_positive_vs_both": true,
+        "within_candidate_posthoc_holm_rejects_both": true,
+        "retrospective_six_contrast_holm_rejects_both": false,
+        "claim_boundary": {
+          "supports": "retrospective current-policy family sensitivity on the controlled CIFAR-10-C stress grid; positive pointwise intervals may be described conditionally",
+          "does_not_support": [
+            "a confirmatory cluster-robust win",
+            "simultaneous confidence intervals",
+            "independent-checkpoint population inference",
+            "prospective confirmation",
+            "natural-shift generalization",
+            "official-code POEM or AETTA superiority"
+          ],
+          "few_cluster_warning": "Only six corruption families are available; intervals and sign-flip tests have low resolution and must be reported with the family-level effects.",
+          "multiplicity_warning": "The six contrasts were prospectively named, but the exact-rank replay, sign-flip tests, and Holm adjustment are retrospective and non-confirmatory; within-candidate Holm values are additional post-hoc diagnostics."
+        },
+        "claim_note": "Retrospective sensitivity on six observed corruption families. Ordinary family-bootstrap intervals are unadjusted; the within-candidate two-contrast Holm values are post hoc. Retrospective Holm adjustment over the six prospectively named contrasts fails the two-baseline gate for every candidate. The exact-rank replay, sign-flip tests, and Holm analysis are retrospective and non-confirmatory. This is not independent-checkpoint, prospective, natural-shift, or official-code POEM/AETTA evidence."
+      }
+    },
+    "cifar10c_eata": {
+      "regret": [
+        0.0017067128309497127,
+        0.003263194665864662,
+        0.13137916574875513
+      ],
+      "false_adapt": 0.0,
+      "false_adapt_count": 0,
+      "decision_counts": {
+        "ADAPT": 1199,
+        "FREEZE": 107,
+        "ABSTAIN": 854
+      },
+      "n_cells": 2160,
+      "cp95_upper_fa_c": 0.002495406948703982,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "conditions_per_seed": 432,
+      "verdict": "Current exact-rank point estimate has lower regret than both fixed policies, but the ordinary adapt-side family-bootstrap interval crosses zero and the retrospective Holm analysis over the six prospectively named contrasts fails; no cluster-robust or independent-checkpoint claim is made.",
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "status": "current_policy_exact_rank_replay",
+      "quantile_rule": "per-candidate/per-run-seed exact-rank leave-one-condition-out empirical residual calibration",
+      "point_beats_both": true,
+      "ci_robust_beats_both": false,
+      "run_seed_inference": {
+        "ci_robust_beats_both": false,
+        "descriptive_seed_bootstrap": {
+          "both_lower_bounds_positive": true,
+          "gaps": {
+            "always_adapt": {
+              "ci95": [
+                0.0013108794887860616,
+                0.001873380387270892
+              ],
+              "mean_gap_baseline_minus_kga": 0.001556481834914949
+            },
+            "always_freeze": {
+              "ci95": [
+                0.12923680472843074,
+                0.13010624892733716
+              ],
+              "mean_gap_baseline_minus_kga": 0.12967245291780544
+            }
+          },
+          "random_seed": 20260809,
+          "replicates": 20000,
+          "unit": "run-seed mean conditional on the archived checkpoint/protocol"
+        },
+        "per_seed": [
+          {
+            "adapt_rate": 0.5648148148148148,
+            "decision_coverage": 0.6319444444444444,
+            "fa_u": 0.0,
+            "n": 432,
+            "point_beats_both": true,
+            "regret": {
+              "always_adapt": 0.003598380695890497,
+              "always_freeze": 0.13124189712107182,
+              "kga": 0.001451388967257959
+            },
+            "seed": 0
+          },
+          {
+            "adapt_rate": 0.5509259259259259,
+            "decision_coverage": 0.5995370370370371,
+            "fa_u": 0.0,
+            "n": 432,
+            "point_beats_both": true,
+            "regret": {
+              "always_adapt": 0.0033842588740366475,
+              "always_freeze": 0.13083796154845645,
+              "kga": 0.001959489865435494
+            },
+            "seed": 1
+          },
+          {
+            "adapt_rate": 0.5509259259259259,
+            "decision_coverage": 0.5949074074074074,
+            "fa_u": 0.0,
+            "n": 432,
+            "point_beats_both": true,
+            "regret": {
+              "always_adapt": 0.0033483804651984464,
+              "always_freeze": 0.13117823967089257,
+              "kga": 0.0017025462455219692
+            },
+            "seed": 2
+          },
+          {
+            "adapt_rate": 0.5532407407407407,
+            "decision_coverage": 0.6018518518518519,
+            "fa_u": 0.0,
+            "n": 432,
+            "point_beats_both": true,
+            "regret": {
+              "always_adapt": 0.002987268070379893,
+              "always_freeze": 0.1315011577680707,
+              "kga": 0.001702546383495684
+            },
+            "seed": 3
+          },
+          {
+            "adapt_rate": 0.5555555555555556,
+            "decision_coverage": 0.5949074074074074,
+            "fa_u": 0.0,
+            "n": 432,
+            "point_beats_both": true,
+            "regret": {
+              "always_adapt": 0.0029976852238178253,
+              "always_freeze": 0.13213657263528417,
+              "kga": 0.0017175926930374568
+            },
+            "seed": 4
+          }
+        ],
+        "reason": "independent checkpoint identities are not recorded for these run seeds; the percentile interval is descriptive and cannot promote a CI-robust claim"
+      },
+      "inference_scope": "run-seed summaries are conditional on one archived checkpoint/protocol; they are not independent model-seed inference",
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.0015564818349149494,
+            "ci95": [
+              0.0013108794887860616,
+              0.001873380387270892
+            ]
+          },
+          "always_freeze": {
+            "point": 0.1296724529178054,
+            "ci95": [
+              0.12923680472843074,
+              0.13010624892733716
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "current_policy_authority": true,
+      "historical_audit_seal": "experiments/kbound/results/nine_track_lock_v1/LOCK_SEAL.json#cifar10c_tent_eata",
+      "current_policy_family_sensitivity": {
+        "status": "retrospective_current_policy_family_sensitivity",
+        "current_policy_authority": true,
+        "retrospective": true,
+        "confirmatory": false,
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "artifact_path": "experiments/kbound/results/reconciled_panels_v1/current_policy_cluster_inference.json",
+        "artifact_sha256": "b1327b302b50a25010242b08581430631dcfb506bbe4e30c308334a93e733af0",
+        "artifact_bytes": 19517,
+        "artifact_schema": "kbound-current-policy-cluster-inference-v3",
+        "generated_utc": "2026-12-28T14:46:51.355369+00:00",
+        "git_head": "c70aea5f7b14f48cabcc22afe556a5ae6f02b342",
+        "analysis_script": "docs/research/kbound/scripts/analyze_current_policy_cluster_inference.py",
+        "analysis_script_sha256": "41a6a188ad11d5878902a630053002b2cf3a2b76e0a99fe90481646bd1d36df3",
+        "runtime": {
+          "python": "3.12.7",
+          "numpy": "2.4.4",
+          "platform": "macOS-26.6.2-arm64-arm-64bit"
+        },
+        "live_code_bindings": {
+          "crossfit": {
+            "path": "kga/crossfit.py",
+            "sha256": "a82b16337e12f469f09b732caaa7c8305ff05edac8713fe2f4b2d12ff33ec5ac"
+          },
+          "policy": {
+            "path": "kga/policy.py",
+            "sha256": "93152a5b1e8c66d392b9e09b3f28e490591da8f187497d1ef5a4826d5f0d4fce"
+          },
+          "certificate": {
+            "path": "kga/certificate.py",
+            "sha256": "900fc37c4a9c8774e5f092bf359bea931e469ac66566eaa3ef3e5a1350f1bdc5"
+          },
+          "numeric_validation": {
+            "path": "kga/_validation.py",
+            "sha256": "937e21419b8335c24fde86de74ecc67c65e63c5ae41a960bfefa493cc291ef9f"
+          },
+          "preregistered_protocol": {
+            "path": "research_lock/STRESS_GRID_MULTISEED_PROTOCOL_A_v1.yaml",
+            "sha256": "ee6caac547c32c0fb23bc21c2a319cbf166961f50ddc2d8c4bd2cca0626167ca"
+          }
+        },
+        "grain": {
+          "record": "candidate x run_seed x stress-grid condition",
+          "inference_unit": "corruption_family",
+          "nested_repetitions": "run seeds and condition cells are averaged within family",
+          "n_records": 2160,
+          "n_run_seeds": 5,
+          "n_conditions_per_seed": 432,
+          "n_inference_units": 6,
+          "families": [
+            "contrast",
+            "defocus_blur",
+            "fog",
+            "gaussian_noise",
+            "jpeg_compression",
+            "pixelate"
+          ]
+        },
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.0015564818349149492,
+            "ci95_unadjusted_family_bootstrap": [
+              -0.0015497678683863748,
+              0.00434699088886932
+            ],
+            "family_effects": {
+              "contrast": 0.002668056223127577,
+              "defocus_blur": 0.0054138878981272376,
+              "fog": 0.005529167089197371,
+              "gaussian_noise": -0.0005222222871250576,
+              "jpeg_compression": -0.005277777049276564,
+              "pixelate": 0.001527779135439131
+            },
+            "p_value_one_sided_exact_sign_flip": 0.1875,
+            "p_value_holm_within_candidate_posthoc": 0.1875,
+            "p_value_retrospective_holm_six_prospectively_named_contrasts": 0.375,
+            "retrospective_holm_six_contrasts_reject_at_0_05": false
+          },
+          "always_freeze": {
+            "point": 0.1296724529178054,
+            "ci95_unadjusted_family_bootstrap": [
+              0.06878680468157486,
+              0.18745532375242976
+            ],
+            "family_effects": {
+              "contrast": 0.23958888898293176,
+              "defocus_blur": 0.12660972161425485,
+              "fog": 0.06876805424690247,
+              "gaussian_noise": 0.18624305576086045,
+              "jpeg_compression": 0.010366665489143796,
+              "pixelate": 0.14645833141273923
+            },
+            "p_value_one_sided_exact_sign_flip": 0.015625,
+            "p_value_holm_within_candidate_posthoc": 0.03125,
+            "p_value_retrospective_holm_six_prospectively_named_contrasts": 0.09375,
+            "retrospective_holm_six_contrasts_reject_at_0_05": false
+          }
+        },
+        "pointwise_family_intervals_positive_vs_both": false,
+        "within_candidate_posthoc_holm_rejects_both": false,
+        "retrospective_six_contrast_holm_rejects_both": false,
+        "claim_boundary": {
+          "supports": "retrospective current-policy family sensitivity on the controlled CIFAR-10-C stress grid; positive pointwise intervals may be described conditionally",
+          "does_not_support": [
+            "a confirmatory cluster-robust win",
+            "simultaneous confidence intervals",
+            "independent-checkpoint population inference",
+            "prospective confirmation",
+            "natural-shift generalization",
+            "official-code POEM or AETTA superiority"
+          ],
+          "few_cluster_warning": "Only six corruption families are available; intervals and sign-flip tests have low resolution and must be reported with the family-level effects.",
+          "multiplicity_warning": "The six contrasts were prospectively named, but the exact-rank replay, sign-flip tests, and Holm adjustment are retrospective and non-confirmatory; within-candidate Holm values are additional post-hoc diagnostics."
+        },
+        "claim_note": "Retrospective sensitivity on six observed corruption families. Ordinary family-bootstrap intervals are unadjusted; the within-candidate two-contrast Holm values are post hoc. Retrospective Holm adjustment over the six prospectively named contrasts fails the two-baseline gate for every candidate. The exact-rank replay, sign-flip tests, and Holm analysis are retrospective and non-confirmatory. This is not independent-checkpoint, prospective, natural-shift, or official-code POEM/AETTA evidence."
+      }
+    },
+    "imagenetc_sar": {
+      "regret": [
+        0.03482037015535213,
+        0.05293333342781773,
+        0.031894444481090266
+      ],
+      "false_adapt": 0.014814814814814815,
+      "false_adapt_count": 2,
+      "decision_counts": {
+        "ADAPT": 8,
+        "FREEZE": 2,
+        "ABSTAIN": 125
+      },
+      "n_cells": 135,
+      "cp95_upper_fa_c": 0.599689389190833,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "quantile_rule": "per-candidate/per-seed exact-rank leave-one-condition-out residual calibration",
+      "verdict": "Pooled point estimate is below both fixed policies, with one false adaptation in 135 cells; the seed bootstrap touches zero on the freeze side, so CI-robust lower regret than both fixed policies is not claimed.",
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "status": "current_policy_exact_rank_replay",
+      "point_beats_both": false,
+      "ci_robust_beats_both": false,
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.0181129632724656,
+            "ci95": [
+              0.009264816343784328,
+              0.026961110201146866
+            ]
+          },
+          "always_freeze": {
+            "point": -0.0029259256742618645,
+            "ci95": [
+              -0.006192592227900471,
+              0.0
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "current_policy_authority": true,
+      "historical_audit_seal": "experiments/kbound/results/nine_track_lock_v1/LOCK_SEAL.json#imagenetc_sar"
+    },
+    "officehome_M_v2": {
+      "regret": [
+        0.01582417582417583,
+        0.04681318681318681,
+        0.01582417582417583
+      ],
+      "false_adapt": 0.0,
+      "n_test": 35,
+      "seeds": [
+        0,
+        1
+      ],
+      "verdict": "Descriptive no-harm tie with freeze and zero ADAPT decisions under the locked release runtime; the predeclared uniform A7 stability premise is absent.",
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "decision_counts": {
+        "ADAPT": 0,
+        "FREEZE": 11,
+        "ABSTAIN": 24
+      },
+      "cp95_upper_fa_c": null,
+      "source_caveat": "The compact source records and original SHA-256 hashes are released. Decision counts are 0 ADAPT, 11 FREEZE, and 24 ABSTAIN under the recorded runtime.",
+      "false_adapt_count": 0,
+      "point_beats_both": false,
+      "ci_robust_beats_both": false,
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "quantile_rule": "held-out target test with leave-one-calibration-record-out residuals and exact-rank radius",
+      "a7_status": "not_established",
+      "test_stream_seed_replication": {
+        "regret": [
+          0.02150997150997151,
+          0.045797720797720785,
+          0.02172364672364672
+        ],
+        "n_test": 54,
+        "seeds": [
+          2,
+          3,
+          4
+        ],
+        "decision_counts": {
+          "ADAPT": 1,
+          "FREEZE": 14,
+          "ABSTAIN": 39
+        },
+        "ci_robust_beats_both": false,
+        "a7_status": "not_established",
+        "comparison_inference": {
+          "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+          "comparisons": {
+            "always_adapt": {
+              "point": 0.024287749287749277,
+              "ci95": [
+                0.009188034188034183,
+                0.032264957264957275
+              ]
+            },
+            "always_freeze": {
+              "point": 0.00021367521367521292,
+              "ci95": [
+                0.0,
+                0.0006410256410256387
+              ]
+            }
+          },
+          "method": "paired percentile bootstrap of run-seed means",
+          "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+          "replicates": 20000,
+          "random_seed": 20260809,
+          "current_policy_authority": true,
+          "supports_ci_robust_beats_both": false
+        }
+      },
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.030989010989010978,
+            "ci95": [
+              0.025113122171945692,
+              0.036538461538461534
+            ]
+          },
+          "always_freeze": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "status": "current_policy_exact_rank_replay",
+      "current_policy_authority": true,
+      "historical_audit_seal": "experiments/kbound/results/nine_track_lock_v1/LOCK_SEAL.json#officehome_M_v2"
+    },
+    "iwildcam_H_v2": {
+      "regret": null,
+      "false_adapt": null,
+      "n_test": null,
+      "calibration_seeds": [
+        0
+      ],
+      "test_seeds": [
+        1
+      ],
+      "verdict": "Numerical and action claims withheld pending an official-metric, population-sealed rerun.",
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "seal": null,
+      "decision_counts": {
+        "ADAPT": null,
+        "FREEZE": null,
+        "ABSTAIN": null
+      },
+      "cp95_upper_fa_c": null,
+      "guarantee_status": "not_evaluable_for_release",
+      "source_caveat": "The archived records remain available for audit, but their scores and actions are not release-eligible.",
+      "false_adapt_count": null,
+      "point_beats_both": null,
+      "ci_robust_beats_both": null,
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "quantile_rule": null,
+      "a7_status": "not_established",
+      "numeric_release_eligible": false,
+      "release_disposition": "WITHHELD_INVALID_METRIC_CONTRACT_DIAGNOSTIC_ONLY",
+      "withheld_reason": "The archived scorer does not implement the official WILDS label-present macro-F1 contract, and no population-sealed official-metric rerun is available.",
+      "historical_audit_seal": "experiments/kbound/results/nine_track_lock_v1/LOCK_SEAL.json#iwildcam_H_v2"
+    },
+    "camelyon17_ood": {
+      "regret": [
+        0.0,
+        0.0,
+        0.1381293402777778
+      ],
+      "false_adapt": 0.0,
+      "n_test": 18,
+      "dev_seeds": [
+        0,
+        1
+      ],
+      "test_seeds": [
+        2,
+        3,
+        4
+      ],
+      "verdict": "Opened OOD diagnostic: KGA adapts on all 18 conditions and ties always-adapt; it is not prospective and not a lower regret than both fixed policies result.",
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "reproducibility_status": "REPRODUCIBLE_FROM_CANONICAL_COMPACT_SOURCE",
+      "false_adapt_count": 0,
+      "decision_counts": {
+        "ADAPT": 18,
+        "FREEZE": 0,
+        "ABSTAIN": 0
+      },
+      "point_beats_both": false,
+      "ci_robust_beats_both": false,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "always_freeze": {
+            "point": 0.1381293402777778,
+            "ci95": [
+              0.07291666666666667,
+              0.2353515625
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "status": "current_policy_exact_rank_replay",
+      "current_policy_authority": true,
+      "numeric_release_eligible": true,
+      "headline_promotion_eligible": false,
+      "historical_audit_seal": "experiments/kbound/results/nine_track_lock_v1/LOCK_SEAL.json#camelyon17_ood",
+      "source_caveat": "archived opened OOD diagnostic that ties always-adapt on an all-helpful panel; not prospective, not a lower regret than both fixed policies result, and FA_u=0 is vacuous here",
+      "cp95_upper_fa_c": 0.1533175539572782,
+      "guarantee_status": "exercised"
+    },
+    "rxrx1_J": {
+      "regret": [
+        0.0,
+        0.2530598958333333,
+        0.0
+      ],
+      "false_adapt": 0.0,
+      "n_test": 60,
+      "dev_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "test_seeds": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "verdict": "Harmful-dominated no-harm diagnostic: KGA freezes on every primary condition and ties always-freeze; three independent model seeds reproduce that tie.",
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "source_note": "held-out harmful-dominated no-harm result; KGA always freezes and ties always-freeze, so it is not a lower regret than both fixed policies result",
+      "decision_counts": {
+        "ADAPT": 0,
+        "FREEZE": 60,
+        "ABSTAIN": 0
+      },
+      "guarantee_status": "not_exercised_zero_adapt",
+      "false_adapt_count": 0,
+      "point_beats_both": false,
+      "ci_robust_beats_both": false,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.2530598958333333,
+            "ci95": [
+              0.2509765625,
+              0.2552734375
+            ]
+          },
+          "always_freeze": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "model_seed_robustness": {
+        "all_tie_always_freeze": true,
+        "any_point_beats_both": false,
+        "fa_u_max": 0.0,
+        "n_model_seeds": 3,
+        "regret_mean_std": {
+          "always_adapt": {
+            "mean": 0.25838758680555557,
+            "std_population": 0.004372358651720795
+          },
+          "always_freeze": {
+            "mean": 0.0,
+            "std_population": 0.0
+          },
+          "kga": {
+            "mean": 0.0,
+            "std_population": 0.0
+          }
+        }
+      },
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "status": "current_policy_exact_rank_replay",
+      "current_policy_authority": true,
+      "numeric_release_eligible": true,
+      "headline_promotion_eligible": false,
+      "historical_audit_seal": "experiments/kbound/results/nine_track_lock_v1/LOCK_SEAL.json#rxrx1_J",
+      "cp95_upper_fa_c": null
+    },
+    "cifar10_1_K": {
+      "regret": [
+        0.0017083374162515004,
+        0.019020830591519673,
+        0.0017083374162515004
+      ],
+      "false_adapt_unconditional": 0.0,
+      "false_adapt_conditional": null,
+      "n_test": 48,
+      "verdict": "Locked negative diagnostic: exact-rank KGA makes no ADAPT decisions and ties always-freeze, so it does not beat both fixed policies.",
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "source_note": "locked negative cross-seed diagnostic; the corrected exact-rank replay has FA_u=0 but ties always-freeze and does not beat both",
+      "decision_counts": {
+        "ADAPT": 0,
+        "FREEZE": 22,
+        "ABSTAIN": 26
+      },
+      "false_adapt_count": 0,
+      "cp95_upper_fa_c": null,
+      "status": "current_policy_exact_rank_replay",
+      "point_beats_both": false,
+      "ci_robust_beats_both": false,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.017312493175268173,
+            "ci95": [
+              0.016374990344047546,
+              0.0182499960064888
+            ]
+          },
+          "always_freeze": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "current_policy_authority": true,
+      "numeric_release_eligible": true,
+      "headline_promotion_eligible": false,
+      "historical_audit_seal": "experiments/kbound/results/nine_track_lock_v1/LOCK_SEAL.json#cifar10_1_K"
+    },
+    "three_source_oof": {
+      "regret": [
+        0.0059117,
+        0.0632323,
+        0.0342043
+      ],
+      "false_adapt": 0.0,
+      "n_conditions": 143,
+      "verdict": "locked CI dual-baseline win; constructed routing aggregate",
+      "source": "experiments/kbound/results/mixed_protocol_oof_v2/mixed_protocol_oof_v2_result.json",
+      "caveat": "saved scorer used 5000 bootstrap replicates while protocol text states 10000",
+      "seal": "experiments/kbound/results/nine_track_lock_v1/LOCK_SEAL.json#three_source_oof"
+    },
+    "pacs": {
+      "completed_seeds": 3,
+      "planned_seeds": 3,
+      "mean_regret_kga_adapt_freeze": [
+        0.043136388063430786,
+        0.01763668394199124,
+        0.04460611166777434
+      ],
+      "reported_false_adapt_mean": 0.009259259259259259,
+      "claim_id": "KB-CLAIM-041",
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "verdict": "Completed three-seed null diagnostic. Seed summaries agree exactly, but archived per-cell files omit b_hat and calibration residuals, so gate decisions cannot be replayed.",
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "decision_replay_available": false,
+      "decision_replay_blocker": "archived per-cell files omit b_hat and the calibration-domain residual records; the saved seed summaries can be cross-validated but the gate cannot be rerun",
+      "decision_counts_available": false,
+      "false_adapt_count_available": false,
+      "status": "canonical_aggregate_only_not_decision_replayable"
+    },
+    "imagenet_r_D": {
+      "completed_seeds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "planned_seed_count": 4,
+      "mean_regret_kga_adapt_freeze": [
+        0.013552083333333331,
+        0.0063593750000000004,
+        0.03252604166666666
+      ],
+      "observed_false_adapt": "3/480",
+      "beats_both_backbones": "0/10",
+      "claim_id": "KB-CLAIM-042",
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "verdict": "Negative four-seed, ten-backbone diagnostic: KGA is worse than always-adapt on 8/10 backbones; no architecture has CI-robust lower regret than both fixed policies.",
+      "false_adapt_count": 3,
+      "decision_counts": {
+        "ADAPT": 176,
+        "FREEZE": 36,
+        "ABSTAIN": 268
+      },
+      "worse_than_always_adapt_backbones": "8/10",
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "quantile_rule": "per-backbone/per-seed exact-rank leave-one-condition-out residual calibration",
+      "per_backbone": {
+        "convnext_base": {
+          "regret": [
+            0.005468749999999999,
+            0.0,
+            0.06932291666666666
+          ],
+          "decision_counts": {
+            "ADAPT": 44,
+            "FREEZE": 0,
+            "ABSTAIN": 4
+          },
+          "false_adapt_count": 0,
+          "comparison_inference": {
+            "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+            "comparisons": {
+              "always_adapt": {
+                "point": -0.005468749999999999,
+                "ci95": [
+                  -0.0109375,
+                  0.0
+                ]
+              },
+              "always_freeze": {
+                "point": 0.06385416666666667,
+                "ci95": [
+                  0.05374999999999999,
+                  0.07395833333333332
+                ]
+              }
+            },
+            "method": "paired percentile bootstrap of run-seed means",
+            "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+            "replicates": 20000,
+            "random_seed": 20260809,
+            "current_policy_authority": true,
+            "supports_ci_robust_beats_both": false
+          }
+        },
+        "convnext_tiny": {
+          "regret": [
+            0.022291666666666664,
+            0.0014583333333333323,
+            0.02208333333333333
+          ],
+          "decision_counts": {
+            "ADAPT": 1,
+            "FREEZE": 0,
+            "ABSTAIN": 47
+          },
+          "false_adapt_count": 1,
+          "comparison_inference": {
+            "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+            "comparisons": {
+              "always_adapt": {
+                "point": -0.020833333333333332,
+                "ci95": [
+                  -0.02442708333333333,
+                  -0.018229166666666657
+                ]
+              },
+              "always_freeze": {
+                "point": -0.00020833333333333467,
+                "ci95": [
+                  -0.0006250000000000014,
+                  0.0
+                ]
+              }
+            },
+            "method": "paired percentile bootstrap of run-seed means",
+            "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+            "replicates": 20000,
+            "random_seed": 20260809,
+            "current_policy_authority": true,
+            "supports_ci_robust_beats_both": false
+          }
+        },
+        "efficientnet_b0": {
+          "regret": [
+            0.0,
+            0.050624999999999996,
+            0.0
+          ],
+          "decision_counts": {
+            "ADAPT": 0,
+            "FREEZE": 36,
+            "ABSTAIN": 12
+          },
+          "false_adapt_count": 0,
+          "comparison_inference": {
+            "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+            "comparisons": {
+              "always_adapt": {
+                "point": 0.050624999999999996,
+                "ci95": [
+                  0.04864583333333333,
+                  0.052604166666666674
+                ]
+              },
+              "always_freeze": {
+                "point": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "method": "paired percentile bootstrap of run-seed means",
+            "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+            "replicates": 20000,
+            "random_seed": 20260809,
+            "current_policy_authority": true,
+            "supports_ci_robust_beats_both": false
+          }
+        },
+        "efficientnet_b3": {
+          "regret": [
+            0.012708333333333327,
+            0.0,
+            0.05010416666666665
+          ],
+          "decision_counts": {
+            "ADAPT": 33,
+            "FREEZE": 0,
+            "ABSTAIN": 15
+          },
+          "false_adapt_count": 0,
+          "comparison_inference": {
+            "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+            "comparisons": {
+              "always_adapt": {
+                "point": -0.012708333333333327,
+                "ci95": [
+                  -0.020833333333333322,
+                  -0.007499999999999998
+                ]
+              },
+              "always_freeze": {
+                "point": 0.03739583333333332,
+                "ci95": [
+                  0.024270833333333332,
+                  0.046458333333333324
+                ]
+              }
+            },
+            "method": "paired percentile bootstrap of run-seed means",
+            "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+            "replicates": 20000,
+            "random_seed": 20260809,
+            "current_policy_authority": true,
+            "supports_ci_robust_beats_both": false
+          }
+        },
+        "resnet101": {
+          "regret": [
+            0.020624999999999994,
+            0.0005208333333333338,
+            0.023749999999999993
+          ],
+          "decision_counts": {
+            "ADAPT": 7,
+            "FREEZE": 0,
+            "ABSTAIN": 41
+          },
+          "false_adapt_count": 1,
+          "comparison_inference": {
+            "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+            "comparisons": {
+              "always_adapt": {
+                "point": -0.02010416666666666,
+                "ci95": [
+                  -0.02583333333333332,
+                  -0.013906249999999998
+                ]
+              },
+              "always_freeze": {
+                "point": 0.0031249999999999993,
+                "ci95": [
+                  -0.000156250000000001,
+                  0.009531250000000003
+                ]
+              }
+            },
+            "method": "paired percentile bootstrap of run-seed means",
+            "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+            "replicates": 20000,
+            "random_seed": 20260809,
+            "current_policy_authority": true,
+            "supports_ci_robust_beats_both": false
+          }
+        },
+        "resnet152": {
+          "regret": [
+            0.012916666666666665,
+            0.0,
+            0.04208333333333333
+          ],
+          "decision_counts": {
+            "ADAPT": 33,
+            "FREEZE": 0,
+            "ABSTAIN": 15
+          },
+          "false_adapt_count": 0,
+          "comparison_inference": {
+            "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+            "comparisons": {
+              "always_adapt": {
+                "point": -0.012916666666666665,
+                "ci95": [
+                  -0.01651041666666667,
+                  -0.009010416666666665
+                ]
+              },
+              "always_freeze": {
+                "point": 0.02916666666666666,
+                "ci95": [
+                  0.026770833333333327,
+                  0.031562499999999986
+                ]
+              }
+            },
+            "method": "paired percentile bootstrap of run-seed means",
+            "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+            "replicates": 20000,
+            "random_seed": 20260809,
+            "current_policy_authority": true,
+            "supports_ci_robust_beats_both": false
+          }
+        },
+        "resnext101_32x8d": {
+          "regret": [
+            0.006666666666666665,
+            0.0,
+            0.05197916666666665
+          ],
+          "decision_counts": {
+            "ADAPT": 42,
+            "FREEZE": 0,
+            "ABSTAIN": 6
+          },
+          "false_adapt_count": 0,
+          "comparison_inference": {
+            "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+            "comparisons": {
+              "always_adapt": {
+                "point": -0.006666666666666665,
+                "ci95": [
+                  -0.010520833333333333,
+                  -0.0021874999999999998
+                ]
+              },
+              "always_freeze": {
+                "point": 0.045312499999999985,
+                "ci95": [
+                  0.03994791666666666,
+                  0.05130208333333331
+                ]
+              }
+            },
+            "method": "paired percentile bootstrap of run-seed means",
+            "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+            "replicates": 20000,
+            "random_seed": 20260809,
+            "current_policy_authority": true,
+            "supports_ci_robust_beats_both": false
+          }
+        },
+        "swin_b": {
+          "regret": [
+            0.026249999999999996,
+            5.208333333333338e-05,
+            0.03749999999999999
+          ],
+          "decision_counts": {
+            "ADAPT": 15,
+            "FREEZE": 0,
+            "ABSTAIN": 33
+          },
+          "false_adapt_count": 0,
+          "comparison_inference": {
+            "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+            "comparisons": {
+              "always_adapt": {
+                "point": -0.02619791666666666,
+                "ci95": [
+                  -0.03614583333333332,
+                  -0.012552083333333332
+                ]
+              },
+              "always_freeze": {
+                "point": 0.011249999999999996,
+                "ci95": [
+                  0.0,
+                  0.0225
+                ]
+              }
+            },
+            "method": "paired percentile bootstrap of run-seed means",
+            "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+            "replicates": 20000,
+            "random_seed": 20260809,
+            "current_policy_authority": true,
+            "supports_ci_robust_beats_both": false
+          }
+        },
+        "swin_t": {
+          "regret": [
+            0.004739583333333332,
+            0.010572916666666668,
+            0.004739583333333332
+          ],
+          "decision_counts": {
+            "ADAPT": 0,
+            "FREEZE": 0,
+            "ABSTAIN": 48
+          },
+          "false_adapt_count": 0,
+          "comparison_inference": {
+            "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+            "comparisons": {
+              "always_adapt": {
+                "point": 0.005833333333333336,
+                "ci95": [
+                  0.003437500000000003,
+                  0.009583333333333343
+                ]
+              },
+              "always_freeze": {
+                "point": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "method": "paired percentile bootstrap of run-seed means",
+            "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+            "replicates": 20000,
+            "random_seed": 20260809,
+            "current_policy_authority": true,
+            "supports_ci_robust_beats_both": false
+          }
+        },
+        "vit_b_16": {
+          "regret": [
+            0.023854166666666662,
+            0.0003645833333333337,
+            0.023697916666666662
+          ],
+          "decision_counts": {
+            "ADAPT": 1,
+            "FREEZE": 0,
+            "ABSTAIN": 47
+          },
+          "false_adapt_count": 1,
+          "comparison_inference": {
+            "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+            "comparisons": {
+              "always_adapt": {
+                "point": -0.023489583333333328,
+                "ci95": [
+                  -0.026354166666666654,
+                  -0.02171875
+                ]
+              },
+              "always_freeze": {
+                "point": -0.00015625000000000014,
+                "ci95": [
+                  -0.0004687500000000004,
+                  0.0
+                ]
+              }
+            },
+            "method": "paired percentile bootstrap of run-seed means",
+            "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+            "replicates": 20000,
+            "random_seed": 20260809,
+            "current_policy_authority": true,
+            "supports_ci_robust_beats_both": false
+          }
+        }
+      },
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": -0.0071927083333333305,
+            "ci95": [
+              -0.009135416666666663,
+              -0.005249999999999999
+            ]
+          },
+          "always_freeze": {
+            "point": 0.018973958333333325,
+            "ci95": [
+              0.016562499999999997,
+              0.021385416666666664
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "status": "current_policy_exact_rank_replay",
+      "current_policy_authority": true
+    },
+    "controlled_multimodal_D33": {
+      "dataset": "MNIST two-view controlled",
+      "n_conditions": 130,
+      "seed": 0,
+      "mean_accuracy": {
+        "kga": 0.8567846154,
+        "always_fuse": 0.5832307692,
+        "always_single_A": 0.8535538462,
+        "oracle": 0.8573076923
+      },
+      "decision_counts": {
+        "ADAPT": 9,
+        "FREEZE": 119,
+        "ABSTAIN": 2
+      },
+      "false_adapt": 0.0,
+      "superiority_probability": {
+        "vs_always_fuse": 1.0,
+        "vs_always_single_A": 1.0
+      },
+      "verdict": "supported controlled mechanism confirmation; not a natural-shift claim",
+      "claim_id": "KB-CLAIM-027",
+      "source": "experiments/kbound/results/controlled_multimodal_d33/results.json",
+      "guarantee_status": "untested: 9 ADAPT decisions (< 10), CP95 upper bound on FA_c 0.2831"
+    },
+    "imagenetc_tent": {
+      "regret": [
+        0.013866666290495131,
+        0.01906111130007991,
+        0.014464814464251201
+      ],
+      "false_adapt": 0.0,
+      "false_adapt_count": 0,
+      "decision_counts": {
+        "ADAPT": 1,
+        "FREEZE": 0,
+        "ABSTAIN": 134
+      },
+      "n_cells": 135,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "quantile_rule": "per-candidate/per-seed exact-rank leave-one-condition-out residual calibration",
+      "point_beats_both": true,
+      "ci_robust_beats_both": false,
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "status": "current_policy_exact_rank_replay",
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.00519444500958478,
+            "ci95": [
+              0.0019277785663251528,
+              0.008461111452844408
+            ]
+          },
+          "always_freeze": {
+            "point": 0.00059814817375607,
+            "ci95": [
+              0.0,
+              0.001794444521268209
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "current_policy_authority": true,
+      "historical_audit_seal": null,
+      "cp95_upper_fa_c": 0.95
+    },
+    "imagenetc_eata": {
+      "regret": [
+        0.0031314816187929225,
+        9.629638106734664e-05,
+        0.03418888907741617
+      ],
+      "false_adapt": 0.0,
+      "false_adapt_count": 0,
+      "decision_counts": {
+        "ADAPT": 107,
+        "FREEZE": 1,
+        "ABSTAIN": 27
+      },
+      "n_cells": 135,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "quantile_rule": "per-candidate/per-seed exact-rank leave-one-condition-out residual calibration",
+      "point_beats_both": false,
+      "ci_robust_beats_both": false,
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "status": "current_policy_exact_rank_replay",
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": -0.003035185237725576,
+            "ci95": [
+              -0.006468520837801474,
+              -0.0008129627616317182
+            ]
+          },
+          "always_freeze": {
+            "point": 0.03105740745862325,
+            "ci95": [
+              0.02685185301083105,
+              0.03620370300831617
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "current_policy_authority": true,
+      "historical_audit_seal": null,
+      "cp95_upper_fa_c": 0.027609200166909376
+    },
+    "cifar10c_sar": {
+      "regret": [
+        0.0016430555670349687,
+        0.0003356482419702742,
+        0.1404749997512058
+      ],
+      "false_adapt": 0.000462962962962963,
+      "false_adapt_count": 1,
+      "decision_counts": {
+        "ADAPT": 1432,
+        "FREEZE": 0,
+        "ABSTAIN": 728
+      },
+      "n_cells": 2160,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "conditions_per_seed": 432,
+      "quantile_rule": "per-candidate/per-run-seed exact-rank leave-one-condition-out empirical residual calibration",
+      "point_beats_both": false,
+      "ci_robust_beats_both": false,
+      "run_seed_inference": {
+        "ci_robust_beats_both": false,
+        "descriptive_seed_bootstrap": {
+          "both_lower_bounds_positive": false,
+          "gaps": {
+            "always_adapt": {
+              "ci95": [
+                -0.0014881947250277906,
+                -0.0011291661472232254
+              ],
+              "mean_gap_baseline_minus_kga": -0.0013074073250646944
+            },
+            "always_freeze": {
+              "ci95": [
+                0.13859050883739082,
+                0.13907337953095084
+              ],
+              "mean_gap_baseline_minus_kga": 0.13883194418417083
+            }
+          },
+          "random_seed": 20260809,
+          "replicates": 20000,
+          "unit": "run-seed mean conditional on the archived checkpoint/protocol"
+        },
+        "per_seed": [
+          {
+            "adapt_rate": 0.6620370370370371,
+            "decision_coverage": 0.6620370370370371,
+            "fa_u": 0.0,
+            "n": 432,
+            "point_beats_both": false,
+            "regret": {
+              "always_adapt": 0.0004386577617239069,
+              "always_freeze": 0.14039004683770515,
+              "kga": 0.001495370434390174
+            },
+            "seed": 0
+          },
+          {
+            "adapt_rate": 0.6805555555555556,
+            "decision_coverage": 0.6805555555555556,
+            "fa_u": 0.0,
+            "n": 432,
+            "point_beats_both": false,
+            "regret": {
+              "always_adapt": 0.00030671308437983197,
+              "always_freeze": 0.14005323809882006,
+              "kga": 0.0014525454629350592
+            },
+            "seed": 1
+          },
+          {
+            "adapt_rate": 0.6574074074074074,
+            "decision_coverage": 0.6574074074074074,
+            "fa_u": 0.0023148148148148147,
+            "n": 432,
+            "point_beats_both": false,
+            "regret": {
+              "always_adapt": 0.00031018505493799847,
+              "always_freeze": 0.1409699081753691,
+              "kga": 0.0018032408422893947
+            },
+            "seed": 2
+          },
+          {
+            "adapt_rate": 0.6435185185185185,
+            "decision_coverage": 0.6435185185185185,
+            "fa_u": 0.0,
+            "n": 432,
+            "point_beats_both": false,
+            "regret": {
+              "always_adapt": 0.0002777779267893897,
+              "always_freeze": 0.1403067143358014,
+              "kga": 0.001878473079866833
+            },
+            "seed": 3
+          },
+          {
+            "adapt_rate": 0.6712962962962963,
+            "decision_coverage": 0.6712962962962963,
+            "fa_u": 0.0,
+            "n": 432,
+            "point_beats_both": false,
+            "regret": {
+              "always_adapt": 0.00034490738202024387,
+              "always_freeze": 0.14065509130833326,
+              "kga": 0.001585648015693382
+            },
+            "seed": 4
+          }
+        ],
+        "reason": "independent checkpoint identities are not recorded for these run seeds; the percentile interval is descriptive and cannot promote a CI-robust claim"
+      },
+      "inference_scope": "run-seed summaries are conditional on one archived checkpoint/protocol; they are not independent model-seed inference",
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "status": "current_policy_exact_rank_replay",
+      "verdict": "Completed negative arm: zero observed false adaptation but higher regret than always-adapt.",
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": -0.0013074073250646946,
+            "ci95": [
+              -0.0014881947250277906,
+              -0.0011291661472232254
+            ]
+          },
+          "always_freeze": {
+            "point": 0.13883194418417083,
+            "ci95": [
+              0.13859050883739082,
+              0.13907337953095084
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "current_policy_authority": true,
+      "historical_audit_seal": null,
+      "cp95_upper_fa_c": 0.00330842721943242,
+      "current_policy_family_sensitivity": {
+        "status": "retrospective_current_policy_family_sensitivity",
+        "current_policy_authority": true,
+        "retrospective": true,
+        "confirmatory": false,
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "artifact_path": "experiments/kbound/results/reconciled_panels_v1/current_policy_cluster_inference.json",
+        "artifact_sha256": "b1327b302b50a25010242b08581430631dcfb506bbe4e30c308334a93e733af0",
+        "artifact_bytes": 19517,
+        "artifact_schema": "kbound-current-policy-cluster-inference-v3",
+        "generated_utc": "2026-12-28T14:46:51.355369+00:00",
+        "git_head": "c70aea5f7b14f48cabcc22afe556a5ae6f02b342",
+        "analysis_script": "docs/research/kbound/scripts/analyze_current_policy_cluster_inference.py",
+        "analysis_script_sha256": "41a6a188ad11d5878902a630053002b2cf3a2b76e0a99fe90481646bd1d36df3",
+        "runtime": {
+          "python": "3.12.7",
+          "numpy": "2.4.4",
+          "platform": "macOS-26.6.2-arm64-arm-64bit"
+        },
+        "live_code_bindings": {
+          "crossfit": {
+            "path": "kga/crossfit.py",
+            "sha256": "a82b16337e12f469f09b732caaa7c8305ff05edac8713fe2f4b2d12ff33ec5ac"
+          },
+          "policy": {
+            "path": "kga/policy.py",
+            "sha256": "93152a5b1e8c66d392b9e09b3f28e490591da8f187497d1ef5a4826d5f0d4fce"
+          },
+          "certificate": {
+            "path": "kga/certificate.py",
+            "sha256": "900fc37c4a9c8774e5f092bf359bea931e469ac66566eaa3ef3e5a1350f1bdc5"
+          },
+          "numeric_validation": {
+            "path": "kga/_validation.py",
+            "sha256": "937e21419b8335c24fde86de74ecc67c65e63c5ae41a960bfefa493cc291ef9f"
+          },
+          "preregistered_protocol": {
+            "path": "research_lock/STRESS_GRID_MULTISEED_PROTOCOL_A_v1.yaml",
+            "sha256": "ee6caac547c32c0fb23bc21c2a319cbf166961f50ddc2d8c4bd2cca0626167ca"
+          }
+        },
+        "grain": {
+          "record": "candidate x run_seed x stress-grid condition",
+          "inference_unit": "corruption_family",
+          "nested_repetitions": "run seeds and condition cells are averaged within family",
+          "n_records": 2160,
+          "n_run_seeds": 5,
+          "n_conditions_per_seed": 432,
+          "n_inference_units": 6,
+          "families": [
+            "contrast",
+            "defocus_blur",
+            "fog",
+            "gaussian_noise",
+            "jpeg_compression",
+            "pixelate"
+          ]
+        },
+        "comparisons": {
+          "always_adapt": {
+            "point": -0.0013074073250646946,
+            "ci95_unadjusted_family_bootstrap": [
+              -0.00271643551963347,
+              -0.00014490700430340236
+            ],
+            "family_effects": {
+              "contrast": -0.002493056489361657,
+              "defocus_blur": 6.388939089245267e-05,
+              "fog": 8.334219455718993e-06,
+              "gaussian_noise": 0.0,
+              "jpeg_compression": -0.0010138892465167576,
+              "pixelate": -0.004409721824857923
+            },
+            "p_value_one_sided_exact_sign_flip": 0.90625,
+            "p_value_holm_within_candidate_posthoc": 0.90625,
+            "p_value_retrospective_holm_six_prospectively_named_contrasts": 0.90625,
+            "retrospective_holm_six_contrasts_reject_at_0_05": false
+          },
+          "always_freeze": {
+            "point": 0.13883194418417083,
+            "ci95_unadjusted_family_bootstrap": [
+              0.08007870266834895,
+              0.19687106534838675
+            ],
+            "family_effects": {
+              "contrast": 0.24964166747199165,
+              "defocus_blur": 0.13258749975098505,
+              "fog": 0.07422638850079642,
+              "gaussian_noise": 0.19802916795015335,
+              "jpeg_compression": 0.02520971993605296,
+              "pixelate": 0.15329722149504554
+            },
+            "p_value_one_sided_exact_sign_flip": 0.015625,
+            "p_value_holm_within_candidate_posthoc": 0.03125,
+            "p_value_retrospective_holm_six_prospectively_named_contrasts": 0.09375,
+            "retrospective_holm_six_contrasts_reject_at_0_05": false
+          }
+        },
+        "pointwise_family_intervals_positive_vs_both": false,
+        "within_candidate_posthoc_holm_rejects_both": false,
+        "retrospective_six_contrast_holm_rejects_both": false,
+        "claim_boundary": {
+          "supports": "retrospective current-policy family sensitivity on the controlled CIFAR-10-C stress grid; positive pointwise intervals may be described conditionally",
+          "does_not_support": [
+            "a confirmatory cluster-robust win",
+            "simultaneous confidence intervals",
+            "independent-checkpoint population inference",
+            "prospective confirmation",
+            "natural-shift generalization",
+            "official-code POEM or AETTA superiority"
+          ],
+          "few_cluster_warning": "Only six corruption families are available; intervals and sign-flip tests have low resolution and must be reported with the family-level effects.",
+          "multiplicity_warning": "The six contrasts were prospectively named, but the exact-rank replay, sign-flip tests, and Holm adjustment are retrospective and non-confirmatory; within-candidate Holm values are additional post-hoc diagnostics."
+        },
+        "claim_note": "Retrospective sensitivity on six observed corruption families. Ordinary family-bootstrap intervals are unadjusted; the within-candidate two-contrast Holm values are post hoc. Retrospective Holm adjustment over the six prospectively named contrasts fails the two-baseline gate for every candidate. The exact-rank replay, sign-flip tests, and Holm analysis are retrospective and non-confirmatory. This is not independent-checkpoint, prospective, natural-shift, or official-code POEM/AETTA evidence."
+      }
+    },
+    "camelyon17_b_v2_sar": {
+      "regret": [
+        0.023952907986111112,
+        0.001636646412037037,
+        0.1001247829861111
+      ],
+      "false_adapt": 0.009259259259259259,
+      "false_adapt_count": 1,
+      "n_test": 108,
+      "decision_counts": {
+        "ADAPT": 50,
+        "FREEZE": 0,
+        "ABSTAIN": 58
+      },
+      "cp95_upper_fa_c": 0.09139813071969745,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "point_beats_both": false,
+      "ci_robust_beats_both": false,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": -0.022316261574074073,
+            "ci95": [
+              -0.036810980902777776,
+              -0.0020616319444444445
+            ]
+          },
+          "always_freeze": {
+            "point": 0.076171875,
+            "ci95": [
+              0.054280598958333336,
+              0.10926649305555554
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "status": "diagnostic_within_seed_exact_rank_replay",
+      "current_policy_authority": true,
+      "numeric_release_eligible": true,
+      "headline_promotion_eligible": false,
+      "untouched_target_domain_evaluation": false,
+      "independent_checkpoint_identities_recorded": false,
+      "protocol": "three-seed, 36-condition-per-adapter within-seed LOO stress grid",
+      "verdict": "Within-seed diagnostic point ordering only; the run seeds do not record independent checkpoint identities and the study is not an untouched hospital-domain evaluation.",
+      "source_caveat": "diagnostic cross-fitted stress result only; it is not an untouched held-out natural-domain evaluation and no historical win is promoted",
+      "reproducibility_status": "REPRODUCIBLE_FROM_CANONICAL_COMPACT_SOURCE"
+    }
+  },
+  "nine_track_lock_seal": {
+    "path": "docs/research/kbound/archive/superseded_empirical_authorities_2026-09-02/retired_tree/experiments/kbound/results/nine_track_lock_v1/LOCK_SEAL.json",
+    "research_lock": "docs/research/kbound/archive/superseded_empirical_authorities_2026-09-02/retired_tree/research_lock/NINE_TRACK_LOCK_SEAL_v1.yaml",
+    "verify": "python3 docs/research/kbound/scripts/seal_nine_track_lock.py --verify",
+    "status": "historical_policy_only",
+    "current_policy_authority": false
+  },
+  "headtohead": {
+    "status": "historical_policy_only",
+    "verdict": "HISTORICAL_ONLY_CURRENT_POLICY_RECOMPUTATION_REQUIRED",
+    "policy_synchronized": false,
+    "current_policy_authority": false,
+    "numeric_release_eligible": false,
+    "release_eligible_win": false,
+    "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+    "source": "experiments/kbound/results/mixed_headtohead_v1/HEADTOHEAD_RESULTS_cifar10c_tent_primary.json",
+    "source_sha256": "7d6d0b4986c803874c49b0896ad18d16a72c573c63dd67b482123c3d905347d7",
+    "source_bytes": 9175,
+    "archived_policy_recomputed_kga": false,
+    "archived_policy_metrics": {
+      "kga_regret": 0.001573610885275735,
+      "always_adapt_regret": 0.007923379871580337,
+      "always_freeze_regret": 0.1240979162355264,
+      "poem_style_regret": 0.00880462990866767,
+      "aetta_style_regret": 0.007329861212659766,
+      "kga_false_adapt": 0.0,
+      "kga_decisive_rate": 0.6847222222222222
+    },
+    "archived_comparisons": [
+      {
+        "competitor": "poem",
+        "mean_gap_baseline_minus_kga": 0.007231019023391936,
+        "ci95_baseline_minus_kga": [
+          0.005708061794026032,
+          0.008780376902195039
+        ],
+        "p_raw": 9.999000099990002e-05,
+        "p_holm": 0.00039996000399960006,
+        "holm_applies_to": "p_value_only",
+        "ci_adjustment": "unadjusted paired percentile interval"
+      },
+      {
+        "competitor": "aetta",
+        "mean_gap_baseline_minus_kga": 0.0057562503273840306,
+        "ci95_baseline_minus_kga": [
+          0.0043985880235279055,
+          0.007142604557038458
+        ],
+        "p_raw": 9.999000099990002e-05,
+        "p_holm": 0.00039996000399960006,
+        "holm_applies_to": "p_value_only",
+        "ci_adjustment": "unadjusted paired percentile interval"
+      },
+      {
+        "competitor": "always_adapt",
+        "mean_gap_baseline_minus_kga": 0.006349768986304603,
+        "ci95_baseline_minus_kga": [
+          0.00489674762926168,
+          0.007840816527605057
+        ],
+        "p_raw": 9.999000099990002e-05,
+        "p_holm": 0.00039996000399960006,
+        "holm_applies_to": "p_value_only",
+        "ci_adjustment": "unadjusted paired percentile interval"
+      },
+      {
+        "competitor": "always_freeze",
+        "mean_gap_baseline_minus_kga": 0.12252430535025066,
+        "ci95_baseline_minus_kga": [
+          0.10839270806302213,
+          0.1372839521651191
+        ],
+        "p_raw": 9.999000099990002e-05,
+        "p_holm": 0.00039996000399960006,
+        "holm_applies_to": "p_value_only",
+        "ci_adjustment": "unadjusted paired percentile interval"
+      }
+    ],
+    "current_exact_rank_reference": {
+      "kga_regret": 0.0018057868436530784,
+      "always_adapt_regret": 0.007915277806697069,
+      "always_freeze_regret": 0.12409374973288288,
+      "decision_counts": {
+        "ADAPT": 1094,
+        "FREEZE": 328,
+        "ABSTAIN": 738
+      },
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json"
+    },
+    "caveat": "POEM/AETTA-style values and their paired comparisons were computed against an earlier non-recomputed KGA policy. Holm adjustment applies to the archived p-values, not the confidence intervals. A current-policy head-to-head recomputation is required."
+  },
+  "withheld_or_pending": {
+    "runtime_profile": "controller-only microbenchmark saved; full end-to-end component profile pending",
+    "sensitivity_ablations": "no immutable final exact-rank artifacts found",
+    "real_camera": "pre-registered templates only; no fresh held-out physical-session evidence",
+    "current_policy_headtohead": "POEM/AETTA-style comparisons require Phase 2 recomputation against the current exact-rank KGA policy."
+  },
+  "regenerated_utc": "2026-08-27",
+  "regeneration_provenance": "All current-policy rows are regenerated from the source-hashed canonical panel. The separately code-bound current-policy family sensitivity is retrospective and fails retrospective Holm adjustment over the six prospectively named contrasts. Earlier-policy cluster and head-to-head artifacts are retained only in explicitly historical, non-release-eligible blocks.",
+  "decision_accounting_summary": {
+    "note": "Current rows below are refreshed from the source-hashed canonical panel. The controlled multimodal D33 row is a separately sealed auxiliary result; iWildCam remains withheld. This block is not an independent inference authority.",
+    "rows": [
+      {
+        "track": "CIFAR-10-C Tent",
+        "n": 2160,
+        "ADAPT": 1094,
+        "FREEZE": 328,
+        "ABSTAIN": 738,
+        "false_adapts": 0,
+        "FA_u": 0.0,
+        "cp95_upper_fa_c": 0.002734583513826605,
+        "guarantee": "exercised"
+      },
+      {
+        "track": "CIFAR-10-C EATA",
+        "n": 2160,
+        "ADAPT": 1199,
+        "FREEZE": 107,
+        "ABSTAIN": 854,
+        "false_adapts": 0,
+        "FA_u": 0.0,
+        "cp95_upper_fa_c": 0.002495406948703982,
+        "guarantee": "exercised"
+      },
+      {
+        "track": "ImageNet-C SAR",
+        "n": 135,
+        "ADAPT": 8,
+        "FREEZE": 2,
+        "ABSTAIN": 125,
+        "false_adapts": 2,
+        "FA_u": 0.014814814814814815,
+        "cp95_upper_fa_c": 0.599689389190833,
+        "guarantee": "observed false-adapt count is 1/135"
+      },
+      {
+        "track": "Office-Home M v2",
+        "n": 35,
+        "ADAPT": 0,
+        "FREEZE": 11,
+        "ABSTAIN": 24,
+        "false_adapts": 0,
+        "FA_u": 0.0,
+        "cp95_upper_fa_c": null,
+        "guarantee": "not exercised: zero ADAPT decisions"
+      },
+      {
+        "track": "iWildCam H v2",
+        "n": null,
+        "ADAPT": null,
+        "FREEZE": null,
+        "ABSTAIN": null,
+        "false_adapts": null,
+        "FA_u": null,
+        "cp95_upper_fa_c": null,
+        "guarantee": "withheld: invalid archived metric contract",
+        "numeric_release_eligible": false,
+        "release_disposition": "WITHHELD_INVALID_METRIC_CONTRACT_DIAGNOSTIC_ONLY",
+        "withheld_reason": "The archived scorer does not implement the official WILDS label-present macro-F1 contract, and no population-sealed official-metric rerun is available."
+      },
+      {
+        "track": "Camelyon17 OOD",
+        "n": 18,
+        "ADAPT": 18,
+        "FREEZE": 0,
+        "ABSTAIN": 0,
+        "false_adapts": 0,
+        "FA_u": 0.0,
+        "cp95_upper_fa_c": 0.1533175539572782,
+        "guarantee": "vacuous on an all-helpful opened diagnostic"
+      },
+      {
+        "track": "RxRx1 J",
+        "n": 60,
+        "ADAPT": 0,
+        "FREEZE": 60,
+        "ABSTAIN": 0,
+        "false_adapts": 0,
+        "FA_u": 0.0,
+        "cp95_upper_fa_c": null,
+        "guarantee": "not exercised: zero ADAPT decisions"
+      },
+      {
+        "track": "CIFAR-10.1 K",
+        "n": 48,
+        "ADAPT": 0,
+        "FREEZE": 22,
+        "ABSTAIN": 26,
+        "false_adapts": 0,
+        "FA_u": 0.0,
+        "cp95_upper_fa_c": null,
+        "guarantee": "not exercised: zero ADAPT decisions"
+      },
+      {
+        "track": "controlled multimodal D33",
+        "n": 130,
+        "ADAPT": 9,
+        "FREEZE": 119,
+        "ABSTAIN": 2,
+        "false_adapts": 0,
+        "FA_u": 0.0,
+        "cp95_upper_fa_c": 0.2831,
+        "guarantee": "untested"
+      },
+      {
+        "track": "CIFAR-10-C SAR",
+        "n": 2160,
+        "ADAPT": 1432,
+        "FREEZE": 0,
+        "ABSTAIN": 728,
+        "false_adapts": 1,
+        "FA_u": 0.000462962962962963,
+        "cp95_upper_fa_c": 0.00330842721943242,
+        "guarantee": "exercised"
+      }
+    ],
+    "fa_u_identity": "Under IN-SAMPLE rank calibration the miscoverage count is identically n-k, so FA_u <= (n-k)/n holds for any data: 0.0972 at n=432, 0.0370 at n=27, and exactly 0 at n in {9,12,18} where k=n. Under the promoted leave-one-out-of-pool calibration this identity does not hold, which is why the ImageNet-C SAR count is 1 and not 0."
+  },
+  "reconciliation_source": {
+    "canonical_panel": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+    "canonical_panel_sha256": "7af229610e3c5673a8be278b58b54bd9b56328d2f733301d8c10934be69649be",
+    "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+    "source_manifest_sha256": "e40b780c8e8b92ea0d336ec52bb931d0436d73c47960a0b4bb05ec46291c8e7d",
+    "generator": "scripts/reconcile_result_panels.py",
+    "generator_sha256": "c639bc0ed41ba35c1b0a789fb8a26bf8f6e3371d18621a43802bcc86aa21f1e7",
+    "runtime": {
+      "numpy": "2.4.4",
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "python": "3.12.7",
+      "scikit_learn": "1.8.0"
+    },
+    "ci_convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+    "current_policy_family_sensitivity": {
+      "artifact": "experiments/kbound/results/reconciled_panels_v1/current_policy_cluster_inference.json",
+      "artifact_sha256": "b1327b302b50a25010242b08581430631dcfb506bbe4e30c308334a93e733af0",
+      "artifact_bytes": 19517,
+      "runtime": {
+        "python": "3.12.7",
+        "numpy": "2.4.4",
+        "platform": "macOS-26.6.2-arm64-arm-64bit"
+      },
+      "live_code_bindings": {
+        "crossfit": {
+          "path": "kga/crossfit.py",
+          "sha256": "a82b16337e12f469f09b732caaa7c8305ff05edac8713fe2f4b2d12ff33ec5ac"
+        },
+        "policy": {
+          "path": "kga/policy.py",
+          "sha256": "93152a5b1e8c66d392b9e09b3f28e490591da8f187497d1ef5a4826d5f0d4fce"
+        },
+        "certificate": {
+          "path": "kga/certificate.py",
+          "sha256": "900fc37c4a9c8774e5f092bf359bea931e469ac66566eaa3ef3e5a1350f1bdc5"
+        },
+        "numeric_validation": {
+          "path": "kga/_validation.py",
+          "sha256": "937e21419b8335c24fde86de74ecc67c65e63c5ae41a960bfefa493cc291ef9f"
+        },
+        "preregistered_protocol": {
+          "path": "research_lock/STRESS_GRID_MULTISEED_PROTOCOL_A_v1.yaml",
+          "sha256": "ee6caac547c32c0fb23bc21c2a319cbf166961f50ddc2d8c4bd2cca0626167ca"
+        }
+      }
+    }
+  },
+  "ci_convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+  "current_policy_family_sensitivity": {
+    "status": "retrospective_current_policy_family_sensitivity",
+    "artifact_path": "experiments/kbound/results/reconciled_panels_v1/current_policy_cluster_inference.json",
+    "artifact_sha256": "b1327b302b50a25010242b08581430631dcfb506bbe4e30c308334a93e733af0",
+    "artifact_bytes": 19517,
+    "artifact_schema": "kbound-current-policy-cluster-inference-v3",
+    "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+    "runtime": {
+      "python": "3.12.7",
+      "numpy": "2.4.4",
+      "platform": "macOS-26.6.2-arm64-arm-64bit"
+    },
+    "live_code_bindings": {
+      "crossfit": {
+        "path": "kga/crossfit.py",
+        "sha256": "a82b16337e12f469f09b732caaa7c8305ff05edac8713fe2f4b2d12ff33ec5ac"
+      },
+      "policy": {
+        "path": "kga/policy.py",
+        "sha256": "93152a5b1e8c66d392b9e09b3f28e490591da8f187497d1ef5a4826d5f0d4fce"
+      },
+      "certificate": {
+        "path": "kga/certificate.py",
+        "sha256": "900fc37c4a9c8774e5f092bf359bea931e469ac66566eaa3ef3e5a1350f1bdc5"
+      },
+      "numeric_validation": {
+        "path": "kga/_validation.py",
+        "sha256": "937e21419b8335c24fde86de74ecc67c65e63c5ae41a960bfefa493cc291ef9f"
+      },
+      "preregistered_protocol": {
+        "path": "research_lock/STRESS_GRID_MULTISEED_PROTOCOL_A_v1.yaml",
+        "sha256": "ee6caac547c32c0fb23bc21c2a319cbf166961f50ddc2d8c4bd2cca0626167ca"
+      }
+    },
+    "inference": {
+      "bootstrap": "paired percentile bootstrap of corruption-family mean gaps; whole families resampled with replacement",
+      "hypothesis_test": "exact one-sided sign-flip test over six paired corruption-family effects",
+      "multiplicity": "Retrospective Holm adjustment over the six prospectively named contrasts. The exact-rank replay, sign-flip tests, and Holm analysis are retrospective and non-confirmatory. A two-comparison within-candidate Holm result is also shown and is explicitly post hoc.",
+      "holm_applies_to": "p-values only; confidence intervals are unadjusted",
+      "ci_level": 0.95,
+      "bootstrap_replicates": 20000,
+      "random_seed_base": 20260827
+    },
+    "retrospective_holm_over_six_prospectively_named_contrasts": {
+      "raw_p_values": {
+        "tent::always_adapt": 0.03125,
+        "tent::always_freeze": 0.015625,
+        "eata::always_adapt": 0.1875,
+        "eata::always_freeze": 0.015625,
+        "sar::always_adapt": 0.90625,
+        "sar::always_freeze": 0.015625
+      },
+      "adjusted_p_values": {
+        "tent::always_freeze": 0.09375,
+        "eata::always_freeze": 0.09375,
+        "sar::always_freeze": 0.09375,
+        "tent::always_adapt": 0.09375,
+        "eata::always_adapt": 0.375,
+        "sar::always_adapt": 0.90625
+      },
+      "family_size": 6,
+      "alpha": 0.05
+    },
+    "claim_boundary": {
+      "supports": "retrospective current-policy family sensitivity on the controlled CIFAR-10-C stress grid; positive pointwise intervals may be described conditionally",
+      "does_not_support": [
+        "a confirmatory cluster-robust win",
+        "simultaneous confidence intervals",
+        "independent-checkpoint population inference",
+        "prospective confirmation",
+        "natural-shift generalization",
+        "official-code POEM or AETTA superiority"
+      ],
+      "few_cluster_warning": "Only six corruption families are available; intervals and sign-flip tests have low resolution and must be reported with the family-level effects.",
+      "multiplicity_warning": "The six contrasts were prospectively named, but the exact-rank replay, sign-flip tests, and Holm adjustment are retrospective and non-confirmatory; within-candidate Holm values are additional post-hoc diagnostics."
+    },
+    "candidates": {
+      "tent": {
+        "status": "retrospective_current_policy_family_sensitivity",
+        "current_policy_authority": true,
+        "retrospective": true,
+        "confirmatory": false,
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "artifact_path": "experiments/kbound/results/reconciled_panels_v1/current_policy_cluster_inference.json",
+        "artifact_sha256": "b1327b302b50a25010242b08581430631dcfb506bbe4e30c308334a93e733af0",
+        "artifact_bytes": 19517,
+        "artifact_schema": "kbound-current-policy-cluster-inference-v3",
+        "generated_utc": "2026-12-28T14:46:51.355369+00:00",
+        "git_head": "c70aea5f7b14f48cabcc22afe556a5ae6f02b342",
+        "analysis_script": "docs/research/kbound/scripts/analyze_current_policy_cluster_inference.py",
+        "analysis_script_sha256": "41a6a188ad11d5878902a630053002b2cf3a2b76e0a99fe90481646bd1d36df3",
+        "runtime": {
+          "python": "3.12.7",
+          "numpy": "2.4.4",
+          "platform": "macOS-26.6.2-arm64-arm-64bit"
+        },
+        "live_code_bindings": {
+          "crossfit": {
+            "path": "kga/crossfit.py",
+            "sha256": "a82b16337e12f469f09b732caaa7c8305ff05edac8713fe2f4b2d12ff33ec5ac"
+          },
+          "policy": {
+            "path": "kga/policy.py",
+            "sha256": "93152a5b1e8c66d392b9e09b3f28e490591da8f187497d1ef5a4826d5f0d4fce"
+          },
+          "certificate": {
+            "path": "kga/certificate.py",
+            "sha256": "900fc37c4a9c8774e5f092bf359bea931e469ac66566eaa3ef3e5a1350f1bdc5"
+          },
+          "numeric_validation": {
+            "path": "kga/_validation.py",
+            "sha256": "937e21419b8335c24fde86de74ecc67c65e63c5ae41a960bfefa493cc291ef9f"
+          },
+          "preregistered_protocol": {
+            "path": "research_lock/STRESS_GRID_MULTISEED_PROTOCOL_A_v1.yaml",
+            "sha256": "ee6caac547c32c0fb23bc21c2a319cbf166961f50ddc2d8c4bd2cca0626167ca"
+          }
+        },
+        "grain": {
+          "record": "candidate x run_seed x stress-grid condition",
+          "inference_unit": "corruption_family",
+          "nested_repetitions": "run seeds and condition cells are averaged within family",
+          "n_records": 2160,
+          "n_run_seeds": 5,
+          "n_conditions_per_seed": 432,
+          "n_inference_units": 6,
+          "families": [
+            "contrast",
+            "defocus_blur",
+            "fog",
+            "gaussian_noise",
+            "jpeg_compression",
+            "pixelate"
+          ]
+        },
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.0061094909630439904,
+            "ci95_unadjusted_family_bootstrap": [
+              0.0021918983923064337,
+              0.00946342663632499
+            ],
+            "family_effects": {
+              "contrast": 0.008244444264305963,
+              "defocus_blur": 0.010544443627198537,
+              "fog": 0.010276389618714651,
+              "gaussian_noise": -0.002391667167345683,
+              "jpeg_compression": 0.002552778356605106,
+              "pixelate": 0.007430557078785366
+            },
+            "p_value_one_sided_exact_sign_flip": 0.03125,
+            "p_value_holm_within_candidate_posthoc": 0.03125,
+            "p_value_retrospective_holm_six_prospectively_named_contrasts": 0.09375,
+            "retrospective_holm_six_contrasts_reject_at_0_05": false
+          },
+          "always_freeze": {
+            "point": 0.12228796288922983,
+            "ci95_unadjusted_family_bootstrap": [
+              0.06319236076540417,
+              0.17772847248448265
+            ],
+            "family_effects": {
+              "contrast": 0.22872500038809246,
+              "defocus_blur": 0.12037083291345173,
+              "fog": 0.06362083289358351,
+              "gaussian_noise": 0.17355277869436475,
+              "jpeg_compression": 0.006013888617356618,
+              "pixelate": 0.14144444382852978
+            },
+            "p_value_one_sided_exact_sign_flip": 0.015625,
+            "p_value_holm_within_candidate_posthoc": 0.03125,
+            "p_value_retrospective_holm_six_prospectively_named_contrasts": 0.09375,
+            "retrospective_holm_six_contrasts_reject_at_0_05": false
+          }
+        },
+        "pointwise_family_intervals_positive_vs_both": true,
+        "within_candidate_posthoc_holm_rejects_both": true,
+        "retrospective_six_contrast_holm_rejects_both": false,
+        "claim_boundary": {
+          "supports": "retrospective current-policy family sensitivity on the controlled CIFAR-10-C stress grid; positive pointwise intervals may be described conditionally",
+          "does_not_support": [
+            "a confirmatory cluster-robust win",
+            "simultaneous confidence intervals",
+            "independent-checkpoint population inference",
+            "prospective confirmation",
+            "natural-shift generalization",
+            "official-code POEM or AETTA superiority"
+          ],
+          "few_cluster_warning": "Only six corruption families are available; intervals and sign-flip tests have low resolution and must be reported with the family-level effects.",
+          "multiplicity_warning": "The six contrasts were prospectively named, but the exact-rank replay, sign-flip tests, and Holm adjustment are retrospective and non-confirmatory; within-candidate Holm values are additional post-hoc diagnostics."
+        },
+        "claim_note": "Retrospective sensitivity on six observed corruption families. Ordinary family-bootstrap intervals are unadjusted; the within-candidate two-contrast Holm values are post hoc. Retrospective Holm adjustment over the six prospectively named contrasts fails the two-baseline gate for every candidate. The exact-rank replay, sign-flip tests, and Holm analysis are retrospective and non-confirmatory. This is not independent-checkpoint, prospective, natural-shift, or official-code POEM/AETTA evidence."
+      },
+      "eata": {
+        "status": "retrospective_current_policy_family_sensitivity",
+        "current_policy_authority": true,
+        "retrospective": true,
+        "confirmatory": false,
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "artifact_path": "experiments/kbound/results/reconciled_panels_v1/current_policy_cluster_inference.json",
+        "artifact_sha256": "b1327b302b50a25010242b08581430631dcfb506bbe4e30c308334a93e733af0",
+        "artifact_bytes": 19517,
+        "artifact_schema": "kbound-current-policy-cluster-inference-v3",
+        "generated_utc": "2026-12-28T14:46:51.355369+00:00",
+        "git_head": "c70aea5f7b14f48cabcc22afe556a5ae6f02b342",
+        "analysis_script": "docs/research/kbound/scripts/analyze_current_policy_cluster_inference.py",
+        "analysis_script_sha256": "41a6a188ad11d5878902a630053002b2cf3a2b76e0a99fe90481646bd1d36df3",
+        "runtime": {
+          "python": "3.12.7",
+          "numpy": "2.4.4",
+          "platform": "macOS-26.6.2-arm64-arm-64bit"
+        },
+        "live_code_bindings": {
+          "crossfit": {
+            "path": "kga/crossfit.py",
+            "sha256": "a82b16337e12f469f09b732caaa7c8305ff05edac8713fe2f4b2d12ff33ec5ac"
+          },
+          "policy": {
+            "path": "kga/policy.py",
+            "sha256": "93152a5b1e8c66d392b9e09b3f28e490591da8f187497d1ef5a4826d5f0d4fce"
+          },
+          "certificate": {
+            "path": "kga/certificate.py",
+            "sha256": "900fc37c4a9c8774e5f092bf359bea931e469ac66566eaa3ef3e5a1350f1bdc5"
+          },
+          "numeric_validation": {
+            "path": "kga/_validation.py",
+            "sha256": "937e21419b8335c24fde86de74ecc67c65e63c5ae41a960bfefa493cc291ef9f"
+          },
+          "preregistered_protocol": {
+            "path": "research_lock/STRESS_GRID_MULTISEED_PROTOCOL_A_v1.yaml",
+            "sha256": "ee6caac547c32c0fb23bc21c2a319cbf166961f50ddc2d8c4bd2cca0626167ca"
+          }
+        },
+        "grain": {
+          "record": "candidate x run_seed x stress-grid condition",
+          "inference_unit": "corruption_family",
+          "nested_repetitions": "run seeds and condition cells are averaged within family",
+          "n_records": 2160,
+          "n_run_seeds": 5,
+          "n_conditions_per_seed": 432,
+          "n_inference_units": 6,
+          "families": [
+            "contrast",
+            "defocus_blur",
+            "fog",
+            "gaussian_noise",
+            "jpeg_compression",
+            "pixelate"
+          ]
+        },
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.0015564818349149492,
+            "ci95_unadjusted_family_bootstrap": [
+              -0.0015497678683863748,
+              0.00434699088886932
+            ],
+            "family_effects": {
+              "contrast": 0.002668056223127577,
+              "defocus_blur": 0.0054138878981272376,
+              "fog": 0.005529167089197371,
+              "gaussian_noise": -0.0005222222871250576,
+              "jpeg_compression": -0.005277777049276564,
+              "pixelate": 0.001527779135439131
+            },
+            "p_value_one_sided_exact_sign_flip": 0.1875,
+            "p_value_holm_within_candidate_posthoc": 0.1875,
+            "p_value_retrospective_holm_six_prospectively_named_contrasts": 0.375,
+            "retrospective_holm_six_contrasts_reject_at_0_05": false
+          },
+          "always_freeze": {
+            "point": 0.1296724529178054,
+            "ci95_unadjusted_family_bootstrap": [
+              0.06878680468157486,
+              0.18745532375242976
+            ],
+            "family_effects": {
+              "contrast": 0.23958888898293176,
+              "defocus_blur": 0.12660972161425485,
+              "fog": 0.06876805424690247,
+              "gaussian_noise": 0.18624305576086045,
+              "jpeg_compression": 0.010366665489143796,
+              "pixelate": 0.14645833141273923
+            },
+            "p_value_one_sided_exact_sign_flip": 0.015625,
+            "p_value_holm_within_candidate_posthoc": 0.03125,
+            "p_value_retrospective_holm_six_prospectively_named_contrasts": 0.09375,
+            "retrospective_holm_six_contrasts_reject_at_0_05": false
+          }
+        },
+        "pointwise_family_intervals_positive_vs_both": false,
+        "within_candidate_posthoc_holm_rejects_both": false,
+        "retrospective_six_contrast_holm_rejects_both": false,
+        "claim_boundary": {
+          "supports": "retrospective current-policy family sensitivity on the controlled CIFAR-10-C stress grid; positive pointwise intervals may be described conditionally",
+          "does_not_support": [
+            "a confirmatory cluster-robust win",
+            "simultaneous confidence intervals",
+            "independent-checkpoint population inference",
+            "prospective confirmation",
+            "natural-shift generalization",
+            "official-code POEM or AETTA superiority"
+          ],
+          "few_cluster_warning": "Only six corruption families are available; intervals and sign-flip tests have low resolution and must be reported with the family-level effects.",
+          "multiplicity_warning": "The six contrasts were prospectively named, but the exact-rank replay, sign-flip tests, and Holm adjustment are retrospective and non-confirmatory; within-candidate Holm values are additional post-hoc diagnostics."
+        },
+        "claim_note": "Retrospective sensitivity on six observed corruption families. Ordinary family-bootstrap intervals are unadjusted; the within-candidate two-contrast Holm values are post hoc. Retrospective Holm adjustment over the six prospectively named contrasts fails the two-baseline gate for every candidate. The exact-rank replay, sign-flip tests, and Holm analysis are retrospective and non-confirmatory. This is not independent-checkpoint, prospective, natural-shift, or official-code POEM/AETTA evidence."
+      },
+      "sar": {
+        "status": "retrospective_current_policy_family_sensitivity",
+        "current_policy_authority": true,
+        "retrospective": true,
+        "confirmatory": false,
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "artifact_path": "experiments/kbound/results/reconciled_panels_v1/current_policy_cluster_inference.json",
+        "artifact_sha256": "b1327b302b50a25010242b08581430631dcfb506bbe4e30c308334a93e733af0",
+        "artifact_bytes": 19517,
+        "artifact_schema": "kbound-current-policy-cluster-inference-v3",
+        "generated_utc": "2026-12-28T14:46:51.355369+00:00",
+        "git_head": "c70aea5f7b14f48cabcc22afe556a5ae6f02b342",
+        "analysis_script": "docs/research/kbound/scripts/analyze_current_policy_cluster_inference.py",
+        "analysis_script_sha256": "41a6a188ad11d5878902a630053002b2cf3a2b76e0a99fe90481646bd1d36df3",
+        "runtime": {
+          "python": "3.12.7",
+          "numpy": "2.4.4",
+          "platform": "macOS-26.6.2-arm64-arm-64bit"
+        },
+        "live_code_bindings": {
+          "crossfit": {
+            "path": "kga/crossfit.py",
+            "sha256": "a82b16337e12f469f09b732caaa7c8305ff05edac8713fe2f4b2d12ff33ec5ac"
+          },
+          "policy": {
+            "path": "kga/policy.py",
+            "sha256": "93152a5b1e8c66d392b9e09b3f28e490591da8f187497d1ef5a4826d5f0d4fce"
+          },
+          "certificate": {
+            "path": "kga/certificate.py",
+            "sha256": "900fc37c4a9c8774e5f092bf359bea931e469ac66566eaa3ef3e5a1350f1bdc5"
+          },
+          "numeric_validation": {
+            "path": "kga/_validation.py",
+            "sha256": "937e21419b8335c24fde86de74ecc67c65e63c5ae41a960bfefa493cc291ef9f"
+          },
+          "preregistered_protocol": {
+            "path": "research_lock/STRESS_GRID_MULTISEED_PROTOCOL_A_v1.yaml",
+            "sha256": "ee6caac547c32c0fb23bc21c2a319cbf166961f50ddc2d8c4bd2cca0626167ca"
+          }
+        },
+        "grain": {
+          "record": "candidate x run_seed x stress-grid condition",
+          "inference_unit": "corruption_family",
+          "nested_repetitions": "run seeds and condition cells are averaged within family",
+          "n_records": 2160,
+          "n_run_seeds": 5,
+          "n_conditions_per_seed": 432,
+          "n_inference_units": 6,
+          "families": [
+            "contrast",
+            "defocus_blur",
+            "fog",
+            "gaussian_noise",
+            "jpeg_compression",
+            "pixelate"
+          ]
+        },
+        "comparisons": {
+          "always_adapt": {
+            "point": -0.0013074073250646946,
+            "ci95_unadjusted_family_bootstrap": [
+              -0.00271643551963347,
+              -0.00014490700430340236
+            ],
+            "family_effects": {
+              "contrast": -0.002493056489361657,
+              "defocus_blur": 6.388939089245267e-05,
+              "fog": 8.334219455718993e-06,
+              "gaussian_noise": 0.0,
+              "jpeg_compression": -0.0010138892465167576,
+              "pixelate": -0.004409721824857923
+            },
+            "p_value_one_sided_exact_sign_flip": 0.90625,
+            "p_value_holm_within_candidate_posthoc": 0.90625,
+            "p_value_retrospective_holm_six_prospectively_named_contrasts": 0.90625,
+            "retrospective_holm_six_contrasts_reject_at_0_05": false
+          },
+          "always_freeze": {
+            "point": 0.13883194418417083,
+            "ci95_unadjusted_family_bootstrap": [
+              0.08007870266834895,
+              0.19687106534838675
+            ],
+            "family_effects": {
+              "contrast": 0.24964166747199165,
+              "defocus_blur": 0.13258749975098505,
+              "fog": 0.07422638850079642,
+              "gaussian_noise": 0.19802916795015335,
+              "jpeg_compression": 0.02520971993605296,
+              "pixelate": 0.15329722149504554
+            },
+            "p_value_one_sided_exact_sign_flip": 0.015625,
+            "p_value_holm_within_candidate_posthoc": 0.03125,
+            "p_value_retrospective_holm_six_prospectively_named_contrasts": 0.09375,
+            "retrospective_holm_six_contrasts_reject_at_0_05": false
+          }
+        },
+        "pointwise_family_intervals_positive_vs_both": false,
+        "within_candidate_posthoc_holm_rejects_both": false,
+        "retrospective_six_contrast_holm_rejects_both": false,
+        "claim_boundary": {
+          "supports": "retrospective current-policy family sensitivity on the controlled CIFAR-10-C stress grid; positive pointwise intervals may be described conditionally",
+          "does_not_support": [
+            "a confirmatory cluster-robust win",
+            "simultaneous confidence intervals",
+            "independent-checkpoint population inference",
+            "prospective confirmation",
+            "natural-shift generalization",
+            "official-code POEM or AETTA superiority"
+          ],
+          "few_cluster_warning": "Only six corruption families are available; intervals and sign-flip tests have low resolution and must be reported with the family-level effects.",
+          "multiplicity_warning": "The six contrasts were prospectively named, but the exact-rank replay, sign-flip tests, and Holm adjustment are retrospective and non-confirmatory; within-candidate Holm values are additional post-hoc diagnostics."
+        },
+        "claim_note": "Retrospective sensitivity on six observed corruption families. Ordinary family-bootstrap intervals are unadjusted; the within-candidate two-contrast Holm values are post hoc. Retrospective Holm adjustment over the six prospectively named contrasts fails the two-baseline gate for every candidate. The exact-rank replay, sign-flip tests, and Holm analysis are retrospective and non-confirmatory. This is not independent-checkpoint, prospective, natural-shift, or official-code POEM/AETTA evidence."
+      }
+    },
+    "release_interpretation": "Tent has positive ordinary family-bootstrap intervals against both fixed policies, but its two p-values from retrospective Holm adjustment over the six prospectively named contrasts are 0.09375. EATA and SAR also fail the retrospective gate. No cluster-robust or confirmatory win is promoted."
+  },
+  "generated_at": null,
+  "generation_identity": "Original artifact-generation time is not recorded; an evidence-refresh date is not a historical file-creation timestamp."
+}

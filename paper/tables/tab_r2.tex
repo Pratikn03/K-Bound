@@ -1,0 +1,44 @@
+\begin{tabular}{lrrrrrl}
+\toprule
+Rule & Regret (pp) & Accuracy (\%) & A/F/U & False \ADAPT{} (clear) & Inclusion (\%) (types) & Radius (pp) \\
+\midrule
+\multicolumn{7}{l}{\emph{Tent (288 cells; benchmark mixed)}} \\
+Always freeze & 1.161 & 32.59 & 0/288/0 & 0 (0) & -- & -- \\
+Always adapt & 8.089 & 25.66 & 288/0/0 & 207 (150) & -- & -- \\
+Point rule (D2 prediction) & 0.312 & 33.44 & 73/215/0 & 18 (1) & -- & -- \\
+KGA, usual radius (D2, primary) & 0.839 & 32.91 & 11/122/155 & 0 (0) & 85.4 (54.2--100.0) & 6.16 \\
+KGA, radius from held-out types (D3) & 0.825 & 32.93 & 12/122/154 & 0 (0) & 89.9 (45.8--100.0) & 7.08 \\
+KGA, scaled radius (DS) & 0.819 & 32.93 & 12/104/172 & 0 (0) & 84.7 (50.0--100.0) & 9.05 \\
+Statistics replacement alone & -- & 36.42 & -- & -- & -- & -- \\
+\midrule
+\multicolumn{7}{l}{\emph{EATA (288 cells; benchmark not mixed)}} \\
+Always freeze & 4.145 & 32.59 & 0/288/0 & 0 (0) & -- & -- \\
+Always adapt & 0.477 & 36.26 & 288/0/0 & 45 (18) & -- & -- \\
+Point rule (D2 prediction) & 0.494 & 36.24 & 285/3/0 & 44 (18) & -- & -- \\
+KGA, usual radius (D2, primary) & 1.051 & 35.68 & 155/0/133 & 6 (0) & 69.1 (4.2--100.0) & 3.15 \\
+KGA, radius from held-out types (D3) & 2.391 & 34.35 & 68/0/220 & 2 (0) & 89.9 (50.0--100.0) & 6.06 \\
+KGA, scaled radius (DS) & 2.610 & 34.13 & 115/0/173 & 17 (6) & 69.4 (4.2--100.0) & 4.59 \\
+Statistics replacement alone & -- & 36.42 & -- & -- & -- & -- \\
+\midrule
+\multicolumn{7}{l}{\emph{SAR (288 cells; benchmark not mixed)}} \\
+Always freeze & 3.891 & 32.59 & 0/288/0 & 0 (0) & -- & -- \\
+Always adapt & 0.793 & 35.69 & 288/0/0 & 65 (26) & -- & -- \\
+Point rule (D2 prediction) & 0.594 & 35.89 & 250/38/0 & 44 (19) & -- & -- \\
+KGA, usual radius (D2, primary) & 1.655 & 34.83 & 103/3/182 & 5 (0) & 77.4 (8.3--100.0) & 3.88 \\
+KGA, radius from held-out types (D3) & 2.527 & 33.96 & 42/2/244 & 0 (0) & 92.0 (29.2--100.0) & 5.96 \\
+KGA, scaled radius (DS) & 1.335 & 35.15 & 135/2/151 & 10 (2) & 68.4 (12.5--100.0) & 4.17 \\
+Statistics replacement alone & -- & 36.42 & -- & -- & -- & -- \\
+\midrule
+Candidate, gate & Better policy & Gap (pp) & Bootstrap & Student $t$ & (a)/(b)/(c) & Verdict \\
+\midrule
+Tent, D2 (primary) & always-freeze & $+0.322$ & [$0.000$, $+0.966$] & [$-0.387$, $+1.031$] & no/no/yes & inconclusive \\
+Tent, D3 & always-freeze & $+0.337$ & [$0.000$, $+1.010$] & [$-0.404$, $+1.078$] & no/no/yes & inconclusive \\
+Tent, DS & always-freeze & $+0.342$ & [$0.000$, $+0.983$] & [$-0.360$, $+1.044$] & no/no/no & inconclusive \\
+EATA, D2 (primary) & always-adapt & $-0.574$ & [$-1.793$, $+0.716$] & [$-2.055$, $+0.907$] & no/yes/no & not informative \\
+EATA, D3 & always-adapt & $-1.913$ & [$-3.437$, $-0.258$] & [$-3.801$, $-0.025$] & no/yes/yes & not informative \\
+EATA, DS & always-adapt & $-2.133$ & [$-3.775$, $-0.522$] & [$-4.062$, $-0.204$] & no/no/no & not informative \\
+SAR, D2 (primary) & always-adapt & $-0.863$ & [$-2.328$, $+0.735$] & [$-2.688$, $+0.962$] & no/yes/no & not informative \\
+SAR, D3 & always-adapt & $-1.734$ & [$-3.240$, $-0.008$] & [$-3.703$, $+0.234$] & no/yes/yes & not informative \\
+SAR, DS & always-adapt & $-0.543$ & [$-1.655$, $+0.777$] & [$-1.986$, $+0.901$] & no/yes/no & not informative \\
+\bottomrule
+\end{tabular}

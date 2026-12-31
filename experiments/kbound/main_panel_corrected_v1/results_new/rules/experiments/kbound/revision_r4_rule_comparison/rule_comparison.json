@@ -1,0 +1,2012 @@
+{
+ "status": "RETROSPECTIVE_DESCRIPTIVE",
+ "script_sha256": "3e44686a8ad00649b0f2089fc17e6a875a2f2aefd6a9e24103db0a1020c50a2a",
+ "runtime": {
+  "python": "3.11.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.1",
+  "scikit_learn": "1.9.0"
+ },
+ "reproduction": {
+  "exact": true,
+  "action_counts_identical": true,
+  "max_abs_difference": 0.0,
+  "against": "experiments/kbound/results/task3_decision_rules_v1/task3_part_a_decision_rules.json"
+ },
+ "panels": {
+  "cifar10c/tent": {
+   "n": 2160,
+   "n_nonpositive": 719,
+   "n_negative": 712,
+   "corruption_types": [
+    "contrast",
+    "defocus_blur",
+    "fog",
+    "gaussian_noise",
+    "jpeg_compression",
+    "pixelate"
+   ],
+   "n_semantic_groups": 216,
+   "fitted": {
+    "drift_tau": {
+     "contrast": null,
+     "defocus_blur": null,
+     "fog": null,
+     "gaussian_noise": null,
+     "jpeg_compression": null,
+     "pixelate": null
+    },
+    "margin": {
+     "contrast": 0.023896498174001024,
+     "defocus_blur": 0.023896498174001024,
+     "fog": 0.023896498174001024,
+     "gaussian_noise": 0.023896498174001024,
+     "jpeg_compression": 0.023896498174001024,
+     "pixelate": 0.023896498174001024
+    }
+   },
+   "rules": {
+    "Always Adapt": {
+     "mean_score": 0.7871099541308704,
+     "regret": 0.007915277806697069,
+     "A": 2160,
+     "F": 0,
+     "U": 0,
+     "false_adapt": 719,
+     "false_freeze": 0
+    },
+    "Always Freeze": {
+     "mean_score": 0.6709314822046845,
+     "regret": 0.12409374973288288,
+     "A": 0,
+     "F": 2160,
+     "U": 0,
+     "false_adapt": 0,
+     "false_freeze": 1448
+    },
+    "Confidence gate": {
+     "mean_score": 0.7871118061244488,
+     "regret": 0.007913425813118618,
+     "A": 1833,
+     "F": 327,
+     "U": 0,
+     "false_adapt": 540,
+     "false_freeze": 153
+    },
+    "Entropy gate": {
+     "mean_score": 0.7869673615528477,
+     "regret": 0.008057870384719636,
+     "A": 1812,
+     "F": 348,
+     "U": 0,
+     "false_adapt": 536,
+     "false_freeze": 170
+    },
+    "Drift/KL gate": {
+     "mean_score": 0.6709314822046845,
+     "regret": 0.12409374973288288,
+     "A": 0,
+     "F": 2160,
+     "U": 0,
+     "false_adapt": 0,
+     "false_freeze": 1448
+    },
+    "ATC-style estimator": {
+     "mean_score": 0.7911719914663721,
+     "regret": 0.0038532404711952915,
+     "A": 1445,
+     "F": 715,
+     "U": 0,
+     "false_adapt": 238,
+     "false_freeze": 240
+    },
+    "Point-benefit gate": {
+     "mean_score": 0.7946451392162729,
+     "regret": 0.0003800927212944737,
+     "A": 1467,
+     "F": 693,
+     "U": 0,
+     "false_adapt": 90,
+     "false_freeze": 67
+    },
+    "Fixed-margin three-way gate": {
+     "mean_score": 0.7932409728290858,
+     "regret": 0.0017842591084815838,
+     "A": 1096,
+     "F": 331,
+     "U": 733,
+     "false_adapt": 0,
+     "false_freeze": 2
+    },
+    "KGA calibrated interval gate": {
+     "mean_score": 0.7932194450939143,
+     "regret": 0.0018057868436530784,
+     "A": 1094,
+     "F": 328,
+     "U": 738,
+     "false_adapt": 0,
+     "false_freeze": 1
+    }
+   },
+   "paired": {
+    "Always Adapt": {
+     "rule_minus_kga": 0.00610949096304399,
+     "ci_type": [
+      0.0021918983923064337,
+      0.00946342663632499
+     ],
+     "ci_group": [
+      0.004162030873337278,
+      0.008134983377186234
+     ],
+     "per_type": {
+      "contrast": 0.008244444264305963,
+      "defocus_blur": 0.010544443627198537,
+      "fog": 0.010276389618714651,
+      "gaussian_noise": -0.002391667167345683,
+      "jpeg_compression": 0.002552778356605106,
+      "pixelate": 0.007430557078785366
+     },
+     "types_favouring_kga": 5
+    },
+    "Always Freeze": {
+     "rule_minus_kga": 0.12228796288922981,
+     "ci_type": [
+      0.06274050910163809,
+      0.17772847248448265
+     ],
+     "ci_group": [
+      0.1043455899850017,
+      0.14045996575909495
+     ],
+     "per_type": {
+      "contrast": 0.22872500038809246,
+      "defocus_blur": 0.12037083291345173,
+      "fog": 0.06362083289358351,
+      "gaussian_noise": 0.17355277869436475,
+      "jpeg_compression": 0.006013888617356618,
+      "pixelate": 0.14144444382852978
+     },
+     "types_favouring_kga": 6
+    },
+    "Confidence gate": {
+     "rule_minus_kga": 0.0061076389694655385,
+     "ci_type": [
+      0.0024368052681287135,
+      0.008840740472078322
+     ],
+     "ci_group": [
+      0.0041849540036033705,
+      0.008086874756134212
+     ],
+     "per_type": {
+      "contrast": 0.008424999978807237,
+      "defocus_blur": 0.009158332645893098,
+      "fog": 0.009255555603239271,
+      "gaussian_noise": -0.002391667167345683,
+      "jpeg_compression": 0.004212500486108992,
+      "pixelate": 0.007986112270090315
+     },
+     "types_favouring_kga": 5
+    },
+    "Entropy gate": {
+     "rule_minus_kga": 0.006252083541066558,
+     "ci_type": [
+      0.002612499837522153,
+      0.00891458359029558
+     ],
+     "ci_group": [
+      0.004338397217431553,
+      0.008237512194448047
+     ],
+     "per_type": {
+      "contrast": 0.008480555646949344,
+      "defocus_blur": 0.009222221705648634,
+      "fog": 0.009211111068725585,
+      "gaussian_noise": -0.0022263894478480022,
+      "jpeg_compression": 0.004662500653001997,
+      "pixelate": 0.00816250161992179
+     },
+     "types_favouring_kga": 5
+    },
+    "Drift/KL gate": {
+     "rule_minus_kga": 0.12228796288922981,
+     "ci_type": [
+      0.06274050910163809,
+      0.17772847248448265
+     ],
+     "ci_group": [
+      0.1043455899850017,
+      0.14045996575909495
+     ],
+     "per_type": {
+      "contrast": 0.22872500038809246,
+      "defocus_blur": 0.12037083291345173,
+      "fog": 0.06362083289358351,
+      "gaussian_noise": 0.17355277869436475,
+      "jpeg_compression": 0.006013888617356618,
+      "pixelate": 0.14144444382852978
+     },
+     "types_favouring_kga": 6
+    },
+    "ATC-style estimator": {
+     "rule_minus_kga": 0.0020474536275422134,
+     "ci_type": [
+      0.0005518514800954747,
+      0.003960648427406947
+     ],
+     "ci_group": [
+      0.0010411634137509045,
+      0.003064125899087499
+     ],
+     "per_type": {
+      "contrast": 0.0009097223480542501,
+      "defocus_blur": 0.0010097218884362114,
+      "fog": 0.0007736110024982028,
+      "gaussian_noise": -0.00012777845064798992,
+      "jpeg_compression": 0.006180556118488311,
+      "pixelate": 0.0035388888584242926
+     },
+     "types_favouring_kga": 5
+    },
+    "Point-benefit gate": {
+     "rule_minus_kga": -0.0014256941223586047,
+     "ci_type": [
+      -0.003094675419507203,
+      -0.00013194423582818776
+     ],
+     "ci_group": [
+      -0.001901394428892268,
+      -0.0009629567857417801
+     ],
+     "per_type": {
+      "contrast": -0.0003375000423855252,
+      "defocus_blur": 0.00011944423119227091,
+      "fog": 0.00013333376910951402,
+      "gaussian_noise": -0.0023180557621849908,
+      "jpeg_compression": -0.005191665556695726,
+      "pixelate": -0.0009597213731871711
+     },
+     "types_favouring_kga": 2
+    },
+    "Fixed-margin three-way gate": {
+     "rule_minus_kga": -2.152773517149466e-05,
+     "ci_type": [
+      -5.9490761271229494e-05,
+      0.0
+     ],
+     "ci_group": [
+      -9.606480667436563e-05,
+      5.5092683544865363e-05
+     ],
+     "per_type": {
+      "contrast": 0.0,
+      "defocus_blur": 0.0,
+      "fog": 0.0,
+      "gaussian_noise": -0.0001138890782992045,
+      "jpeg_compression": -1.5277332729763456e-05,
+      "pixelate": 0.0
+     },
+     "types_favouring_kga": 0
+    }
+   },
+   "verdict": {
+    "best_external_rule": "ATC-style estimator",
+    "ahead_regret_all": true,
+    "behind_regret": [],
+    "type_ci_excludes_zero_in_favour": [
+     "Confidence gate",
+     "Entropy gate",
+     "Drift/KL gate",
+     "ATC-style estimator"
+    ],
+    "ahead_false_adapt_all": false,
+    "tied_false_adapt": [
+     "Drift/KL gate"
+    ],
+    "behind_false_adapt": []
+   },
+   "sensitivity_kga_folds": {
+    "Drift/KL gate": {
+     "mean_score": 0.6709240747822656,
+     "regret": 0.12410115715530183,
+     "A": 4,
+     "F": 2156,
+     "U": 0,
+     "false_adapt": 4,
+     "false_freeze": 1448,
+     "paired": {
+      "rule_minus_kga": 0.12229537031164876,
+      "ci_type": [
+       0.06275231462937814,
+       0.17773194473098827
+      ],
+      "ci_group": [
+       0.10434570572632192,
+       0.14046738478303367
+      ],
+      "per_type": {
+       "contrast": 0.22872500038809246,
+       "defocus_blur": 0.1203916663924853,
+       "fog": 0.06364444394906361,
+       "gaussian_noise": 0.17355277869436475,
+       "jpeg_compression": 0.006013888617356618,
+       "pixelate": 0.14144444382852978
+      },
+      "types_favouring_kga": 6
+     }
+    },
+    "ATC-style estimator": {
+     "mean_score": 0.7917483803850633,
+     "regret": 0.00327685155250408,
+     "A": 1447,
+     "F": 713,
+     "U": 0,
+     "false_adapt": 223,
+     "false_freeze": 223,
+     "paired": {
+      "rule_minus_kga": 0.0014710647088510018,
+      "ci_type": [
+       8.564779052027949e-05,
+       0.0030266204641924963
+      ],
+      "ci_group": [
+       0.000522673643987488,
+       0.0024310179703213547
+      ],
+      "per_type": {
+       "contrast": 0.001023611260784997,
+       "defocus_blur": 0.0011180553171369764,
+       "fog": 0.0007736110024982028,
+       "gaussian_noise": -0.0012861117720603943,
+       "jpeg_compression": 0.004966666963365343,
+       "pixelate": 0.0022305554813808865
+      },
+      "types_favouring_kga": 5
+     }
+    }
+   }
+  },
+  "cifar10c/eata": {
+   "n": 2160,
+   "n_nonpositive": 556,
+   "n_negative": 538,
+   "corruption_types": [
+    "contrast",
+    "defocus_blur",
+    "fog",
+    "gaussian_noise",
+    "jpeg_compression",
+    "pixelate"
+   ],
+   "n_semantic_groups": 216,
+   "fitted": {
+    "drift_tau": {
+     "contrast": null,
+     "defocus_blur": null,
+     "fog": null,
+     "gaussian_noise": null,
+     "jpeg_compression": null,
+     "pixelate": null
+    },
+    "margin": {
+     "contrast": 0.0190862871575529,
+     "defocus_blur": 0.0190862871575529,
+     "fog": 0.0190862871575529,
+     "gaussian_noise": 0.0190862871575529,
+     "jpeg_compression": 0.0190862871575529,
+     "pixelate": 0.0190862871575529
+    }
+   },
+   "rules": {
+    "Always Adapt": {
+     "mean_score": 0.799047453287575,
+     "regret": 0.003263194665864662,
+     "A": 2160,
+     "F": 0,
+     "U": 0,
+     "false_adapt": 556,
+     "false_freeze": 0
+    },
+    "Always Freeze": {
+     "mean_score": 0.6709314822046845,
+     "regret": 0.13137916574875513,
+     "A": 0,
+     "F": 2160,
+     "U": 0,
+     "false_adapt": 0,
+     "false_freeze": 1622
+    },
+    "Confidence gate": {
+     "mean_score": 0.7996273145079613,
+     "regret": 0.0026833334454783686,
+     "A": 1613,
+     "F": 547,
+     "U": 0,
+     "false_adapt": 244,
+     "false_freeze": 247
+    },
+    "Entropy gate": {
+     "mean_score": 0.7993039348611125,
+     "regret": 0.003006713092327118,
+     "A": 1588,
+     "F": 572,
+     "U": 0,
+     "false_adapt": 242,
+     "false_freeze": 272
+    },
+    "Drift/KL gate": {
+     "mean_score": 0.6709314822046845,
+     "regret": 0.13137916574875513,
+     "A": 0,
+     "F": 2160,
+     "U": 0,
+     "false_adapt": 0,
+     "false_freeze": 1622
+    },
+    "ATC-style estimator": {
+     "mean_score": 0.8002418979588483,
+     "regret": 0.0020687499945914304,
+     "A": 1447,
+     "F": 713,
+     "U": 0,
+     "false_adapt": 121,
+     "false_freeze": 294
+    },
+    "Point-benefit gate": {
+     "mean_score": 0.8020425922340817,
+     "regret": 0.00026805571935794973,
+     "A": 1584,
+     "F": 576,
+     "U": 0,
+     "false_adapt": 67,
+     "false_freeze": 98
+    },
+    "Fixed-margin three-way gate": {
+     "mean_score": 0.8006210648075298,
+     "regret": 0.0016895831459098393,
+     "A": 1198,
+     "F": 111,
+     "U": 851,
+     "false_adapt": 0,
+     "false_freeze": 1
+    },
+    "KGA calibrated interval gate": {
+     "mean_score": 0.80060393512249,
+     "regret": 0.0017067128309497127,
+     "A": 1199,
+     "F": 107,
+     "U": 854,
+     "false_adapt": 0,
+     "false_freeze": 1
+    }
+   },
+   "paired": {
+    "Always Adapt": {
+     "rule_minus_kga": 0.0015564818349149492,
+     "ci_type": [
+      -0.0015689810668980634,
+      0.004346990888869321
+     ],
+     "ci_group": [
+      0.0005567071959376338,
+      0.0026136693744747714
+     ],
+     "per_type": {
+      "contrast": 0.002668056223127577,
+      "defocus_blur": 0.0054138878981272376,
+      "fog": 0.005529167089197371,
+      "gaussian_noise": -0.0005222222871250576,
+      "jpeg_compression": -0.005277777049276564,
+      "pixelate": 0.001527779135439131
+     },
+     "types_favouring_kga": 4
+    },
+    "Always Freeze": {
+     "rule_minus_kga": 0.12967245291780544,
+     "ci_type": [
+      0.06878680468157485,
+      0.18745532375242976
+     ],
+     "ci_group": [
+      0.11117025998783195,
+      0.14854981385136914
+     ],
+     "per_type": {
+      "contrast": 0.23958888898293176,
+      "defocus_blur": 0.12660972161425485,
+      "fog": 0.06876805424690247,
+      "gaussian_noise": 0.18624305576086045,
+      "jpeg_compression": 0.010366665489143796,
+      "pixelate": 0.14645833141273923
+     },
+     "types_favouring_kga": 6
+    },
+    "Confidence gate": {
+     "rule_minus_kga": 0.000976620614528656,
+     "ci_type": [
+      -0.0007546292962851347,
+      0.002364120411652106
+     ],
+     "ci_group": [
+      0.0001951394154241791,
+      0.0018305617770938958
+     ],
+     "per_type": {
+      "contrast": 0.0021125005351172554,
+      "defocus_blur": 0.002368054787317912,
+      "fog": 0.0027986114223798116,
+      "gaussian_noise": -0.00023333330949147543,
+      "jpeg_compression": -0.0029249992635515002,
+      "pixelate": 0.0017388895153999328
+     },
+     "types_favouring_kga": 4
+    },
+    "Entropy gate": {
+     "rule_minus_kga": 0.0013000002613774053,
+     "ci_type": [
+      -0.00031898118279598384,
+      0.0025495371056927572
+     ],
+     "ci_group": [
+      0.00045855921106757963,
+      0.00221041649028107
+     ],
+     "per_type": {
+      "contrast": 0.0020694452855322095,
+      "defocus_blur": 0.002529165811008877,
+      "fog": 0.0031055558058950637,
+      "gaussian_noise": 0.0004624999231762356,
+      "jpeg_compression": -0.0023249993721644086,
+      "pixelate": 0.0019583341148164536
+     },
+     "types_favouring_kga": 5
+    },
+    "Drift/KL gate": {
+     "rule_minus_kga": 0.12967245291780544,
+     "ci_type": [
+      0.06878680468157485,
+      0.18745532375242976
+     ],
+     "ci_group": [
+      0.11117025998783195,
+      0.14854981385136914
+     ],
+     "per_type": {
+      "contrast": 0.23958888898293176,
+      "defocus_blur": 0.12660972161425485,
+      "fog": 0.06876805424690247,
+      "gaussian_noise": 0.18624305576086045,
+      "jpeg_compression": 0.010366665489143796,
+      "pixelate": 0.14645833141273923
+     },
+     "types_favouring_kga": 6
+    },
+    "ATC-style estimator": {
+     "rule_minus_kga": 0.0003620371636417177,
+     "ci_type": [
+      -0.0007270832580548746,
+      0.0010879630981772035
+     ],
+     "ci_group": [
+      -0.00020695033414220364,
+      0.0009921413835965913
+     ],
+     "per_type": {
+      "contrast": 0.0008916667766041225,
+      "defocus_blur": 0.0005291663938098484,
+      "fog": 0.0005069446232583788,
+      "gaussian_noise": 0.0009694446292188432,
+      "jpeg_compression": -0.002224999831782447,
+      "pixelate": 0.0015000003907415602
+     },
+     "types_favouring_kga": 5
+    },
+    "Point-benefit gate": {
+     "rule_minus_kga": -0.001438657111591763,
+     "ci_type": [
+      -0.003453703114279994,
+      -0.00018333340132678004
+     ],
+     "ci_group": [
+      -0.0017881939580870999,
+      -0.0010990738013276348
+     ],
+     "per_type": {
+      "contrast": -0.0007277778453297086,
+      "defocus_blur": 5.97220328119066e-05,
+      "fog": -6.9444378217061365e-06,
+      "gaussian_noise": -0.0004777777526113722,
+      "jpeg_compression": -0.006287499103281233,
+      "pixelate": -0.0011916655633184645
+     },
+     "types_favouring_kga": 1
+    },
+    "Fixed-margin three-way gate": {
+     "rule_minus_kga": -1.7129685039873475e-05,
+     "ci_type": [
+      -5.138905511962043e-05,
+      0.0
+     ],
+     "ci_group": [
+      -9.004630976253084e-05,
+      5.138877986205948e-05
+     ],
+     "per_type": {
+      "contrast": 0.0,
+      "defocus_blur": 0.0,
+      "fog": 0.0,
+      "gaussian_noise": 0.0,
+      "jpeg_compression": -0.00010277811023924086,
+      "pixelate": 0.0
+     },
+     "types_favouring_kga": 0
+    }
+   },
+   "verdict": {
+    "best_external_rule": "ATC-style estimator",
+    "ahead_regret_all": true,
+    "behind_regret": [],
+    "type_ci_excludes_zero_in_favour": [
+     "Drift/KL gate"
+    ],
+    "ahead_false_adapt_all": false,
+    "tied_false_adapt": [
+     "Drift/KL gate"
+    ],
+    "behind_false_adapt": []
+   },
+   "sensitivity_kga_folds": {
+    "Drift/KL gate": {
+     "mean_score": 0.6709222229542555,
+     "regret": 0.13138842499918407,
+     "A": 1,
+     "F": 2159,
+     "U": 0,
+     "false_adapt": 1,
+     "false_freeze": 1622,
+     "paired": {
+      "rule_minus_kga": 0.12968171216823438,
+      "ci_type": [
+       0.06879606393200378,
+       0.1874645830028587
+      ],
+      "ci_group": [
+       0.11118439728635605,
+       0.14855896892853904
+      ],
+      "per_type": {
+       "contrast": 0.23958888898293176,
+       "defocus_blur": 0.12666527711682848,
+       "fog": 0.06876805424690247,
+       "gaussian_noise": 0.18624305576086045,
+       "jpeg_compression": 0.010366665489143796,
+       "pixelate": 0.14645833141273923
+      },
+      "types_favouring_kga": 6
+     }
+    },
+    "ATC-style estimator": {
+     "mean_score": 0.8002203700443109,
+     "regret": 0.0020902779091287542,
+     "A": 1452,
+     "F": 708,
+     "U": 0,
+     "false_adapt": 128,
+     "false_freeze": 296,
+     "paired": {
+      "rule_minus_kga": 0.0003835650781790415,
+      "ci_type": [
+       -0.0005879626781852158,
+       0.0010731486258683382
+      ],
+      "ci_group": [
+       -0.00014584486614222886,
+       0.0009592654445657019
+      ],
+      "per_type": {
+       "contrast": 0.0009347223573260837,
+       "defocus_blur": 0.000601388845178816,
+       "fog": 0.000855555964840783,
+       "gaussian_noise": 0.0002611112263467577,
+       "jpeg_compression": -0.0018597218725416396,
+       "pixelate": 0.0015083339479234484
+      },
+      "types_favouring_kga": 5
+     }
+    }
+   }
+  },
+  "cifar10c/sar": {
+   "n": 2160,
+   "n_nonpositive": 224,
+   "n_negative": 207,
+   "corruption_types": [
+    "contrast",
+    "defocus_blur",
+    "fog",
+    "gaussian_noise",
+    "jpeg_compression",
+    "pixelate"
+   ],
+   "n_semantic_groups": 216,
+   "fitted": {
+    "drift_tau": {
+     "contrast": 0.6117218136787415,
+     "defocus_blur": 1.0816856622695923,
+     "fog": 1.0816856622695923,
+     "gaussian_noise": 0.0011636479757726192,
+     "jpeg_compression": 0.0011636479757726192,
+     "pixelate": 0.0011636479757726192
+    },
+    "margin": {
+     "contrast": 0.014008297092528765,
+     "defocus_blur": 0.014008297092528765,
+     "fog": 0.014008297092528765,
+     "gaussian_noise": 0.014008297092528765,
+     "jpeg_compression": 0.014008297092528765,
+     "pixelate": 0.014008297092528765
+    }
+   },
+   "rules": {
+    "Always Adapt": {
+     "mean_score": 0.8110708337139201,
+     "regret": 0.0003356482419702742,
+     "A": 2160,
+     "F": 0,
+     "U": 0,
+     "false_adapt": 224,
+     "false_freeze": 0
+    },
+    "Always Freeze": {
+     "mean_score": 0.6709314822046845,
+     "regret": 0.1404749997512058,
+     "A": 0,
+     "F": 2160,
+     "U": 0,
+     "false_adapt": 0,
+     "false_freeze": 1953
+    },
+    "Confidence gate": {
+     "mean_score": 0.8075833340485891,
+     "regret": 0.003823147907301232,
+     "A": 1224,
+     "F": 936,
+     "U": 0,
+     "false_adapt": 0,
+     "false_freeze": 729
+    },
+    "Entropy gate": {
+     "mean_score": 0.8056942137027229,
+     "regret": 0.00571226825316747,
+     "A": 1139,
+     "F": 1021,
+     "U": 0,
+     "false_adapt": 0,
+     "false_freeze": 814
+    },
+    "Drift/KL gate": {
+     "mean_score": 0.7058118061059051,
+     "regret": 0.10559467584998519,
+     "A": 900,
+     "F": 1260,
+     "U": 0,
+     "false_adapt": 221,
+     "false_freeze": 1258
+    },
+    "ATC-style estimator": {
+     "mean_score": 0.802711806487706,
+     "regret": 0.00869467546818433,
+     "A": 1088,
+     "F": 1072,
+     "U": 0,
+     "false_adapt": 0,
+     "false_freeze": 865
+    },
+    "Point-benefit gate": {
+     "mean_score": 0.8111104169653521,
+     "regret": 0.0002960649905381379,
+     "A": 2001,
+     "F": 159,
+     "U": 0,
+     "false_adapt": 137,
+     "false_freeze": 82
+    },
+    "Fixed-margin three-way gate": {
+     "mean_score": 0.80976342641645,
+     "regret": 0.0016430555394402256,
+     "A": 1430,
+     "F": 0,
+     "U": 730,
+     "false_adapt": 0,
+     "false_freeze": 0
+    },
+    "KGA calibrated interval gate": {
+     "mean_score": 0.8097634263888553,
+     "regret": 0.0016430555670349687,
+     "A": 1432,
+     "F": 0,
+     "U": 728,
+     "false_adapt": 1,
+     "false_freeze": 0
+    }
+   },
+   "paired": {
+    "Always Adapt": {
+     "rule_minus_kga": -0.0013074073250646944,
+     "ci_type": [
+      -0.0027164355196334696,
+      -0.00014490700430340236
+     ],
+     "ci_group": [
+      -0.0016226850180990167,
+      -0.0010018458189787693
+     ],
+     "per_type": {
+      "contrast": -0.002493056489361657,
+      "defocus_blur": 6.388939089245267e-05,
+      "fog": 8.334219455718993e-06,
+      "gaussian_noise": 0.0,
+      "jpeg_compression": -0.0010138892465167576,
+      "pixelate": -0.004409721824857923
+     },
+     "types_favouring_kga": 2
+    },
+    "Always Freeze": {
+     "rule_minus_kga": 0.13883194418417083,
+     "ci_type": [
+      0.07923541590571404,
+      0.19687106534838675
+     ],
+     "ci_group": [
+      0.11961672957934855,
+      0.15823755210420737
+     ],
+     "per_type": {
+      "contrast": 0.24964166747199165,
+      "defocus_blur": 0.13258749975098505,
+      "fog": 0.07422638850079642,
+      "gaussian_noise": 0.19802916795015335,
+      "jpeg_compression": 0.02520971993605296,
+      "pixelate": 0.15329722149504554
+     },
+     "types_favouring_kga": 6
+    },
+    "Confidence gate": {
+     "rule_minus_kga": 0.002180092340266263,
+     "ci_type": [
+      8.310184434608178e-05,
+      0.005008101380533643
+     ],
+     "ci_group": [
+      0.001652534573028485,
+      0.0027257058396935453
+     ],
+     "per_type": {
+      "contrast": 4.722227652867635e-05,
+      "defocus_blur": 0.0,
+      "fog": 0.0,
+      "gaussian_noise": 0.003895832598209381,
+      "jpeg_compression": 0.008686110377311707,
+      "pixelate": 0.0004513887895478143
+     },
+     "types_favouring_kga": 4
+    },
+    "Entropy gate": {
+     "rule_minus_kga": 0.0040692126861325015,
+     "ci_type": [
+      8.310184434608178e-05,
+      0.008262730914133565
+     ],
+     "ci_group": [
+      0.003221296076145437,
+      0.004953246186314909
+     ],
+     "per_type": {
+      "contrast": 4.722227652867635e-05,
+      "defocus_blur": 0.0,
+      "fog": 0.0,
+      "gaussian_noise": 0.011336110366715325,
+      "jpeg_compression": 0.012580554684003193,
+      "pixelate": 0.0004513887895478143
+     },
+     "types_favouring_kga": 4
+    },
+    "Drift/KL gate": {
+     "rule_minus_kga": 0.10395162028295023,
+     "ci_type": [
+      0.029775231441965807,
+      0.1838418981819241
+     ],
+     "ci_group": [
+      0.08653846003184165,
+      0.12150500603744552
+     ],
+     "per_type": {
+      "contrast": 0.24710138870610132,
+      "defocus_blur": 6.388939089245267e-05,
+      "fog": 8.334219455718993e-06,
+      "gaussian_noise": 0.19802916795015335,
+      "jpeg_compression": 0.02520971993605296,
+      "pixelate": 0.15329722149504554
+     },
+     "types_favouring_kga": 6
+    },
+    "ATC-style estimator": {
+     "rule_minus_kga": 0.007051619901149361,
+     "ci_type": [
+      8.310184434608178e-05,
+      0.014743749286841462
+     ],
+     "ci_group": [
+      0.005734258830478347,
+      0.008512273667104265
+     ],
+     "per_type": {
+      "contrast": 4.722227652867635e-05,
+      "defocus_blur": 0.0,
+      "fog": 0.0,
+      "gaussian_noise": 0.023076388157076307,
+      "jpeg_compression": 0.01873472018374337,
+      "pixelate": 0.0004513887895478143
+     },
+     "types_favouring_kga": 4
+    },
+    "Point-benefit gate": {
+     "rule_minus_kga": -0.0013469905764968307,
+     "ci_type": [
+      -0.0027525463038020666,
+      -0.00018680528910071763
+     ],
+     "ci_group": [
+      -0.0016597216383174612,
+      -0.0010400464358153168
+     ],
+     "per_type": {
+      "contrast": -0.0024861118859714933,
+      "defocus_blur": 5.694462193383111e-05,
+      "fog": -0.00022083173195521036,
+      "gaussian_noise": 0.0,
+      "jpeg_compression": -0.0010138892465167576,
+      "pixelate": -0.0044180552164713545
+     },
+     "types_favouring_kga": 1
+    },
+    "Fixed-margin three-way gate": {
+     "rule_minus_kga": -2.7594742951569735e-11,
+     "ci_type": [
+      -6.226847569147745e-05,
+      4.699072904056973e-05
+     ],
+     "ci_group": [
+      -7.060186730490792e-05,
+      7.19906555281745e-05
+     ],
+     "per_type": {
+      "contrast": 4.722227652867635e-05,
+      "defocus_blur": 0.0,
+      "fog": 0.0,
+      "gaussian_noise": 0.0,
+      "jpeg_compression": -0.00014027771022584703,
+      "pixelate": 9.305526812871297e-05
+     },
+     "types_favouring_kga": 2
+    }
+   },
+   "verdict": {
+    "best_external_rule": "Confidence gate",
+    "ahead_regret_all": true,
+    "behind_regret": [],
+    "type_ci_excludes_zero_in_favour": [
+     "Confidence gate",
+     "Entropy gate",
+     "Drift/KL gate",
+     "ATC-style estimator"
+    ],
+    "ahead_false_adapt_all": false,
+    "tied_false_adapt": [],
+    "behind_false_adapt": [
+     "Confidence gate",
+     "Entropy gate",
+     "ATC-style estimator"
+    ]
+   },
+   "sensitivity_kga_folds": {
+    "Drift/KL gate": {
+     "mean_score": 0.7551817137472056,
+     "regret": 0.056224768208684744,
+     "A": 1294,
+     "F": 866,
+     "U": 0,
+     "false_adapt": 139,
+     "false_freeze": 785,
+     "paired": {
+      "rule_minus_kga": 0.05458171264164978,
+      "ci_type": [
+       0.03169097124978348,
+       0.07747245403351606
+      ],
+      "ci_group": [
+       0.046372216090697936,
+       0.06290468728411253
+      ],
+      "per_type": {
+       "contrast": 0.09831527852349811,
+       "defocus_blur": 0.05599027723073959,
+       "fog": 0.028698610928323535,
+       "gaussian_noise": 0.07720694500539038,
+       "jpeg_compression": 0.009479164249367185,
+       "pixelate": 0.05779999991257986
+      },
+      "types_favouring_kga": 6
+     }
+    },
+    "ATC-style estimator": {
+     "mean_score": 0.8063488432792602,
+     "regret": 0.005057638676630126,
+     "A": 1174,
+     "F": 986,
+     "U": 0,
+     "false_adapt": 0,
+     "false_freeze": 779,
+     "paired": {
+      "rule_minus_kga": 0.0034145831095951573,
+      "ci_type": [
+       8.310184434608178e-05,
+       0.007269212451797944
+      ],
+      "ci_group": [
+       0.0027518456077410118,
+       0.004107887340985513
+      ],
+      "per_type": {
+       "contrast": 4.722227652867635e-05,
+       "defocus_blur": 0.0,
+       "fog": 0.0,
+       "gaussian_noise": 0.008424999564886093,
+       "jpeg_compression": 0.011563888026608361,
+       "pixelate": 0.0004513887895478143
+      },
+      "types_favouring_kga": 4
+     }
+    }
+   }
+  },
+  "imagenetc/tent": {
+   "n": 135,
+   "n_nonpositive": 75,
+   "n_negative": 75,
+   "corruption_types": [
+    "gaussian_noise",
+    "impulse_noise",
+    "shot_noise"
+   ],
+   "n_semantic_groups": 27,
+   "fitted": {
+    "drift_tau": {
+     "gaussian_noise": null,
+     "impulse_noise": null,
+     "shot_noise": null
+    },
+    "margin": {
+     "gaussian_noise": 0.07027851899152303,
+     "impulse_noise": 0.07235528479227418,
+     "shot_noise": 0.07005655548600548
+    }
+   },
+   "rules": {
+    "Always Adapt": {
+     "mean_score": 0.40160925813295223,
+     "regret": 0.01906111130007991,
+     "A": 135,
+     "F": 0,
+     "U": 0,
+     "false_adapt": 75,
+     "false_freeze": 0
+    },
+    "Always Freeze": {
+     "mean_score": 0.40620555496878097,
+     "regret": 0.014464814464251201,
+     "A": 0,
+     "F": 135,
+     "U": 0,
+     "false_adapt": 0,
+     "false_freeze": 60
+    },
+    "Confidence gate": {
+     "mean_score": 0.4042722213599417,
+     "regret": 0.016398148073090448,
+     "A": 112,
+     "F": 23,
+     "U": 0,
+     "false_adapt": 59,
+     "false_freeze": 7
+    },
+    "Entropy gate": {
+     "mean_score": 0.4036018512867115,
+     "regret": 0.017068518146320627,
+     "A": 115,
+     "F": 20,
+     "U": 0,
+     "false_adapt": 62,
+     "false_freeze": 7
+    },
+    "Drift/KL gate": {
+     "mean_score": 0.40620555496878097,
+     "regret": 0.014464814464251201,
+     "A": 0,
+     "F": 135,
+     "U": 0,
+     "false_adapt": 0,
+     "false_freeze": 60
+    },
+    "ATC-style estimator": {
+     "mean_score": 0.4038481476130309,
+     "regret": 0.01682222182000125,
+     "A": 109,
+     "F": 26,
+     "U": 0,
+     "false_adapt": 58,
+     "false_freeze": 9
+    },
+    "Point-benefit gate": {
+     "mean_score": 0.4099222214133651,
+     "regret": 0.010748148019667026,
+     "A": 57,
+     "F": 78,
+     "U": 0,
+     "false_adapt": 22,
+     "false_freeze": 25
+    },
+    "Fixed-margin three-way gate": {
+     "mean_score": 0.406803703142537,
+     "regret": 0.013866666290495131,
+     "A": 1,
+     "F": 0,
+     "U": 134,
+     "false_adapt": 0,
+     "false_freeze": 0
+    },
+    "KGA calibrated interval gate": {
+     "mean_score": 0.406803703142537,
+     "regret": 0.013866666290495131,
+     "A": 1,
+     "F": 0,
+     "U": 134,
+     "false_adapt": 0,
+     "false_freeze": 0
+    }
+   },
+   "paired": {
+    "Always Adapt": {
+     "rule_minus_kga": 0.00519444500958478,
+     "ci_type": [
+      -0.0028055547012223133,
+      0.010311109986570146
+     ],
+     "ci_group": [
+      -0.00800375037861091,
+      0.018155695133739037
+     ],
+     "per_type": {
+      "gaussian_noise": 0.008077779743406508,
+      "impulse_noise": -0.0028055547012223138,
+      "shot_noise": 0.010311109986570146
+     },
+     "types_favouring_kga": 2
+    },
+    "Always Freeze": {
+     "rule_minus_kga": 0.0005981481737560696,
+     "ci_type": [
+      0.0,
+      0.001794444521268209
+     ],
+     "ci_group": [
+      0.0,
+      0.0017944445212682086
+     ],
+     "per_type": {
+      "gaussian_noise": 0.0017944445212682088,
+      "impulse_noise": 0.0,
+      "shot_noise": 0.0
+     },
+     "types_favouring_kga": 1
+    },
+    "Confidence gate": {
+     "rule_minus_kga": 0.0025314817825953166,
+     "ci_type": [
+      -0.006283333897590638,
+      0.007594446837902069
+     ],
+     "ci_group": [
+      -0.009007452351075631,
+      0.01378708401349959
+     ],
+     "per_type": {
+      "gaussian_noise": 0.007594446837902069,
+      "impulse_noise": -0.0062833338975906376,
+      "shot_noise": 0.006283332407474518
+     },
+     "types_favouring_kga": 2
+    },
+    "Entropy gate": {
+     "rule_minus_kga": 0.003201851855825495,
+     "ci_type": [
+      -0.00456111149655448,
+      0.007727779779169295
+     ],
+     "ci_group": [
+      -0.00850268500270667,
+      0.014611527291988849
+     ],
+     "per_type": {
+      "gaussian_noise": 0.007727779779169295,
+      "impulse_noise": -0.00456111149655448,
+      "shot_noise": 0.006438887284861671
+     },
+     "types_favouring_kga": 2
+    },
+    "Drift/KL gate": {
+     "rule_minus_kga": 0.0005981481737560696,
+     "ci_type": [
+      0.0,
+      0.001794444521268209
+     ],
+     "ci_group": [
+      0.0,
+      0.0017944445212682086
+     ],
+     "per_type": {
+      "gaussian_noise": 0.0017944445212682088,
+      "impulse_noise": 0.0,
+      "shot_noise": 0.0
+     },
+     "types_favouring_kga": 1
+    },
+    "ATC-style estimator": {
+     "rule_minus_kga": 0.002955555529506118,
+     "ci_type": [
+      -0.005633334815502167,
+      0.008216668996546004
+     ],
+     "ci_group": [
+      -0.008063148323584486,
+      0.013677916061823002
+     ],
+     "per_type": {
+      "gaussian_noise": 0.008216668996546004,
+      "impulse_noise": -0.005633334815502167,
+      "shot_noise": 0.006283332407474518
+     },
+     "types_favouring_kga": 2
+    },
+    "Point-benefit gate": {
+     "rule_minus_kga": -0.003118518270828106,
+     "ci_type": [
+      -0.005894443227185142,
+      0.0002777768505944146
+     ],
+     "ci_group": [
+      -0.009009305727150706,
+      0.0024370846635213567
+     ],
+     "per_type": {
+      "gaussian_noise": -0.0037388884358935887,
+      "impulse_noise": -0.005894443227185143,
+      "shot_noise": 0.0002777768505944146
+     },
+     "types_favouring_kga": 1
+    },
+    "Fixed-margin three-way gate": {
+     "rule_minus_kga": 0.0,
+     "ci_type": [
+      0.0,
+      0.0
+     ],
+     "ci_group": [
+      0.0,
+      0.0
+     ],
+     "per_type": {
+      "gaussian_noise": 0.0,
+      "impulse_noise": 0.0,
+      "shot_noise": 0.0
+     },
+     "types_favouring_kga": 0
+    }
+   },
+   "verdict": {
+    "best_external_rule": "Drift/KL gate",
+    "ahead_regret_all": true,
+    "behind_regret": [],
+    "type_ci_excludes_zero_in_favour": [],
+    "ahead_false_adapt_all": false,
+    "tied_false_adapt": [
+     "Drift/KL gate"
+    ],
+    "behind_false_adapt": []
+   },
+   "sensitivity_kga_folds": {
+    "Drift/KL gate": {
+     "mean_score": 0.4061777773830626,
+     "regret": 0.014492592049969567,
+     "A": 2,
+     "F": 133,
+     "U": 0,
+     "false_adapt": 1,
+     "false_freeze": 59,
+     "paired": {
+      "rule_minus_kga": 0.0006259257594744364,
+      "ci_type": [
+       -1.1111630333794488e-05,
+       0.0018888889087571037
+      ],
+      "ci_group": [
+       -7.407753555862992e-06,
+       0.001825925983764507
+      ],
+      "per_type": {
+       "gaussian_noise": 0.0018888889087571039,
+       "impulse_noise": 0.0,
+       "shot_noise": -1.1111630333794488e-05
+      },
+      "types_favouring_kga": 1
+     }
+    },
+    "ATC-style estimator": {
+     "mean_score": 0.40424259150469743,
+     "regret": 0.016427777928334695,
+     "A": 102,
+     "F": 33,
+     "U": 0,
+     "false_adapt": 53,
+     "false_freeze": 11,
+     "paired": {
+      "rule_minus_kga": 0.0025611116378395646,
+      "ci_type": [
+       -0.005377778410911559,
+       0.007044446965058644
+      ],
+      "ci_group": [
+       -0.008240833086548027,
+       0.013031711930202092
+      ],
+      "per_type": {
+       "gaussian_noise": 0.007044446965058644,
+       "impulse_noise": -0.00537777841091156,
+       "shot_noise": 0.006016666359371609
+      },
+      "types_favouring_kga": 2
+     }
+    }
+   }
+  },
+  "imagenetc/eata": {
+   "n": 135,
+   "n_nonpositive": 3,
+   "n_negative": 2,
+   "corruption_types": [
+    "gaussian_noise",
+    "impulse_noise",
+    "shot_noise"
+   ],
+   "n_semantic_groups": 27,
+   "fitted": {
+    "drift_tau": {
+     "gaussian_noise": 0.899111270904541,
+     "impulse_noise": 0.72956383228302,
+     "shot_noise": 0.899111270904541
+    },
+    "margin": {
+     "gaussian_noise": 0.013936261344998535,
+     "impulse_noise": 0.0140861707866003,
+     "shot_noise": 0.013936261344998535
+    }
+   },
+   "rules": {
+    "Always Adapt": {
+     "mean_score": 0.44029814766512976,
+     "regret": 9.629638106734664e-05,
+     "A": 135,
+     "F": 0,
+     "U": 0,
+     "false_adapt": 3,
+     "false_freeze": 0
+    },
+    "Always Freeze": {
+     "mean_score": 0.40620555496878097,
+     "regret": 0.03418888907741617,
+     "A": 0,
+     "F": 135,
+     "U": 0,
+     "false_adapt": 0,
+     "false_freeze": 133
+    },
+    "Confidence gate": {
+     "mean_score": 0.4068796287532206,
+     "regret": 0.03351481529297652,
+     "A": 11,
+     "F": 124,
+     "U": 0,
+     "false_adapt": 3,
+     "false_freeze": 124
+    },
+    "Entropy gate": {
+     "mean_score": 0.4067592582768864,
+     "regret": 0.0336351857693107,
+     "A": 10,
+     "F": 125,
+     "U": 0,
+     "false_adapt": 3,
+     "false_freeze": 125
+    },
+    "Drift/KL gate": {
+     "mean_score": 0.4389962957965003,
+     "regret": 0.0013981482496968022,
+     "A": 131,
+     "F": 4,
+     "U": 0,
+     "false_adapt": 3,
+     "false_freeze": 4
+    },
+    "ATC-style estimator": {
+     "mean_score": 0.4068796287532206,
+     "regret": 0.03351481529297652,
+     "A": 10,
+     "F": 125,
+     "U": 0,
+     "false_adapt": 2,
+     "false_freeze": 125
+    },
+    "Point-benefit gate": {
+     "mean_score": 0.440261110663414,
+     "regret": 0.0001333333827831127,
+     "A": 132,
+     "F": 3,
+     "U": 0,
+     "false_adapt": 2,
+     "false_freeze": 3
+    },
+    "Fixed-margin three-way gate": {
+     "mean_score": 0.4390203702229041,
+     "regret": 0.0013740738232930502,
+     "A": 113,
+     "F": 0,
+     "U": 22,
+     "false_adapt": 0,
+     "false_freeze": 0
+    },
+    "KGA calibrated interval gate": {
+     "mean_score": 0.4372629624274042,
+     "regret": 0.0031314816187929225,
+     "A": 107,
+     "F": 1,
+     "U": 27,
+     "false_adapt": 0,
+     "false_freeze": 1
+    }
+   },
+   "paired": {
+    "Always Adapt": {
+     "rule_minus_kga": -0.003035185237725576,
+     "ci_type": [
+      -0.004111110005113813,
+      -0.002044444613986545
+     ],
+     "ci_group": [
+      -0.004651852012784392,
+      -0.0015277313606606628
+     ],
+     "per_type": {
+      "gaussian_noise": -0.002044444613986545,
+      "impulse_noise": -0.004111110005113813,
+      "shot_noise": -0.0029500010940763685
+     },
+     "types_favouring_kga": 0
+    },
+    "Always Freeze": {
+     "rule_minus_kga": 0.03105740745862325,
+     "ci_type": [
+      0.02360000130203035,
+      0.037833334505558015
+     ],
+     "ci_group": [
+      0.023086619584096798,
+      0.039305555545897396
+     ],
+     "per_type": {
+      "gaussian_noise": 0.03173888656828139,
+      "impulse_noise": 0.037833334505558015,
+      "shot_noise": 0.02360000130203035
+     },
+     "types_favouring_kga": 3
+    },
+    "Confidence gate": {
+     "rule_minus_kga": 0.0303833336741836,
+     "ci_type": [
+      0.023344445725282034,
+      0.03592777931027942
+     ],
+     "ci_group": [
+      0.021942548263404107,
+      0.03897055532507321
+     ],
+     "per_type": {
+      "gaussian_noise": 0.03187777598698934,
+      "impulse_noise": 0.03592777931027942,
+      "shot_noise": 0.023344445725282034
+     },
+     "types_favouring_kga": 3
+    },
+    "Entropy gate": {
+     "rule_minus_kga": 0.030503704150517782,
+     "ci_type": [
+      0.023344445725282034,
+      0.03628889073928197
+     ],
+     "ci_group": [
+      0.02209625067258323,
+      0.039024259849554946
+     ],
+     "per_type": {
+      "gaussian_noise": 0.03187777598698934,
+      "impulse_noise": 0.03628889073928197,
+      "shot_noise": 0.023344445725282034
+     },
+     "types_favouring_kga": 3
+    },
+    "Drift/KL gate": {
+     "rule_minus_kga": -0.0017333333690961203,
+     "ci_type": [
+      -0.0029500010940763685,
+      -0.0002055543992254469
+     ],
+     "ci_group": [
+      -0.003594443811862557,
+      0.00011296223987031882
+     ],
+     "per_type": {
+      "gaussian_noise": -0.002044444613986545,
+      "impulse_noise": -0.0002055543992254469,
+      "shot_noise": -0.0029500010940763685
+     },
+     "types_favouring_kga": 0
+    },
+    "ATC-style estimator": {
+     "rule_minus_kga": 0.0303833336741836,
+     "ci_type": [
+      0.023344445725282034,
+      0.03592777931027942
+     ],
+     "ci_group": [
+      0.021942548263404107,
+      0.03897055532507321
+     ],
+     "per_type": {
+      "gaussian_noise": 0.03187777598698934,
+      "impulse_noise": 0.03592777931027942,
+      "shot_noise": 0.023344445725282034
+     },
+     "types_favouring_kga": 3
+    },
+    "Point-benefit gate": {
+     "rule_minus_kga": -0.0029981482360098097,
+     "ci_type": [
+      -0.004111110005113813,
+      -0.001933333608839247
+     ],
+     "ci_group": [
+      -0.004605556196636624,
+      -0.0014925457054266265
+     ],
+     "per_type": {
+      "gaussian_noise": -0.001933333608839247,
+      "impulse_noise": -0.004111110005113813,
+      "shot_noise": -0.0029500010940763685
+     },
+     "types_favouring_kga": 0
+    },
+    "Fixed-margin three-way gate": {
+     "rule_minus_kga": -0.0017574077954998722,
+     "ci_type": [
+      -0.00235555585887697,
+      -0.0012888895140753852
+     ],
+     "ci_group": [
+      -0.003135185221003161,
+      -0.0006000000017660635
+     ],
+     "per_type": {
+      "gaussian_noise": -0.0012888895140753852,
+      "impulse_noise": -0.00235555585887697,
+      "shot_noise": -0.0016277780135472615
+     },
+     "types_favouring_kga": 0
+    }
+   },
+   "verdict": {
+    "best_external_rule": "Drift/KL gate",
+    "ahead_regret_all": false,
+    "behind_regret": [
+     "Drift/KL gate"
+    ],
+    "type_ci_excludes_zero_in_favour": [
+     "Confidence gate",
+     "Entropy gate",
+     "ATC-style estimator"
+    ],
+    "ahead_false_adapt_all": true,
+    "tied_false_adapt": [],
+    "behind_false_adapt": []
+   },
+   "sensitivity_kga_folds": {
+    "Drift/KL gate": {
+     "mean_score": 0.4398074068956905,
+     "regret": 0.0005870371505066201,
+     "A": 134,
+     "F": 1,
+     "U": 0,
+     "false_adapt": 3,
+     "false_freeze": 1,
+     "paired": {
+      "rule_minus_kga": -0.0025444444682863024,
+      "ci_type": [
+       -0.0029500010940763685,
+       -0.002044444613986545
+      ],
+      "ci_group": [
+       -0.004012962734257733,
+       -0.0012037034332752228
+      ],
+      "per_type": {
+       "gaussian_noise": -0.002044444613986545,
+       "impulse_noise": -0.0026388876967959932,
+       "shot_noise": -0.0029500010940763685
+      },
+      "types_favouring_kga": 0
+     }
+    },
+    "ATC-style estimator": {
+     "mean_score": 0.40684259175150483,
+     "regret": 0.033551852294692285,
+     "A": 7,
+     "F": 128,
+     "U": 0,
+     "false_adapt": 1,
+     "false_freeze": 126,
+     "paired": {
+      "rule_minus_kga": 0.030420370675899363,
+      "ci_type": [
+       0.023344445725282034,
+       0.03628889073928197
+      ],
+      "ci_group": [
+       0.021961111869249077,
+       0.03899444480599077
+      ],
+      "per_type": {
+       "gaussian_noise": 0.031627775563134085,
+       "impulse_noise": 0.03628889073928197,
+       "shot_noise": 0.023344445725282034
+      },
+      "types_favouring_kga": 3
+     }
+    }
+   }
+  },
+  "imagenetc/sar": {
+   "n": 135,
+   "n_nonpositive": 21,
+   "n_negative": 21,
+   "corruption_types": [
+    "gaussian_noise",
+    "impulse_noise",
+    "shot_noise"
+   ],
+   "n_semantic_groups": 27,
+   "fitted": {
+    "drift_tau": {
+     "gaussian_noise": 0.08880279958248138,
+     "impulse_noise": 0.08492134511470795,
+     "shot_noise": 0.09931914508342743
+    },
+    "margin": {
+     "gaussian_noise": 0.35626916949162724,
+     "impulse_noise": 0.35458333525688207,
+     "shot_noise": 0.36459768791356995
+    }
+   },
+   "rules": {
+    "Always Adapt": {
+     "mean_score": 0.38516666602205346,
+     "regret": 0.05293333342781773,
+     "A": 135,
+     "F": 0,
+     "U": 0,
+     "false_adapt": 21,
+     "false_freeze": 0
+    },
+    "Always Freeze": {
+     "mean_score": 0.40620555496878097,
+     "regret": 0.031894444481090266,
+     "A": 0,
+     "F": 135,
+     "U": 0,
+     "false_adapt": 0,
+     "false_freeze": 114
+    },
+    "Confidence gate": {
+     "mean_score": 0.4059759252049305,
+     "regret": 0.03212407424494072,
+     "A": 2,
+     "F": 133,
+     "U": 0,
+     "false_adapt": 1,
+     "false_freeze": 113
+    },
+    "Entropy gate": {
+     "mean_score": 0.39993888818555406,
+     "regret": 0.03816111126431712,
+     "A": 4,
+     "F": 131,
+     "U": 0,
+     "false_adapt": 3,
+     "false_freeze": 113
+    },
+    "Drift/KL gate": {
+     "mean_score": 0.40397777689827813,
+     "regret": 0.03412222255159308,
+     "A": 54,
+     "F": 81,
+     "U": 0,
+     "false_adapt": 6,
+     "false_freeze": 66
+    },
+    "ATC-style estimator": {
+     "mean_score": 0.40631481425629723,
+     "regret": 0.031785185193573984,
+     "A": 1,
+     "F": 134,
+     "U": 0,
+     "false_adapt": 0,
+     "false_freeze": 113
+    },
+    "Point-benefit gate": {
+     "mean_score": 0.41717037028736537,
+     "regret": 0.02092962916250582,
+     "A": 104,
+     "F": 31,
+     "U": 0,
+     "false_adapt": 8,
+     "false_freeze": 18
+    },
+    "Fixed-margin three-way gate": {
+     "mean_score": 0.40620555496878097,
+     "regret": 0.031894444481090266,
+     "A": 0,
+     "F": 1,
+     "U": 134,
+     "false_adapt": 0,
+     "false_freeze": 0
+    },
+    "KGA calibrated interval gate": {
+     "mean_score": 0.40327962929451905,
+     "regret": 0.03482037015535213,
+     "A": 8,
+     "F": 2,
+     "U": 125,
+     "false_adapt": 2,
+     "false_freeze": 0
+    }
+   },
+   "paired": {
+    "Always Adapt": {
+     "rule_minus_kga": 0.0181129632724656,
+     "ci_type": [
+      0.005777780049377017,
+      0.030127775172392526
+     ],
+     "ci_group": [
+      -0.024377917266554302,
+      0.07121111176632068
+     ],
+     "per_type": {
+      "gaussian_noise": 0.018433334595627255,
+      "impulse_noise": 0.005777780049377018,
+      "shot_noise": 0.030127775172392526
+     },
+     "types_favouring_kga": 3
+    },
+    "Always Freeze": {
+     "rule_minus_kga": -0.00292592567426187,
+     "ci_type": [
+      -0.012572221457958221,
+      0.0023777777949968975
+     ],
+     "ci_group": [
+      -0.009768517981800767,
+      0.002779629881735201
+     ],
+     "per_type": {
+      "gaussian_noise": 0.0023777777949968975,
+      "impulse_noise": -0.012572221457958221,
+      "shot_noise": 0.0014166666401757135
+     },
+     "types_favouring_kga": 2
+    },
+    "Confidence gate": {
+     "rule_minus_kga": -0.002696295910411411,
+     "ci_type": [
+      -0.012572221457958221,
+      0.0023777777949968975
+     ],
+     "ci_group": [
+      -0.009600138375880541,
+      0.003040787347212982
+     ],
+     "per_type": {
+      "gaussian_noise": 0.0023777777949968975,
+      "impulse_noise": -0.012572221457958221,
+      "shot_noise": 0.0021055559317270916
+     },
+     "types_favouring_kga": 2
+    },
+    "Entropy gate": {
+     "rule_minus_kga": 0.0033407411089649906,
+     "ci_type": [
+      -0.012572221457958221,
+      0.01161666661500931
+     ],
+     "ci_group": [
+      -0.006511296021441619,
+      0.014614815240104993
+     ],
+     "per_type": {
+      "gaussian_noise": 0.011616666615009309,
+      "impulse_noise": -0.012572221457958221,
+      "shot_noise": 0.010977778169843886
+     },
+     "types_favouring_kga": 2
+    },
+    "Drift/KL gate": {
+     "rule_minus_kga": -0.0006981476037590592,
+     "ci_type": [
+      -0.01712777531809277,
+      0.02116110904349221
+     ],
+     "ci_group": [
+      -0.012857453711330888,
+      0.014030139444878763
+     ],
+     "per_type": {
+      "gaussian_noise": -0.006127776536676619,
+      "impulse_noise": -0.01712777531809277,
+      "shot_noise": 0.02116110904349221
+     },
+     "types_favouring_kga": 1
+    },
+    "ATC-style estimator": {
+     "rule_minus_kga": -0.003035184961778146,
+     "ci_type": [
+      -0.012572221457958221,
+      0.0023777777949968975
+     ],
+     "ci_group": [
+      -0.0098944906172929,
+      0.002685278242936833
+     ],
+     "per_type": {
+      "gaussian_noise": 0.0023777777949968975,
+      "impulse_noise": -0.012572221457958221,
+      "shot_noise": 0.0010888887776268853
+     },
+     "types_favouring_kga": 2
+    },
+    "Point-benefit gate": {
+     "rule_minus_kga": -0.013890740992846312,
+     "ci_type": [
+      -0.023827777471807268,
+      -0.0065833320220311485
+     ],
+     "ci_group": [
+      -0.030487223204087328,
+      0.0063595362435336245
+     ],
+     "per_type": {
+      "gaussian_noise": -0.0065833320220311485,
+      "impulse_noise": -0.023827777471807268,
+      "shot_noise": -0.01126111348470052
+     },
+     "types_favouring_kga": 0
+    },
+    "Fixed-margin three-way gate": {
+     "rule_minus_kga": -0.00292592567426187,
+     "ci_type": [
+      -0.012572221457958221,
+      0.0023777777949968975
+     ],
+     "ci_group": [
+      -0.009768517981800767,
+      0.002779629881735201
+     ],
+     "per_type": {
+      "gaussian_noise": 0.0023777777949968975,
+      "impulse_noise": -0.012572221457958221,
+      "shot_noise": 0.0014166666401757135
+     },
+     "types_favouring_kga": 2
+    }
+   },
+   "verdict": {
+    "best_external_rule": "ATC-style estimator",
+    "ahead_regret_all": false,
+    "behind_regret": [
+     "Confidence gate",
+     "Drift/KL gate",
+     "ATC-style estimator"
+    ],
+    "type_ci_excludes_zero_in_favour": [],
+    "ahead_false_adapt_all": false,
+    "tied_false_adapt": [],
+    "behind_false_adapt": [
+     "Confidence gate",
+     "ATC-style estimator"
+    ]
+   },
+   "sensitivity_kga_folds": {
+    "Drift/KL gate": {
+     "mean_score": 0.3880851839427595,
+     "regret": 0.050014815507111725,
+     "A": 81,
+     "F": 54,
+     "U": 0,
+     "false_adapt": 13,
+     "false_freeze": 46,
+     "paired": {
+      "rule_minus_kga": 0.015194445351759593,
+      "ci_type": [
+       0.0018166684442096287,
+       0.028288888103432126
+      ],
+      "ci_group": [
+       -0.010338888622268484,
+       0.04696389061157342
+      ],
+      "per_type": {
+       "gaussian_noise": 0.015477779507637023,
+       "impulse_noise": 0.0018166684442096287,
+       "shot_noise": 0.028288888103432126
+      },
+      "types_favouring_kga": 3
+     }
+    },
+    "ATC-style estimator": {
+     "mean_score": 0.40631481425629723,
+     "regret": 0.031785185193573984,
+     "A": 1,
+     "F": 134,
+     "U": 0,
+     "false_adapt": 0,
+     "false_freeze": 113,
+     "paired": {
+      "rule_minus_kga": -0.003035184961778146,
+      "ci_type": [
+       -0.012572221457958221,
+       0.0023777777949968975
+      ],
+      "ci_group": [
+       -0.0098944906172929,
+       0.002685278242936833
+      ],
+      "per_type": {
+       "gaussian_noise": 0.0023777777949968975,
+       "impulse_noise": -0.012572221457958221,
+       "shot_noise": 0.0010888887776268853
+      },
+      "types_favouring_kga": 2
+     }
+    }
+   }
+  }
+ }
+}

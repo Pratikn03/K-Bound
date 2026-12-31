@@ -1,0 +1,49 @@
+{\scriptsize\setlength{\tabcolsep}{2.5pt}\begin{longtable}{@{}L{1.3cm}L{2.3cm}rrrL{2.1cm}L{2.1cm}L{1.5cm}L{1.9cm}@{}}
+\caption{CIFAR-100-C, ResNet-18: KGA (``Gate'') against simpler rules on the same predictions, type held out and radius from held-out types (D3). Layout as in Table~\ref{tab:c100-simpler-d1}.}\label{tab:c100-simpler-d3}\\
+\toprule
+Candidate & Rule & ADAPT & False ADAPT & Regret & False ADAPT, difference (\% of cells) & Regret, difference (points) & Reading & Loss with the tuned weight: rule / gate, difference \\
+\midrule
+\endfirsthead
+\multicolumn{9}{@{}l}{\textit{Table~\thetable, continued}}\\
+\toprule
+Candidate & Rule & ADAPT & False ADAPT & Regret & False ADAPT, difference (\% of cells) & Regret, difference (points) & Reading & Loss with the tuned weight: rule / gate, difference \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Tent & Gate & 2,119 & 0 & 0.412 &  &  &  &  \\
+ & point rule & 2,732 & 108 & 0.058 & $+$2.25 [$+$0.54, $+$4.50]$^{\dagger}$ & $-$0.354 [$-$0.614, $-$0.124] & other rule better &  \\
+ & constant margin, 1 point & 2,592 & 41 & 0.069 & $+$0.85 [$+$0.19, $+$1.69] & $-$0.343 [$-$0.582, $-$0.136] & trade-off &  \\
+ & constant margin, 2 points & 2,452 & 11 & 0.122 & $+$0.23 [$+$0.04, $+$0.48]$^{\dagger}$ & $-$0.290 [$-$0.511, $-$0.108] & other rule better &  \\
+ & constant margin, 5 points & 2,183 & 0 & 0.338 & $+$0.00 [$+$0.00, $+$0.00] & $-$0.073 [$-$0.155, $-$0.020]$^{\dagger}$ & no resolved difference &  \\
+ & median-radius margin & 2,120 & 0 & 0.410 & $+$0.00 [$+$0.00, $+$0.00] & $-$0.001 [$-$0.026, $+$0.022] & no resolved difference &  \\
+ & tuned margin, regret & 2,691 & 82 & 0.055 & $+$1.71 [$+$0.25, $+$3.50]$^{\dagger}$ & $-$0.356 [$-$0.613, $-$0.132] & other rule better &  \\
+ & tuned margin, harm weight 5 & 2,569 & 35 & 0.073 & $+$0.73 [$+$0.15, $+$1.50]$^{\dagger}$ & $-$0.339 [$-$0.580, $-$0.131] & other rule better & 0.102 / 0.412, $-$0.310 [$-$0.561, $-$0.092] \\
+ & tuned margin, harm weight 20 & 2,498 & 21 & 0.096 & $+$0.44 [$+$0.10, $+$0.83] & $-$0.316 [$-$0.549, $-$0.121] & trade-off & 0.146 / 0.412, $-$0.265 [$-$0.514, $-$0.053] \\
+ & tuned margin, few false ADAPT & 2,458 & 11 & 0.111 & $+$0.23 [$+$0.00, $+$0.54] & $-$0.301 [$-$0.526, $-$0.112] & other rule better &  \\
+ & same number of ADAPT, by the prediction & 2,119 & 0 & 0.412 & $+$0.00 [$+$0.00, $+$0.00] & $+$0.000 [$-$0.019, $+$0.017] & no resolved difference &  \\
+\midrule
+EATA & Gate & 2,203 & 0 & 1.094 &  &  &  &  \\
+ & point rule & 3,449 & 203 & 0.115 & $+$4.23 [$+$0.33, $+$10.17]$^{\dagger}$ & $-$0.980 [$-$1.665, $-$0.374] & other rule better &  \\
+ & constant margin, 1 point & 3,282 & 84 & 0.099 & $+$1.75 [$+$0.00, $+$4.60] & $-$0.996 [$-$1.682, $-$0.392] & other rule better &  \\
+ & constant margin, 2 points & 3,151 & 21 & 0.109 & $+$0.44 [$+$0.00, $+$1.29] & $-$0.986 [$-$1.668, $-$0.386] & other rule better &  \\
+ & constant margin, 5 points & 2,571 & 0 & 0.574 & $+$0.00 [$+$0.00, $+$0.00] & $-$0.521 [$-$1.011, $-$0.123] & other rule better &  \\
+ & median-radius margin & 2,212 & 0 & 1.079 & $+$0.00 [$+$0.00, $+$0.00] & $-$0.015 [$-$0.040, $+$0.000] & no resolved difference &  \\
+ & tuned margin, regret & 3,470 & 244 & 0.141 & $+$5.08 [$+$0.73, $+$11.23]$^{\dagger}$ & $-$0.954 [$-$1.644, $-$0.347] & other rule better &  \\
+ & tuned margin, harm weight 5 & 3,139 & 15 & 0.108 & $+$0.31 [$+$0.00, $+$0.92] & $-$0.987 [$-$1.669, $-$0.387] & other rule better & 0.113 / 1.094, $-$0.982 [$-$1.665, $-$0.384] \\
+ & tuned margin, harm weight 20 & 3,099 & 15 & 0.129 & $+$0.31 [$+$0.00, $+$0.92] & $-$0.965 [$-$1.648, $-$0.370] & other rule better & 0.152 / 1.094, $-$0.942 [$-$1.627, $-$0.345] \\
+ & tuned margin, few false ADAPT & 3,004 & 15 & 0.202 & $+$0.31 [$+$0.00, $+$0.94] & $-$0.892 [$-$1.567, $-$0.319] & other rule better &  \\
+ & same number of ADAPT, by the prediction & 2,203 & 0 & 1.094 & $+$0.00 [$+$0.00, $+$0.00] & $-$0.000 [$-$0.010, $+$0.009] & no resolved difference &  \\
+\midrule
+SAR & Gate & 2,264 & 0 & 0.961 &  &  &  &  \\
+ & point rule & 3,399 & 136 & 0.063 & $+$2.83 [$+$0.40, $+$6.27]$^{\dagger}$ & $-$0.898 [$-$1.454, $-$0.399] & other rule better &  \\
+ & constant margin, 1 point & 3,187 & 45 & 0.095 & $+$0.94 [$+$0.10, $+$2.33]$^{\dagger}$ & $-$0.866 [$-$1.421, $-$0.370] & other rule better &  \\
+ & constant margin, 2 points & 3,047 & 13 & 0.146 & $+$0.27 [$+$0.00, $+$0.71] & $-$0.815 [$-$1.355, $-$0.337] & other rule better &  \\
+ & constant margin, 5 points & 2,599 & 2 & 0.513 & $+$0.04 [$+$0.00, $+$0.12] & $-$0.448 [$-$0.821, $-$0.143] & other rule better &  \\
+ & median-radius margin & 2,282 & 0 & 0.937 & $+$0.00 [$+$0.00, $+$0.00] & $-$0.023 [$-$0.056, $+$0.004] & no resolved difference &  \\
+ & tuned margin, regret & 3,514 & 202 & 0.065 & $+$4.21 [$+$0.90, $+$8.25] & $-$0.896 [$-$1.452, $-$0.398] & trade-off &  \\
+ & tuned margin, harm weight 5 & 3,200 & 49 & 0.087 & $+$1.02 [$+$0.12, $+$2.58]$^{\dagger}$ & $-$0.874 [$-$1.423, $-$0.382] & other rule better & 0.116 / 0.961, $-$0.845 [$-$1.399, $-$0.352] \\
+ & tuned margin, harm weight 20 & 3,063 & 14 & 0.135 & $+$0.29 [$+$0.00, $+$0.77] & $-$0.825 [$-$1.366, $-$0.348] & other rule better & 0.173 / 0.961, $-$0.787 [$-$1.334, $-$0.308] \\
+ & tuned margin, few false ADAPT & 3,035 & 13 & 0.149 & $+$0.27 [$+$0.00, $+$0.77] & $-$0.812 [$-$1.349, $-$0.336] & other rule better &  \\
+ & same number of ADAPT, by the prediction & 2,264 & 0 & 0.965 & $+$0.00 [$+$0.00, $+$0.00] & $+$0.004 [$-$0.014, $+$0.023] & no resolved difference &  \\
+\end{longtable}}

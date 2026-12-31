@@ -1,0 +1,41 @@
+=== Q1: plug-in vs conformal budget ===
+  relative |beta_conf - beta_plugin| / beta_conf : median 0.00327, max 0.52135
+  coverage difference: median +0.00000, max |.| 0.08889
+
+=== Q2: episode-conformal vs shipped rule (exchangeable split) ===
+  cifar10c  M_atc4 beta=0.0382 | episode: yield=0.516 regret=0.0047 FA_u=0.0049 | shipped: yield=0.659 regret=0.0015 FA_u=0.0000
+  cifar10c  M_gbm  beta=0.0170 | episode: yield=0.639 regret=0.0020 FA_u=0.0004 | shipped: yield=0.659 regret=0.0015 FA_u=0.0000
+  imagenetc M_atc4 beta=0.1069 | episode: yield=0.010 regret=0.0257 FA_u=0.0015 | shipped: yield=0.508 regret=0.0078 FA_u=0.0044
+  imagenetc M_gbm  beta=0.0368 | episode: yield=0.347 regret=0.0113 FA_u=0.0089 | shipped: yield=0.508 regret=0.0078 FA_u=0.0044
+
+=== Q3: implied episode-law mismatch rho ===
+  cifar10c|M_atc4|LOBATCH            miss=0.102 (max 0.146) rho_implied=1.02 (max 1.46) K_needed=9
+  cifar10c|M_atc4|LOCO               miss=0.225 (max 0.459) rho_implied=2.25 (max 4.59) K_needed=17
+  cifar10c|M_atc4|LOMO               miss=0.120 (max 0.237) rho_implied=1.20 (max 2.37) K_needed=11
+  cifar10c|M_atc4|LOPROT             miss=0.106 (max 0.122) rho_implied=1.06 (max 1.22) K_needed=10
+  cifar10c|M_atc4|LOSEV              miss=0.684 (max 0.919) rho_implied=6.84 (max 9.19) K_needed=21
+  cifar10c|M_atc4|LOSO               miss=0.101 (max 0.123) rho_implied=1.01 (max 1.23) K_needed=10
+  cifar10c|M_atc4|LOSTR              miss=0.181 (max 0.321) rho_implied=1.81 (max 3.21) K_needed=84
+  cifar10c|M_atc4|RAND               miss=0.097 (max 0.111) rho_implied=0.97 (max 1.11) K_needed=9
+  cifar10c|M_gbm|LOBATCH             miss=0.118 (max 0.186) rho_implied=1.18 (max 1.86) K_needed=9
+  cifar10c|M_gbm|LOCO                miss=0.387 (max 0.667) rho_implied=3.87 (max 6.67) K_needed=168
+  cifar10c|M_gbm|LOMO                miss=0.152 (max 0.293) rho_implied=1.52 (max 2.93) K_needed=12
+  cifar10c|M_gbm|LOPROT              miss=0.124 (max 0.150) rho_implied=1.24 (max 1.50) K_needed=12
+  cifar10c|M_gbm|LOSEV               miss=0.512 (max 0.925) rho_implied=5.12 (max 9.25) K_needed=11
+  cifar10c|M_gbm|LOSO                miss=0.103 (max 0.133) rho_implied=1.03 (max 1.33) K_needed=9
+  cifar10c|M_gbm|LOSTR               miss=0.264 (max 0.495) rho_implied=2.64 (max 4.95) K_needed=5
+  cifar10c|M_gbm|RAND                miss=0.093 (max 0.104) rho_implied=0.93 (max 1.04) K_needed=9
+  imagenetc|M_atc4|LOCO              miss=0.097 (max 0.148) rho_implied=0.97 (max 1.48) K_needed=9
+  imagenetc|M_atc4|LOMO              miss=0.271 (max 0.881) rho_implied=2.71 (max 8.81) K_needed=4
+  imagenetc|M_atc4|LOPROT            miss=0.159 (max 0.459) rho_implied=1.59 (max 4.59) K_needed=4
+  imagenetc|M_atc4|LOSEV             miss=0.125 (max 0.244) rho_implied=1.25 (max 2.44) K_needed=12
+  imagenetc|M_atc4|LOSO              miss=0.120 (max 0.457) rho_implied=1.20 (max 4.57) K_needed=7
+  imagenetc|M_atc4|RAND              miss=0.129 (max 0.188) rho_implied=1.29 (max 1.88) K_needed=13
+  imagenetc|M_gbm|LOCO               miss=0.106 (max 0.163) rho_implied=1.06 (max 1.63) K_needed=12
+  imagenetc|M_gbm|LOMO               miss=0.286 (max 0.763) rho_implied=2.86 (max 7.63) K_needed=2
+  imagenetc|M_gbm|LOPROT             miss=0.226 (max 0.504) rho_implied=2.26 (max 5.04) K_needed=10
+  imagenetc|M_gbm|LOSEV              miss=0.389 (max 0.933) rho_implied=3.89 (max 9.33) K_needed=45
+  imagenetc|M_gbm|LOSO               miss=0.112 (max 0.420) rho_implied=1.12 (max 4.20) K_needed=8
+  imagenetc|M_gbm|RAND               miss=0.111 (max 0.158) rho_implied=1.11 (max 1.58) K_needed=12
+
+wrote compare_to_sweep_results.json

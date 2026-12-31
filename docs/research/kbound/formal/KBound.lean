@@ -2,6 +2,7 @@ import KBound.Basics
 import KBound.Certificate
 import KBound.Conformal
 import KBound.Corollaries
+import KBound.CostWeighted
 import KBound.Disagreement
 import KBound.Dichotomy
 import KBound.FiniteTesting

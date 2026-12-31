@@ -5,7 +5,6 @@
 - Anonymous TMLR Single-Column: `docs/research/kbound/kbound_tmlr.tex` $\rightarrow$ `kbound_tmlr.pdf` (55 pages)
 
 **Date:** September 16, 2026  
-**Auditor:** Antigravity AI  
 **Pre-edit Recoverable Snapshot:** `docs/research/kbound/snapshot_pre_copyedit_20260916/`  
 **Accepted Canonical Result Authority:** `experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json` (SHA-256: `66085a363a0a4c28f6eb68aa767bc7d206f4773c52e6dff98b84d4365ba2c4bf`)
 

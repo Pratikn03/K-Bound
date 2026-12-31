@@ -1,0 +1,39 @@
+% ResNet-18: POEM (our implementation), one pass over 4 batches
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Conditions & Rule & Harmed & Adapted & Accuracy change against the frozen model (points) \\
+\midrule
+all conditions & always freeze & 0 of 4,800 & 0 & 0.00 [0.00, 0.00] \\
+ & always Tent & 2,088 of 4,800 & 4,800 & 6.85 [2.57, 11.08] \\
+ & gate on Tent & 2 of 4,800 & 2,379 & 9.62 [6.05, 13.17] \\
+ & always EATA & 1,377 of 4,800 & 4,800 & 12.05 [7.81, 16.20] \\
+ & gate on EATA & 3 of 4,800 & 3,063 & 12.66 [8.50, 16.76] \\
+ & always SAR & 1,399 of 4,800 & 4,800 & 11.60 [7.38, 15.73] \\
+ & gate on SAR & 2 of 4,800 & 2,977 & 12.40 [8.36, 16.39] \\
+ & always POEM & 1,292 of 4,800 & 4,800 & 12.47 [8.24, 16.61] \\
+ & gate fitted on the POEM cells & 2 of 4,800 & 3,195 & 13.03 [8.90, 17.12] \\
+\midrule
+conditions with a step & always freeze & 0 of 1,200 & 0 & 0.00 [0.00, 0.00] \\
+ & always Tent & 478 of 1,200 & 1,200 & 8.29 [3.97, 12.58] \\
+ & gate on Tent & 2 of 1,200 & 630 & 10.57 [6.77, 14.34] \\
+ & always EATA & 345 of 1,200 & 1,200 & 12.02 [7.77, 16.21] \\
+ & gate on EATA & 2 of 1,200 & 769 & 12.70 [8.53, 16.82] \\
+ & always SAR & 279 of 1,200 & 1,200 & 13.33 [9.10, 17.51] \\
+ & gate on SAR & 1 of 1,200 & 817 & 13.69 [9.49, 17.87] \\
+ & always POEM & 349 of 1,200 & 1,200 & 11.77 [7.48, 16.00] \\
+ & gate fitted on the POEM cells & 2 of 1,200 & 776 & 12.73 [8.66, 16.79] \\
+\midrule
+conditions without a step & always freeze & 0 of 3,600 & 0 & 0.00 [0.00, 0.00] \\
+ & always Tent & 1,610 of 3,600 & 3,600 & 6.37 [2.09, 10.58] \\
+ & gate on Tent & 0 of 3,600 & 1,749 & 9.31 [5.82, 12.78] \\
+ & always EATA & 1,032 of 3,600 & 3,600 & 12.06 [7.83, 16.20] \\
+ & gate on EATA & 1 of 3,600 & 2,294 & 12.65 [8.50, 16.74] \\
+ & always SAR & 1,120 of 3,600 & 3,600 & 11.02 [6.80, 15.14] \\
+ & gate on SAR & 1 of 3,600 & 2,160 & 11.97 [7.98, 15.91] \\
+ & always POEM & 943 of 3,600 & 3,600 & 12.70 [8.48, 16.82] \\
+ & gate fitted on the POEM cells & 0 of 3,600 & 2,419 & 13.13 [8.99, 17.23] \\
+\midrule
+batch 200: full and basic loss & POEM, full loss & 349 of 1,200 & 1,200 & 11.77 [7.48, 16.00] \\
+ & POEM, basic loss & 308 of 1,200 & 1,200 & 12.76 [8.53, 16.89] \\
+\bottomrule
+\end{tabular}

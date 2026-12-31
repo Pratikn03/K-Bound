@@ -1,0 +1,2930 @@
+{
+  "schema_version": 3,
+  "interval_method": "Two-sided 95% Wilson intervals are used for action and unconditional false-adapt counts. Conditional false-adapt reports a one-sided 95% exact Clopper-Pearson upper bound from false-adapt events over ADAPT decisions; it is undefined when ADAPT=0.",
+  "coverage_boundary": "empirical interval hits are descriptive; theorem coverage remains conditional on its premise",
+  "tracks": [
+    {
+      "track": "CIFAR-10-C TENT",
+      "n_decisions": 2160,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "reproduction_command": "python scripts/reconcile_result_panels.py && python scripts/sync_reconciled_panels.py",
+      "actions": {
+        "adapt": {
+          "count": 1094,
+          "rate": 0.5064814814814815,
+          "ci95_wilson": [
+            0.48540461184161243,
+            0.5275353380266465
+          ]
+        },
+        "freeze": {
+          "count": 328,
+          "rate": 0.15185185185185185,
+          "ci95_wilson": [
+            0.1373362648863241,
+            0.16760357076148324
+          ]
+        },
+        "abstain": {
+          "count": 738,
+          "rate": 0.3416666666666667,
+          "ci95_wilson": [
+            0.3219628283935958,
+            0.36193268196750805
+          ]
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": 0,
+        "n": 2160,
+        "rate": 0.0,
+        "ci95_wilson": [
+          0.0,
+          0.001775295877170106
+        ]
+      },
+      "interval_coverage_observed": {
+        "status": "not_promoted_from_canonical_score_summary"
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from an empirical score summary."
+      },
+      "false_adapt_conditional": {
+        "definition": "Pr[Delta<=0 | ADAPT]",
+        "false_adapts": 0,
+        "n_adapt_decisions": 1094,
+        "rate": 0.0,
+        "cp95_upper": 0.002734583513826605,
+        "guarantee_status": "exercised"
+      },
+      "radius_rule": "exact-rank, unclamped, leave-one-out-of-pool (identical to in-pool here: 0 of 2160 decisions differ)",
+      "regret_kga_adapt_freeze": [
+        0.0018057868436530784,
+        0.007915277806697069,
+        0.12409374973288288
+      ],
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "numeric_release_eligible": true,
+      "current_policy_authority": true,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.0061094909630439904,
+            "ci95": [
+              0.005629629779745031,
+              0.006589352146342949
+            ]
+          },
+          "always_freeze": {
+            "point": 0.1222879628892298,
+            "ci95": [
+              0.12211504653786068,
+              0.12246087924059894
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "status": "current_policy_exact_rank_replay",
+      "note": "Current per-candidate exact-rank replay. Run-seed inference is descriptive; the separate six-family sensitivity is retrospective and fails the retrospective Holm gate over the six prospectively named contrasts.",
+      "current_policy_family_sensitivity": {
+        "status": "retrospective_current_policy_family_sensitivity",
+        "current_policy_authority": true,
+        "retrospective": true,
+        "confirmatory": false,
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "artifact_path": "experiments/kbound/results/reconciled_panels_v1/current_policy_cluster_inference.json",
+        "artifact_sha256": "c9bc9bd9ae5d7a7585dcea9b632b8acf2faa73276a953ee570ca6f48a88c09f5",
+        "artifact_bytes": 19517,
+        "artifact_schema": "kbound-current-policy-cluster-inference-v3",
+        "generated_utc": "2026-12-28T15:27:35.748776+00:00",
+        "git_head": "c70aea5f7b14f48cabcc22afe556a5ae6f02b342",
+        "analysis_script": "docs/research/kbound/scripts/analyze_current_policy_cluster_inference.py",
+        "analysis_script_sha256": "41a6a188ad11d5878902a630053002b2cf3a2b76e0a99fe90481646bd1d36df3",
+        "runtime": {
+          "python": "3.12.7",
+          "numpy": "2.4.4",
+          "platform": "macOS-26.6.2-arm64-arm-64bit"
+        },
+        "live_code_bindings": {
+          "crossfit": {
+            "path": "kga/crossfit.py",
+            "sha256": "a82b16337e12f469f09b732caaa7c8305ff05edac8713fe2f4b2d12ff33ec5ac"
+          },
+          "policy": {
+            "path": "kga/policy.py",
+            "sha256": "93152a5b1e8c66d392b9e09b3f28e490591da8f187497d1ef5a4826d5f0d4fce"
+          },
+          "certificate": {
+            "path": "kga/certificate.py",
+            "sha256": "900fc37c4a9c8774e5f092bf359bea931e469ac66566eaa3ef3e5a1350f1bdc5"
+          },
+          "numeric_validation": {
+            "path": "kga/_validation.py",
+            "sha256": "937e21419b8335c24fde86de74ecc67c65e63c5ae41a960bfefa493cc291ef9f"
+          },
+          "preregistered_protocol": {
+            "path": "research_lock/STRESS_GRID_MULTISEED_PROTOCOL_A_v1.yaml",
+            "sha256": "ee6caac547c32c0fb23bc21c2a319cbf166961f50ddc2d8c4bd2cca0626167ca"
+          }
+        },
+        "grain": {
+          "record": "candidate x run_seed x stress-grid condition",
+          "inference_unit": "corruption_family",
+          "nested_repetitions": "run seeds and condition cells are averaged within family",
+          "n_records": 2160,
+          "n_run_seeds": 5,
+          "n_conditions_per_seed": 432,
+          "n_inference_units": 6,
+          "families": [
+            "contrast",
+            "defocus_blur",
+            "fog",
+            "gaussian_noise",
+            "jpeg_compression",
+            "pixelate"
+          ]
+        },
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.0061094909630439904,
+            "ci95_unadjusted_family_bootstrap": [
+              0.0021918983923064337,
+              0.00946342663632499
+            ],
+            "family_effects": {
+              "contrast": 0.008244444264305963,
+              "defocus_blur": 0.010544443627198537,
+              "fog": 0.010276389618714651,
+              "gaussian_noise": -0.002391667167345683,
+              "jpeg_compression": 0.002552778356605106,
+              "pixelate": 0.007430557078785366
+            },
+            "p_value_one_sided_exact_sign_flip": 0.03125,
+            "p_value_holm_within_candidate_posthoc": 0.03125,
+            "p_value_retrospective_holm_six_prospectively_named_contrasts": 0.09375,
+            "retrospective_holm_six_contrasts_reject_at_0_05": false
+          },
+          "always_freeze": {
+            "point": 0.12228796288922983,
+            "ci95_unadjusted_family_bootstrap": [
+              0.06319236076540417,
+              0.17772847248448265
+            ],
+            "family_effects": {
+              "contrast": 0.22872500038809246,
+              "defocus_blur": 0.12037083291345173,
+              "fog": 0.06362083289358351,
+              "gaussian_noise": 0.17355277869436475,
+              "jpeg_compression": 0.006013888617356618,
+              "pixelate": 0.14144444382852978
+            },
+            "p_value_one_sided_exact_sign_flip": 0.015625,
+            "p_value_holm_within_candidate_posthoc": 0.03125,
+            "p_value_retrospective_holm_six_prospectively_named_contrasts": 0.09375,
+            "retrospective_holm_six_contrasts_reject_at_0_05": false
+          }
+        },
+        "pointwise_family_intervals_positive_vs_both": true,
+        "within_candidate_posthoc_holm_rejects_both": true,
+        "retrospective_six_contrast_holm_rejects_both": false,
+        "claim_boundary": {
+          "supports": "retrospective current-policy family sensitivity on the controlled CIFAR-10-C stress grid; positive pointwise intervals may be described conditionally",
+          "does_not_support": [
+            "a confirmatory cluster-robust win",
+            "simultaneous confidence intervals",
+            "independent-checkpoint population inference",
+            "prospective confirmation",
+            "natural-shift generalization",
+            "official-code POEM or AETTA superiority"
+          ],
+          "few_cluster_warning": "Only six corruption families are available; intervals and sign-flip tests have low resolution and must be reported with the family-level effects.",
+          "multiplicity_warning": "The six contrasts were prospectively named, but the exact-rank replay, sign-flip tests, and Holm adjustment are retrospective and non-confirmatory; within-candidate Holm values are additional post-hoc diagnostics."
+        },
+        "claim_note": "Retrospective sensitivity on six observed corruption families. Ordinary family-bootstrap intervals are unadjusted; the within-candidate two-contrast Holm values are post hoc. Retrospective Holm adjustment over the six prospectively named contrasts fails the two-baseline gate for every candidate. The exact-rank replay, sign-flip tests, and Holm analysis are retrospective and non-confirmatory. This is not independent-checkpoint, prospective, natural-shift, or official-code POEM/AETTA evidence."
+      }
+    },
+    {
+      "track": "CIFAR-10-C EATA",
+      "n_decisions": 2160,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "reproduction_command": "python scripts/reconcile_result_panels.py && python scripts/sync_reconciled_panels.py",
+      "actions": {
+        "adapt": {
+          "count": 1199,
+          "rate": 0.5550925925925926,
+          "ci95_wilson": [
+            0.5340557046232417,
+            0.5759338692569589
+          ]
+        },
+        "freeze": {
+          "count": 107,
+          "rate": 0.04953703703703704,
+          "ci95_wilson": [
+            0.0411592699208608,
+            0.05951421423514523
+          ]
+        },
+        "abstain": {
+          "count": 854,
+          "rate": 0.39537037037037037,
+          "ci95_wilson": [
+            0.37495457359460854,
+            0.41615766424635486
+          ]
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": 0,
+        "n": 2160,
+        "rate": 0.0,
+        "ci95_wilson": [
+          0.0,
+          0.001775295877170106
+        ]
+      },
+      "interval_coverage_observed": {
+        "status": "not_promoted_from_canonical_score_summary"
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from an empirical score summary."
+      },
+      "false_adapt_conditional": {
+        "definition": "Pr[Delta<=0 | ADAPT]",
+        "false_adapts": 0,
+        "n_adapt_decisions": 1199,
+        "rate": 0.0,
+        "cp95_upper": 0.002495406948703982,
+        "guarantee_status": "exercised"
+      },
+      "radius_rule": "exact-rank, unclamped, leave-one-out-of-pool (identical to in-pool here: 0 of 2160 decisions differ)",
+      "regret_kga_adapt_freeze": [
+        0.0017067128309497127,
+        0.003263194665864662,
+        0.13137916574875513
+      ],
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "numeric_release_eligible": true,
+      "current_policy_authority": true,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.0015564818349149494,
+            "ci95": [
+              0.0013108794887860616,
+              0.001873380387270892
+            ]
+          },
+          "always_freeze": {
+            "point": 0.1296724529178054,
+            "ci95": [
+              0.12923680472843074,
+              0.13010624892733716
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "status": "current_policy_exact_rank_replay",
+      "note": "Current per-candidate exact-rank replay. Run-seed inference is descriptive; the separate six-family sensitivity is retrospective and fails the retrospective Holm gate over the six prospectively named contrasts.",
+      "current_policy_family_sensitivity": {
+        "status": "retrospective_current_policy_family_sensitivity",
+        "current_policy_authority": true,
+        "retrospective": true,
+        "confirmatory": false,
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "artifact_path": "experiments/kbound/results/reconciled_panels_v1/current_policy_cluster_inference.json",
+        "artifact_sha256": "c9bc9bd9ae5d7a7585dcea9b632b8acf2faa73276a953ee570ca6f48a88c09f5",
+        "artifact_bytes": 19517,
+        "artifact_schema": "kbound-current-policy-cluster-inference-v3",
+        "generated_utc": "2026-12-28T15:27:35.748776+00:00",
+        "git_head": "c70aea5f7b14f48cabcc22afe556a5ae6f02b342",
+        "analysis_script": "docs/research/kbound/scripts/analyze_current_policy_cluster_inference.py",
+        "analysis_script_sha256": "41a6a188ad11d5878902a630053002b2cf3a2b76e0a99fe90481646bd1d36df3",
+        "runtime": {
+          "python": "3.12.7",
+          "numpy": "2.4.4",
+          "platform": "macOS-26.6.2-arm64-arm-64bit"
+        },
+        "live_code_bindings": {
+          "crossfit": {
+            "path": "kga/crossfit.py",
+            "sha256": "a82b16337e12f469f09b732caaa7c8305ff05edac8713fe2f4b2d12ff33ec5ac"
+          },
+          "policy": {
+            "path": "kga/policy.py",
+            "sha256": "93152a5b1e8c66d392b9e09b3f28e490591da8f187497d1ef5a4826d5f0d4fce"
+          },
+          "certificate": {
+            "path": "kga/certificate.py",
+            "sha256": "900fc37c4a9c8774e5f092bf359bea931e469ac66566eaa3ef3e5a1350f1bdc5"
+          },
+          "numeric_validation": {
+            "path": "kga/_validation.py",
+            "sha256": "937e21419b8335c24fde86de74ecc67c65e63c5ae41a960bfefa493cc291ef9f"
+          },
+          "preregistered_protocol": {
+            "path": "research_lock/STRESS_GRID_MULTISEED_PROTOCOL_A_v1.yaml",
+            "sha256": "ee6caac547c32c0fb23bc21c2a319cbf166961f50ddc2d8c4bd2cca0626167ca"
+          }
+        },
+        "grain": {
+          "record": "candidate x run_seed x stress-grid condition",
+          "inference_unit": "corruption_family",
+          "nested_repetitions": "run seeds and condition cells are averaged within family",
+          "n_records": 2160,
+          "n_run_seeds": 5,
+          "n_conditions_per_seed": 432,
+          "n_inference_units": 6,
+          "families": [
+            "contrast",
+            "defocus_blur",
+            "fog",
+            "gaussian_noise",
+            "jpeg_compression",
+            "pixelate"
+          ]
+        },
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.0015564818349149492,
+            "ci95_unadjusted_family_bootstrap": [
+              -0.0015497678683863748,
+              0.00434699088886932
+            ],
+            "family_effects": {
+              "contrast": 0.002668056223127577,
+              "defocus_blur": 0.0054138878981272376,
+              "fog": 0.005529167089197371,
+              "gaussian_noise": -0.0005222222871250576,
+              "jpeg_compression": -0.005277777049276564,
+              "pixelate": 0.001527779135439131
+            },
+            "p_value_one_sided_exact_sign_flip": 0.1875,
+            "p_value_holm_within_candidate_posthoc": 0.1875,
+            "p_value_retrospective_holm_six_prospectively_named_contrasts": 0.375,
+            "retrospective_holm_six_contrasts_reject_at_0_05": false
+          },
+          "always_freeze": {
+            "point": 0.1296724529178054,
+            "ci95_unadjusted_family_bootstrap": [
+              0.06878680468157486,
+              0.18745532375242976
+            ],
+            "family_effects": {
+              "contrast": 0.23958888898293176,
+              "defocus_blur": 0.12660972161425485,
+              "fog": 0.06876805424690247,
+              "gaussian_noise": 0.18624305576086045,
+              "jpeg_compression": 0.010366665489143796,
+              "pixelate": 0.14645833141273923
+            },
+            "p_value_one_sided_exact_sign_flip": 0.015625,
+            "p_value_holm_within_candidate_posthoc": 0.03125,
+            "p_value_retrospective_holm_six_prospectively_named_contrasts": 0.09375,
+            "retrospective_holm_six_contrasts_reject_at_0_05": false
+          }
+        },
+        "pointwise_family_intervals_positive_vs_both": false,
+        "within_candidate_posthoc_holm_rejects_both": false,
+        "retrospective_six_contrast_holm_rejects_both": false,
+        "claim_boundary": {
+          "supports": "retrospective current-policy family sensitivity on the controlled CIFAR-10-C stress grid; positive pointwise intervals may be described conditionally",
+          "does_not_support": [
+            "a confirmatory cluster-robust win",
+            "simultaneous confidence intervals",
+            "independent-checkpoint population inference",
+            "prospective confirmation",
+            "natural-shift generalization",
+            "official-code POEM or AETTA superiority"
+          ],
+          "few_cluster_warning": "Only six corruption families are available; intervals and sign-flip tests have low resolution and must be reported with the family-level effects.",
+          "multiplicity_warning": "The six contrasts were prospectively named, but the exact-rank replay, sign-flip tests, and Holm adjustment are retrospective and non-confirmatory; within-candidate Holm values are additional post-hoc diagnostics."
+        },
+        "claim_note": "Retrospective sensitivity on six observed corruption families. Ordinary family-bootstrap intervals are unadjusted; the within-candidate two-contrast Holm values are post hoc. Retrospective Holm adjustment over the six prospectively named contrasts fails the two-baseline gate for every candidate. The exact-rank replay, sign-flip tests, and Holm analysis are retrospective and non-confirmatory. This is not independent-checkpoint, prospective, natural-shift, or official-code POEM/AETTA evidence."
+      }
+    },
+    {
+      "track": "ImageNet-C TENT",
+      "n_decisions": 135,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "reproduction_command": "python scripts/reconcile_result_panels.py && python scripts/sync_reconciled_panels.py",
+      "actions": {
+        "adapt": {
+          "count": 1,
+          "rate": 0.007407407407407408,
+          "ci95_wilson": [
+            0.001308788246274506,
+            0.040764083000620406
+          ]
+        },
+        "freeze": {
+          "count": 0,
+          "rate": 0.0,
+          "ci95_wilson": [
+            0.0,
+            0.02766795201752491
+          ]
+        },
+        "abstain": {
+          "count": 134,
+          "rate": 0.9925925925925926,
+          "ci95_wilson": [
+            0.9592359169993797,
+            0.9986912117537255
+          ]
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": 0,
+        "n": 135,
+        "rate": 0.0,
+        "ci95_wilson": [
+          0.0,
+          0.02766795201752491
+        ]
+      },
+      "interval_coverage_observed": {
+        "status": "not_promoted_from_canonical_score_summary"
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from an empirical score summary."
+      },
+      "false_adapt_conditional": {
+        "definition": "Pr[Delta<=0 | ADAPT]",
+        "false_adapts": 0,
+        "n_adapt_decisions": 1,
+        "rate": 0.0,
+        "cp95_upper": 0.95,
+        "guarantee_status": "exercised"
+      },
+      "radius_rule": "exact-rank, unclamped, leave-one-out-of-pool",
+      "regret_kga_adapt_freeze": [
+        0.013866666290495131,
+        0.01906111130007991,
+        0.014464814464251201
+      ],
+      "note": "Current per-candidate exact-rank replay.",
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "numeric_release_eligible": true,
+      "current_policy_authority": true,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.00519444500958478,
+            "ci95": [
+              0.0019277785663251528,
+              0.008461111452844408
+            ]
+          },
+          "always_freeze": {
+            "point": 0.00059814817375607,
+            "ci95": [
+              0.0,
+              0.001794444521268209
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "status": "current_policy_exact_rank_replay"
+    },
+    {
+      "track": "ImageNet-C EATA",
+      "n_decisions": 135,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "reproduction_command": "python scripts/reconcile_result_panels.py && python scripts/sync_reconciled_panels.py",
+      "actions": {
+        "adapt": {
+          "count": 107,
+          "rate": 0.7925925925925926,
+          "ci95_wilson": [
+            0.7165717620317186,
+            0.8524225475283965
+          ]
+        },
+        "freeze": {
+          "count": 1,
+          "rate": 0.007407407407407408,
+          "ci95_wilson": [
+            0.001308788246274506,
+            0.040764083000620406
+          ]
+        },
+        "abstain": {
+          "count": 27,
+          "rate": 0.2,
+          "ci95_wilson": [
+            0.1412498917666589,
+            0.27535087944385617
+          ]
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": 0,
+        "n": 135,
+        "rate": 0.0,
+        "ci95_wilson": [
+          0.0,
+          0.02766795201752491
+        ]
+      },
+      "interval_coverage_observed": {
+        "status": "not_promoted_from_canonical_score_summary"
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from an empirical score summary."
+      },
+      "false_adapt_conditional": {
+        "definition": "Pr[Delta<=0 | ADAPT]",
+        "false_adapts": 0,
+        "n_adapt_decisions": 107,
+        "rate": 0.0,
+        "cp95_upper": 0.027609200166909376,
+        "guarantee_status": "exercised"
+      },
+      "radius_rule": "exact-rank, unclamped, leave-one-out-of-pool",
+      "regret_kga_adapt_freeze": [
+        0.0031314816187929225,
+        9.629638106734664e-05,
+        0.03418888907741617
+      ],
+      "note": "Current per-candidate exact-rank replay.",
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "numeric_release_eligible": true,
+      "current_policy_authority": true,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": -0.003035185237725576,
+            "ci95": [
+              -0.006468520837801474,
+              -0.0008129627616317182
+            ]
+          },
+          "always_freeze": {
+            "point": 0.03105740745862325,
+            "ci95": [
+              0.02685185301083105,
+              0.03620370300831617
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "status": "current_policy_exact_rank_replay"
+    },
+    {
+      "track": "ImageNet-C SAR",
+      "n_decisions": 135,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "reproduction_command": "python scripts/reconcile_result_panels.py && python scripts/sync_reconciled_panels.py",
+      "actions": {
+        "adapt": {
+          "count": 8,
+          "rate": 0.05925925925925926,
+          "ci95_wilson": [
+            0.03033036094206136,
+            0.11257694491042357
+          ]
+        },
+        "freeze": {
+          "count": 2,
+          "rate": 0.014814814814814815,
+          "ci95_wilson": [
+            0.004072203419334865,
+            0.05240558705693005
+          ]
+        },
+        "abstain": {
+          "count": 125,
+          "rate": 0.9259259259259259,
+          "ci95_wilson": [
+            0.8690133972817375,
+            0.9592694584070376
+          ]
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": 2,
+        "n": 135,
+        "rate": 0.014814814814814815,
+        "ci95_wilson": [
+          0.004072203419334865,
+          0.05240558705693005
+        ]
+      },
+      "interval_coverage_observed": {
+        "status": "not_promoted_from_canonical_score_summary"
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from an empirical score summary."
+      },
+      "false_adapt_conditional": {
+        "definition": "Pr[Delta<=0 | ADAPT]",
+        "false_adapts": 2,
+        "n_adapt_decisions": 8,
+        "rate": 0.25,
+        "cp95_upper": 0.599689389190833,
+        "guarantee_status": "exercised"
+      },
+      "radius_rule": "exact-rank, unclamped, leave-one-out-of-pool",
+      "regret_kga_adapt_freeze": [
+        0.03482037015535213,
+        0.05293333342781773,
+        0.031894444481090266
+      ],
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "numeric_release_eligible": true,
+      "current_policy_authority": true,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.0181129632724656,
+            "ci95": [
+              0.009264816343784328,
+              0.026961110201146866
+            ]
+          },
+          "always_freeze": {
+            "point": -0.0029259256742618645,
+            "ci95": [
+              -0.006192592227900471,
+              0.0
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "status": "current_policy_exact_rank_replay",
+      "note": "Current per-candidate exact-rank replay."
+    },
+    {
+      "track": "CIFAR-10.1 TENT",
+      "n_decisions": 48,
+      "seeds": [
+        3,
+        4
+      ],
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "reproduction_command": "python scripts/reconcile_result_panels.py && python scripts/sync_reconciled_panels.py",
+      "actions": {
+        "adapt": {
+          "count": 0,
+          "rate": 0.0,
+          "ci95_wilson": [
+            6.938893903907228e-18,
+            0.07410012966611748
+          ]
+        },
+        "freeze": {
+          "count": 22,
+          "rate": 0.4583333333333333,
+          "ci95_wilson": [
+            0.32575242292867446,
+            0.5970892545435019
+          ]
+        },
+        "abstain": {
+          "count": 26,
+          "rate": 0.5416666666666666,
+          "ci95_wilson": [
+            0.40291074545649797,
+            0.6742475770713254
+          ]
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": 0,
+        "n": 48,
+        "rate": 0.0,
+        "ci95_wilson": [
+          6.938893903907228e-18,
+          0.07410012966611748
+        ]
+      },
+      "interval_coverage_observed": {
+        "status": "not_promoted_from_canonical_score_summary"
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from an empirical score summary."
+      },
+      "false_adapt_conditional": {
+        "definition": "Pr[Delta<=0 | ADAPT]",
+        "false_adapts": 0,
+        "n_adapt_decisions": 0,
+        "rate": null,
+        "cp95_upper": null,
+        "guarantee_status": "not_exercised_zero_adapt"
+      },
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "regret_kga_adapt_freeze": [
+        0.0017083374162515004,
+        0.019020830591519673,
+        0.0017083374162515004
+      ],
+      "numeric_release_eligible": true,
+      "current_policy_authority": true,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.017312493175268173,
+            "ci95": [
+              0.016374990344047546,
+              0.0182499960064888
+            ]
+          },
+          "always_freeze": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "status": "current_policy_exact_rank_replay",
+      "note": "Current locked negative cross-seed diagnostic."
+    },
+    {
+      "track": "CIFAR-10.1 EATA",
+      "n_decisions": null,
+      "seeds": null,
+      "source": null,
+      "reproduction_command": null,
+      "actions": {
+        "adapt": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        },
+        "freeze": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        },
+        "abstain": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": null,
+        "n": null,
+        "rate": null,
+        "ci95_wilson": null,
+        "status": "historical_policy_only"
+      },
+      "interval_coverage_observed": {
+        "count": 25,
+        "n": 30,
+        "rate": 0.8333333333333334,
+        "status": "empirical_only",
+        "ci_note": "Wilson interval DELETED (fix-queue item 5d / F1-11). Under in-sample rank calibration this count is identically N-(N-k), a deterministic function of N and alpha, not a binomial draw; a binomial interval on it has no frequentist interpretation."
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "Observed coverage does not prove exchangeability, drift correction, or risk alignment."
+      },
+      "false_adapt_conditional": {
+        "false_adapts": null,
+        "n_adapt_decisions": null,
+        "rate": null,
+        "cp95_upper": null,
+        "guarantee_status": "historical_policy_only"
+      },
+      "source_manifest": null,
+      "historical_source": "experiments/kbound/results/win_hunt_v5/cifar101_aggr/seed*/per_condition_cifar101_eata_seed*.json",
+      "regret_kga_adapt_freeze": null,
+      "comparison_inference": null,
+      "numeric_release_eligible": false,
+      "current_policy_authority": false,
+      "status": "historical_policy_only",
+      "note": "No current-policy EATA row exists in the canonical panel."
+    },
+    {
+      "track": "CIFAR-10.1 SAR",
+      "n_decisions": null,
+      "seeds": null,
+      "source": null,
+      "reproduction_command": null,
+      "actions": {
+        "adapt": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        },
+        "freeze": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        },
+        "abstain": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": null,
+        "n": null,
+        "rate": null,
+        "ci95_wilson": null,
+        "status": "historical_policy_only"
+      },
+      "interval_coverage_observed": {
+        "count": 25,
+        "n": 30,
+        "rate": 0.8333333333333334,
+        "status": "empirical_only",
+        "ci_note": "Wilson interval DELETED (fix-queue item 5d / F1-11). Under in-sample rank calibration this count is identically N-(N-k), a deterministic function of N and alpha, not a binomial draw; a binomial interval on it has no frequentist interpretation."
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "Observed coverage does not prove exchangeability, drift correction, or risk alignment."
+      },
+      "false_adapt_conditional": {
+        "false_adapts": null,
+        "n_adapt_decisions": null,
+        "rate": null,
+        "cp95_upper": null,
+        "guarantee_status": "historical_policy_only"
+      },
+      "source_manifest": null,
+      "historical_source": "experiments/kbound/results/win_hunt_v5/cifar101_aggr/seed*/per_condition_cifar101_sar_seed*.json",
+      "regret_kga_adapt_freeze": null,
+      "comparison_inference": null,
+      "numeric_release_eligible": false,
+      "current_policy_authority": false,
+      "status": "historical_policy_only",
+      "note": "No current-policy SAR row exists in the canonical panel."
+    },
+    {
+      "track": "PACS art_painting",
+      "n_decisions": null,
+      "seeds": null,
+      "source": null,
+      "reproduction_command": null,
+      "actions": {
+        "adapt": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        },
+        "freeze": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        },
+        "abstain": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": null,
+        "n": null,
+        "rate": null,
+        "ci95_wilson": null,
+        "status": "historical_policy_only"
+      },
+      "interval_coverage_observed": {
+        "count": null,
+        "n": null,
+        "rate": null,
+        "status": "not_retained",
+        "ci_note": "Wilson interval DELETED (fix-queue item 5d / F1-11). Under in-sample rank calibration this count is identically N-(N-k), a deterministic function of N and alpha, not a binomial draw; a binomial interval on it has no frequentist interpretation."
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from this empirical summary."
+      },
+      "false_adapt_conditional": {
+        "false_adapts": null,
+        "n_adapt_decisions": null,
+        "rate": null,
+        "cp95_upper": null,
+        "guarantee_status": "historical_policy_only"
+      },
+      "source_manifest": null,
+      "historical_source": "experiments/kbound/results/pacs_multiseed_v1/PACS_MULTISEED_RESULTS.json",
+      "regret_kga_adapt_freeze": null,
+      "comparison_inference": null,
+      "numeric_release_eligible": false,
+      "current_policy_authority": false,
+      "status": "historical_policy_only",
+      "note": "The canonical PACS evidence supports only the pooled three-seed summary; archived per-domain gate decisions are not replayable."
+    },
+    {
+      "track": "PACS cartoon",
+      "n_decisions": null,
+      "seeds": null,
+      "source": null,
+      "reproduction_command": null,
+      "actions": {
+        "adapt": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        },
+        "freeze": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        },
+        "abstain": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": null,
+        "n": null,
+        "rate": null,
+        "ci95_wilson": null,
+        "status": "historical_policy_only"
+      },
+      "interval_coverage_observed": {
+        "count": null,
+        "n": null,
+        "rate": null,
+        "status": "not_retained",
+        "ci_note": "Wilson interval DELETED (fix-queue item 5d / F1-11). Under in-sample rank calibration this count is identically N-(N-k), a deterministic function of N and alpha, not a binomial draw; a binomial interval on it has no frequentist interpretation."
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from this empirical summary."
+      },
+      "false_adapt_conditional": {
+        "false_adapts": null,
+        "n_adapt_decisions": null,
+        "rate": null,
+        "cp95_upper": null,
+        "guarantee_status": "historical_policy_only"
+      },
+      "source_manifest": null,
+      "historical_source": "experiments/kbound/results/pacs_multiseed_v1/PACS_MULTISEED_RESULTS.json",
+      "regret_kga_adapt_freeze": null,
+      "comparison_inference": null,
+      "numeric_release_eligible": false,
+      "current_policy_authority": false,
+      "status": "historical_policy_only",
+      "note": "The canonical PACS evidence supports only the pooled three-seed summary; archived per-domain gate decisions are not replayable."
+    },
+    {
+      "track": "PACS photo",
+      "n_decisions": null,
+      "seeds": null,
+      "source": null,
+      "reproduction_command": null,
+      "actions": {
+        "adapt": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        },
+        "freeze": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        },
+        "abstain": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": null,
+        "n": null,
+        "rate": null,
+        "ci95_wilson": null,
+        "status": "historical_policy_only"
+      },
+      "interval_coverage_observed": {
+        "count": null,
+        "n": null,
+        "rate": null,
+        "status": "not_retained",
+        "ci_note": "Wilson interval DELETED (fix-queue item 5d / F1-11). Under in-sample rank calibration this count is identically N-(N-k), a deterministic function of N and alpha, not a binomial draw; a binomial interval on it has no frequentist interpretation."
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from this empirical summary."
+      },
+      "false_adapt_conditional": {
+        "false_adapts": null,
+        "n_adapt_decisions": null,
+        "rate": null,
+        "cp95_upper": null,
+        "guarantee_status": "historical_policy_only"
+      },
+      "source_manifest": null,
+      "historical_source": "experiments/kbound/results/pacs_multiseed_v1/PACS_MULTISEED_RESULTS.json",
+      "regret_kga_adapt_freeze": null,
+      "comparison_inference": null,
+      "numeric_release_eligible": false,
+      "current_policy_authority": false,
+      "status": "historical_policy_only",
+      "note": "The canonical PACS evidence supports only the pooled three-seed summary; archived per-domain gate decisions are not replayable."
+    },
+    {
+      "track": "PACS sketch",
+      "n_decisions": null,
+      "seeds": null,
+      "source": null,
+      "reproduction_command": null,
+      "actions": {
+        "adapt": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        },
+        "freeze": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        },
+        "abstain": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": null,
+        "n": null,
+        "rate": null,
+        "ci95_wilson": null,
+        "status": "historical_policy_only"
+      },
+      "interval_coverage_observed": {
+        "count": null,
+        "n": null,
+        "rate": null,
+        "status": "not_retained",
+        "ci_note": "Wilson interval DELETED (fix-queue item 5d / F1-11). Under in-sample rank calibration this count is identically N-(N-k), a deterministic function of N and alpha, not a binomial draw; a binomial interval on it has no frequentist interpretation."
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from this empirical summary."
+      },
+      "false_adapt_conditional": {
+        "false_adapts": null,
+        "n_adapt_decisions": null,
+        "rate": null,
+        "cp95_upper": null,
+        "guarantee_status": "historical_policy_only"
+      },
+      "source_manifest": null,
+      "historical_source": "experiments/kbound/results/pacs_multiseed_v1/PACS_MULTISEED_RESULTS.json",
+      "regret_kga_adapt_freeze": null,
+      "comparison_inference": null,
+      "numeric_release_eligible": false,
+      "current_policy_authority": false,
+      "status": "historical_policy_only",
+      "note": "The canonical PACS evidence supports only the pooled three-seed summary; archived per-domain gate decisions are not replayable."
+    },
+    {
+      "track": "OfficeHome",
+      "n_decisions": 35,
+      "seeds": [
+        0,
+        1
+      ],
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "reproduction_command": "python scripts/reconcile_result_panels.py && python scripts/sync_reconciled_panels.py",
+      "actions": {
+        "adapt": {
+          "count": 0,
+          "rate": 0.0,
+          "ci95_wilson": [
+            6.938893903907228e-18,
+            0.09890099232440402
+          ]
+        },
+        "freeze": {
+          "count": 11,
+          "rate": 0.3142857142857143,
+          "ci95_wilson": [
+            0.18550844674265818,
+            0.4797976361206918
+          ]
+        },
+        "abstain": {
+          "count": 24,
+          "rate": 0.6857142857142857,
+          "ci95_wilson": [
+            0.5202023638793081,
+            0.8144915532573418
+          ]
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": 0,
+        "n": 35,
+        "rate": 0.0,
+        "ci95_wilson": [
+          6.938893903907228e-18,
+          0.09890099232440402
+        ]
+      },
+      "interval_coverage_observed": {
+        "status": "not_promoted_from_canonical_score_summary"
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from an empirical score summary."
+      },
+      "false_adapt_conditional": {
+        "definition": "Pr[Delta<=0 | ADAPT]",
+        "false_adapts": 0,
+        "n_adapt_decisions": 0,
+        "rate": null,
+        "cp95_upper": null,
+        "guarantee_status": "not_exercised_zero_adapt"
+      },
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "regret_kga_adapt_freeze": [
+        0.01582417582417583,
+        0.04681318681318681,
+        0.01582417582417583
+      ],
+      "numeric_release_eligible": true,
+      "current_policy_authority": true,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.030989010989010978,
+            "ci95": [
+              0.025113122171945692,
+              0.036538461538461534
+            ]
+          },
+          "always_freeze": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "status": "current_policy_exact_rank_replay",
+      "note": "Current primary held-out target replay; A7 stability is not established."
+    },
+    {
+      "track": "iWildCam",
+      "n_decisions": null,
+      "seeds": null,
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "reproduction_command": null,
+      "actions": {
+        "adapt": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "withheld"
+        },
+        "freeze": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "withheld"
+        },
+        "abstain": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "withheld"
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": null,
+        "n": null,
+        "rate": null,
+        "ci95_wilson": null,
+        "status": "withheld"
+      },
+      "interval_coverage_observed": {
+        "count": null,
+        "n": null,
+        "rate": null,
+        "status": "withheld"
+      },
+      "theoretical_coverage": {
+        "status": "not_evaluable_for_release",
+        "note": "The archived metric contract is invalid for release-level numerical use."
+      },
+      "false_adapt_conditional": {
+        "false_adapts": null,
+        "n_adapt_decisions": null,
+        "rate": null,
+        "cp95_upper": null,
+        "guarantee_status": "withheld"
+      },
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "numeric_release_eligible": false,
+      "release_disposition": "WITHHELD_INVALID_METRIC_CONTRACT_DIAGNOSTIC_ONLY",
+      "withheld_reason": "The archived scorer does not implement the official WILDS label-present macro-F1 contract, and no population-sealed official-metric rerun is available."
+    },
+    {
+      "track": "Camelyon17",
+      "n_decisions": 18,
+      "seeds": [
+        2,
+        3,
+        4
+      ],
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "reproduction_command": "python scripts/reconcile_result_panels.py && python scripts/sync_reconciled_panels.py",
+      "actions": {
+        "adapt": {
+          "count": 18,
+          "rate": 1.0,
+          "ci95_wilson": [
+            0.8241207763533425,
+            1.0
+          ]
+        },
+        "freeze": {
+          "count": 0,
+          "rate": 0.0,
+          "ci95_wilson": [
+            0.0,
+            0.17587922364665765
+          ]
+        },
+        "abstain": {
+          "count": 0,
+          "rate": 0.0,
+          "ci95_wilson": [
+            0.0,
+            0.17587922364665765
+          ]
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": 0,
+        "n": 18,
+        "rate": 0.0,
+        "ci95_wilson": [
+          0.0,
+          0.17587922364665765
+        ]
+      },
+      "interval_coverage_observed": {
+        "status": "not_promoted_from_canonical_score_summary"
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from an empirical score summary."
+      },
+      "false_adapt_conditional": {
+        "definition": "Pr[Delta<=0 | ADAPT]",
+        "false_adapts": 0,
+        "n_adapt_decisions": 18,
+        "rate": 0.0,
+        "cp95_upper": 0.1533175539572782,
+        "guarantee_status": "exercised"
+      },
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "regret_kga_adapt_freeze": [
+        0.0,
+        0.0,
+        0.1381293402777778
+      ],
+      "numeric_release_eligible": true,
+      "current_policy_authority": true,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "always_freeze": {
+            "point": 0.1381293402777778,
+            "ci95": [
+              0.07291666666666667,
+              0.2353515625
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "status": "current_policy_exact_rank_replay",
+      "note": "Opened all-helpful OOD diagnostic; not prospective and not lower regret than both fixed policies."
+    },
+    {
+      "track": "RxRx1 eata_online",
+      "n_decisions": null,
+      "seeds": null,
+      "source": null,
+      "reproduction_command": null,
+      "actions": {
+        "adapt": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        },
+        "freeze": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        },
+        "abstain": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": null,
+        "n": null,
+        "rate": null,
+        "ci95_wilson": null,
+        "status": "historical_policy_only"
+      },
+      "interval_coverage_observed": {
+        "count": null,
+        "n": null,
+        "rate": null,
+        "status": "not_retained",
+        "ci_note": "Wilson interval DELETED (fix-queue item 5d / F1-11). Under in-sample rank calibration this count is identically N-(N-k), a deterministic function of N and alpha, not a binomial draw; a binomial interval on it has no frequentist interpretation."
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from this empirical summary."
+      },
+      "false_adapt_conditional": {
+        "false_adapts": null,
+        "n_adapt_decisions": null,
+        "rate": null,
+        "cp95_upper": null,
+        "guarantee_status": "historical_policy_only"
+      },
+      "source_manifest": null,
+      "historical_source": "experiments/kbound/results/win_hunt_v5/rxrx1_aggr/result_4a2840ef.json",
+      "regret_kga_adapt_freeze": null,
+      "comparison_inference": null,
+      "numeric_release_eligible": false,
+      "current_policy_authority": false,
+      "status": "historical_policy_only",
+      "note": "No current-policy EATA row exists in the canonical panel."
+    },
+    {
+      "track": "RxRx1 sar_online",
+      "n_decisions": 60,
+      "seeds": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "reproduction_command": "python scripts/reconcile_result_panels.py && python scripts/sync_reconciled_panels.py",
+      "actions": {
+        "adapt": {
+          "count": 0,
+          "rate": 0.0,
+          "ci95_wilson": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "freeze": {
+          "count": 60,
+          "rate": 1.0,
+          "ci95_wilson": [
+            0.93982814785791,
+            0.9999999999999998
+          ]
+        },
+        "abstain": {
+          "count": 0,
+          "rate": 0.0,
+          "ci95_wilson": [
+            0.0,
+            0.06017185214208986
+          ]
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": 0,
+        "n": 60,
+        "rate": 0.0,
+        "ci95_wilson": [
+          0.0,
+          0.06017185214208986
+        ]
+      },
+      "interval_coverage_observed": {
+        "status": "not_promoted_from_canonical_score_summary"
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from an empirical score summary."
+      },
+      "false_adapt_conditional": {
+        "definition": "Pr[Delta<=0 | ADAPT]",
+        "false_adapts": 0,
+        "n_adapt_decisions": 0,
+        "rate": null,
+        "cp95_upper": null,
+        "guarantee_status": "not_exercised_zero_adapt"
+      },
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "regret_kga_adapt_freeze": [
+        0.0,
+        0.2530598958333333,
+        0.0
+      ],
+      "numeric_release_eligible": true,
+      "current_policy_authority": true,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.2530598958333333,
+            "ci95": [
+              0.2509765625,
+              0.2552734375
+            ]
+          },
+          "always_freeze": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "status": "current_policy_exact_rank_replay",
+      "note": "Primary model-seed-0 score; three independent model seeds all tie always-freeze."
+    },
+    {
+      "track": "RxRx1 tent_online",
+      "n_decisions": null,
+      "seeds": null,
+      "source": null,
+      "reproduction_command": null,
+      "actions": {
+        "adapt": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        },
+        "freeze": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        },
+        "abstain": {
+          "count": null,
+          "rate": null,
+          "ci95_wilson": null,
+          "status": "historical_policy_only"
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": null,
+        "n": null,
+        "rate": null,
+        "ci95_wilson": null,
+        "status": "historical_policy_only"
+      },
+      "interval_coverage_observed": {
+        "count": null,
+        "n": null,
+        "rate": null,
+        "status": "not_retained",
+        "ci_note": "Wilson interval DELETED (fix-queue item 5d / F1-11). Under in-sample rank calibration this count is identically N-(N-k), a deterministic function of N and alpha, not a binomial draw; a binomial interval on it has no frequentist interpretation."
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from this empirical summary."
+      },
+      "false_adapt_conditional": {
+        "false_adapts": null,
+        "n_adapt_decisions": null,
+        "rate": null,
+        "cp95_upper": null,
+        "guarantee_status": "historical_policy_only"
+      },
+      "source_manifest": null,
+      "historical_source": "experiments/kbound/results/win_hunt_v5/rxrx1_aggr/result_4a2840ef.json",
+      "regret_kga_adapt_freeze": null,
+      "comparison_inference": null,
+      "numeric_release_eligible": false,
+      "current_policy_authority": false,
+      "status": "historical_policy_only",
+      "note": "No current-policy Tent row exists in the canonical panel."
+    },
+    {
+      "track": "ImageNet-R convnext_base",
+      "n_decisions": 48,
+      "seeds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "reproduction_command": "python scripts/reconcile_result_panels.py && python scripts/sync_reconciled_panels.py",
+      "actions": {
+        "adapt": {
+          "count": 44,
+          "rate": 0.9166666666666666,
+          "ci95_wilson": [
+            0.8044669820963272,
+            0.9671162431819081
+          ]
+        },
+        "freeze": {
+          "count": 0,
+          "rate": 0.0,
+          "ci95_wilson": [
+            6.938893903907228e-18,
+            0.07410012966611748
+          ]
+        },
+        "abstain": {
+          "count": 4,
+          "rate": 0.08333333333333333,
+          "ci95_wilson": [
+            0.032883756818091775,
+            0.1955330179036728
+          ]
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": 0,
+        "n": 48,
+        "rate": 0.0,
+        "ci95_wilson": [
+          6.938893903907228e-18,
+          0.07410012966611748
+        ]
+      },
+      "interval_coverage_observed": {
+        "status": "not_promoted_from_canonical_score_summary"
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from an empirical score summary."
+      },
+      "false_adapt_conditional": {
+        "definition": "Pr[Delta<=0 | ADAPT]",
+        "false_adapts": 0,
+        "n_adapt_decisions": 44,
+        "rate": 0.0,
+        "cp95_upper": 0.06581877114493395,
+        "guarantee_status": "exercised"
+      },
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "regret_kga_adapt_freeze": [
+        0.005468749999999999,
+        0.0,
+        0.06932291666666666
+      ],
+      "numeric_release_eligible": true,
+      "current_policy_authority": true,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": -0.005468749999999999,
+            "ci95": [
+              -0.0109375,
+              0.0
+            ]
+          },
+          "always_freeze": {
+            "point": 0.06385416666666667,
+            "ci95": [
+              0.05374999999999999,
+              0.07395833333333332
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "status": "current_policy_exact_rank_replay",
+      "note": "Current per-backbone exact-rank replay."
+    },
+    {
+      "track": "ImageNet-R convnext_tiny",
+      "n_decisions": 48,
+      "seeds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "reproduction_command": "python scripts/reconcile_result_panels.py && python scripts/sync_reconciled_panels.py",
+      "actions": {
+        "adapt": {
+          "count": 1,
+          "rate": 0.020833333333333332,
+          "ci95_wilson": [
+            0.003687110977510649,
+            0.10899217995251861
+          ]
+        },
+        "freeze": {
+          "count": 0,
+          "rate": 0.0,
+          "ci95_wilson": [
+            6.938893903907228e-18,
+            0.07410012966611748
+          ]
+        },
+        "abstain": {
+          "count": 47,
+          "rate": 0.9791666666666666,
+          "ci95_wilson": [
+            0.8910078200474814,
+            0.9963128890224893
+          ]
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": 1,
+        "n": 48,
+        "rate": 0.020833333333333332,
+        "ci95_wilson": [
+          0.003687110977510649,
+          0.10899217995251861
+        ]
+      },
+      "interval_coverage_observed": {
+        "status": "not_promoted_from_canonical_score_summary"
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from an empirical score summary."
+      },
+      "false_adapt_conditional": {
+        "definition": "Pr[Delta<=0 | ADAPT]",
+        "false_adapts": 1,
+        "n_adapt_decisions": 1,
+        "rate": 1.0,
+        "cp95_upper": 1.0,
+        "guarantee_status": "exercised"
+      },
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "regret_kga_adapt_freeze": [
+        0.022291666666666664,
+        0.0014583333333333323,
+        0.02208333333333333
+      ],
+      "numeric_release_eligible": true,
+      "current_policy_authority": true,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": -0.020833333333333332,
+            "ci95": [
+              -0.02442708333333333,
+              -0.018229166666666657
+            ]
+          },
+          "always_freeze": {
+            "point": -0.00020833333333333467,
+            "ci95": [
+              -0.0006250000000000014,
+              0.0
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "status": "current_policy_exact_rank_replay",
+      "note": "Current per-backbone exact-rank replay."
+    },
+    {
+      "track": "ImageNet-R efficientnet_b0",
+      "n_decisions": 48,
+      "seeds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "reproduction_command": "python scripts/reconcile_result_panels.py && python scripts/sync_reconciled_panels.py",
+      "actions": {
+        "adapt": {
+          "count": 0,
+          "rate": 0.0,
+          "ci95_wilson": [
+            6.938893903907228e-18,
+            0.07410012966611748
+          ]
+        },
+        "freeze": {
+          "count": 36,
+          "rate": 0.75,
+          "ci95_wilson": [
+            0.6121562719049204,
+            0.8507936632620209
+          ]
+        },
+        "abstain": {
+          "count": 12,
+          "rate": 0.25,
+          "ci95_wilson": [
+            0.1492063367379791,
+            0.3878437280950796
+          ]
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": 0,
+        "n": 48,
+        "rate": 0.0,
+        "ci95_wilson": [
+          6.938893903907228e-18,
+          0.07410012966611748
+        ]
+      },
+      "interval_coverage_observed": {
+        "status": "not_promoted_from_canonical_score_summary"
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from an empirical score summary."
+      },
+      "false_adapt_conditional": {
+        "definition": "Pr[Delta<=0 | ADAPT]",
+        "false_adapts": 0,
+        "n_adapt_decisions": 0,
+        "rate": null,
+        "cp95_upper": null,
+        "guarantee_status": "not_exercised_zero_adapt"
+      },
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "regret_kga_adapt_freeze": [
+        0.0,
+        0.050624999999999996,
+        0.0
+      ],
+      "numeric_release_eligible": true,
+      "current_policy_authority": true,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.050624999999999996,
+            "ci95": [
+              0.04864583333333333,
+              0.052604166666666674
+            ]
+          },
+          "always_freeze": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "status": "current_policy_exact_rank_replay",
+      "note": "Current per-backbone exact-rank replay."
+    },
+    {
+      "track": "ImageNet-R efficientnet_b3",
+      "n_decisions": 48,
+      "seeds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "reproduction_command": "python scripts/reconcile_result_panels.py && python scripts/sync_reconciled_panels.py",
+      "actions": {
+        "adapt": {
+          "count": 33,
+          "rate": 0.6875,
+          "ci95_wilson": [
+            0.5466692858410841,
+            0.8005431655341219
+          ]
+        },
+        "freeze": {
+          "count": 0,
+          "rate": 0.0,
+          "ci95_wilson": [
+            6.938893903907228e-18,
+            0.07410012966611748
+          ]
+        },
+        "abstain": {
+          "count": 15,
+          "rate": 0.3125,
+          "ci95_wilson": [
+            0.19945683446587817,
+            0.4533307141589159
+          ]
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": 0,
+        "n": 48,
+        "rate": 0.0,
+        "ci95_wilson": [
+          6.938893903907228e-18,
+          0.07410012966611748
+        ]
+      },
+      "interval_coverage_observed": {
+        "status": "not_promoted_from_canonical_score_summary"
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from an empirical score summary."
+      },
+      "false_adapt_conditional": {
+        "definition": "Pr[Delta<=0 | ADAPT]",
+        "false_adapts": 0,
+        "n_adapt_decisions": 33,
+        "rate": 0.0,
+        "cp95_upper": 0.08678118929147494,
+        "guarantee_status": "exercised"
+      },
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "regret_kga_adapt_freeze": [
+        0.012708333333333327,
+        0.0,
+        0.05010416666666665
+      ],
+      "numeric_release_eligible": true,
+      "current_policy_authority": true,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": -0.012708333333333327,
+            "ci95": [
+              -0.020833333333333322,
+              -0.007499999999999998
+            ]
+          },
+          "always_freeze": {
+            "point": 0.03739583333333332,
+            "ci95": [
+              0.024270833333333332,
+              0.046458333333333324
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "status": "current_policy_exact_rank_replay",
+      "note": "Current per-backbone exact-rank replay."
+    },
+    {
+      "track": "ImageNet-R resnet101",
+      "n_decisions": 48,
+      "seeds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "reproduction_command": "python scripts/reconcile_result_panels.py && python scripts/sync_reconciled_panels.py",
+      "actions": {
+        "adapt": {
+          "count": 7,
+          "rate": 0.14583333333333334,
+          "ci95_wilson": [
+            0.07248249326603709,
+            0.27167176524746284
+          ]
+        },
+        "freeze": {
+          "count": 0,
+          "rate": 0.0,
+          "ci95_wilson": [
+            6.938893903907228e-18,
+            0.07410012966611748
+          ]
+        },
+        "abstain": {
+          "count": 41,
+          "rate": 0.8541666666666666,
+          "ci95_wilson": [
+            0.7283282347525372,
+            0.9275175067339628
+          ]
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": 1,
+        "n": 48,
+        "rate": 0.020833333333333332,
+        "ci95_wilson": [
+          0.003687110977510649,
+          0.10899217995251861
+        ]
+      },
+      "interval_coverage_observed": {
+        "status": "not_promoted_from_canonical_score_summary"
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from an empirical score summary."
+      },
+      "false_adapt_conditional": {
+        "definition": "Pr[Delta<=0 | ADAPT]",
+        "false_adapts": 1,
+        "n_adapt_decisions": 7,
+        "rate": 0.14285714285714285,
+        "cp95_upper": 0.5207029735913071,
+        "guarantee_status": "exercised"
+      },
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "regret_kga_adapt_freeze": [
+        0.020624999999999994,
+        0.0005208333333333338,
+        0.023749999999999993
+      ],
+      "numeric_release_eligible": true,
+      "current_policy_authority": true,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": -0.02010416666666666,
+            "ci95": [
+              -0.02583333333333332,
+              -0.013906249999999998
+            ]
+          },
+          "always_freeze": {
+            "point": 0.0031249999999999993,
+            "ci95": [
+              -0.000156250000000001,
+              0.009531250000000003
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "status": "current_policy_exact_rank_replay",
+      "note": "Current per-backbone exact-rank replay."
+    },
+    {
+      "track": "ImageNet-R resnet152",
+      "n_decisions": 48,
+      "seeds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "reproduction_command": "python scripts/reconcile_result_panels.py && python scripts/sync_reconciled_panels.py",
+      "actions": {
+        "adapt": {
+          "count": 33,
+          "rate": 0.6875,
+          "ci95_wilson": [
+            0.5466692858410841,
+            0.8005431655341219
+          ]
+        },
+        "freeze": {
+          "count": 0,
+          "rate": 0.0,
+          "ci95_wilson": [
+            6.938893903907228e-18,
+            0.07410012966611748
+          ]
+        },
+        "abstain": {
+          "count": 15,
+          "rate": 0.3125,
+          "ci95_wilson": [
+            0.19945683446587817,
+            0.4533307141589159
+          ]
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": 0,
+        "n": 48,
+        "rate": 0.0,
+        "ci95_wilson": [
+          6.938893903907228e-18,
+          0.07410012966611748
+        ]
+      },
+      "interval_coverage_observed": {
+        "status": "not_promoted_from_canonical_score_summary"
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from an empirical score summary."
+      },
+      "false_adapt_conditional": {
+        "definition": "Pr[Delta<=0 | ADAPT]",
+        "false_adapts": 0,
+        "n_adapt_decisions": 33,
+        "rate": 0.0,
+        "cp95_upper": 0.08678118929147494,
+        "guarantee_status": "exercised"
+      },
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "regret_kga_adapt_freeze": [
+        0.012916666666666665,
+        0.0,
+        0.04208333333333333
+      ],
+      "numeric_release_eligible": true,
+      "current_policy_authority": true,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": -0.012916666666666665,
+            "ci95": [
+              -0.01651041666666667,
+              -0.009010416666666665
+            ]
+          },
+          "always_freeze": {
+            "point": 0.02916666666666666,
+            "ci95": [
+              0.026770833333333327,
+              0.031562499999999986
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "status": "current_policy_exact_rank_replay",
+      "note": "Current per-backbone exact-rank replay."
+    },
+    {
+      "track": "ImageNet-R resnext101_32x8d",
+      "n_decisions": 48,
+      "seeds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "reproduction_command": "python scripts/reconcile_result_panels.py && python scripts/sync_reconciled_panels.py",
+      "actions": {
+        "adapt": {
+          "count": 42,
+          "rate": 0.875,
+          "ci95_wilson": [
+            0.7529954171361317,
+            0.9414294856142802
+          ]
+        },
+        "freeze": {
+          "count": 0,
+          "rate": 0.0,
+          "ci95_wilson": [
+            6.938893903907228e-18,
+            0.07410012966611748
+          ]
+        },
+        "abstain": {
+          "count": 6,
+          "rate": 0.125,
+          "ci95_wilson": [
+            0.058570514385719794,
+            0.24700458286386834
+          ]
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": 0,
+        "n": 48,
+        "rate": 0.0,
+        "ci95_wilson": [
+          6.938893903907228e-18,
+          0.07410012966611748
+        ]
+      },
+      "interval_coverage_observed": {
+        "status": "not_promoted_from_canonical_score_summary"
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from an empirical score summary."
+      },
+      "false_adapt_conditional": {
+        "definition": "Pr[Delta<=0 | ADAPT]",
+        "false_adapts": 0,
+        "n_adapt_decisions": 42,
+        "rate": 0.0,
+        "cp95_upper": 0.06884260784039486,
+        "guarantee_status": "exercised"
+      },
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "regret_kga_adapt_freeze": [
+        0.006666666666666665,
+        0.0,
+        0.05197916666666665
+      ],
+      "numeric_release_eligible": true,
+      "current_policy_authority": true,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": -0.006666666666666665,
+            "ci95": [
+              -0.010520833333333333,
+              -0.0021874999999999998
+            ]
+          },
+          "always_freeze": {
+            "point": 0.045312499999999985,
+            "ci95": [
+              0.03994791666666666,
+              0.05130208333333331
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "status": "current_policy_exact_rank_replay",
+      "note": "Current per-backbone exact-rank replay."
+    },
+    {
+      "track": "ImageNet-R swin_b",
+      "n_decisions": 48,
+      "seeds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "reproduction_command": "python scripts/reconcile_result_panels.py && python scripts/sync_reconciled_panels.py",
+      "actions": {
+        "adapt": {
+          "count": 15,
+          "rate": 0.3125,
+          "ci95_wilson": [
+            0.19945683446587817,
+            0.4533307141589159
+          ]
+        },
+        "freeze": {
+          "count": 0,
+          "rate": 0.0,
+          "ci95_wilson": [
+            6.938893903907228e-18,
+            0.07410012966611748
+          ]
+        },
+        "abstain": {
+          "count": 33,
+          "rate": 0.6875,
+          "ci95_wilson": [
+            0.5466692858410841,
+            0.8005431655341219
+          ]
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": 0,
+        "n": 48,
+        "rate": 0.0,
+        "ci95_wilson": [
+          6.938893903907228e-18,
+          0.07410012966611748
+        ]
+      },
+      "interval_coverage_observed": {
+        "status": "not_promoted_from_canonical_score_summary"
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from an empirical score summary."
+      },
+      "false_adapt_conditional": {
+        "definition": "Pr[Delta<=0 | ADAPT]",
+        "false_adapts": 0,
+        "n_adapt_decisions": 15,
+        "rate": 0.0,
+        "cp95_upper": 0.18103627252208465,
+        "guarantee_status": "exercised"
+      },
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "regret_kga_adapt_freeze": [
+        0.026249999999999996,
+        5.208333333333338e-05,
+        0.03749999999999999
+      ],
+      "numeric_release_eligible": true,
+      "current_policy_authority": true,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": -0.02619791666666666,
+            "ci95": [
+              -0.03614583333333332,
+              -0.012552083333333332
+            ]
+          },
+          "always_freeze": {
+            "point": 0.011249999999999996,
+            "ci95": [
+              0.0,
+              0.0225
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "status": "current_policy_exact_rank_replay",
+      "note": "Current per-backbone exact-rank replay."
+    },
+    {
+      "track": "ImageNet-R swin_t",
+      "n_decisions": 48,
+      "seeds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "reproduction_command": "python scripts/reconcile_result_panels.py && python scripts/sync_reconciled_panels.py",
+      "actions": {
+        "adapt": {
+          "count": 0,
+          "rate": 0.0,
+          "ci95_wilson": [
+            6.938893903907228e-18,
+            0.07410012966611748
+          ]
+        },
+        "freeze": {
+          "count": 0,
+          "rate": 0.0,
+          "ci95_wilson": [
+            6.938893903907228e-18,
+            0.07410012966611748
+          ]
+        },
+        "abstain": {
+          "count": 48,
+          "rate": 1.0,
+          "ci95_wilson": [
+            0.9258998703338824,
+            0.9999999999999999
+          ]
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": 0,
+        "n": 48,
+        "rate": 0.0,
+        "ci95_wilson": [
+          6.938893903907228e-18,
+          0.07410012966611748
+        ]
+      },
+      "interval_coverage_observed": {
+        "status": "not_promoted_from_canonical_score_summary"
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from an empirical score summary."
+      },
+      "false_adapt_conditional": {
+        "definition": "Pr[Delta<=0 | ADAPT]",
+        "false_adapts": 0,
+        "n_adapt_decisions": 0,
+        "rate": null,
+        "cp95_upper": null,
+        "guarantee_status": "not_exercised_zero_adapt"
+      },
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "regret_kga_adapt_freeze": [
+        0.004739583333333332,
+        0.010572916666666668,
+        0.004739583333333332
+      ],
+      "numeric_release_eligible": true,
+      "current_policy_authority": true,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": 0.005833333333333336,
+            "ci95": [
+              0.003437500000000003,
+              0.009583333333333343
+            ]
+          },
+          "always_freeze": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "status": "current_policy_exact_rank_replay",
+      "note": "Current per-backbone exact-rank replay."
+    },
+    {
+      "track": "ImageNet-R vit_b_16",
+      "n_decisions": 48,
+      "seeds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "reproduction_command": "python scripts/reconcile_result_panels.py && python scripts/sync_reconciled_panels.py",
+      "actions": {
+        "adapt": {
+          "count": 1,
+          "rate": 0.020833333333333332,
+          "ci95_wilson": [
+            0.003687110977510649,
+            0.10899217995251861
+          ]
+        },
+        "freeze": {
+          "count": 0,
+          "rate": 0.0,
+          "ci95_wilson": [
+            6.938893903907228e-18,
+            0.07410012966611748
+          ]
+        },
+        "abstain": {
+          "count": 47,
+          "rate": 0.9791666666666666,
+          "ci95_wilson": [
+            0.8910078200474814,
+            0.9963128890224893
+          ]
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": 1,
+        "n": 48,
+        "rate": 0.020833333333333332,
+        "ci95_wilson": [
+          0.003687110977510649,
+          0.10899217995251861
+        ]
+      },
+      "interval_coverage_observed": {
+        "status": "not_promoted_from_canonical_score_summary"
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from an empirical score summary."
+      },
+      "false_adapt_conditional": {
+        "definition": "Pr[Delta<=0 | ADAPT]",
+        "false_adapts": 1,
+        "n_adapt_decisions": 1,
+        "rate": 1.0,
+        "cp95_upper": 1.0,
+        "guarantee_status": "exercised"
+      },
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "regret_kga_adapt_freeze": [
+        0.023854166666666662,
+        0.0003645833333333337,
+        0.023697916666666662
+      ],
+      "numeric_release_eligible": true,
+      "current_policy_authority": true,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": -0.023489583333333328,
+            "ci95": [
+              -0.026354166666666654,
+              -0.02171875
+            ]
+          },
+          "always_freeze": {
+            "point": -0.00015625000000000014,
+            "ci95": [
+              -0.0004687500000000004,
+              0.0
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "status": "current_policy_exact_rank_replay",
+      "note": "Current per-backbone exact-rank replay."
+    },
+    {
+      "track": "Controlled multimodal D33",
+      "n_decisions": 130,
+      "seeds": [
+        0
+      ],
+      "source": "experiments/kbound/results/controlled_multimodal_d33/results.json",
+      "reproduction_command": "python experiments/kbound/controlled_multimodal_d33.py",
+      "actions": {
+        "adapt": {
+          "count": null,
+          "rate": 0.06923076923076923,
+          "ci95_wilson": null,
+          "status": "summary_rate_only"
+        },
+        "freeze": {
+          "count": null,
+          "rate": 0.9153846153846155,
+          "ci95_wilson": null,
+          "status": "summary_rate_only"
+        },
+        "abstain": {
+          "count": null,
+          "rate": 0.01538461538461533,
+          "ci95_wilson": null,
+          "status": "summary_rate_only"
+        }
+      },
+      "false_adapt_unconditional": {
+        "count": null,
+        "n": null,
+        "rate": 0.0,
+        "ci95_wilson": null,
+        "status": "summary_rate_only"
+      },
+      "interval_coverage_observed": {
+        "count": null,
+        "n": null,
+        "rate": null,
+        "status": "not_retained",
+        "ci_note": "Wilson interval DELETED (fix-queue item 5d / F1-11). Under in-sample rank calibration this count is identically N-(N-k), a deterministic function of N and alpha, not a binomial draw; a binomial interval on it has no frequentist interpretation."
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from this empirical summary."
+      },
+      "false_adapt_conditional": {
+        "definition": "Pr[Delta<=0 | ADAPT] -- the statistic that constrains the guarantee once FA_u = 0",
+        "false_adapts": 0,
+        "n_adapt_decisions": 9,
+        "rate": 0.0,
+        "cp95_upper": 0.283129,
+        "count_provenance": "back-derived as rate x N; exact because every stored rate is a multiple of 1/N",
+        "guarantee_status": "untested (<10 ADAPT decisions); an observed FA_u of 0 here is uninformative"
+      }
+    },
+    {
+      "track": "CIFAR-10-C SAR",
+      "actions": {
+        "adapt": {
+          "count": 1432,
+          "rate": 0.662962962962963,
+          "ci95_wilson": [
+            0.6427547884364092,
+            0.6825925225369577
+          ]
+        },
+        "freeze": {
+          "count": 0,
+          "rate": 0.0,
+          "ci95_wilson": [
+            0.0,
+            0.001775295877170106
+          ]
+        },
+        "abstain": {
+          "count": 728,
+          "rate": 0.337037037037037,
+          "ci95_wilson": [
+            0.3174074774630424,
+            0.35724521156359085
+          ]
+        }
+      },
+      "n_decisions": 2160,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "source": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+      "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+      "reproduction_command": "python scripts/reconcile_result_panels.py && python scripts/sync_reconciled_panels.py",
+      "regret_kga_adapt_freeze": [
+        0.0016430555670349687,
+        0.0003356482419702742,
+        0.1404749997512058
+      ],
+      "numeric_release_eligible": true,
+      "current_policy_authority": true,
+      "comparison_inference": {
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "comparisons": {
+          "always_adapt": {
+            "point": -0.0013074073250646946,
+            "ci95": [
+              -0.0014881947250277906,
+              -0.0011291661472232254
+            ]
+          },
+          "always_freeze": {
+            "point": 0.13883194418417083,
+            "ci95": [
+              0.13859050883739082,
+              0.13907337953095084
+            ]
+          }
+        },
+        "method": "paired percentile bootstrap of run-seed means",
+        "unit": "run-seed mean conditional on the archived checkpoint/protocol",
+        "replicates": 20000,
+        "random_seed": 20260809,
+        "current_policy_authority": true,
+        "supports_ci_robust_beats_both": false
+      },
+      "status": "current_policy_exact_rank_replay",
+      "note": "Current per-candidate exact-rank replay. Run-seed inference is descriptive; the separate six-family sensitivity is retrospective and fails the retrospective Holm gate over the six prospectively named contrasts.",
+      "false_adapt_unconditional": {
+        "count": 1,
+        "n": 2160,
+        "rate": 0.000462962962962963,
+        "ci95_wilson": [
+          8.172900621755295e-05,
+          0.002617849004399618
+        ]
+      },
+      "false_adapt_conditional": {
+        "definition": "Pr[Delta<=0 | ADAPT]",
+        "false_adapts": 1,
+        "n_adapt_decisions": 1432,
+        "rate": 0.0006983240223463687,
+        "cp95_upper": 0.00330842721943242,
+        "guarantee_status": "exercised"
+      },
+      "interval_coverage_observed": {
+        "status": "not_promoted_from_canonical_score_summary"
+      },
+      "theoretical_coverage": {
+        "status": "conditional_on_declared_premise",
+        "note": "No theorem premise is inferred from an empirical score summary."
+      },
+      "current_policy_family_sensitivity": {
+        "status": "retrospective_current_policy_family_sensitivity",
+        "current_policy_authority": true,
+        "retrospective": true,
+        "confirmatory": false,
+        "convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+        "artifact_path": "experiments/kbound/results/reconciled_panels_v1/current_policy_cluster_inference.json",
+        "artifact_sha256": "c9bc9bd9ae5d7a7585dcea9b632b8acf2faa73276a953ee570ca6f48a88c09f5",
+        "artifact_bytes": 19517,
+        "artifact_schema": "kbound-current-policy-cluster-inference-v3",
+        "generated_utc": "2026-12-28T15:27:35.748776+00:00",
+        "git_head": "c70aea5f7b14f48cabcc22afe556a5ae6f02b342",
+        "analysis_script": "docs/research/kbound/scripts/analyze_current_policy_cluster_inference.py",
+        "analysis_script_sha256": "41a6a188ad11d5878902a630053002b2cf3a2b76e0a99fe90481646bd1d36df3",
+        "runtime": {
+          "python": "3.12.7",
+          "numpy": "2.4.4",
+          "platform": "macOS-26.6.2-arm64-arm-64bit"
+        },
+        "live_code_bindings": {
+          "crossfit": {
+            "path": "kga/crossfit.py",
+            "sha256": "a82b16337e12f469f09b732caaa7c8305ff05edac8713fe2f4b2d12ff33ec5ac"
+          },
+          "policy": {
+            "path": "kga/policy.py",
+            "sha256": "93152a5b1e8c66d392b9e09b3f28e490591da8f187497d1ef5a4826d5f0d4fce"
+          },
+          "certificate": {
+            "path": "kga/certificate.py",
+            "sha256": "900fc37c4a9c8774e5f092bf359bea931e469ac66566eaa3ef3e5a1350f1bdc5"
+          },
+          "numeric_validation": {
+            "path": "kga/_validation.py",
+            "sha256": "937e21419b8335c24fde86de74ecc67c65e63c5ae41a960bfefa493cc291ef9f"
+          },
+          "preregistered_protocol": {
+            "path": "research_lock/STRESS_GRID_MULTISEED_PROTOCOL_A_v1.yaml",
+            "sha256": "ee6caac547c32c0fb23bc21c2a319cbf166961f50ddc2d8c4bd2cca0626167ca"
+          }
+        },
+        "grain": {
+          "record": "candidate x run_seed x stress-grid condition",
+          "inference_unit": "corruption_family",
+          "nested_repetitions": "run seeds and condition cells are averaged within family",
+          "n_records": 2160,
+          "n_run_seeds": 5,
+          "n_conditions_per_seed": 432,
+          "n_inference_units": 6,
+          "families": [
+            "contrast",
+            "defocus_blur",
+            "fog",
+            "gaussian_noise",
+            "jpeg_compression",
+            "pixelate"
+          ]
+        },
+        "comparisons": {
+          "always_adapt": {
+            "point": -0.0013074073250646946,
+            "ci95_unadjusted_family_bootstrap": [
+              -0.00271643551963347,
+              -0.00014490700430340236
+            ],
+            "family_effects": {
+              "contrast": -0.002493056489361657,
+              "defocus_blur": 6.388939089245267e-05,
+              "fog": 8.334219455718993e-06,
+              "gaussian_noise": 0.0,
+              "jpeg_compression": -0.0010138892465167576,
+              "pixelate": -0.004409721824857923
+            },
+            "p_value_one_sided_exact_sign_flip": 0.90625,
+            "p_value_holm_within_candidate_posthoc": 0.90625,
+            "p_value_retrospective_holm_six_prospectively_named_contrasts": 0.90625,
+            "retrospective_holm_six_contrasts_reject_at_0_05": false
+          },
+          "always_freeze": {
+            "point": 0.13883194418417083,
+            "ci95_unadjusted_family_bootstrap": [
+              0.08007870266834895,
+              0.19687106534838675
+            ],
+            "family_effects": {
+              "contrast": 0.24964166747199165,
+              "defocus_blur": 0.13258749975098505,
+              "fog": 0.07422638850079642,
+              "gaussian_noise": 0.19802916795015335,
+              "jpeg_compression": 0.02520971993605296,
+              "pixelate": 0.15329722149504554
+            },
+            "p_value_one_sided_exact_sign_flip": 0.015625,
+            "p_value_holm_within_candidate_posthoc": 0.03125,
+            "p_value_retrospective_holm_six_prospectively_named_contrasts": 0.09375,
+            "retrospective_holm_six_contrasts_reject_at_0_05": false
+          }
+        },
+        "pointwise_family_intervals_positive_vs_both": false,
+        "within_candidate_posthoc_holm_rejects_both": false,
+        "retrospective_six_contrast_holm_rejects_both": false,
+        "claim_boundary": {
+          "supports": "retrospective current-policy family sensitivity on the controlled CIFAR-10-C stress grid; positive pointwise intervals may be described conditionally",
+          "does_not_support": [
+            "a confirmatory cluster-robust win",
+            "simultaneous confidence intervals",
+            "independent-checkpoint population inference",
+            "prospective confirmation",
+            "natural-shift generalization",
+            "official-code POEM or AETTA superiority"
+          ],
+          "few_cluster_warning": "Only six corruption families are available; intervals and sign-flip tests have low resolution and must be reported with the family-level effects.",
+          "multiplicity_warning": "The six contrasts were prospectively named, but the exact-rank replay, sign-flip tests, and Holm adjustment are retrospective and non-confirmatory; within-candidate Holm values are additional post-hoc diagnostics."
+        },
+        "claim_note": "Retrospective sensitivity on six observed corruption families. Ordinary family-bootstrap intervals are unadjusted; the within-candidate two-contrast Holm values are post hoc. Retrospective Holm adjustment over the six prospectively named contrasts fails the two-baseline gate for every candidate. The exact-rank replay, sign-flip tests, and Holm analysis are retrospective and non-confirmatory. This is not independent-checkpoint, prospective, natural-shift, or official-code POEM/AETTA evidence."
+      }
+    }
+  ],
+  "fa_u_identity_note": "No in-sample rank identity is promoted. Current false-adapt counts and rates are copied from the source-hashed canonical per-track replay; unreplayable PACS counts are omitted.",
+  "guarantee_untested_rule": "Conditional false-adapt evidence is exercised only when at least one ADAPT decision occurs; zero-ADAPT rows are marked not_exercised_zero_adapt.",
+  "aggregate_provenance_rule": "Every numeric row marked current_policy_authority=true comes from the source-hashed canonical panel. Rows absent from that panel are scrubbed and retained only as historical placeholders.",
+  "reconciliation_source": {
+    "canonical_panel": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+    "canonical_panel_sha256": "7af229610e3c5673a8be278b58b54bd9b56328d2f733301d8c10934be69649be",
+    "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+    "source_manifest_sha256": "e40b780c8e8b92ea0d336ec52bb931d0436d73c47960a0b4bb05ec46291c8e7d"
+  },
+  "comparison_ci_convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+  "current_policy_family_sensitivity": {
+    "artifact_path": "experiments/kbound/results/reconciled_panels_v1/current_policy_cluster_inference.json",
+    "artifact_sha256": "c9bc9bd9ae5d7a7585dcea9b632b8acf2faa73276a953ee570ca6f48a88c09f5",
+    "artifact_bytes": 19517,
+    "status": "retrospective_current_policy_family_sensitivity",
+    "retrospective_holm_over_six_prospectively_named_contrasts": {
+      "raw_p_values": {
+        "tent::always_adapt": 0.03125,
+        "tent::always_freeze": 0.015625,
+        "eata::always_adapt": 0.1875,
+        "eata::always_freeze": 0.015625,
+        "sar::always_adapt": 0.90625,
+        "sar::always_freeze": 0.015625
+      },
+      "adjusted_p_values": {
+        "tent::always_freeze": 0.09375,
+        "eata::always_freeze": 0.09375,
+        "sar::always_freeze": 0.09375,
+        "tent::always_adapt": 0.09375,
+        "eata::always_adapt": 0.375,
+        "sar::always_adapt": 0.90625
+      },
+      "family_size": 6,
+      "alpha": 0.05
+    },
+    "interpretation": "Tent has positive ordinary intervals against both baselines. No candidate rejects both comparisons after retrospective Holm adjustment over the six prospectively named contrasts."
+  }
+}

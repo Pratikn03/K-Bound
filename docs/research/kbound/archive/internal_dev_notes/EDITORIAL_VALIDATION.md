@@ -5,7 +5,6 @@
 2. `kbound_tmlr.pdf` (55 pages, single-column anonymous TMLR review format)
 
 **Date:** September 16, 2026  
-**Auditor:** Antigravity AI  
 
 ---
 

@@ -1,0 +1,60 @@
+train_source.py train --model vgg16bn_s202: 45 s, exit code -9
+    Training vgg16bn_s202: 14,774,436 numbers, 500 images, 20 epochs, attempt 1
+      epoch 1 of 20, 3.8 seconds, mean loss 4.910
+model file after the kill: False
+train_source.py train --model vgg16bn_s202: 133 s, exit code 0
+    Training vgg16bn_s202: 14,774,436 numbers, 500 images, 20 epochs, attempt 2
+      epoch 1 of 20, 4.3 seconds, mean loss 4.910
+      epoch 10 of 20, 4.6 seconds, mean loss 5.580
+      epoch 20 of 20, 4.1 seconds, mean loss 4.117
+train_source.py train --model vgg16bn_s202: 2 s, exit code 0
+    vgg16bn_s202 is trained already; it is never trained again.
+attempt 2 ; epochs in the log 20 ; all losses finite True ; SHA-256 in the log is that of the file True ; same file after the third start True ; same weights as the uninterrupted training of real_check100.py True
+run_cells.py cells --model vgg16bn_s202 --seed 0: 150 s, exit code -9
+    [vgg16bn_s202_seed0] 0 of 1 blocks already done
+    [vgg16bn_s202_seed0] CPU, torch 2.5.1; gradient check passed
+finished blocks after the kill: 0 ; record files: []
+run_cells.py cells --model vgg16bn_s202 --seed 0: 740 s, exit code 0
+    [vgg16bn_s202_seed0] 0 of 1 blocks already done
+    [vgg16bn_s202_seed0] CPU, torch 2.5.1; gradient check passed
+    [vgg16bn_s202_seed0] block 1 of 1 computed, 12.2 min per block, time left 0 min
+    [vgg16bn_s202_seed0] finished: 1 of 1 blocks
+run_cells.py cells --model vgg16bn_s202 --seed 0: 0 s, exit code 0
+    [vgg16bn_s202_seed0] 1 of 1 blocks already done
+run_extras.py --part R2p --model vgg16bn_s202 --seed 0: 93 s, exit code 0
+    [R2p_vgg16bn_s202_seed0] 0 of 1 units already done
+    [R2p_vgg16bn_s202_seed0] 1 of 1 units, time left 0 min
+    [R2p_vgg16bn_s202_seed0] finished: 1 of 1 units
+run_extras.py --part R2a --model vgg16bn_s202 --seed 0: 242 s, exit code 0
+    [R2a_vgg16bn_s202_seed0] 0 of 1 units already done
+    [R2a_vgg16bn_s202_seed0] 1 of 1 units, time left 0 min
+    [R2a_vgg16bn_s202_seed0] finished: 1 of 1 units
+run_extras.py --part R3 --model vgg16bn_s202 --seed 0: 571 s, exit code 0
+    [R3_vgg16bn_s202_seed0] 0 of 1 units already done
+    [R3_vgg16bn_s202_seed0] 1 of 1 units, time left 0 min
+    [R3_vgg16bn_s202_seed0] finished: 1 of 1 units
+run_extras.py --part R5p --model resnet18_s201 --seed 0: 138 s, exit code 0
+    [R5p_resnet18_s201_seed0] 0 of 1 units already done
+    [R5p_resnet18_s201_seed0] 1 of 1 units, time left 0 min
+    [R5p_resnet18_s201_seed0] finished: 1 of 1 units
+files under a temporary name: []
+  kbound_cifar100c_predictions_resnet18_s201.zip: 6 files, 0.04 GB
+  kbound_cifar100c_predictions_vgg16bn_s202.zip: 8 files, 0.06 GB
+part  state         complete jobs   missing jobs (session, finished units)
+R0    complete      -               
+R1    not run       0 of 1          resnet18_s201 seed 0 (A, 0 of 1)
+R1p   not run       0 of 1          resnet18_s201 seed 0 (A, 0 of 1)
+R5    not run       0 of 1          resnet18_s201 seed 0 (B, 0 of 1)
+R5p   complete      1 of 1          
+R2    complete      1 of 1          
+R5x   not run       0 of 1          resnet18_s201 seed 0 (C, 0 of 2)
+R1a   not run       0 of 1          resnet18_s201 seed 0 (A, 0 of 1)
+R7    not run       -               
+R3    incomplete    1 of 2          resnet18_s201 seed 0 (A, 0 of 1)
+R6    not run       0 of 1          resnet18_s201 seed 0 (B, 0 of 1)
+R2p   complete      1 of 1          
+R7p   not run       -               
+R2a   complete      1 of 1          
+R7a   not run       -               
+The results zip is 0.2 MB: WORK/run100/drive/kbound_cifar100c_results.zip
+REAL RUN DONE

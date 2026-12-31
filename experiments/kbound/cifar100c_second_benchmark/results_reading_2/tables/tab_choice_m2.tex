@@ -1,0 +1,16 @@
+% VGG-16 with batch normalization: choosing one of frozen, Tent, EATA and SAR
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Rule & Chosen: frozen / Tent / EATA / SAR & Harmed & Regret against the best & Best choice (\%) & Accuracy change (points) \\
+\midrule
+MORPHEUS-style, entropy & 1336 / 15 / 1170 / 2279 & 401 & 0.59 [0.44, 0.75] & 57.4 & 10.83 [7.12, 14.55] \\
+MORPHEUS-style, geometry (appendix) & 1604 / 332 / 1439 / 1425 & 152 & 0.57 [0.38, 0.83] & 60.3 & 10.84 [7.24, 14.48] \\
+MORPHEUS-style, geometry (text) & 1506 / 368 / 1393 / 1533 & 213 & 0.61 [0.39, 0.93] & 58.4 & 10.81 [7.23, 14.40] \\
+largest point prediction of the regressor of the gate, if above zero (ours; not the gate) & 1289 / 139 / 1435 / 1937 & 192 & 0.23 [0.17, 0.30] & 69.4 & 11.18 [7.58, 14.82] \\
+best on average on the other types & 0 / 0 / 0 / 4800 & 1,449 & 1.05 [0.73, 1.37] & 45.8 & 10.37 [6.63, 14.15] \\
+always frozen model & 4800 / 0 / 0 / 0 & 0 & 11.41 [7.79, 15.06] & 29.2 & 0.00 [0.00, 0.00] \\
+always Tent & 0 / 4800 / 0 / 0 & 1,877 & 3.81 [3.46, 4.17] & 2.4 & 7.60 [3.82, 11.41] \\
+always EATA & 0 / 0 / 4800 / 0 & 1,502 & 1.23 [0.91, 1.56] & 24.6 & 10.18 [6.42, 13.98] \\
+always SAR & 0 / 0 / 0 / 4800 & 1,449 & 1.05 [0.73, 1.37] & 45.8 & 10.37 [6.63, 14.15] \\
+\bottomrule
+\end{tabular}

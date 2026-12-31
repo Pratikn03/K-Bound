@@ -1,0 +1,15 @@
+% supp/suppC_F.tex, label tab:family-sens: present table with the numbers of the corrected CIFAR-10-C records; 3 lines differ. All other lines are as in the present source.
+\begin{table}[t]
+\centering\small
+\caption{Retrospective current-policy sensitivity over six observed CIFAR-10-C corruption families. Each cell reports baseline regret minus KGA regret and a nominal, unadjusted 95\% family-bootstrap interval; positive values favor KGA. Holm values adjust retrospective sign-flip reference values over \rev{the six candidate-by-baseline contrasts}; $0.09375$ is the smallest value attainable with six clusters. The replay, corruption-family unit, sign-flip test, and Holm adjustment were not preregistered. This table is conditional on one archived checkpoint and does not provide verified finite-sample coverage, simultaneous intervals, independent-checkpoint inference, prospective confirmation, natural-shift evidence, or official POEM/AETTA superiority.}
+\label{tab:family-sens}
+\begin{tabular}{lllc}
+\toprule
+Candidate & Adapt gap [95\% CI] & Freeze gap [95\% CI] & Six-way Holm $p$ (A/F) \\
+\midrule
+Tent & 0.00611 [0.00219, 0.00946] & 0.12229 [0.06319, 0.17773] & 0.09375/0.09375 \\
+EATA & 0.00156 [$-$0.00155, 0.00435] & 0.12967 [0.06879, 0.18746] & 0.37500/0.09375 \\
+SAR & $-$0.00131 [$-$0.00272, $-$0.00014] & 0.13883 [0.08008, 0.19687] & 0.90625/0.09375 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,19 @@
+\begin{tabular}{l L{4.6cm} L{3.6cm} L{4.9cm} lll}
+\toprule
+ & & Reference & & \multicolumn{3}{c}{Verdict, Models 101 and 102} \\
+\cmidrule(lr){5-7}
+ & Result & (Tent / EATA / SAR) & ``Replicated'' requires & Tent & EATA & SAR \\
+\midrule
+H1 & Lower regret than always freeze (basic check) & $+12.21$ / $+12.97$ / $+13.88$ & gap positive, interval excludes zero, size kept & replicated & replicated & replicated \\
+H2 & Tent: lower regret than always adapt & $+0.62$ & gap positive, interval excludes zero, size kept (0.31 to 1.24) & replicated & -- & -- \\
+H3 & EATA: lower regret than always adapt, not resolved & $+0.17$ & gap positive, size kept (0.085 to 0.34) & -- & \textbf{partly} & -- \\
+H4 & SAR: higher regret than always adapt & $-0.13$ & gap negative, interval excludes zero, size kept ($-0.26$ to $-0.065$) & -- & -- & \textbf{partly} \\
+H5 & Almost no false \ADAPT{} & 0 / 0 / 1 & at most 5, with \ADAPT{} count at least half the number of cells with $B>0$ & replicated & replicated & replicated \\
+H6 & Point rule: lower regret than KGA, many more false \ADAPT{} & 88 / 70 / 142 & lower regret, at least 10 times KGA's false \ADAPT{}, count half to twice the reference & replicated & replicated & replicated \\
+H7 & Inclusion near 90\% with the types represented (basic check) & 90.5 / 90.6 / 89.5\% & 87.0 to 93.0\% & replicated & replicated & replicated \\
+H8 & Inclusion far below 90\% on an unseen type & 60.7 / 54.4 / 50.5\% & at most 70.0\% & replicated & replicated & replicated \\
+H9 & Radius from held-out types: inclusion restored without false \ADAPT{} & 88.1 / 88.1 / 91.7\% & at least 84.0\%, at most 5 false \ADAPT{}, regret at most half that of always freeze & replicated & replicated & replicated \\
+H10 & The same radius: regret against always adapt & $+0.22$ / $-0.53$ / $-1.31$ & same sign, size kept & \textbf{not replicated} & replicated & replicated \\
+H11 & Lower regret than each of four simple gates & 0.35 / 0.20 / 0.38 & lower than all four & replicated & \textbf{partly} & replicated \\
+\bottomrule
+\end{tabular}

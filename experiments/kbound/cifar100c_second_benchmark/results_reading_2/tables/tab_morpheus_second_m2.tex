@@ -1,0 +1,52 @@
+% VGG-16 with batch normalization: MORPHEUS-style, one set of images only, and other forest seeds
+\begin{tabular}{@{}lllrrrrr@{}}
+\toprule
+Candidate & Method & Rule & ADAPT & False ADAPT & Regret & False ADAPT, difference (\% of cells) & Regret, difference (points) \\
+\midrule
+Tent & MORPHEUS-style, entropy, stream only & larger prediction wins (a) & 3,263 & 850 & 1.731 & $+$17.71 [$+$10.23, $+$26.48] & $+$1.184 [$+$0.583, $+$1.774] \\
+Tent & MORPHEUS-style, entropy, stream only & ranking cut (a) & 2,137 & 399 & 3.305 & $+$8.31 [$+$4.38, $+$13.40] & $+$2.758 [$+$1.644, $+$4.012] \\
+Tent & MORPHEUS-style, entropy, pool only & larger prediction wins (a) & 2,927 & 370 & 0.512 & $+$7.71 [$+$1.65, $+$16.10]$^{\dagger}$ & $-$0.035 [$-$0.434, $+$0.387] \\
+Tent & MORPHEUS-style, entropy, pool only & ranking cut (a) & 2,137 & 106 & 1.208 & $+$2.21 [$+$0.00, $+$6.33] & $+$0.661 [$+$0.025, $+$1.422]$^{\dagger}$ \\
+Tent & MORPHEUS-style, entropy, forest seeds 0 to 4 & larger prediction wins (a), range & 2,910 to 2,923 & 335 to 339 & 0.428 to 0.444 &  &  \\
+Tent & MORPHEUS-style, geometry (appendix), stream only & larger prediction wins (a) & 3,540 & 907 & 1.248 & $+$18.90 [$+$11.00, $+$27.92] & $+$0.700 [$+$0.127, $+$1.223] \\
+Tent & MORPHEUS-style, geometry (appendix), stream only & ranking cut (a) & 2,137 & 305 & 2.370 & $+$6.35 [$+$3.40, $+$9.96] & $+$1.822 [$+$1.138, $+$2.520] \\
+Tent & MORPHEUS-style, geometry (appendix), pool only & larger prediction wins (a) & 2,773 & 157 & 0.220 & $+$3.27 [$+$0.81, $+$6.42] & $-$0.328 [$-$0.636, $-$0.068] \\
+Tent & MORPHEUS-style, geometry (appendix), pool only & ranking cut (a) & 2,137 & 4 & 0.613 & $+$0.08 [$+$0.00, $+$0.25] & $+$0.066 [$-$0.260, $+$0.410] \\
+Tent & MORPHEUS-style, geometry (appendix), forest seeds 0 to 4 & larger prediction wins (a), range & 2,813 to 2,837 & 170 to 180 & 0.190 to 0.198 &  &  \\
+Tent & MORPHEUS-style, geometry (text), stream only & larger prediction wins (a) & 3,555 & 956 & 1.489 & $+$19.92 [$+$11.83, $+$29.02] & $+$0.941 [$+$0.360, $+$1.493] \\
+Tent & MORPHEUS-style, geometry (text), stream only & ranking cut (a) & 2,137 & 394 & 2.973 & $+$8.21 [$+$4.88, $+$12.00] & $+$2.426 [$+$1.723, $+$3.134] \\
+Tent & MORPHEUS-style, geometry (text), pool only & larger prediction wins (a) & 2,784 & 179 & 0.223 & $+$3.73 [$+$0.94, $+$7.25] & $-$0.325 [$-$0.628, $-$0.050]$^{\dagger}$ \\
+Tent & MORPHEUS-style, geometry (text), pool only & ranking cut (a) & 2,137 & 5 & 0.659 & $+$0.10 [$+$0.00, $+$0.29] & $+$0.112 [$-$0.084, $+$0.426] \\
+Tent & MORPHEUS-style, geometry (text), forest seeds 0 to 4 & larger prediction wins (a), range & 2,715 to 2,742 & 136 to 150 & 0.177 to 0.193 &  &  \\
+EATA & MORPHEUS-style, entropy, stream only & larger prediction wins (a) & 3,770 & 875 & 1.195 & $+$18.23 [$+$10.42, $+$27.06] & $+$0.507 [$-$0.043, $+$1.022] \\
+EATA & MORPHEUS-style, entropy, stream only & ranking cut (a) & 2,352 & 309 & 3.293 & $+$6.44 [$+$3.23, $+$10.42] & $+$2.605 [$+$1.447, $+$3.876] \\
+EATA & MORPHEUS-style, entropy, pool only & larger prediction wins (a) & 3,337 & 357 & 0.335 & $+$7.44 [$+$1.29, $+$15.81]$^{\dagger}$ & $-$0.352 [$-$0.867, $+$0.094] \\
+EATA & MORPHEUS-style, entropy, pool only & ranking cut (a) & 2,352 & 80 & 1.226 & $+$1.67 [$+$0.00, $+$5.00] & $+$0.538 [$-$0.026, $+$1.184] \\
+EATA & MORPHEUS-style, entropy, forest seeds 0 to 4 & larger prediction wins (a), range & 3,341 to 3,350 & 347 to 360 & 0.283 to 0.295 &  &  \\
+EATA & MORPHEUS-style, geometry (appendix), stream only & larger prediction wins (a) & 4,049 & 925 & 0.651 & $+$19.27 [$+$10.65, $+$28.52] & $-$0.036 [$-$0.593, $+$0.454] \\
+EATA & MORPHEUS-style, geometry (appendix), stream only & ranking cut (a) & 2,352 & 280 & 2.453 & $+$5.83 [$+$3.06, $+$9.04] & $+$1.765 [$+$1.108, $+$2.428] \\
+EATA & MORPHEUS-style, geometry (appendix), pool only & larger prediction wins (a) & 3,128 & 149 & 0.221 & $+$3.10 [$+$0.08, $+$8.00]$^{\dagger}$ & $-$0.466 [$-$0.926, $-$0.107] \\
+EATA & MORPHEUS-style, geometry (appendix), pool only & ranking cut (a) & 2,352 & 3 & 0.724 & $+$0.06 [$+$0.00, $+$0.19] & $+$0.036 [$-$0.079, $+$0.191] \\
+EATA & MORPHEUS-style, geometry (appendix), forest seeds 0 to 4 & larger prediction wins (a), range & 3,118 to 3,144 & 143 to 151 & 0.206 to 0.224 &  &  \\
+EATA & MORPHEUS-style, geometry (text), stream only & larger prediction wins (a) & 4,097 & 973 & 0.729 & $+$20.27 [$+$11.38, $+$29.94] & $+$0.041 [$-$0.527, $+$0.539] \\
+EATA & MORPHEUS-style, geometry (text), stream only & ranking cut (a) & 2,352 & 328 & 2.883 & $+$6.83 [$+$3.62, $+$10.48] & $+$2.195 [$+$1.430, $+$2.947] \\
+EATA & MORPHEUS-style, geometry (text), pool only & larger prediction wins (a) & 3,179 & 211 & 0.202 & $+$4.40 [$+$0.17, $+$10.35]$^{\dagger}$ & $-$0.486 [$-$0.988, $-$0.081]$^{\dagger}$ \\
+EATA & MORPHEUS-style, geometry (text), pool only & ranking cut (a) & 2,352 & 11 & 0.769 & $+$0.23 [$+$0.00, $+$0.69] & $+$0.081 [$-$0.258, $+$0.542] \\
+EATA & MORPHEUS-style, geometry (text), forest seeds 0 to 4 & larger prediction wins (a), range & 3,161 to 3,205 & 200 to 213 & 0.184 to 0.211 &  &  \\
+SAR & MORPHEUS-style, entropy, stream only & larger prediction wins (a) & 3,830 & 877 & 1.204 & $+$18.25 [$+$10.83, $+$26.71] & $+$0.565 [$+$0.046, $+$1.061]$^{\dagger}$ \\
+SAR & MORPHEUS-style, entropy, stream only & ranking cut (a) & 2,435 & 308 & 3.183 & $+$6.40 [$+$3.50, $+$9.77] & $+$2.544 [$+$1.491, $+$3.715] \\
+SAR & MORPHEUS-style, entropy, pool only & larger prediction wins (a) & 3,385 & 356 & 0.370 & $+$7.40 [$+$1.50, $+$14.90]$^{\dagger}$ & $-$0.269 [$-$0.747, $+$0.135] \\
+SAR & MORPHEUS-style, entropy, pool only & ranking cut (a) & 2,435 & 61 & 1.216 & $+$1.25 [$+$0.00, $+$3.60] & $+$0.577 [$+$0.019, $+$1.230]$^{\dagger}$ \\
+SAR & MORPHEUS-style, entropy, forest seeds 0 to 4 & larger prediction wins (a), range & 3,420 to 3,434 & 361 to 365 & 0.301 to 0.313 &  &  \\
+SAR & MORPHEUS-style, geometry (appendix), stream only & larger prediction wins (a) & 4,103 & 929 & 0.699 & $+$19.33 [$+$11.02, $+$28.12] & $+$0.060 [$-$0.450, $+$0.523] \\
+SAR & MORPHEUS-style, geometry (appendix), stream only & ranking cut (a) & 2,435 & 277 & 2.232 & $+$5.75 [$+$3.10, $+$8.75] & $+$1.593 [$+$1.068, $+$2.128] \\
+SAR & MORPHEUS-style, geometry (appendix), pool only & larger prediction wins (a) & 3,164 & 133 & 0.235 & $+$2.75 [$+$0.31, $+$6.33]$^{\dagger}$ & $-$0.404 [$-$0.881, $-$0.048]$^{\dagger}$ \\
+SAR & MORPHEUS-style, geometry (appendix), pool only & ranking cut (a) & 2,435 & 5 & 0.730 & $+$0.08 [$+$0.00, $+$0.21] & $+$0.090 [$-$0.159, $+$0.378] \\
+SAR & MORPHEUS-style, geometry (appendix), forest seeds 0 to 4 & larger prediction wins (a), range & 3,158 to 3,176 & 137 to 140 & 0.241 to 0.250 &  &  \\
+SAR & MORPHEUS-style, geometry (text), stream only & larger prediction wins (a) & 4,165 & 987 & 0.784 & $+$20.54 [$+$11.96, $+$29.58] & $+$0.144 [$-$0.388, $+$0.616] \\
+SAR & MORPHEUS-style, geometry (text), stream only & ranking cut (a) & 2,435 & 348 & 2.783 & $+$7.23 [$+$3.98, $+$10.85] & $+$2.144 [$+$1.442, $+$2.825] \\
+SAR & MORPHEUS-style, geometry (text), pool only & larger prediction wins (a) & 3,226 & 187 & 0.247 & $+$3.88 [$+$0.42, $+$8.77]$^{\dagger}$ & $-$0.392 [$-$0.867, $-$0.031]$^{\dagger}$ \\
+SAR & MORPHEUS-style, geometry (text), pool only & ranking cut (a) & 2,435 & 10 & 0.737 & $+$0.19 [$-$0.02, $+$0.50] & $+$0.098 [$-$0.169, $+$0.515] \\
+SAR & MORPHEUS-style, geometry (text), forest seeds 0 to 4 & larger prediction wins (a), range & 3,265 to 3,294 & 197 to 207 & 0.203 to 0.222 &  &  \\
+\bottomrule
+\end{tabular}

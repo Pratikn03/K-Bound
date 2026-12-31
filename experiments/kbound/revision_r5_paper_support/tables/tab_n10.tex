@@ -1,0 +1,57 @@
+\begin{tabular}{@{}c@{}}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & Copied & Assign- & \multicolumn{2}{c}{Fixed policies: regret} & \multicolumn{3}{c}{KGA} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-8}
+Panel & cells & ments & Always adapt & Always freeze & Stored regret (percentile) & Mean regret [central 95\% range] & Below both (\%) \\
+\midrule
+CIFAR-10-C Tent & 0 & 100 & 0.798 & 12.394 & 0.179 (32.0) & 0.182 [0.172, 0.197] & 100.0 \\
+CIFAR-10-C EATA & 0 & 100 & 0.328 & 13.134 & 0.160 (62.0) & 0.158 [0.145, 0.171] & 100.0 \\
+CIFAR-10-C SAR & 0 & 100 & 0.034 & 14.047 & 0.166 (8.0) & 0.176 [0.162, 0.190] & 0.0 \\
+\midrule
+ImageNet-C Tent & 0 & 400 & 1.906 & 1.446 & 1.387 (10.2) & 1.439 [1.344, 1.520] & 43.0 \\
+ImageNet-C EATA & 99 & 400 & 0.010 & 3.419 & 0.313 (38.2) & 0.342 [0.165, 0.539] & 0.0 \\
+\quad copies together & 99 & 400 & 0.010 & 3.419 & -- & 0.896 [0.419, 1.487] & 0.0 \\
+ImageNet-C SAR & 91 & 400 & 5.293 & 3.189 & 3.482 (99.5) & 2.608 [2.083, 3.187] & 97.5 \\
+\quad copies together & 91 & 400 & 5.293 & 3.189 & -- & 2.885 [2.422, 3.288] & 90.5 \\
+\bottomrule
+\end{tabular}
+\\
+\noalign{\vskip 10pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{KGA: mean [min, max] over assignments} & \multicolumn{2}{c}{Point rule: mean} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+Panel & \ADAPT{} & False \ADAPT{} & None false (\% of assignments) & Inclusion (\%) & Regret & False \ADAPT{} \\
+\midrule
+CIFAR-10-C Tent & 1093.6 [1079, 1108] & 0.38 [0, 3] & 71.0 & 90.4 [88.6, 91.9] & 0.038 & 85.2 \\
+CIFAR-10-C EATA & 1211.9 [1193, 1231] & 0.08 [0, 1] & 92.0 & 90.4 [88.9, 91.9] & 0.026 & 68.7 \\
+CIFAR-10-C SAR & 1418.2 [1395, 1452] & 0.15 [0, 1] & 85.0 & 90.4 [88.5, 91.8] & 0.030 & 138.3 \\
+\midrule
+ImageNet-C Tent & 1.6 [0, 7] & 0.74 [0, 5] & 49.8 & 89.9 [80.7, 95.6] & 1.194 & 25.9 \\
+ImageNet-C EATA & 105.2 [88, 120] & 0.68 [0, 3] & 50.2 & 93.1 [85.2, 98.5] & 0.009 & 2.3 \\
+\quad copies together & 84.7 [52, 109] & 0.38 [0, 3] & 68.2 & 83.2 [67.4, 94.8] & 0.012 & 2.4 \\
+ImageNet-C SAR & 21.3 [3, 50] & 0.65 [0, 4] & 49.8 & 91.1 [85.2, 95.6] & 1.692 & 7.1 \\
+\quad copies together & 11.2 [0, 30] & 0.32 [0, 3] & 72.5 & 87.0 [73.3, 95.6] & 2.137 & 6.7 \\
+\bottomrule
+\end{tabular}
+\\
+\noalign{\vskip 10pt}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Always freeze minus KGA [95\% interval]} & \multicolumn{2}{c}{Always adapt minus KGA [95\% interval]} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Panel & Conditions & Types or blocks & Conditions & Types or blocks \\
+\midrule
+CIFAR-10-C Tent & $+12.211$ [$+10.764$, $+13.691$] & $+12.211$ [$+6.310$, $+17.762$] & $+0.615$ [$+0.467$, $+0.772$] & $+0.615$ [$+0.226$, $+0.954$] \\
+CIFAR-10-C EATA & $+12.975$ [$+11.475$, $+14.498$] & $+12.975$ [$+6.907$, $+18.748$] & $+0.169$ [$+0.089$, $+0.254$] & $+0.169$ [$-0.122$, $+0.438$] \\
+CIFAR-10-C SAR & $+13.872$ [$+12.340$, $+15.429$] & $+13.872$ [$+7.977$, $+19.685$] & $-0.142$ [$-0.170$, $-0.115$] & $-0.142$ [$-0.286$, $-0.025$] \\
+\midrule
+ImageNet-C Tent & $+0.007$ [$-0.029$, $+0.046$] & $+0.007$ [$-0.035$, $+0.049$] & $+0.467$ [$-0.909$, $+1.806$] & $+0.467$ [$-1.400$, $+2.122$] \\
+ImageNet-C EATA & -- & $+3.076$ [$+1.670$, $+4.583$] & -- & $-0.333$ [$-0.474$, $-0.210$] \\
+\quad copies together & -- & $+2.523$ [$+1.295$, $+3.867$] & -- & $-0.887$ [$-1.075$, $-0.691$] \\
+ImageNet-C SAR & -- & $+0.582$ [$+0.039$, $+1.159$] & -- & $+2.686$ [$-1.593$, $+7.163$] \\
+\quad copies together & -- & $+0.305$ [$+0.019$, $+0.605$] & -- & $+2.409$ [$-2.108$, $+7.114$] \\
+\bottomrule
+\end{tabular}
+\end{tabular}

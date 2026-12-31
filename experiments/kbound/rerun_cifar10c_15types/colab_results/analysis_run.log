@@ -1,0 +1,1254 @@
+reproduction check done 4 s
+30/315 held-out-type jobs 14 s
+60/315 held-out-type jobs 22 s
+90/315 held-out-type jobs 30 s
+120/315 held-out-type jobs 39 s
+150/315 held-out-type jobs 49 s
+180/315 held-out-type jobs 58 s
+210/315 held-out-type jobs 67 s
+240/315 held-out-type jobs 76 s
+270/315 held-out-type jobs 85 s
+300/315 held-out-type jobs 95 s
+
+P2: {"operating_point": {"learning_rate": 0.004, "steps": 50, "batch_size": 16, "severities": [1, 3, 5], "compositions": ["iid", "imbalanced", "single_class"], "repeats": 2, "finished": 1798461812.72}, "finished_by_seed": [1798461812.72, 1798461813.32, 1798461813.78, 1798461816.03, 1798461817.79], "folders_under_win_hunt_v5": ["cifar101_aggr", "cifar10c_aggr", "imagenetc_aggr", "imagenetc_aggr_1pct", "pacs_aggr", "rxrx1_aggr"], "files_under_win_hunt_v5": ["officehome_splits.json"], "sibling_campaign_folders": ["win_hunt_v5_imagenetc_ms", "win_hunt_v5_iwildcam"], "datasets_named_by_protocol": ["cifar10c_stress", "imagenetc", "camelyon17", "iwildcam", "officehome", "rxrx1", "pacs_4splits", "cifar10_1", "imagenet_r"], "protocol_file": "docs/research/kbound/archive/superseded_empirical_authorities_2026-09-02/tree/research_lock/WIN_HUNT_v5_PROTOCOL_SHELL.yaml", "note": "exploratory campaign in which results favourable to the method were sought; only cifar10c_aggr is analysed here"}
+max |regret - r4 stored| for fixed policies and external gates on P1: 0.00e+00 pp
+check tent primary/family/A inclusion here 63.47 stored 63.19 | A/F/U 1085/331/744 vs 1083/330/747 | regret pp 0.1964 vs 0.2002
+check tent shared/family/B  inclusion here 60.69 stored 60.69 | A/F/U 1073/335/752 vs 1073/335/752 | regret pp 0.2150 vs 0.2150
+check eata primary/family/A inclusion here 59.21 stored 59.31 | A/F/U 1212/117/831 vs 1217/115/828 | regret pp 0.1646 vs 0.1594
+check eata shared/family/B  inclusion here 54.44 stored 54.35 | A/F/U 1217/101/842 vs 1217/101/842 | regret pp 0.1538 vs 0.1538
+check sar  primary/family/A inclusion here 46.94 stored 46.99 | A/F/U 1407/0/753 vs 1415/0/745 | regret pp 0.1862 vs 0.1831
+check sar  shared/family/B  inclusion here 49.54 stored 50.51 | A/F/U 1485/0/675 vs 1493/0/667 | regret pp 0.1330 vs 0.1286
+
+## P1/tent: 2160 cells, 6 types, 721 with B<=0
+  KGA D1  regret 0.179 A/F/U 1094/334/732 fA 0 fF 0 incl 90.5 [81.1,96.1] radius 0.0234 | point regret 0.036 fA 88
+  KGA D2  regret 0.213 A/F/U 1079/314/767 fA 3 fF 1 incl 65.4 [48.6,95.6] radius 0.0248 | point regret 0.050 fA 90
+  KGA D3  regret 0.576 A/F/U 899/6/1255 fA 0 fF 0 incl 88.1 [50.3,100.0] radius 0.0939 | point regret 0.049 fA 102
+  KGA D3b regret_pp 1.414 [0.520,4.062]; adapt 815.100 [548.000,951.000]; freeze 41.250 [0.000,103.000]; abstain 1303.650 [1143.000,1565.000]; false_adapt 1.800 [0.000,9.000]; false_freeze 0.000 [0.000,0.000]; inclusion_pct 84.998 [77.546,91.898]; inclusion_type_min 50.264 [49.167,51.944]; inclusion_type_max 100.000 [100.000,100.000]; mean_radius 0.101 [0.064,0.161]; point_rule_regret_pp 0.065 [0.044,0.127]; point_rule_false_adapt 93.150 [82.000,120.000]
+      divisions of 20 with KGA regret below: {"always_adapt": 7, "always_freeze": 20, "confidence_gate": 7, "entropy_gate": 7, "drift_kl_gate": 20, "atc_style_gate": 0, "tuned_confidence_drop": 9, "tuned_entropy_drop": 11, "tuned_marginal_KL": 7, "tuned_pbal_drop": 0}
+  always_adapt           regret   0.798 A 2160 fA  721
+  always_freeze          regret  12.394 A    0 fA    0
+  confidence_gate        regret   0.795 A 1834 fA  541
+  entropy_gate           regret   0.812 A 1812 fA  537
+  drift_kl_gate          regret  12.394 A    0 fA    0
+  atc_style_gate         regret   0.350 A 1467 fA  240
+  tuned_confidence_drop  regret   1.024 A 1583 fA  509
+  tuned_entropy_drop     regret   1.118 A 1769 fA  612
+  tuned_marginal_KL      regret   0.795 A 1123 fA  156
+  tuned_pbal_drop        regret   0.052 A 1427 fA   77
+  gaps, comparator - KGA, D1 (types CI | conditions CI | types positive)
+    always_adapt            +0.618 [+0.235,+0.954]* | [+0.471,+0.774]* | 5/6 (neg 1)
+    always_freeze          +12.214 [+6.311,+17.767]* | [+10.769,+13.688]* | 6/6 (neg 0)
+    confidence_gate         +0.616 [+0.253,+0.891]* | [+0.474,+0.767]* | 5/6 (neg 1)
+    entropy_gate            +0.632 [+0.273,+0.896]* | [+0.490,+0.785]* | 5/6 (neg 1)
+    drift_kl_gate          +12.214 [+6.311,+17.767]* | [+10.769,+13.688]* | 6/6 (neg 0)
+    atc_style_gate          +0.171 [+0.011,+0.355]* | [+0.096,+0.250]* | 5/6 (neg 1)
+    tuned_confidence_drop   +0.845 [+0.742,+0.953]* | [+0.688,+1.004]* | 6/6 (neg 0)
+    tuned_entropy_drop      +0.939 [+0.858,+1.010]* | [+0.773,+1.105]* | 6/6 (neg 0)
+    tuned_marginal_KL       +0.616 [+0.295,+1.092]* | [+0.489,+0.752]* | 6/6 (neg 0)
+    tuned_pbal_drop         -0.127 [-0.260,-0.017]* | [-0.171,-0.086]* | 0/6 (neg 4)
+    point_rule              -0.144 [-0.306,-0.017]* | [-0.185,-0.104]* | 2/6 (neg 4)
+  gaps, comparator - KGA, D2 (types CI | conditions CI | types positive)
+    always_adapt            +0.585 [+0.172,+0.954]* | [+0.435,+0.744]* | 5/6 (neg 1)
+    always_freeze          +12.181 [+6.270,+17.742]* | [+10.733,+13.661]* | 6/6 (neg 0)
+    confidence_gate         +0.583 [+0.194,+0.891]* | [+0.438,+0.737]* | 5/6 (neg 1)
+    entropy_gate            +0.599 [+0.213,+0.896]* | [+0.455,+0.753]* | 5/6 (neg 1)
+    drift_kl_gate          +12.181 [+6.270,+17.742]* | [+10.733,+13.661]* | 6/6 (neg 0)
+    atc_style_gate          +0.138 [-0.026,+0.293]  | [+0.058,+0.221]* | 5/6 (neg 1)
+    tuned_confidence_drop   +0.811 [+0.721,+0.912]* | [+0.652,+0.972]* | 6/6 (neg 0)
+    tuned_entropy_drop      +0.905 [+0.838,+0.970]* | [+0.736,+1.074]* | 6/6 (neg 0)
+    tuned_marginal_KL       +0.582 [+0.295,+1.033]* | [+0.457,+0.718]* | 6/6 (neg 0)
+    tuned_pbal_drop         -0.160 [-0.340,-0.017]* | [-0.209,-0.113]* | 0/6 (neg 4)
+    point_rule              -0.162 [-0.349,-0.014]* | [-0.210,-0.117]* | 2/6 (neg 4)
+  gaps, comparator - KGA, D3 (types CI | conditions CI | types positive)
+    always_adapt            +0.221 [-0.742,+0.945]  | [+0.014,+0.433]* | 4/6 (neg 2)
+    always_freeze          +11.818 [+6.001,+17.424]* | [+10.351,+13.322]* | 5/6 (neg 0)
+    confidence_gate         +0.219 [-0.730,+0.881]  | [+0.017,+0.424]* | 4/6 (neg 2)
+    entropy_gate            +0.235 [-0.712,+0.885]  | [+0.034,+0.441]* | 4/6 (neg 2)
+    drift_kl_gate          +11.818 [+6.001,+17.424]* | [+10.351,+13.322]* | 5/6 (neg 0)
+    atc_style_gate          -0.226 [-0.919,+0.199]  | [-0.375,-0.078]* | 4/6 (neg 2)
+    tuned_confidence_drop   +0.448 [-0.048,+0.808]  | [+0.299,+0.602]* | 5/6 (neg 1)
+    tuned_entropy_drop      +0.542 [+0.000,+0.920]* | [+0.384,+0.705]* | 5/6 (neg 1)
+    tuned_marginal_KL       +0.219 [+0.111,+0.323]* | [+0.140,+0.306]* | 5/6 (neg 1)
+    tuned_pbal_drop         -0.524 [-1.176,-0.024]* | [-0.657,-0.399]* | 0/6 (neg 5)
+    point_rule              -0.527 [-1.178,-0.023]* | [-0.660,-0.403]* | 1/6 (neg 5)
+  gaps, comparator - point rule, D1 (types CI | conditions CI | types positive)
+    always_adapt            +0.762 [+0.445,+0.976]* | [+0.629,+0.905]* | 5/6 (neg 1)
+    always_freeze          +12.358 [+6.541,+17.868]* | [+10.919,+13.825]* | 6/6 (neg 0)
+    confidence_gate         +0.760 [+0.452,+0.924]* | [+0.629,+0.901]* | 5/6 (neg 1)
+    entropy_gate            +0.776 [+0.464,+0.953]* | [+0.645,+0.919]* | 6/6 (neg 0)
+    drift_kl_gate          +12.358 [+6.541,+17.868]* | [+10.919,+13.825]* | 6/6 (neg 0)
+    atc_style_gate          +0.315 [+0.089,+0.635]* | [+0.249,+0.384]* | 6/6 (neg 0)
+    tuned_confidence_drop   +0.988 [+0.787,+1.220]* | [+0.838,+1.143]* | 6/6 (neg 0)
+    tuned_entropy_drop      +1.082 [+0.911,+1.289]* | [+0.922,+1.246]* | 6/6 (neg 0)
+    tuned_marginal_KL       +0.759 [+0.313,+1.310]* | [+0.630,+0.898]* | 6/6 (neg 0)
+    tuned_pbal_drop         +0.017 [-0.007,+0.048]  | [+0.005,+0.030]* | 3/6 (neg 3)
+  gaps, comparator - point rule, D2 (types CI | conditions CI | types positive)
+    always_adapt            +0.747 [+0.425,+0.973]* | [+0.613,+0.891]* | 5/6 (neg 1)
+    always_freeze          +12.343 [+6.508,+17.857]* | [+10.901,+13.812]* | 6/6 (neg 0)
+    confidence_gate         +0.745 [+0.436,+0.911]* | [+0.615,+0.887]* | 5/6 (neg 1)
+    entropy_gate            +0.761 [+0.453,+0.927]* | [+0.630,+0.904]* | 5/6 (neg 1)
+    drift_kl_gate          +12.343 [+6.508,+17.857]* | [+10.901,+13.812]* | 6/6 (neg 0)
+    atc_style_gate          +0.300 [+0.080,+0.607]* | [+0.236,+0.368]* | 6/6 (neg 0)
+    tuned_confidence_drop   +0.974 [+0.782,+1.188]* | [+0.824,+1.129]* | 6/6 (neg 0)
+    tuned_entropy_drop      +1.067 [+0.908,+1.256]* | [+0.907,+1.231]* | 6/6 (neg 0)
+    tuned_marginal_KL       +0.745 [+0.309,+1.275]* | [+0.614,+0.883]* | 6/6 (neg 0)
+    tuned_pbal_drop         +0.002 [-0.013,+0.018]  | [-0.008,+0.012]  | 3/6 (neg 3)
+  gaps, comparator - point rule, D3 (types CI | conditions CI | types positive)
+    always_adapt            +0.749 [+0.426,+0.976]* | [+0.615,+0.892]* | 5/6 (neg 1)
+    always_freeze          +12.345 [+6.507,+17.862]* | [+10.903,+13.813]* | 6/6 (neg 0)
+    confidence_gate         +0.747 [+0.438,+0.911]* | [+0.616,+0.889]* | 5/6 (neg 1)
+    entropy_gate            +0.763 [+0.455,+0.927]* | [+0.632,+0.906]* | 6/6 (neg 0)
+    drift_kl_gate          +12.345 [+6.507,+17.862]* | [+10.903,+13.813]* | 6/6 (neg 0)
+    atc_style_gate          +0.302 [+0.083,+0.605]* | [+0.237,+0.370]* | 6/6 (neg 0)
+    tuned_confidence_drop   +0.975 [+0.786,+1.188]* | [+0.825,+1.130]* | 6/6 (neg 0)
+    tuned_entropy_drop      +1.069 [+0.910,+1.255]* | [+0.909,+1.232]* | 6/6 (neg 0)
+    tuned_marginal_KL       +0.746 [+0.311,+1.276]* | [+0.616,+0.885]* | 6/6 (neg 0)
+    tuned_pbal_drop         +0.003 [-0.011,+0.018]  | [-0.006,+0.013]  | 3/6 (neg 3)
+
+## P1/eata: 2160 cells, 6 types, 559 with B<=0
+  KGA D1  regret 0.160 A/F/U 1207/118/835 fA 0 fF 1 incl 90.6 [84.2,98.1] radius 0.0193 | point regret 0.027 fA 70
+  KGA D2  regret 0.171 A/F/U 1206/110/844 fA 1 fF 2 incl 59.3 [30.6,88.1] radius 0.0193 | point regret 0.030 fA 75
+  KGA D3  regret 0.854 A/F/U 883/0/1277 fA 0 fF 0 incl 88.1 [50.3,100.0] radius 0.1037 | point regret 0.025 fA 64
+  KGA D3b regret_pp 1.523 [0.655,4.200]; adapt 844.900 [599.000,966.000]; freeze 6.500 [0.000,25.000]; abstain 1308.600 [1192.000,1540.000]; false_adapt 0.200 [0.000,2.000]; false_freeze 0.000 [0.000,0.000]; inclusion_pct 85.046 [70.231,91.759]; inclusion_type_min 49.389 [35.833,51.667]; inclusion_type_max 100.000 [100.000,100.000]; mean_radius 0.109 [0.077,0.171]; point_rule_regret_pp 0.044 [0.031,0.076]; point_rule_false_adapt 85.500 [53.000,122.000]
+      divisions of 20 with KGA regret below: {"always_adapt": 0, "always_freeze": 20, "confidence_gate": 0, "entropy_gate": 0, "drift_kl_gate": 20, "atc_style_gate": 0, "tuned_confidence_drop": 0, "tuned_entropy_drop": 0, "tuned_marginal_KL": 0, "tuned_pbal_drop": 0}
+  always_adapt           regret   0.328 A 2160 fA  559
+  always_freeze          regret  13.134 A    0 fA    0
+  confidence_gate        regret   0.270 A 1613 fA  243
+  entropy_gate           regret   0.301 A 1587 fA  240
+  drift_kl_gate          regret  13.134 A    0 fA    0
+  atc_style_gate         regret   0.198 A 1443 fA  113
+  tuned_confidence_drop  regret   0.434 A 1649 fA  338
+  tuned_entropy_drop     regret   0.399 A 1759 fA  387
+  tuned_marginal_KL      regret   0.264 A 1292 fA   65
+  tuned_pbal_drop        regret   0.029 A 1581 fA   70
+  gaps, comparator - KGA, D1 (types CI | conditions CI | types positive)
+    always_adapt            +0.167 [-0.129,+0.438]  | [+0.087,+0.253]* | 4/6 (neg 2)
+    always_freeze          +12.973 [+6.901,+18.748]* | [+11.472,+14.496]* | 6/6 (neg 0)
+    confidence_gate         +0.109 [-0.048,+0.239]  | [+0.050,+0.177]* | 4/6 (neg 2)
+    entropy_gate            +0.140 [-0.001,+0.253]  | [+0.077,+0.212]* | 5/6 (neg 1)
+    drift_kl_gate          +12.973 [+6.901,+18.748]* | [+11.472,+14.496]* | 6/6 (neg 0)
+    atc_style_gate          +0.038 [-0.059,+0.106]  | [-0.008,+0.090]  | 5/6 (neg 1)
+    tuned_confidence_drop   +0.273 [+0.087,+0.433]* | [+0.191,+0.361]* | 5/6 (neg 1)
+    tuned_entropy_drop      +0.239 [+0.043,+0.401]* | [+0.163,+0.321]* | 5/6 (neg 1)
+    tuned_marginal_KL       +0.104 [+0.078,+0.123]* | [+0.064,+0.149]* | 6/6 (neg 0)
+    tuned_pbal_drop         -0.131 [-0.319,-0.016]* | [-0.165,-0.100]* | 2/6 (neg 4)
+    point_rule              -0.133 [-0.318,-0.016]* | [-0.167,-0.102]* | 1/6 (neg 5)
+  gaps, comparator - KGA, D2 (types CI | conditions CI | types positive)
+    always_adapt            +0.157 [-0.137,+0.438]  | [+0.075,+0.243]* | 4/6 (neg 2)
+    always_freeze          +12.963 [+6.892,+18.724]* | [+11.458,+14.488]* | 6/6 (neg 0)
+    confidence_gate         +0.099 [-0.063,+0.239]  | [+0.037,+0.167]* | 4/6 (neg 2)
+    entropy_gate            +0.130 [-0.015,+0.252]  | [+0.065,+0.202]* | 4/6 (neg 2)
+    drift_kl_gate          +12.963 [+6.892,+18.724]* | [+11.458,+14.488]* | 6/6 (neg 0)
+    atc_style_gate          +0.027 [-0.063,+0.094]  | [-0.021,+0.081]  | 5/6 (neg 1)
+    tuned_confidence_drop   +0.263 [+0.085,+0.403]* | [+0.179,+0.351]* | 5/6 (neg 1)
+    tuned_entropy_drop      +0.228 [+0.043,+0.389]* | [+0.152,+0.311]* | 5/6 (neg 1)
+    tuned_marginal_KL       +0.093 [+0.044,+0.124]* | [+0.051,+0.139]* | 5/6 (neg 1)
+    tuned_pbal_drop         -0.142 [-0.323,-0.027]* | [-0.178,-0.108]* | 2/6 (neg 4)
+    point_rule              -0.141 [-0.322,-0.025]* | [-0.177,-0.107]* | 2/6 (neg 4)
+  gaps, comparator - KGA, D3 (types CI | conditions CI | types positive)
+    always_adapt            -0.526 [-1.447,+0.284]  | [-0.702,-0.349]* | 3/6 (neg 3)
+    always_freeze          +12.280 [+6.177,+18.161]* | [+10.759,+13.828]* | 5/6 (neg 0)
+    confidence_gate         -0.584 [-1.465,+0.126]  | [-0.750,-0.419]* | 3/6 (neg 3)
+    entropy_gate            -0.553 [-1.408,+0.139]  | [-0.717,-0.388]* | 3/6 (neg 3)
+    drift_kl_gate          +12.280 [+6.177,+18.161]* | [+10.759,+13.828]* | 5/6 (neg 0)
+    atc_style_gate          -0.656 [-1.423,-0.012]* | [-0.814,-0.500]* | 3/6 (neg 3)
+    tuned_confidence_drop   -0.420 [-1.132,+0.206]  | [-0.572,-0.270]* | 3/6 (neg 3)
+    tuned_entropy_drop      -0.455 [-1.254,+0.243]  | [-0.617,-0.292]* | 3/6 (neg 3)
+    tuned_marginal_KL       -0.590 [-1.355,+0.018]  | [-0.743,-0.437]* | 3/6 (neg 3)
+    tuned_pbal_drop         -0.825 [-1.632,-0.139]* | [-0.977,-0.677]* | 1/6 (neg 5)
+    point_rule              -0.829 [-1.632,-0.144]* | [-0.981,-0.682]* | 1/6 (neg 5)
+  gaps, comparator - point rule, D1 (types CI | conditions CI | types positive)
+    always_adapt            +0.300 [+0.133,+0.468]* | [+0.234,+0.373]* | 5/6 (neg 1)
+    always_freeze          +13.106 [+7.195,+18.801]* | [+11.610,+14.616]* | 6/6 (neg 0)
+    confidence_gate         +0.242 [+0.149,+0.306]* | [+0.186,+0.306]* | 6/6 (neg 0)
+    entropy_gate            +0.273 [+0.191,+0.340]* | [+0.212,+0.342]* | 6/6 (neg 0)
+    drift_kl_gate          +13.106 [+7.195,+18.801]* | [+11.610,+14.616]* | 6/6 (neg 0)
+    atc_style_gate          +0.171 [+0.081,+0.271]* | [+0.126,+0.222]* | 6/6 (neg 0)
+    tuned_confidence_drop   +0.406 [+0.329,+0.482]* | [+0.328,+0.490]* | 6/6 (neg 0)
+    tuned_entropy_drop      +0.372 [+0.318,+0.429]* | [+0.301,+0.450]* | 6/6 (neg 0)
+    tuned_marginal_KL       +0.237 [+0.111,+0.428]* | [+0.190,+0.287]* | 6/6 (neg 0)
+    tuned_pbal_drop         +0.002 [-0.004,+0.008]  | [-0.004,+0.008]  | 3/6 (neg 3)
+  gaps, comparator - point rule, D2 (types CI | conditions CI | types positive)
+    always_adapt            +0.297 [+0.130,+0.465]* | [+0.231,+0.371]* | 5/6 (neg 1)
+    always_freeze          +13.104 [+7.194,+18.798]* | [+11.607,+14.613]* | 6/6 (neg 0)
+    confidence_gate         +0.240 [+0.146,+0.303]* | [+0.183,+0.303]* | 6/6 (neg 0)
+    entropy_gate            +0.270 [+0.188,+0.337]* | [+0.209,+0.339]* | 6/6 (neg 0)
+    drift_kl_gate          +13.104 [+7.194,+18.798]* | [+11.607,+14.613]* | 6/6 (neg 0)
+    atc_style_gate          +0.168 [+0.078,+0.268]* | [+0.123,+0.218]* | 6/6 (neg 0)
+    tuned_confidence_drop   +0.403 [+0.325,+0.482]* | [+0.325,+0.488]* | 6/6 (neg 0)
+    tuned_entropy_drop      +0.369 [+0.314,+0.425]* | [+0.298,+0.447]* | 6/6 (neg 0)
+    tuned_marginal_KL       +0.234 [+0.109,+0.426]* | [+0.187,+0.285]* | 6/6 (neg 0)
+    tuned_pbal_drop         -0.001 [-0.004,+0.004]  | [-0.007,+0.004]  | 1/6 (neg 5)
+  gaps, comparator - point rule, D3 (types CI | conditions CI | types positive)
+    always_adapt            +0.303 [+0.137,+0.469]* | [+0.236,+0.376]* | 5/6 (neg 1)
+    always_freeze          +13.109 [+7.199,+18.805]* | [+11.610,+14.618]* | 6/6 (neg 0)
+    confidence_gate         +0.245 [+0.152,+0.308]* | [+0.189,+0.309]* | 6/6 (neg 0)
+    entropy_gate            +0.276 [+0.194,+0.343]* | [+0.215,+0.344]* | 6/6 (neg 0)
+    drift_kl_gate          +13.109 [+7.199,+18.805]* | [+11.610,+14.618]* | 6/6 (neg 0)
+    atc_style_gate          +0.174 [+0.082,+0.274]* | [+0.128,+0.224]* | 6/6 (neg 0)
+    tuned_confidence_drop   +0.409 [+0.332,+0.486]* | [+0.331,+0.493]* | 6/6 (neg 0)
+    tuned_entropy_drop      +0.375 [+0.321,+0.430]* | [+0.304,+0.453]* | 6/6 (neg 0)
+    tuned_marginal_KL       +0.240 [+0.113,+0.433]* | [+0.193,+0.290]* | 6/6 (neg 0)
+    tuned_pbal_drop         +0.004 [+0.000,+0.010]* | [-0.000,+0.010]  | 3/6 (neg 1)
+
+## P1/sar: 2160 cells, 6 types, 224 with B<=0
+  KGA D1  regret 0.166 A/F/U 1430/0/730 fA 1 fF 0 incl 89.5 [80.3,97.2] radius 0.0140 | point regret 0.029 fA 142
+  KGA D2  regret 0.160 A/F/U 1436/0/724 fA 0 fF 0 incl 50.8 [26.1,76.1] radius 0.0147 | point regret 0.031 fA 137
+  KGA D3  regret 1.345 A/F/U 867/0/1293 fA 0 fF 0 incl 91.7 [50.0,100.0] radius 0.1385 | point regret 0.031 fA 137
+  KGA D3b regret_pp 2.106 [0.950,5.963]; adapt 861.350 [549.000,1057.000]; freeze 0.000 [0.000,0.000]; abstain 1298.650 [1103.000,1611.000]; false_adapt 0.000 [0.000,0.000]; false_freeze 0.000 [0.000,0.000]; inclusion_pct 84.292 [71.481,91.667]; inclusion_type_min 48.528 [20.556,50.000]; inclusion_type_max 100.000 [100.000,100.000]; mean_radius 0.127 [0.092,0.183]; point_rule_regret_pp 0.033 [0.030,0.036]; point_rule_false_adapt 157.150 [130.000,204.000]
+      divisions of 20 with KGA regret below: {"always_adapt": 0, "always_freeze": 20, "confidence_gate": 0, "entropy_gate": 0, "drift_kl_gate": 20, "atc_style_gate": 0, "tuned_confidence_drop": 0, "tuned_entropy_drop": 0, "tuned_marginal_KL": 0, "tuned_pbal_drop": 0}
+  always_adapt           regret   0.034 A 2160 fA  224
+  always_freeze          regret  14.047 A    0 fA    0
+  confidence_gate        regret   0.382 A 1224 fA    0
+  entropy_gate           regret   0.571 A 1139 fA    0
+  drift_kl_gate          regret  10.559 A  900 fA  221
+  atc_style_gate         regret   0.881 A 1081 fA    0
+  tuned_confidence_drop  regret   0.036 A 2155 fA  224
+  tuned_entropy_drop     regret   0.035 A 2060 fA  178
+  tuned_marginal_KL      regret   0.035 A 1847 fA   67
+  tuned_pbal_drop        regret   0.026 A 1948 fA  106
+  gaps, comparator - KGA, D1 (types CI | conditions CI | types positive)
+    always_adapt            -0.133 [-0.279,-0.016]* | [-0.161,-0.105]* | 2/6 (neg 3)
+    always_freeze          +13.881 [+8.003,+19.685]* | [+12.346,+15.437]* | 6/6 (neg 0)
+    confidence_gate         +0.216 [+0.008,+0.495]* | [+0.167,+0.269]* | 3/6 (neg 0)
+    entropy_gate            +0.405 [+0.008,+0.821]* | [+0.319,+0.497]* | 3/6 (neg 0)
+    drift_kl_gate          +10.393 [+2.977,+18.385]* | [+8.834,+11.999]* | 6/6 (neg 0)
+    atc_style_gate          +0.715 [+0.008,+1.484]* | [+0.555,+0.901]* | 3/6 (neg 0)
+    tuned_confidence_drop   -0.130 [-0.272,-0.016]* | [-0.158,-0.103]* | 2/6 (neg 3)
+    tuned_entropy_drop      -0.131 [-0.277,-0.014]* | [-0.160,-0.104]* | 2/6 (neg 3)
+    tuned_marginal_KL       -0.131 [-0.277,-0.013]* | [-0.159,-0.103]* | 2/6 (neg 3)
+    tuned_pbal_drop         -0.140 [-0.280,-0.026]* | [-0.168,-0.113]* | 0/6 (neg 5)
+    point_rule              -0.137 [-0.279,-0.020]* | [-0.166,-0.110]* | 1/6 (neg 4)
+  gaps, comparator - KGA, D2 (types CI | conditions CI | types positive)
+    always_adapt            -0.126 [-0.281,-0.005]* | [-0.155,-0.098]* | 2/6 (neg 3)
+    always_freeze          +13.887 [+8.036,+19.681]* | [+12.355,+15.442]* | 6/6 (neg 0)
+    confidence_gate         +0.223 [+0.004,+0.527]* | [+0.172,+0.278]* | 3/6 (neg 0)
+    entropy_gate            +0.412 [+0.004,+0.849]* | [+0.326,+0.505]* | 3/6 (neg 0)
+    drift_kl_gate          +10.399 [+2.983,+18.372]* | [+8.837,+12.003]* | 6/6 (neg 0)
+    atc_style_gate          +0.721 [+0.004,+1.491]* | [+0.560,+0.907]* | 3/6 (neg 0)
+    tuned_confidence_drop   -0.124 [-0.274,-0.005]* | [-0.152,-0.096]* | 2/6 (neg 3)
+    tuned_entropy_drop      -0.125 [-0.279,-0.003]* | [-0.154,-0.097]* | 2/6 (neg 3)
+    tuned_marginal_KL       -0.124 [-0.279,-0.002]* | [-0.153,-0.097]* | 2/6 (neg 3)
+    tuned_pbal_drop         -0.133 [-0.282,-0.016]* | [-0.162,-0.106]* | 0/6 (neg 5)
+    point_rule              -0.128 [-0.282,-0.009]* | [-0.157,-0.101]* | 0/6 (neg 5)
+  gaps, comparator - KGA, D3 (types CI | conditions CI | types positive)
+    always_adapt            -1.312 [-2.215,-0.443]* | [-1.497,-1.129]* | 0/6 (neg 6)
+    always_freeze          +12.702 [+6.370,+18.848]* | [+11.130,+14.319]* | 5/6 (neg 0)
+    confidence_gate         -0.963 [-1.783,-0.242]* | [-1.138,-0.792]* | 0/6 (neg 4)
+    entropy_gate            -0.774 [-1.380,-0.242]* | [-0.925,-0.627]* | 0/6 (neg 4)
+    drift_kl_gate           +9.214 [+2.066,+17.582]* | [+7.611,+10.863]* | 3/6 (neg 2)
+    atc_style_gate          -0.464 [-0.836,-0.134]* | [-0.684,-0.230]* | 0/6 (neg 4)
+    tuned_confidence_drop   -1.309 [-2.215,-0.440]* | [-1.495,-1.127]* | 0/6 (neg 6)
+    tuned_entropy_drop      -1.310 [-2.215,-0.440]* | [-1.495,-1.128]* | 0/6 (neg 6)
+    tuned_marginal_KL       -1.310 [-2.215,-0.440]* | [-1.496,-1.128]* | 0/6 (neg 6)
+    tuned_pbal_drop         -1.319 [-2.219,-0.453]* | [-1.504,-1.137]* | 0/6 (neg 6)
+    point_rule              -1.314 [-2.216,-0.447]* | [-1.499,-1.133]* | 0/6 (neg 6)
+  gaps, comparator - point rule, D1 (types CI | conditions CI | types positive)
+    always_adapt            +0.005 [+0.000,+0.013]* | [-0.000,+0.010]  | 4/6 (neg 0)
+    always_freeze          +14.018 [+8.062,+19.843]* | [+12.497,+15.562]* | 6/6 (neg 0)
+    confidence_gate         +0.353 [+0.118,+0.632]* | [+0.298,+0.412]* | 5/6 (neg 1)
+    entropy_gate            +0.542 [+0.135,+0.956]* | [+0.456,+0.635]* | 5/6 (neg 1)
+    drift_kl_gate          +10.530 [+3.074,+18.647]* | [+8.981,+12.126]* | 6/6 (neg 0)
+    atc_style_gate          +0.852 [+0.135,+1.580]* | [+0.694,+1.034]* | 5/6 (neg 1)
+    tuned_confidence_drop   +0.007 [+0.000,+0.015]* | [+0.001,+0.013]* | 4/6 (neg 0)
+    tuned_entropy_drop      +0.006 [+0.001,+0.013]* | [+0.001,+0.011]* | 4/6 (neg 0)
+    tuned_marginal_KL       +0.006 [+0.001,+0.015]* | [+0.001,+0.012]* | 4/6 (neg 0)
+    tuned_pbal_drop         -0.003 [-0.009,+0.001]  | [-0.008,+0.002]  | 3/6 (neg 1)
+  gaps, comparator - point rule, D2 (types CI | conditions CI | types positive)
+    always_adapt            +0.002 [-0.000,+0.005]  | [-0.003,+0.008]  | 2/6 (neg 1)
+    always_freeze          +14.016 [+8.060,+19.843]* | [+12.494,+15.560]* | 6/6 (neg 0)
+    confidence_gate         +0.351 [+0.110,+0.631]* | [+0.295,+0.409]* | 6/6 (neg 0)
+    entropy_gate            +0.540 [+0.128,+0.955]* | [+0.453,+0.633]* | 6/6 (neg 0)
+    drift_kl_gate          +10.528 [+3.070,+18.646]* | [+8.978,+12.124]* | 6/6 (neg 0)
+    atc_style_gate          +0.850 [+0.128,+1.579]* | [+0.691,+1.031]* | 6/6 (neg 0)
+    tuned_confidence_drop   +0.004 [+0.001,+0.009]* | [-0.001,+0.010]  | 3/6 (neg 1)
+    tuned_entropy_drop      +0.003 [-0.000,+0.008]  | [-0.002,+0.009]  | 2/6 (neg 1)
+    tuned_marginal_KL       +0.004 [-0.000,+0.009]  | [-0.001,+0.010]  | 2/6 (neg 1)
+    tuned_pbal_drop         -0.005 [-0.010,-0.000]* | [-0.010,-0.001]* | 0/6 (neg 3)
+  gaps, comparator - point rule, D3 (types CI | conditions CI | types positive)
+    always_adapt            +0.003 [+0.000,+0.005]* | [-0.003,+0.008]  | 3/6 (neg 0)
+    always_freeze          +14.016 [+8.060,+19.843]* | [+12.495,+15.560]* | 6/6 (neg 0)
+    confidence_gate         +0.351 [+0.111,+0.631]* | [+0.296,+0.410]* | 6/6 (neg 0)
+    entropy_gate            +0.540 [+0.128,+0.955]* | [+0.454,+0.633]* | 6/6 (neg 0)
+    drift_kl_gate          +10.528 [+3.071,+18.646]* | [+8.977,+12.123]* | 6/6 (neg 0)
+    atc_style_gate          +0.850 [+0.128,+1.579]* | [+0.692,+1.031]* | 6/6 (neg 0)
+    tuned_confidence_drop   +0.005 [+0.001,+0.009]* | [-0.001,+0.011]  | 4/6 (neg 0)
+    tuned_entropy_drop      +0.004 [+0.000,+0.009]* | [-0.001,+0.009]  | 3/6 (neg 0)
+    tuned_marginal_KL       +0.004 [+0.000,+0.010]* | [-0.001,+0.009]  | 3/6 (neg 0)
+    tuned_pbal_drop         -0.005 [-0.010,-0.000]* | [-0.009,-0.001]* | 0/6 (neg 3)
+
+## P2/tent: 1350 cells, 15 types, 497 with B<=0
+  KGA D1  regret 0.191 A/F/U 699/204/447 fA 1 fF 1 incl 90.5 [74.4,97.8] radius 0.0299 | point regret 0.053 fA 37
+  KGA D2  regret 0.218 A/F/U 693/184/473 fA 0 fF 2 incl 82.7 [33.3,98.9] radius 0.0307 | point regret 0.078 fA 56
+  KGA D3  regret 0.279 A/F/U 665/96/589 fA 0 fF 0 incl 90.0 [41.1,100.0] radius 0.0398 | point regret 0.064 fA 52
+  KGA D3b regret_pp 0.350 [0.248,0.499]; adapt 650.700 [610.000,676.000]; freeze 67.650 [30.000,109.000]; abstain 631.650 [579.000,708.000]; false_adapt 0.550 [0.000,4.000]; false_freeze 0.250 [0.000,1.000]; inclusion_pct 89.530 [86.889,96.074]; inclusion_type_min 47.444 [21.111,66.667]; inclusion_type_max 100.000 [100.000,100.000]; mean_radius 0.048 [0.042,0.060]; point_rule_regret_pp 0.076 [0.063,0.088]; point_rule_false_adapt 59.100 [46.000,72.000]
+      divisions of 20 with KGA regret below: {"always_adapt": 20, "always_freeze": 20, "confidence_gate": 20, "entropy_gate": 20, "drift_kl_gate": 20, "atc_style_gate": 20, "tuned_confidence_drop": 0, "tuned_entropy_drop": 0, "tuned_marginal_KL": 14, "tuned_pbal_drop": 0}
+  always_adapt           regret   1.023 A 1350 fA  497
+  always_freeze          regret   8.621 A    0 fA    0
+  confidence_gate        regret   1.018 A 1349 fA  496
+  entropy_gate           regret   1.023 A 1350 fA  497
+  drift_kl_gate          regret   8.621 A    0 fA    0
+  atc_style_gate         regret   1.018 A 1349 fA  496
+  tuned_confidence_drop  regret   0.175 A  865 fA   78
+  tuned_entropy_drop     regret   0.150 A  849 fA   64
+  tuned_marginal_KL      regret   0.389 A  866 fA  119
+  tuned_pbal_drop        regret   0.121 A  850 fA   62
+  gaps, comparator - KGA, D1 (types CI | conditions CI | types positive)
+    always_adapt            +0.832 [+0.388,+1.307]* | [+0.633,+1.042]* | 11/15 (neg 3)
+    always_freeze           +8.429 [+5.438,+11.409]* | [+7.178,+9.709]* | 13/15 (neg 0)
+    confidence_gate         +0.827 [+0.385,+1.296]* | [+0.628,+1.033]* | 11/15 (neg 3)
+    entropy_gate            +0.832 [+0.388,+1.307]* | [+0.633,+1.042]* | 11/15 (neg 3)
+    drift_kl_gate           +8.429 [+5.438,+11.409]* | [+7.178,+9.709]* | 13/15 (neg 0)
+    atc_style_gate          +0.827 [+0.385,+1.296]* | [+0.628,+1.033]* | 11/15 (neg 3)
+    tuned_confidence_drop   -0.016 [-0.160,+0.128]  | [-0.087,+0.055]  | 5/15 (neg 4)
+    tuned_entropy_drop      -0.041 [-0.161,+0.070]  | [-0.102,+0.017]  | 4/15 (neg 5)
+    tuned_marginal_KL       +0.198 [+0.051,+0.391]* | [+0.121,+0.278]* | 11/15 (neg 2)
+    tuned_pbal_drop         -0.071 [-0.189,+0.045]  | [-0.129,-0.017]* | 6/15 (neg 7)
+    point_rule              -0.138 [-0.249,-0.037]* | [-0.199,-0.083]* | 3/15 (neg 8)
+  gaps, comparator - KGA, D2 (types CI | conditions CI | types positive)
+    always_adapt            +0.805 [+0.351,+1.287]* | [+0.602,+1.016]* | 11/15 (neg 3)
+    always_freeze           +8.402 [+5.421,+11.365]* | [+7.149,+9.688]* | 13/15 (neg 0)
+    confidence_gate         +0.800 [+0.350,+1.274]* | [+0.598,+1.010]* | 11/15 (neg 3)
+    entropy_gate            +0.805 [+0.351,+1.287]* | [+0.602,+1.016]* | 11/15 (neg 3)
+    drift_kl_gate           +8.402 [+5.421,+11.365]* | [+7.149,+9.688]* | 13/15 (neg 0)
+    atc_style_gate          +0.800 [+0.350,+1.274]* | [+0.598,+1.010]* | 11/15 (neg 3)
+    tuned_confidence_drop   -0.043 [-0.204,+0.109]  | [-0.118,+0.031]  | 5/15 (neg 5)
+    tuned_entropy_drop      -0.068 [-0.207,+0.053]  | [-0.134,-0.006]* | 5/15 (neg 5)
+    tuned_marginal_KL       +0.171 [+0.007,+0.373]* | [+0.093,+0.253]* | 10/15 (neg 4)
+    tuned_pbal_drop         -0.098 [-0.229,+0.029]  | [-0.164,-0.037]* | 5/15 (neg 9)
+    point_rule              -0.140 [-0.269,-0.016]* | [-0.208,-0.079]* | 4/15 (neg 9)
+  gaps, comparator - KGA, D3 (types CI | conditions CI | types positive)
+    always_adapt            +0.745 [+0.280,+1.243]* | [+0.532,+0.962]* | 11/15 (neg 3)
+    always_freeze           +8.342 [+5.354,+11.323]* | [+7.085,+9.636]* | 13/15 (neg 0)
+    confidence_gate         +0.740 [+0.280,+1.230]* | [+0.529,+0.957]* | 11/15 (neg 3)
+    entropy_gate            +0.745 [+0.280,+1.243]* | [+0.532,+0.962]* | 11/15 (neg 3)
+    drift_kl_gate           +8.342 [+5.354,+11.323]* | [+7.085,+9.636]* | 13/15 (neg 0)
+    atc_style_gate          +0.740 [+0.280,+1.230]* | [+0.529,+0.957]* | 11/15 (neg 3)
+    tuned_confidence_drop   -0.103 [-0.288,+0.059]  | [-0.190,-0.020]* | 4/15 (neg 5)
+    tuned_entropy_drop      -0.128 [-0.291,+0.016]  | [-0.208,-0.053]* | 2/15 (neg 7)
+    tuned_marginal_KL       +0.111 [-0.068,+0.330]  | [+0.026,+0.199]* | 8/15 (neg 5)
+    tuned_pbal_drop         -0.158 [-0.326,+0.002]  | [-0.242,-0.083]* | 6/15 (neg 8)
+    point_rule              -0.215 [-0.385,-0.058]* | [-0.302,-0.137]* | 4/15 (neg 7)
+  gaps, comparator - point rule, D1 (types CI | conditions CI | types positive)
+    always_adapt            +0.970 [+0.581,+1.395]* | [+0.792,+1.156]* | 13/15 (neg 1)
+    always_freeze           +8.567 [+5.565,+11.544]* | [+7.328,+9.848]* | 14/15 (neg 1)
+    confidence_gate         +0.965 [+0.580,+1.382]* | [+0.789,+1.150]* | 13/15 (neg 1)
+    entropy_gate            +0.970 [+0.581,+1.395]* | [+0.792,+1.156]* | 13/15 (neg 1)
+    drift_kl_gate           +8.567 [+5.565,+11.544]* | [+7.328,+9.848]* | 14/15 (neg 1)
+    atc_style_gate          +0.965 [+0.580,+1.382]* | [+0.789,+1.150]* | 13/15 (neg 1)
+    tuned_confidence_drop   +0.122 [+0.033,+0.228]* | [+0.072,+0.177]* | 9/15 (neg 3)
+    tuned_entropy_drop      +0.097 [+0.028,+0.185]* | [+0.054,+0.145]* | 9/15 (neg 3)
+    tuned_marginal_KL       +0.336 [+0.202,+0.503]* | [+0.262,+0.419]* | 13/15 (neg 0)
+    tuned_pbal_drop         +0.068 [+0.024,+0.118]* | [+0.038,+0.098]* | 10/15 (neg 3)
+  gaps, comparator - point rule, D2 (types CI | conditions CI | types positive)
+    always_adapt            +0.945 [+0.568,+1.358]* | [+0.767,+1.132]* | 13/15 (neg 1)
+    always_freeze           +8.542 [+5.520,+11.539]* | [+7.298,+9.820]* | 14/15 (neg 1)
+    confidence_gate         +0.940 [+0.567,+1.344]* | [+0.765,+1.125]* | 13/15 (neg 1)
+    entropy_gate            +0.945 [+0.568,+1.358]* | [+0.767,+1.132]* | 13/15 (neg 1)
+    drift_kl_gate           +8.542 [+5.520,+11.539]* | [+7.298,+9.820]* | 14/15 (neg 1)
+    atc_style_gate          +0.940 [+0.567,+1.344]* | [+0.765,+1.125]* | 13/15 (neg 1)
+    tuned_confidence_drop   +0.097 [+0.009,+0.203]* | [+0.047,+0.152]* | 8/15 (neg 4)
+    tuned_entropy_drop      +0.072 [+0.004,+0.162]* | [+0.029,+0.120]* | 9/15 (neg 3)
+    tuned_marginal_KL       +0.311 [+0.194,+0.446]* | [+0.239,+0.392]* | 13/15 (neg 0)
+    tuned_pbal_drop         +0.042 [+0.013,+0.074]* | [+0.015,+0.071]* | 10/15 (neg 4)
+  gaps, comparator - point rule, D3 (types CI | conditions CI | types positive)
+    always_adapt            +0.960 [+0.582,+1.373]* | [+0.783,+1.147]* | 13/15 (neg 1)
+    always_freeze           +8.557 [+5.545,+11.546]* | [+7.311,+9.837]* | 13/15 (neg 1)
+    confidence_gate         +0.954 [+0.580,+1.362]* | [+0.780,+1.141]* | 13/15 (neg 1)
+    entropy_gate            +0.960 [+0.582,+1.373]* | [+0.783,+1.147]* | 13/15 (neg 1)
+    drift_kl_gate           +8.557 [+5.545,+11.546]* | [+7.311,+9.837]* | 13/15 (neg 1)
+    atc_style_gate          +0.954 [+0.580,+1.362]* | [+0.780,+1.141]* | 13/15 (neg 1)
+    tuned_confidence_drop   +0.112 [+0.028,+0.213]* | [+0.064,+0.165]* | 8/15 (neg 3)
+    tuned_entropy_drop      +0.087 [+0.023,+0.172]* | [+0.045,+0.134]* | 8/15 (neg 3)
+    tuned_marginal_KL       +0.326 [+0.199,+0.475]* | [+0.252,+0.409]* | 13/15 (neg 0)
+    tuned_pbal_drop         +0.057 [+0.021,+0.098]* | [+0.028,+0.087]* | 10/15 (neg 4)
+
+## P2/eata: 1350 cells, 15 types, 261 with B<=0
+  KGA D1  regret 0.254 A/F/U 851/15/484 fA 0 fF 0 incl 91.1 [75.6,97.8] radius 0.0275 | point regret 0.020 fA 26
+  KGA D2  regret 0.315 A/F/U 835/25/490 fA 3 fF 0 incl 81.0 [21.1,98.9] radius 0.0282 | point regret 0.027 fA 37
+  KGA D3  regret 0.512 A/F/U 749/1/600 fA 0 fF 0 incl 90.0 [32.2,100.0] radius 0.0405 | point regret 0.027 fA 35
+  KGA D3b regret_pp 0.580 [0.463,0.857]; adapt 737.200 [660.000,780.000]; freeze 2.500 [0.000,8.000]; abstain 610.300 [570.000,690.000]; false_adapt 0.100 [0.000,2.000]; false_freeze 0.000 [0.000,0.000]; inclusion_pct 89.052 [85.704,94.296]; inclusion_type_min 46.056 [16.667,66.667]; inclusion_type_max 100.000 [100.000,100.000]; mean_radius 0.050 [0.043,0.065]; point_rule_regret_pp 0.029 [0.023,0.040]; point_rule_false_adapt 39.900 [32.000,51.000]
+      divisions of 20 with KGA regret below: {"always_adapt": 0, "always_freeze": 20, "confidence_gate": 0, "entropy_gate": 0, "drift_kl_gate": 20, "atc_style_gate": 0, "tuned_confidence_drop": 0, "tuned_entropy_drop": 0, "tuned_marginal_KL": 0, "tuned_pbal_drop": 0}
+  always_adapt           regret   0.283 A 1350 fA  261
+  always_freeze          regret  10.465 A    0 fA    0
+  confidence_gate        regret   0.165 A 1265 fA  181
+  entropy_gate           regret   0.171 A 1268 fA  184
+  drift_kl_gate          regret  10.465 A    0 fA    0
+  atc_style_gate         regret   0.141 A 1246 fA  163
+  tuned_confidence_drop  regret   0.099 A 1105 fA   70
+  tuned_entropy_drop     regret   0.095 A 1132 fA   84
+  tuned_marginal_KL      regret   0.208 A 1093 fA   92
+  tuned_pbal_drop        regret   0.075 A 1085 fA   53
+  gaps, comparator - KGA, D1 (types CI | conditions CI | types positive)
+    always_adapt            +0.029 [-0.135,+0.202]  | [-0.071,+0.131]  | 5/15 (neg 9)
+    always_freeze          +10.211 [+6.881,+13.463]* | [+8.851,+11.610]* | 15/15 (neg 0)
+    confidence_gate         -0.089 [-0.191,+0.017]  | [-0.167,-0.016]* | 4/15 (neg 10)
+    entropy_gate            -0.083 [-0.189,+0.029]  | [-0.161,-0.007]* | 4/15 (neg 10)
+    drift_kl_gate          +10.211 [+6.881,+13.463]* | [+8.851,+11.610]* | 15/15 (neg 0)
+    atc_style_gate          -0.113 [-0.218,-0.001]* | [-0.186,-0.043]* | 4/15 (neg 10)
+    tuned_confidence_drop   -0.155 [-0.252,-0.056]* | [-0.221,-0.091]* | 4/15 (neg 11)
+    tuned_entropy_drop      -0.159 [-0.255,-0.062]* | [-0.225,-0.094]* | 3/15 (neg 12)
+    tuned_marginal_KL       -0.046 [-0.127,+0.031]  | [-0.108,+0.016]  | 7/15 (neg 7)
+    tuned_pbal_drop         -0.179 [-0.273,-0.089]* | [-0.234,-0.128]* | 2/15 (neg 11)
+    point_rule              -0.234 [-0.328,-0.144]* | [-0.291,-0.182]* | 1/15 (neg 12)
+  gaps, comparator - KGA, D2 (types CI | conditions CI | types positive)
+    always_adapt            -0.032 [-0.234,+0.172]  | [-0.138,+0.077]  | 5/15 (neg 9)
+    always_freeze          +10.150 [+6.837,+13.378]* | [+8.786,+11.553]* | 15/15 (neg 0)
+    confidence_gate         -0.150 [-0.292,-0.010]* | [-0.236,-0.068]* | 4/15 (neg 10)
+    entropy_gate            -0.144 [-0.289,+0.000]  | [-0.231,-0.060]* | 4/15 (neg 10)
+    drift_kl_gate          +10.150 [+6.837,+13.378]* | [+8.786,+11.553]* | 15/15 (neg 0)
+    atc_style_gate          -0.174 [-0.313,-0.034]* | [-0.256,-0.096]* | 4/15 (neg 10)
+    tuned_confidence_drop   -0.216 [-0.334,-0.096]* | [-0.291,-0.144]* | 3/15 (neg 12)
+    tuned_entropy_drop      -0.220 [-0.341,-0.098]* | [-0.297,-0.146]* | 3/15 (neg 12)
+    tuned_marginal_KL       -0.107 [-0.236,+0.011]  | [-0.180,-0.036]* | 7/15 (neg 7)
+    tuned_pbal_drop         -0.239 [-0.348,-0.130]* | [-0.304,-0.179]* | 3/15 (neg 11)
+    point_rule              -0.288 [-0.401,-0.178]* | [-0.356,-0.226]* | 2/15 (neg 12)
+  gaps, comparator - KGA, D3 (types CI | conditions CI | types positive)
+    always_adapt            -0.229 [-0.493,+0.028]  | [-0.375,-0.087]* | 5/15 (neg 9)
+    always_freeze           +9.953 [+6.632,+13.186]* | [+8.567,+11.370]* | 14/15 (neg 0)
+    confidence_gate         -0.347 [-0.557,-0.142]* | [-0.479,-0.228]* | 3/15 (neg 11)
+    entropy_gate            -0.341 [-0.555,-0.131]* | [-0.472,-0.222]* | 3/15 (neg 11)
+    drift_kl_gate           +9.953 [+6.632,+13.186]* | [+8.567,+11.370]* | 14/15 (neg 0)
+    atc_style_gate          -0.371 [-0.578,-0.164]* | [-0.500,-0.255]* | 2/15 (neg 12)
+    tuned_confidence_drop   -0.413 [-0.599,-0.221]* | [-0.533,-0.302]* | 3/15 (neg 12)
+    tuned_entropy_drop      -0.417 [-0.607,-0.223]* | [-0.539,-0.305]* | 3/15 (neg 12)
+    tuned_marginal_KL       -0.304 [-0.503,-0.114]* | [-0.421,-0.196]* | 4/15 (neg 10)
+    tuned_pbal_drop         -0.437 [-0.607,-0.266]* | [-0.546,-0.337]* | 2/15 (neg 12)
+    point_rule              -0.485 [-0.662,-0.305]* | [-0.600,-0.383]* | 1/15 (neg 13)
+  gaps, comparator - point rule, D1 (types CI | conditions CI | types positive)
+    always_adapt            +0.263 [+0.114,+0.435]* | [+0.191,+0.340]* | 11/15 (neg 2)
+    always_freeze          +10.445 [+7.192,+13.631]* | [+9.106,+11.814]* | 15/15 (neg 0)
+    confidence_gate         +0.145 [+0.076,+0.219]* | [+0.103,+0.191]* | 11/15 (neg 2)
+    entropy_gate            +0.151 [+0.078,+0.229]* | [+0.108,+0.199]* | 11/15 (neg 2)
+    drift_kl_gate          +10.445 [+7.192,+13.631]* | [+9.106,+11.814]* | 15/15 (neg 0)
+    atc_style_gate          +0.121 [+0.068,+0.179]* | [+0.086,+0.161]* | 11/15 (neg 2)
+    tuned_confidence_drop   +0.079 [+0.053,+0.108]* | [+0.049,+0.118]* | 12/15 (neg 1)
+    tuned_entropy_drop      +0.075 [+0.047,+0.106]* | [+0.045,+0.115]* | 12/15 (neg 1)
+    tuned_marginal_KL       +0.188 [+0.112,+0.279]* | [+0.140,+0.241]* | 13/15 (neg 1)
+    tuned_pbal_drop         +0.056 [+0.030,+0.084]* | [+0.035,+0.077]* | 13/15 (neg 1)
+  gaps, comparator - point rule, D2 (types CI | conditions CI | types positive)
+    always_adapt            +0.256 [+0.110,+0.423]* | [+0.185,+0.333]* | 11/15 (neg 2)
+    always_freeze          +10.438 [+7.185,+13.624]* | [+9.099,+11.810]* | 15/15 (neg 0)
+    confidence_gate         +0.138 [+0.073,+0.209]* | [+0.097,+0.182]* | 11/15 (neg 2)
+    entropy_gate            +0.144 [+0.076,+0.218]* | [+0.101,+0.191]* | 11/15 (neg 2)
+    drift_kl_gate          +10.438 [+7.185,+13.624]* | [+9.099,+11.810]* | 15/15 (neg 0)
+    atc_style_gate          +0.115 [+0.064,+0.170]* | [+0.079,+0.153]* | 11/15 (neg 2)
+    tuned_confidence_drop   +0.072 [+0.047,+0.101]* | [+0.042,+0.110]* | 12/15 (neg 1)
+    tuned_entropy_drop      +0.068 [+0.041,+0.099]* | [+0.039,+0.108]* | 12/15 (neg 1)
+    tuned_marginal_KL       +0.181 [+0.107,+0.267]* | [+0.133,+0.234]* | 13/15 (neg 1)
+    tuned_pbal_drop         +0.049 [+0.023,+0.077]* | [+0.028,+0.071]* | 12/15 (neg 2)
+  gaps, comparator - point rule, D3 (types CI | conditions CI | types positive)
+    always_adapt            +0.256 [+0.108,+0.425]* | [+0.184,+0.334]* | 11/15 (neg 2)
+    always_freeze          +10.439 [+7.183,+13.622]* | [+9.100,+11.808]* | 15/15 (neg 0)
+    confidence_gate         +0.138 [+0.070,+0.210]* | [+0.096,+0.183]* | 11/15 (neg 2)
+    entropy_gate            +0.144 [+0.072,+0.221]* | [+0.101,+0.191]* | 11/15 (neg 2)
+    drift_kl_gate          +10.439 [+7.183,+13.622]* | [+9.100,+11.808]* | 15/15 (neg 0)
+    atc_style_gate          +0.115 [+0.062,+0.172]* | [+0.079,+0.153]* | 11/15 (neg 2)
+    tuned_confidence_drop   +0.072 [+0.045,+0.103]* | [+0.043,+0.111]* | 12/15 (neg 2)
+    tuned_entropy_drop      +0.068 [+0.039,+0.101]* | [+0.039,+0.107]* | 11/15 (neg 3)
+    tuned_marginal_KL       +0.181 [+0.106,+0.270]* | [+0.135,+0.234]* | 13/15 (neg 1)
+    tuned_pbal_drop         +0.049 [+0.023,+0.076]* | [+0.028,+0.071]* | 11/15 (neg 2)
+
+## P2/sar: 1350 cells, 15 types, 64 with B<=0
+  KGA D1  regret 0.163 A/F/U 1117/0/233 fA 0 fF 0 incl 89.5 [61.1,100.0] radius 0.0218 | point regret 0.017 fA 44
+  KGA D2  regret 0.266 A/F/U 1074/0/276 fA 0 fF 0 incl 75.6 [15.6,98.9] radius 0.0244 | point regret 0.015 fA 42
+  KGA D3  regret 0.850 A/F/U 834/0/516 fA 0 fF 0 incl 89.3 [33.3,100.0] radius 0.0474 | point regret 0.016 fA 48
+  KGA D3b regret_pp 0.936 [0.607,1.419]; adapt 824.150 [709.000,906.000]; freeze 0.000 [0.000,0.000]; abstain 525.850 [444.000,641.000]; false_adapt 0.000 [0.000,0.000]; false_freeze 0.000 [0.000,0.000]; inclusion_pct 88.307 [83.704,95.556]; inclusion_type_min 39.500 [15.556,66.667]; inclusion_type_max 100.000 [100.000,100.000]; mean_radius 0.053 [0.045,0.070]; point_rule_regret_pp 0.017 [0.015,0.020]; point_rule_false_adapt 45.850 [39.000,54.000]
+      divisions of 20 with KGA regret below: {"always_adapt": 0, "always_freeze": 20, "confidence_gate": 3, "entropy_gate": 6, "drift_kl_gate": 18, "atc_style_gate": 20, "tuned_confidence_drop": 0, "tuned_entropy_drop": 0, "tuned_marginal_KL": 0, "tuned_pbal_drop": 0}
+  always_adapt           regret   0.018 A 1350 fA   64
+  always_freeze          regret  12.399 A    0 fA    0
+  confidence_gate        regret   0.746 A  986 fA    0
+  entropy_gate           regret   0.840 A  935 fA    0
+  drift_kl_gate          regret   1.132 A 1320 fA   64
+  atc_style_gate         regret   1.646 A  940 fA    0
+  tuned_confidence_drop  regret   0.016 A 1330 fA   50
+  tuned_entropy_drop     regret   0.015 A 1300 fA   32
+  tuned_marginal_KL      regret   0.013 A 1293 fA   28
+  tuned_pbal_drop        regret   0.014 A 1283 fA   23
+  gaps, comparator - KGA, D1 (types CI | conditions CI | types positive)
+    always_adapt            -0.145 [-0.215,-0.078]* | [-0.190,-0.104]* | 1/15 (neg 10)
+    always_freeze          +12.235 [+8.822,+15.586]* | [+10.818,+13.671]* | 15/15 (neg 0)
+    confidence_gate         +0.583 [+0.100,+1.396]* | [+0.301,+0.913]* | 8/15 (neg 1)
+    entropy_gate            +0.677 [+0.199,+1.412]* | [+0.417,+0.980]* | 8/15 (neg 1)
+    drift_kl_gate           +0.969 [-0.196,+3.232]  | [+0.207,+1.919]* | 2/15 (neg 9)
+    atc_style_gate          +1.483 [+0.154,+3.390]* | [+0.840,+2.215]* | 8/15 (neg 1)
+    tuned_confidence_drop   -0.148 [-0.219,-0.079]* | [-0.192,-0.106]* | 1/15 (neg 10)
+    tuned_entropy_drop      -0.148 [-0.222,-0.078]* | [-0.192,-0.108]* | 2/15 (neg 9)
+    tuned_marginal_KL       -0.150 [-0.223,-0.081]* | [-0.194,-0.110]* | 1/15 (neg 10)
+    tuned_pbal_drop         -0.149 [-0.222,-0.080]* | [-0.193,-0.109]* | 1/15 (neg 10)
+    point_rule              -0.146 [-0.218,-0.077]* | [-0.189,-0.105]* | 2/15 (neg 9)
+  gaps, comparator - KGA, D2 (types CI | conditions CI | types positive)
+    always_adapt            -0.248 [-0.345,-0.155]* | [-0.309,-0.191]* | 1/15 (neg 12)
+    always_freeze          +12.132 [+8.709,+15.475]* | [+10.712,+13.577]* | 15/15 (neg 0)
+    confidence_gate         +0.480 [+0.002,+1.297]* | [+0.201,+0.812]* | 7/15 (neg 4)
+    entropy_gate            +0.574 [+0.102,+1.317]* | [+0.320,+0.873]* | 9/15 (neg 2)
+    drift_kl_gate           +0.866 [-0.327,+3.159]  | [+0.098,+1.823]* | 2/15 (neg 11)
+    atc_style_gate          +1.380 [+0.053,+3.282]* | [+0.738,+2.117]* | 8/15 (neg 3)
+    tuned_confidence_drop   -0.251 [-0.349,-0.156]* | [-0.311,-0.194]* | 1/15 (neg 12)
+    tuned_entropy_drop      -0.251 [-0.353,-0.155]* | [-0.312,-0.194]* | 2/15 (neg 11)
+    tuned_marginal_KL       -0.253 [-0.354,-0.158]* | [-0.314,-0.196]* | 1/15 (neg 12)
+    tuned_pbal_drop         -0.253 [-0.353,-0.157]* | [-0.313,-0.195]* | 1/15 (neg 12)
+    point_rule              -0.251 [-0.349,-0.158]* | [-0.312,-0.194]* | 1/15 (neg 12)
+  gaps, comparator - KGA, D3 (types CI | conditions CI | types positive)
+    always_adapt            -0.832 [-1.156,-0.513]* | [-0.999,-0.670]* | 0/15 (neg 13)
+    always_freeze          +11.548 [+7.975,+14.983]* | [+10.068,+13.069]* | 14/15 (neg 0)
+    confidence_gate         -0.104 [-0.730,+0.858]  | [-0.418,+0.258]  | 1/15 (neg 8)
+    entropy_gate            -0.010 [-0.532,+0.816]  | [-0.281,+0.306]  | 1/15 (neg 8)
+    drift_kl_gate           +0.282 [-1.118,+2.778]  | [-0.535,+1.275]  | 1/15 (neg 12)
+    atc_style_gate          +0.796 [-0.633,+2.771]  | [+0.133,+1.558]* | 2/15 (neg 7)
+    tuned_confidence_drop   -0.835 [-1.160,-0.515]* | [-1.001,-0.672]* | 0/15 (neg 13)
+    tuned_entropy_drop      -0.835 [-1.162,-0.516]* | [-1.002,-0.674]* | 1/15 (neg 12)
+    tuned_marginal_KL       -0.837 [-1.164,-0.519]* | [-1.004,-0.676]* | 0/15 (neg 13)
+    tuned_pbal_drop         -0.836 [-1.163,-0.517]* | [-1.003,-0.675]* | 0/15 (neg 13)
+    point_rule              -0.834 [-1.160,-0.514]* | [-1.000,-0.672]* | 0/15 (neg 13)
+  gaps, comparator - point rule, D1 (types CI | conditions CI | types positive)
+    always_adapt            +0.001 [-0.006,+0.007]  | [-0.006,+0.007]  | 2/15 (neg 2)
+    always_freeze          +12.381 [+8.988,+15.692]* | [+10.991,+13.798]* | 15/15 (neg 0)
+    confidence_gate         +0.729 [+0.236,+1.531]* | [+0.440,+1.060]* | 10/15 (neg 2)
+    entropy_gate            +0.823 [+0.333,+1.545]* | [+0.557,+1.128]* | 11/15 (neg 2)
+    drift_kl_gate           +1.115 [-0.004,+3.347]  | [+0.368,+2.050]* | 3/15 (neg 1)
+    atc_style_gate          +1.629 [+0.300,+3.522]* | [+0.981,+2.360]* | 10/15 (neg 2)
+    tuned_confidence_drop   -0.002 [-0.009,+0.004]  | [-0.008,+0.004]  | 1/15 (neg 3)
+    tuned_entropy_drop      -0.002 [-0.008,+0.003]  | [-0.008,+0.003]  | 1/15 (neg 3)
+    tuned_marginal_KL       -0.004 [-0.013,+0.002]  | [-0.009,+0.000]  | 1/15 (neg 3)
+    tuned_pbal_drop         -0.004 [-0.010,+0.002]  | [-0.008,+0.001]  | 1/15 (neg 3)
+  gaps, comparator - point rule, D2 (types CI | conditions CI | types positive)
+    always_adapt            +0.003 [+0.000,+0.007]  | [-0.003,+0.009]  | 3/15 (neg 0)
+    always_freeze          +12.384 [+8.990,+15.694]* | [+10.993,+13.803]* | 15/15 (neg 0)
+    confidence_gate         +0.731 [+0.240,+1.533]* | [+0.442,+1.062]* | 11/15 (neg 1)
+    entropy_gate            +0.826 [+0.335,+1.546]* | [+0.561,+1.131]* | 12/15 (neg 1)
+    drift_kl_gate           +1.118 [+0.001,+3.348]* | [+0.371,+2.052]* | 4/15 (neg 0)
+    atc_style_gate          +1.631 [+0.304,+3.521]* | [+0.984,+2.360]* | 11/15 (neg 1)
+    tuned_confidence_drop   +0.001 [-0.001,+0.004]  | [-0.005,+0.006]  | 1/15 (neg 2)
+    tuned_entropy_drop      -0.000 [-0.005,+0.004]  | [-0.005,+0.005]  | 2/15 (neg 1)
+    tuned_marginal_KL       -0.002 [-0.007,+0.001]  | [-0.006,+0.001]  | 1/15 (neg 2)
+    tuned_pbal_drop         -0.001 [-0.006,+0.002]  | [-0.006,+0.003]  | 1/15 (neg 2)
+  gaps, comparator - point rule, D3 (types CI | conditions CI | types positive)
+    always_adapt            +0.002 [-0.000,+0.006]  | [-0.003,+0.008]  | 1/15 (neg 1)
+    always_freeze          +12.383 [+8.988,+15.694]* | [+10.993,+13.801]* | 15/15 (neg 0)
+    confidence_gate         +0.730 [+0.237,+1.531]* | [+0.441,+1.062]* | 11/15 (neg 1)
+    entropy_gate            +0.824 [+0.333,+1.546]* | [+0.559,+1.130]* | 12/15 (neg 1)
+    drift_kl_gate           +1.116 [-0.000,+3.348]  | [+0.370,+2.051]* | 2/15 (neg 1)
+    atc_style_gate          +1.630 [+0.301,+3.520]* | [+0.983,+2.357]* | 11/15 (neg 1)
+    tuned_confidence_drop   -0.000 [-0.001,+0.000]  | [-0.005,+0.005]  | 1/15 (neg 1)
+    tuned_entropy_drop      -0.001 [-0.005,+0.001]  | [-0.006,+0.003]  | 1/15 (neg 2)
+    tuned_marginal_KL       -0.003 [-0.007,+0.000]  | [-0.008,+0.001]  | 0/15 (neg 3)
+    tuned_pbal_drop         -0.002 [-0.005,+0.000]  | [-0.007,+0.002]  | 0/15 (neg 3)
+
+run time 108 s
+(a) ** cifar10c/tent                                                              Always Adapt minus KGA                           k= 6   +0.618 boot [+0.231, +0.954]  t [+0.092, +1.145]
+(a) ** cifar10c/tent                                                              Always Freeze minus KGA                          k= 6  +12.214 boot [+6.304, +17.767]  t [+3.902, +20.527]
+(b) ** cifar10c/tent                                                              Confidence gate minus KGA                        k= 6   +0.616 boot [+0.253, +0.891]  t [+0.142, +1.091]
+(b) ** cifar10c/tent                                                              Entropy gate minus KGA                           k= 6   +0.632 boot [+0.273, +0.896]  t [+0.167, +1.097]
+(b) ** cifar10c/tent                                                              Drift/KL gate minus KGA                          k= 6  +12.214 boot [+6.251, +17.767]  t [+3.902, +20.527]
+(b) *  cifar10c/tent                                                              ATC-style estimator minus KGA                    k= 6   +0.171 boot [+0.011, +0.355]  t [-0.079, +0.422]
+(b) *  cifar10c/tent                                                              Point-benefit gate minus KGA                     k= 6   -0.144 boot [-0.314, -0.017]  t [-0.360, +0.073]
+(b)    cifar10c/tent                                                              Fixed-margin three-way gate minus KGA            k= 6   +0.005 boot [+0.000, +0.014]  t [-0.007, +0.017]
+(b) ** cifar10c/tent                                                              Drift/KL gate, KGA's folds minus KGA             k= 6  +12.215 boot [+6.253, +17.768]  t [+3.903, +20.527]
+(b) *  cifar10c/tent                                                              ATC-style estimator, KGA's folds minus KGA       k= 6   +0.146 boot [+0.017, +0.288]  t [-0.052, +0.345]
+(a)    cifar10c/eata                                                              Always Adapt minus KGA                           k= 6   +0.167 boot [-0.127, +0.438]  t [-0.243, +0.578]
+(a) ** cifar10c/eata                                                              Always Freeze minus KGA                          k= 6  +12.973 boot [+6.901, +18.748]  t [+4.392, +21.555]
+(b)    cifar10c/eata                                                              Confidence gate minus KGA                        k= 6   +0.109 boot [-0.048, +0.241]  t [-0.102, +0.321]
+(b)    cifar10c/eata                                                              Entropy gate minus KGA                           k= 6   +0.140 boot [-0.004, +0.255]  t [-0.048, +0.328]
+(b) ** cifar10c/eata                                                              Drift/KL gate minus KGA                          k= 6  +12.973 boot [+6.898, +18.748]  t [+4.392, +21.555]
+(b)    cifar10c/eata                                                              ATC-style estimator minus KGA                    k= 6   +0.038 boot [-0.060, +0.107]  t [-0.087, +0.163]
+(b) *  cifar10c/eata                                                              Point-benefit gate minus KGA                     k= 6   -0.133 boot [-0.320, -0.016]  t [-0.368, +0.102]
+(b)    cifar10c/eata                                                              Fixed-margin three-way gate minus KGA            k= 6   -0.001 boot [-0.001, +0.000]  t [-0.001, +0.000]
+(b) ** cifar10c/eata                                                              Drift/KL gate, KGA's folds minus KGA             k= 6  +12.974 boot [+6.898, +18.749]  t [+4.393, +21.556]
+(b)    cifar10c/eata                                                              ATC-style estimator, KGA's folds minus KGA       k= 6   +0.046 boot [-0.040, +0.106]  t [-0.065, +0.157]
+(a) *  cifar10c/sar                                                               Always Adapt minus KGA                           k= 6   -0.133 boot [-0.274, -0.016]  t [-0.322, +0.057]
+(a) ** cifar10c/sar                                                               Always Freeze minus KGA                          k= 6  +13.881 boot [+8.003, +19.685]  t [+5.340, +22.422]
+(b) *  cifar10c/sar                                                               Confidence gate minus KGA                        k= 6   +0.216 boot [+0.008, +0.495]  t [-0.151, +0.583]
+(b) *  cifar10c/sar                                                               Entropy gate minus KGA                           k= 6   +0.405 boot [+0.008, +0.821]  t [-0.235, +1.046]
+(b) *  cifar10c/sar                                                               Drift/KL gate minus KGA                          k= 6  +10.393 boot [+2.977, +18.385]  t [-1.062, +21.848]
+(b) *  cifar10c/sar                                                               ATC-style estimator minus KGA                    k= 6   +0.715 boot [+0.008, +1.484]  t [-0.435, +1.864]
+(b) *  cifar10c/sar                                                               Point-benefit gate minus KGA                     k= 6   -0.137 boot [-0.278, -0.020]  t [-0.324, +0.049]
+(b)    cifar10c/sar                                                               Fixed-margin three-way gate minus KGA            k= 6   -0.002 boot [-0.012, +0.004]  t [-0.014, +0.009]
+(b) ** cifar10c/sar                                                               Drift/KL gate, KGA's folds minus KGA             k= 6   +5.456 boot [+3.166, +7.745]  t [+2.090, +8.822]
+(b) *  cifar10c/sar                                                               ATC-style estimator, KGA's folds minus KGA       k= 6   +0.340 boot [+0.008, +0.722]  t [-0.203, +0.883]
+(b)    imagenetc/tent                                                             Always Adapt minus KGA                           k= 3   +0.519 boot [-0.281, +1.031]  t [-1.224, +2.263]
+(b)    imagenetc/tent                                                             Always Freeze minus KGA                          k= 3   +0.060 boot [+0.000, +0.179]  t [-0.198, +0.317]
+(b)    imagenetc/tent                                                             Confidence gate minus KGA                        k= 3   +0.253 boot [-0.628, +0.759]  t [-1.650, +2.156]
+(b)    imagenetc/tent                                                             Entropy gate minus KGA                           k= 3   +0.320 boot [-0.456, +0.773]  t [-1.358, +1.998]
+(b)    imagenetc/tent                                                             Drift/KL gate minus KGA                          k= 3   +0.060 boot [+0.000, +0.179]  t [-0.198, +0.317]
+(b)    imagenetc/tent                                                             ATC-style estimator minus KGA                    k= 3   +0.296 boot [-0.563, +0.822]  t [-1.568, +2.159]
+(b)    imagenetc/tent                                                             Point-benefit gate minus KGA                     k= 3   -0.312 boot [-0.589, +0.028]  t [-1.090, +0.466]
+(b)    imagenetc/tent                                                             Fixed-margin three-way gate minus KGA            k= 3   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(b)    imagenetc/tent                                                             Drift/KL gate, KGA's folds minus KGA             k= 3   +0.063 boot [-0.001, +0.189]  t [-0.209, +0.334]
+(b)    imagenetc/tent                                                             ATC-style estimator, KGA's folds minus KGA       k= 3   +0.256 boot [-0.538, +0.704]  t [-1.457, +1.969]
+(b) ** imagenetc/eata                                                             Always Adapt minus KGA                           k= 3   -0.304 boot [-0.411, -0.204]  t [-0.561, -0.046]
+(b) ** imagenetc/eata                                                             Always Freeze minus KGA                          k= 3   +3.106 boot [+2.360, +3.783]  t [+1.332, +4.880]
+(b) ** imagenetc/eata                                                             Confidence gate minus KGA                        k= 3   +3.038 boot [+2.334, +3.593]  t [+1.443, +4.634]
+(b) ** imagenetc/eata                                                             Entropy gate minus KGA                           k= 3   +3.050 boot [+2.334, +3.629]  t [+1.416, +4.685]
+(b) *  imagenetc/eata                                                             Drift/KL gate minus KGA                          k= 3   -0.173 boot [-0.295, -0.021]  t [-0.521, +0.174]
+(b) ** imagenetc/eata                                                             ATC-style estimator minus KGA                    k= 3   +3.038 boot [+2.334, +3.593]  t [+1.443, +4.634]
+(b) ** imagenetc/eata                                                             Point-benefit gate minus KGA                     k= 3   -0.300 boot [-0.411, -0.193]  t [-0.571, -0.029]
+(b) ** imagenetc/eata                                                             Fixed-margin three-way gate minus KGA            k= 3   -0.176 boot [-0.236, -0.129]  t [-0.311, -0.040]
+(b) ** imagenetc/eata                                                             Drift/KL gate, KGA's folds minus KGA             k= 3   -0.254 boot [-0.295, -0.204]  t [-0.369, -0.140]
+(b) ** imagenetc/eata                                                             ATC-style estimator, KGA's folds minus KGA       k= 3   +3.042 boot [+2.334, +3.629]  t [+1.413, +4.671]
+(b) *  imagenetc/sar                                                              Always Adapt minus KGA                           k= 3   +1.811 boot [+0.578, +3.013]  t [-1.214, +4.837]
+(b)    imagenetc/sar                                                              Always Freeze minus KGA                          k= 3   -0.293 boot [-1.257, +0.238]  t [-2.371, +1.786]
+(b)    imagenetc/sar                                                              Confidence gate minus KGA                        k= 3   -0.270 boot [-1.257, +0.238]  t [-2.395, +1.855]
+(b)    imagenetc/sar                                                              Entropy gate minus KGA                           k= 3   +0.334 boot [-1.257, +1.162]  t [-3.090, +3.758]
+(b)    imagenetc/sar                                                              Drift/KL gate minus KGA                          k= 3   -0.070 boot [-1.713, +2.116]  t [-4.967, +4.827]
+(b)    imagenetc/sar                                                              ATC-style estimator minus KGA                    k= 3   -0.304 boot [-1.257, +0.238]  t [-2.361, +1.754]
+(b) *  imagenetc/sar                                                              Point-benefit gate minus KGA                     k= 3   -1.389 boot [-2.383, -0.658]  t [-3.604, +0.826]
+(b)    imagenetc/sar                                                              Fixed-margin three-way gate minus KGA            k= 3   -0.293 boot [-1.257, +0.238]  t [-2.371, +1.786]
+(b) *  imagenetc/sar                                                              Drift/KL gate, KGA's folds minus KGA             k= 3   +1.519 boot [+0.182, +2.829]  t [-1.769, +4.808]
+(b)    imagenetc/sar                                                              ATC-style estimator, KGA's folds minus KGA       k= 3   -0.304 boot [-1.257, +0.238]  t [-2.361, +1.754]
+(c) ** cifar10c/tent, fold-averaged, copies not kept together                     always_adapt minus KGA                           k= 6   +0.615 boot [+0.226, +0.954]  t [+0.083, +1.148]
+(c) ** cifar10c/tent, fold-averaged, copies not kept together                     always_freeze minus KGA                          k= 6  +12.211 boot [+6.310, +17.762]  t [+3.900, +20.522]
+(c)    cifar10c/eata, fold-averaged, copies not kept together                     always_adapt minus KGA                           k= 6   +0.169 boot [-0.122, +0.438]  t [-0.237, +0.576]
+(c) ** cifar10c/eata, fold-averaged, copies not kept together                     always_freeze minus KGA                          k= 6  +12.975 boot [+6.907, +18.748]  t [+4.398, +21.553]
+(c) *  cifar10c/sar, fold-averaged, copies not kept together                      always_adapt minus KGA                           k= 6   -0.142 boot [-0.286, -0.025]  t [-0.333, +0.049]
+(c) ** cifar10c/sar, fold-averaged, copies not kept together                      always_freeze minus KGA                          k= 6  +13.872 boot [+7.977, +19.685]  t [+5.315, +22.428]
+(c)    imagenetc/tent, fold-averaged, copies not kept together                    always_adapt minus KGA                           k= 9   +0.467 boot [-1.400, +2.122]  t [-1.744, +2.678]
+(c)    imagenetc/tent, fold-averaged, copies not kept together                    always_freeze minus KGA                          k= 9   +0.007 boot [-0.035, +0.049]  t [-0.045, +0.059]
+(c) ** imagenetc/eata, fold-averaged, copies not kept together                    always_adapt minus KGA                           k= 9   -0.333 boot [-0.474, -0.210]  t [-0.498, -0.168]
+(c) ** imagenetc/eata, fold-averaged, copies not kept together                    always_freeze minus KGA                          k= 9   +3.076 boot [+1.670, +4.583]  t [+1.234, +4.919]
+(c)    imagenetc/sar, fold-averaged, copies not kept together                     always_adapt minus KGA                           k= 9   +2.686 boot [-1.593, +7.163]  t [-2.793, +8.165]
+(c) *  imagenetc/sar, fold-averaged, copies not kept together                     always_freeze minus KGA                          k= 9   +0.582 boot [+0.039, +1.159]  t [-0.113, +1.277]
+(c) ** cifar10c/tent, fold-averaged, copies kept together                         always_adapt minus KGA                           k= 6   +0.615 boot [+0.226, +0.954]  t [+0.083, +1.148]
+(c) ** cifar10c/tent, fold-averaged, copies kept together                         always_freeze minus KGA                          k= 6  +12.211 boot [+6.310, +17.762]  t [+3.900, +20.522]
+(c)    cifar10c/eata, fold-averaged, copies kept together                         always_adapt minus KGA                           k= 6   +0.169 boot [-0.122, +0.438]  t [-0.237, +0.576]
+(c) ** cifar10c/eata, fold-averaged, copies kept together                         always_freeze minus KGA                          k= 6  +12.975 boot [+6.907, +18.748]  t [+4.398, +21.553]
+(c) *  cifar10c/sar, fold-averaged, copies kept together                          always_adapt minus KGA                           k= 6   -0.142 boot [-0.286, -0.025]  t [-0.333, +0.049]
+(c) ** cifar10c/sar, fold-averaged, copies kept together                          always_freeze minus KGA                          k= 6  +13.872 boot [+7.977, +19.685]  t [+5.315, +22.428]
+(c)    imagenetc/tent, fold-averaged, copies kept together                        always_adapt minus KGA                           k= 9   +0.467 boot [-1.400, +2.122]  t [-1.744, +2.678]
+(c)    imagenetc/tent, fold-averaged, copies kept together                        always_freeze minus KGA                          k= 9   +0.007 boot [-0.035, +0.049]  t [-0.045, +0.059]
+(c) ** imagenetc/eata, fold-averaged, copies kept together                        always_adapt minus KGA                           k= 9   -0.887 boot [-1.075, -0.691]  t [-1.130, -0.644]
+(c) ** imagenetc/eata, fold-averaged, copies kept together                        always_freeze minus KGA                          k= 9   +2.523 boot [+1.295, +3.867]  t [+0.897, +4.149]
+(c)    imagenetc/sar, fold-averaged, copies kept together                         always_adapt minus KGA                           k= 9   +2.409 boot [-2.108, +7.114]  t [-3.359, +8.177]
+(c) *  imagenetc/sar, fold-averaged, copies kept together                         always_freeze minus KGA                          k= 9   +0.305 boot [+0.019, +0.605]  t [-0.058, +0.668]
+(d)    P1/tent, D3                                                                always_adapt minus KGA                           k= 6   +0.221 boot [-0.742, +0.945]  t [-1.033, +1.476]
+(d) ** P1/tent, D3                                                                always_freeze minus KGA                          k= 6  +11.818 boot [+6.001, +17.424]  t [+3.527, +20.109]
+(d)    P1/tent, D3                                                                confidence_gate minus KGA                        k= 6   +0.219 boot [-0.730, +0.881]  t [-0.998, +1.436]
+(d)    P1/tent, D3                                                                entropy_gate minus KGA                           k= 6   +0.235 boot [-0.712, +0.885]  t [-0.973, +1.444]
+(d) ** P1/tent, D3                                                                drift_kl_gate minus KGA                          k= 6  +11.818 boot [+6.001, +17.424]  t [+3.527, +20.109]
+(d)    P1/tent, D3                                                                atc_style_gate minus KGA                         k= 6   -0.226 boot [-0.919, +0.199]  t [-1.111, +0.660]
+(d)    P1/tent, D3                                                                tuned_confidence_drop minus KGA                  k= 6   +0.448 boot [-0.048, +0.808]  t [-0.214, +1.110]
+(d) *  P1/tent, D3                                                                tuned_entropy_drop minus KGA                     k= 6   +0.542 boot [+0.000, +0.920]  t [-0.156, +1.239]
+(d) ** P1/tent, D3                                                                tuned_marginal_KL minus KGA                      k= 6   +0.219 boot [+0.111, +0.323]  t [+0.064, +0.374]
+(d) *  P1/tent, D3                                                                tuned_pbal_drop minus KGA                        k= 6   -0.524 boot [-1.176, -0.024]  t [-1.386, +0.338]
+(d) *  P1/tent, D3                                                                point_rule minus KGA                             k= 6   -0.527 boot [-1.178, -0.023]  t [-1.385, +0.331]
+(d) ** P1/tent, D1                                                                always_adapt minus KGA                           k= 6   +0.618 boot [+0.235, +0.954]  t [+0.092, +1.145]
+(d) ** P1/tent, D1                                                                always_freeze minus KGA                          k= 6  +12.214 boot [+6.311, +17.767]  t [+3.902, +20.527]
+(d) ** P1/tent, D2                                                                always_adapt minus KGA                           k= 6   +0.585 boot [+0.172, +0.954]  t [+0.012, +1.158]
+(d) ** P1/tent, D2                                                                always_freeze minus KGA                          k= 6  +12.181 boot [+6.270, +17.742]  t [+3.841, +20.521]
+(d) ** P1/tent, D3                                                                always_adapt minus point rule                    k= 6   +0.749 boot [+0.426, +0.976]  t [+0.336, +1.162]
+(d) ** P1/tent, D3                                                                always_freeze minus point rule                   k= 6  +12.345 boot [+6.507, +17.862]  t [+4.131, +20.559]
+(d) ** P1/tent, D3                                                                confidence_gate minus point rule                 k= 6   +0.747 boot [+0.438, +0.911]  t [+0.354, +1.139]
+(d) ** P1/tent, D3                                                                entropy_gate minus point rule                    k= 6   +0.763 boot [+0.455, +0.927]  t [+0.370, +1.155]
+(d) ** P1/tent, D3                                                                drift_kl_gate minus point rule                   k= 6  +12.345 boot [+6.507, +17.862]  t [+4.131, +20.559]
+(d) *  P1/tent, D3                                                                atc_style_gate minus point rule                  k= 6   +0.302 boot [+0.083, +0.605]  t [-0.087, +0.690]
+(d) ** P1/tent, D3                                                                tuned_confidence_drop minus point rule           k= 6   +0.975 boot [+0.786, +1.188]  t [+0.685, +1.266]
+(d) ** P1/tent, D3                                                                tuned_entropy_drop minus point rule              k= 6   +1.069 boot [+0.910, +1.255]  t [+0.816, +1.322]
+(d) ** P1/tent, D3                                                                tuned_marginal_KL minus point rule               k= 6   +0.746 boot [+0.311, +1.276]  t [+0.024, +1.468]
+(d)    P1/tent, D3                                                                tuned_pbal_drop minus point rule                 k= 6   +0.003 boot [-0.011, +0.018]  t [-0.018, +0.024]
+(d)    P1/eata, D3                                                                always_adapt minus KGA                           k= 6   -0.526 boot [-1.447, +0.284]  t [-1.811, +0.758]
+(d) ** P1/eata, D3                                                                always_freeze minus KGA                          k= 6  +12.280 boot [+6.177, +18.161]  t [+3.569, +20.990]
+(d)    P1/eata, D3                                                                confidence_gate minus KGA                        k= 6   -0.584 boot [-1.465, +0.126]  t [-1.745, +0.576]
+(d)    P1/eata, D3                                                                entropy_gate minus KGA                           k= 6   -0.553 boot [-1.408, +0.139]  t [-1.687, +0.580]
+(d) ** P1/eata, D3                                                                drift_kl_gate minus KGA                          k= 6  +12.280 boot [+6.177, +18.161]  t [+3.569, +20.990]
+(d) *  P1/eata, D3                                                                atc_style_gate minus KGA                         k= 6   -0.656 boot [-1.423, -0.012]  t [-1.701, +0.390]
+(d)    P1/eata, D3                                                                tuned_confidence_drop minus KGA                  k= 6   -0.420 boot [-1.132, +0.206]  t [-1.409, +0.568]
+(d)    P1/eata, D3                                                                tuned_entropy_drop minus KGA                     k= 6   -0.455 boot [-1.254, +0.243]  t [-1.562, +0.653]
+(d)    P1/eata, D3                                                                tuned_marginal_KL minus KGA                      k= 6   -0.590 boot [-1.355, +0.018]  t [-1.642, +0.462]
+(d) *  P1/eata, D3                                                                tuned_pbal_drop minus KGA                        k= 6   -0.825 boot [-1.632, -0.139]  t [-1.913, +0.263]
+(d) *  P1/eata, D3                                                                point_rule minus KGA                             k= 6   -0.829 boot [-1.632, -0.144]  t [-1.914, +0.256]
+(d)    P1/eata, D1                                                                always_adapt minus KGA                           k= 6   +0.167 boot [-0.129, +0.438]  t [-0.243, +0.578]
+(d) ** P1/eata, D1                                                                always_freeze minus KGA                          k= 6  +12.973 boot [+6.901, +18.748]  t [+4.392, +21.555]
+(d)    P1/eata, D2                                                                always_adapt minus KGA                           k= 6   +0.157 boot [-0.137, +0.438]  t [-0.261, +0.574]
+(d) ** P1/eata, D2                                                                always_freeze minus KGA                          k= 6  +12.963 boot [+6.892, +18.724]  t [+4.393, +21.532]
+(d) ** P1/eata, D3                                                                always_adapt minus point rule                    k= 6   +0.303 boot [+0.137, +0.469]  t [+0.065, +0.541]
+(d) ** P1/eata, D3                                                                always_freeze minus point rule                   k= 6  +13.109 boot [+7.199, +18.805]  t [+4.672, +21.546]
+(d) ** P1/eata, D3                                                                confidence_gate minus point rule                 k= 6   +0.245 boot [+0.152, +0.308]  t [+0.127, +0.363]
+(d) ** P1/eata, D3                                                                entropy_gate minus point rule                    k= 6   +0.276 boot [+0.194, +0.343]  t [+0.169, +0.383]
+(d) ** P1/eata, D3                                                                drift_kl_gate minus point rule                   k= 6  +13.109 boot [+7.199, +18.805]  t [+4.672, +21.546]
+(d) ** P1/eata, D3                                                                atc_style_gate minus point rule                  k= 6   +0.174 boot [+0.082, +0.274]  t [+0.032, +0.316]
+(d) ** P1/eata, D3                                                                tuned_confidence_drop minus point rule           k= 6   +0.409 boot [+0.332, +0.486]  t [+0.295, +0.523]
+(d) ** P1/eata, D3                                                                tuned_entropy_drop minus point rule              k= 6   +0.375 boot [+0.321, +0.430]  t [+0.294, +0.456]
+(d) *  P1/eata, D3                                                                tuned_marginal_KL minus point rule               k= 6   +0.240 boot [+0.113, +0.433]  t [-0.003, +0.482]
+(d) *  P1/eata, D3                                                                tuned_pbal_drop minus point rule                 k= 6   +0.004 boot [+0.000, +0.010]  t [-0.003, +0.012]
+(d) ** P1/sar, D3                                                                 always_adapt minus KGA                           k= 6   -1.312 boot [-2.215, -0.443]  t [-2.621, -0.002]
+(d) ** P1/sar, D3                                                                 always_freeze minus KGA                          k= 6  +12.702 boot [+6.370, +18.848]  t [+3.590, +21.814]
+(d) *  P1/sar, D3                                                                 confidence_gate minus KGA                        k= 6   -0.963 boot [-1.783, -0.242]  t [-2.100, +0.174]
+(d) *  P1/sar, D3                                                                 entropy_gate minus KGA                           k= 6   -0.774 boot [-1.380, -0.242]  t [-1.624, +0.076]
+(d) *  P1/sar, D3                                                                 drift_kl_gate minus KGA                          k= 6   +9.214 boot [+2.066, +17.582]  t [-2.437, +20.864]
+(d) *  P1/sar, D3                                                                 atc_style_gate minus KGA                         k= 6   -0.464 boot [-0.836, -0.134]  t [-0.971, +0.043]
+(d) *  P1/sar, D3                                                                 tuned_confidence_drop minus KGA                  k= 6   -1.309 boot [-2.215, -0.440]  t [-2.621, +0.002]
+(d) *  P1/sar, D3                                                                 tuned_entropy_drop minus KGA                     k= 6   -1.310 boot [-2.215, -0.440]  t [-2.622, +0.001]
+(d) *  P1/sar, D3                                                                 tuned_marginal_KL minus KGA                      k= 6   -1.310 boot [-2.215, -0.440]  t [-2.621, +0.002]
+(d) ** P1/sar, D3                                                                 tuned_pbal_drop minus KGA                        k= 6   -1.319 boot [-2.219, -0.453]  t [-2.625, -0.013]
+(d) ** P1/sar, D3                                                                 point_rule minus KGA                             k= 6   -1.314 boot [-2.216, -0.447]  t [-2.622, -0.006]
+(d) *  P1/sar, D1                                                                 always_adapt minus KGA                           k= 6   -0.133 boot [-0.279, -0.016]  t [-0.322, +0.057]
+(d) ** P1/sar, D1                                                                 always_freeze minus KGA                          k= 6  +13.881 boot [+8.003, +19.685]  t [+5.340, +22.422]
+(d) *  P1/sar, D2                                                                 always_adapt minus KGA                           k= 6   -0.126 boot [-0.281, -0.005]  t [-0.328, +0.076]
+(d) ** P1/sar, D2                                                                 always_freeze minus KGA                          k= 6  +13.887 boot [+8.036, +19.681]  t [+5.366, +22.409]
+(d) *  P1/sar, D3                                                                 always_adapt minus point rule                    k= 6   +0.003 boot [+0.000, +0.005]  t [-0.002, +0.007]
+(d) ** P1/sar, D3                                                                 always_freeze minus point rule                   k= 6  +14.016 boot [+8.060, +19.843]  t [+5.418, +22.614]
+(d) *  P1/sar, D3                                                                 confidence_gate minus point rule                 k= 6   +0.351 boot [+0.111, +0.631]  t [-0.028, +0.731]
+(d) *  P1/sar, D3                                                                 entropy_gate minus point rule                    k= 6   +0.540 boot [+0.128, +0.955]  t [-0.069, +1.149]
+(d) *  P1/sar, D3                                                                 drift_kl_gate minus point rule                   k= 6  +10.528 boot [+3.071, +18.646]  t [-1.021, +22.077]
+(d) *  P1/sar, D3                                                                 atc_style_gate minus point rule                  k= 6   +0.850 boot [+0.128, +1.579]  t [-0.248, +1.948]
+(d) *  P1/sar, D3                                                                 tuned_confidence_drop minus point rule           k= 6   +0.005 boot [+0.001, +0.009]  t [-0.001, +0.011]
+(d) *  P1/sar, D3                                                                 tuned_entropy_drop minus point rule              k= 6   +0.004 boot [+0.000, +0.009]  t [-0.003, +0.010]
+(d) *  P1/sar, D3                                                                 tuned_marginal_KL minus point rule               k= 6   +0.004 boot [+0.000, +0.010]  t [-0.003, +0.012]
+(d) *  P1/sar, D3                                                                 tuned_pbal_drop minus point rule                 k= 6   -0.005 boot [-0.010, -0.000]  t [-0.012, +0.002]
+(d) ** P2/tent, D3                                                                always_adapt minus KGA                           k=15   +0.745 boot [+0.280, +1.243]  t [+0.195, +1.295]
+(d) ** P2/tent, D3                                                                always_freeze minus KGA                          k=15   +8.342 boot [+5.354, +11.323]  t [+4.959, +11.725]
+(d) ** P2/tent, D3                                                                confidence_gate minus KGA                        k=15   +0.740 boot [+0.280, +1.230]  t [+0.196, +1.283]
+(d) ** P2/tent, D3                                                                entropy_gate minus KGA                           k=15   +0.745 boot [+0.280, +1.243]  t [+0.195, +1.295]
+(d) ** P2/tent, D3                                                                drift_kl_gate minus KGA                          k=15   +8.342 boot [+5.354, +11.323]  t [+4.959, +11.725]
+(d) ** P2/tent, D3                                                                atc_style_gate minus KGA                         k=15   +0.740 boot [+0.280, +1.230]  t [+0.196, +1.283]
+(d)    P2/tent, D3                                                                tuned_confidence_drop minus KGA                  k=15   -0.103 boot [-0.288, +0.059]  t [-0.303, +0.096]
+(d)    P2/tent, D3                                                                tuned_entropy_drop minus KGA                     k=15   -0.128 boot [-0.291, +0.016]  t [-0.305, +0.049]
+(d)    P2/tent, D3                                                                tuned_marginal_KL minus KGA                      k=15   +0.111 boot [-0.068, +0.330]  t [-0.117, +0.339]
+(d)    P2/tent, D3                                                                tuned_pbal_drop minus KGA                        k=15   -0.158 boot [-0.326, +0.002]  t [-0.344, +0.028]
+(d) ** P2/tent, D3                                                                point_rule minus KGA                             k=15   -0.215 boot [-0.385, -0.058]  t [-0.401, -0.028]
+(d) ** P2/tent, D1                                                                always_adapt minus KGA                           k=15   +0.832 boot [+0.388, +1.307]  t [+0.306, +1.358]
+(d) ** P2/tent, D1                                                                always_freeze minus KGA                          k=15   +8.429 boot [+5.438, +11.409]  t [+5.048, +11.811]
+(d) ** P2/tent, D2                                                                always_adapt minus KGA                           k=15   +0.805 boot [+0.351, +1.287]  t [+0.270, +1.340]
+(d) ** P2/tent, D2                                                                always_freeze minus KGA                          k=15   +8.402 boot [+5.421, +11.365]  t [+5.031, +11.774]
+(d) ** P2/tent, D3                                                                always_adapt minus point rule                    k=15   +0.960 boot [+0.582, +1.373]  t [+0.505, +1.415]
+(d) ** P2/tent, D3                                                                always_freeze minus point rule                   k=15   +8.557 boot [+5.545, +11.546]  t [+5.158, +11.956]
+(d) ** P2/tent, D3                                                                confidence_gate minus point rule                 k=15   +0.954 boot [+0.580, +1.362]  t [+0.506, +1.403]
+(d) ** P2/tent, D3                                                                entropy_gate minus point rule                    k=15   +0.960 boot [+0.582, +1.373]  t [+0.505, +1.415]
+(d) ** P2/tent, D3                                                                drift_kl_gate minus point rule                   k=15   +8.557 boot [+5.545, +11.546]  t [+5.158, +11.956]
+(d) ** P2/tent, D3                                                                atc_style_gate minus point rule                  k=15   +0.954 boot [+0.580, +1.362]  t [+0.506, +1.403]
+(d) ** P2/tent, D3                                                                tuned_confidence_drop minus point rule           k=15   +0.112 boot [+0.028, +0.213]  t [+0.006, +0.217]
+(d) ** P2/tent, D3                                                                tuned_entropy_drop minus point rule              k=15   +0.087 boot [+0.023, +0.172]  t [+0.002, +0.171]
+(d) ** P2/tent, D3                                                                tuned_marginal_KL minus point rule               k=15   +0.326 boot [+0.199, +0.475]  t [+0.170, +0.481]
+(d) ** P2/tent, D3                                                                tuned_pbal_drop minus point rule                 k=15   +0.057 boot [+0.021, +0.098]  t [+0.013, +0.101]
+(d)    P2/eata, D3                                                                always_adapt minus KGA                           k=15   -0.229 boot [-0.493, +0.028]  t [-0.523, +0.065]
+(d) ** P2/eata, D3                                                                always_freeze minus KGA                          k=15   +9.953 boot [+6.632, +13.186]  t [+6.224, +13.682]
+(d) ** P2/eata, D3                                                                confidence_gate minus KGA                        k=15   -0.347 boot [-0.557, -0.142]  t [-0.582, -0.113]
+(d) ** P2/eata, D3                                                                entropy_gate minus KGA                           k=15   -0.341 boot [-0.555, -0.131]  t [-0.581, -0.101]
+(d) ** P2/eata, D3                                                                drift_kl_gate minus KGA                          k=15   +9.953 boot [+6.632, +13.186]  t [+6.224, +13.682]
+(d) ** P2/eata, D3                                                                atc_style_gate minus KGA                         k=15   -0.371 boot [-0.578, -0.164]  t [-0.604, -0.137]
+(d) ** P2/eata, D3                                                                tuned_confidence_drop minus KGA                  k=15   -0.413 boot [-0.599, -0.221]  t [-0.629, -0.197]
+(d) ** P2/eata, D3                                                                tuned_entropy_drop minus KGA                     k=15   -0.417 boot [-0.607, -0.223]  t [-0.636, -0.198]
+(d) ** P2/eata, D3                                                                tuned_marginal_KL minus KGA                      k=15   -0.304 boot [-0.503, -0.114]  t [-0.523, -0.085]
+(d) ** P2/eata, D3                                                                tuned_pbal_drop minus KGA                        k=15   -0.437 boot [-0.607, -0.266]  t [-0.630, -0.244]
+(d) ** P2/eata, D3                                                                point_rule minus KGA                             k=15   -0.485 boot [-0.662, -0.305]  t [-0.687, -0.283]
+(d)    P2/eata, D1                                                                always_adapt minus KGA                           k=15   +0.029 boot [-0.135, +0.202]  t [-0.162, +0.220]
+(d) ** P2/eata, D1                                                                always_freeze minus KGA                          k=15  +10.211 boot [+6.881, +13.463]  t [+6.482, +13.940]
+(d)    P2/eata, D2                                                                always_adapt minus KGA                           k=15   -0.032 boot [-0.234, +0.172]  t [-0.262, +0.198]
+(d) ** P2/eata, D2                                                                always_freeze minus KGA                          k=15  +10.150 boot [+6.837, +13.378]  t [+6.442, +13.859]
+(d) ** P2/eata, D3                                                                always_adapt minus point rule                    k=15   +0.256 boot [+0.108, +0.425]  t [+0.074, +0.438]
+(d) ** P2/eata, D3                                                                always_freeze minus point rule                   k=15  +10.439 boot [+7.183, +13.622]  t [+6.800, +14.077]
+(d) ** P2/eata, D3                                                                confidence_gate minus point rule                 k=15   +0.138 boot [+0.070, +0.210]  t [+0.057, +0.219]
+(d) ** P2/eata, D3                                                                entropy_gate minus point rule                    k=15   +0.144 boot [+0.072, +0.221]  t [+0.059, +0.230]
+(d) ** P2/eata, D3                                                                drift_kl_gate minus point rule                   k=15  +10.439 boot [+7.183, +13.622]  t [+6.800, +14.077]
+(d) ** P2/eata, D3                                                                atc_style_gate minus point rule                  k=15   +0.115 boot [+0.062, +0.172]  t [+0.053, +0.177]
+(d) ** P2/eata, D3                                                                tuned_confidence_drop minus point rule           k=15   +0.072 boot [+0.045, +0.103]  t [+0.039, +0.106]
+(d) ** P2/eata, D3                                                                tuned_entropy_drop minus point rule              k=15   +0.068 boot [+0.039, +0.101]  t [+0.034, +0.103]
+(d) ** P2/eata, D3                                                                tuned_marginal_KL minus point rule               k=15   +0.181 boot [+0.106, +0.270]  t [+0.088, +0.275]
+(d) ** P2/eata, D3                                                                tuned_pbal_drop minus point rule                 k=15   +0.049 boot [+0.023, +0.076]  t [+0.019, +0.079]
+(d) ** P2/sar, D3                                                                 always_adapt minus KGA                           k=15   -0.832 boot [-1.156, -0.513]  t [-1.198, -0.467]
+(d) ** P2/sar, D3                                                                 always_freeze minus KGA                          k=15  +11.548 boot [+7.975, +14.983]  t [+7.585, +15.512]
+(d)    P2/sar, D3                                                                 confidence_gate minus KGA                        k=15   -0.104 boot [-0.730, +0.858]  t [-1.045, +0.836]
+(d)    P2/sar, D3                                                                 entropy_gate minus KGA                           k=15   -0.010 boot [-0.532, +0.816]  t [-0.811, +0.792]
+(d)    P2/sar, D3                                                                 drift_kl_gate minus KGA                          k=15   +0.282 boot [-1.118, +2.778]  t [-2.233, +2.797]
+(d)    P2/sar, D3                                                                 atc_style_gate minus KGA                         k=15   +0.796 boot [-0.633, +2.771]  t [-1.183, +2.775]
+(d) ** P2/sar, D3                                                                 tuned_confidence_drop minus KGA                  k=15   -0.835 boot [-1.160, -0.515]  t [-1.201, -0.468]
+(d) ** P2/sar, D3                                                                 tuned_entropy_drop minus KGA                     k=15   -0.835 boot [-1.162, -0.516]  t [-1.203, -0.467]
+(d) ** P2/sar, D3                                                                 tuned_marginal_KL minus KGA                      k=15   -0.837 boot [-1.164, -0.519]  t [-1.204, -0.470]
+(d) ** P2/sar, D3                                                                 tuned_pbal_drop minus KGA                        k=15   -0.836 boot [-1.163, -0.517]  t [-1.204, -0.469]
+(d) ** P2/sar, D3                                                                 point_rule minus KGA                             k=15   -0.834 boot [-1.160, -0.514]  t [-1.201, -0.467]
+(d) ** P2/sar, D1                                                                 always_adapt minus KGA                           k=15   -0.145 boot [-0.215, -0.078]  t [-0.224, -0.066]
+(d) ** P2/sar, D1                                                                 always_freeze minus KGA                          k=15  +12.235 boot [+8.822, +15.586]  t [+8.392, +16.079]
+(d) ** P2/sar, D2                                                                 always_adapt minus KGA                           k=15   -0.248 boot [-0.345, -0.155]  t [-0.357, -0.140]
+(d) ** P2/sar, D2                                                                 always_freeze minus KGA                          k=15  +12.132 boot [+8.709, +15.475]  t [+8.296, +15.969]
+(d)    P2/sar, D3                                                                 always_adapt minus point rule                    k=15   +0.002 boot [-0.000, +0.006]  t [-0.002, +0.006]
+(d) ** P2/sar, D3                                                                 always_freeze minus point rule                   k=15  +12.383 boot [+8.988, +15.694]  t [+8.581, +16.184]
+(d) *  P2/sar, D3                                                                 confidence_gate minus point rule                 k=15   +0.730 boot [+0.237, +1.531]  t [-0.057, +1.517]
+(d) ** P2/sar, D3                                                                 entropy_gate minus point rule                    k=15   +0.824 boot [+0.333, +1.546]  t [+0.124, +1.525]
+(d)    P2/sar, D3                                                                 drift_kl_gate minus point rule                   k=15   +1.116 boot [-0.000, +3.348]  t [-1.274, +3.507]
+(d) *  P2/sar, D3                                                                 atc_style_gate minus point rule                  k=15   +1.630 boot [+0.301, +3.520]  t [-0.257, +3.518]
+(d)    P2/sar, D3                                                                 tuned_confidence_drop minus point rule           k=15   -0.000 boot [-0.001, +0.000]  t [-0.001, +0.001]
+(d)    P2/sar, D3                                                                 tuned_entropy_drop minus point rule              k=15   -0.001 boot [-0.005, +0.001]  t [-0.005, +0.002]
+(d)    P2/sar, D3                                                                 tuned_marginal_KL minus point rule               k=15   -0.003 boot [-0.007, +0.000]  t [-0.007, +0.001]
+(d)    P2/sar, D3                                                                 tuned_pbal_drop minus point rule                 k=15   -0.002 boot [-0.005, +0.000]  t [-0.005, +0.001]
+(e) ** RxRx1, six candidates pooled, scikit-learn 1.9.0                           always_adapt minus KGA                           k=15   +6.267 boot [+5.995, +6.538]  t [+5.960, +6.575]
+(e) ** RxRx1, six candidates pooled, scikit-learn 1.9.0                           always_adapt minus KGA                           k=12   +6.267 boot [+5.519, +7.033]  t [+5.362, +7.172]
+(e)    RxRx1, six candidates pooled, scikit-learn 1.9.0                           always_freeze minus KGA                          k=15   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e)    RxRx1, six candidates pooled, scikit-learn 1.9.0                           always_freeze minus KGA                          k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** RxRx1, six candidates pooled, scikit-learn 1.9.0                           confidence_gate minus KGA                        k=15   +1.815 boot [+1.554, +2.101]  t [+1.502, +2.128]
+(e) ** RxRx1, six candidates pooled, scikit-learn 1.9.0                           confidence_gate minus KGA                        k=12   +1.815 boot [+1.396, +2.243]  t [+1.305, +2.325]
+(e) ** RxRx1, six candidates pooled, scikit-learn 1.9.0                           entropy_gate minus KGA                           k=15   +1.371 boot [+1.219, +1.536]  t [+1.190, +1.552]
+(e) ** RxRx1, six candidates pooled, scikit-learn 1.9.0                           entropy_gate minus KGA                           k=12   +1.371 boot [+0.884, +1.870]  t [+0.781, +1.961]
+(e)    RxRx1, six candidates pooled, scikit-learn 1.9.0                           point_rule minus KGA                             k=15   +0.005 boot [-0.026, +0.044]  t [-0.035, +0.045]
+(e)    RxRx1, six candidates pooled, scikit-learn 1.9.0                           point_rule minus KGA                             k=12   +0.005 boot [-0.035, +0.037]  t [-0.038, +0.048]
+(e) ** RxRx1, without online SAR, scikit-learn 1.9.0                              always_adapt minus KGA                           k=15   +2.353 boot [+2.077, +2.628]  t [+2.041, +2.665]
+(e) ** RxRx1, without online SAR, scikit-learn 1.9.0                              always_adapt minus KGA                           k=12   +2.353 boot [+1.725, +2.999]  t [+1.591, +3.115]
+(e)    RxRx1, without online SAR, scikit-learn 1.9.0                              always_freeze minus KGA                          k=15   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e)    RxRx1, without online SAR, scikit-learn 1.9.0                              always_freeze minus KGA                          k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** RxRx1, without online SAR, scikit-learn 1.9.0                              confidence_gate minus KGA                        k=15   +1.740 boot [+1.547, +1.949]  t [+1.511, +1.970]
+(e) ** RxRx1, without online SAR, scikit-learn 1.9.0                              confidence_gate minus KGA                        k=12   +1.740 boot [+1.055, +2.454]  t [+0.903, +2.578]
+(e) ** RxRx1, without online SAR, scikit-learn 1.9.0                              entropy_gate minus KGA                           k=15   +1.528 boot [+1.365, +1.696]  t [+1.340, +1.716]
+(e) ** RxRx1, without online SAR, scikit-learn 1.9.0                              entropy_gate minus KGA                           k=12   +1.528 boot [+0.892, +2.186]  t [+0.755, +2.301]
+(e)    RxRx1, without online SAR, scikit-learn 1.9.0                              point_rule minus KGA                             k=15   +0.006 boot [-0.031, +0.053]  t [-0.042, +0.054]
+(e)    RxRx1, without online SAR, scikit-learn 1.9.0                              point_rule minus KGA                             k=12   +0.006 boot [-0.042, +0.044]  t [-0.045, +0.058]
+(e) ** RxRx1, eata_episodic, scikit-learn 1.9.0                                   always_adapt minus KGA                           k=15   +0.622 boot [+0.403, +0.830]  t [+0.381, +0.863]
+(e) ** RxRx1, eata_episodic, scikit-learn 1.9.0                                   always_adapt minus KGA                           k=12   +0.622 boot [+0.380, +0.844]  t [+0.347, +0.896]
+(e)    RxRx1, eata_episodic, scikit-learn 1.9.0                                   always_freeze minus KGA                          k=15   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e)    RxRx1, eata_episodic, scikit-learn 1.9.0                                   always_freeze minus KGA                          k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** RxRx1, eata_episodic, scikit-learn 1.9.0                                   confidence_gate minus KGA                        k=15   +0.320 boot [+0.176, +0.457]  t [+0.161, +0.479]
+(e) ** RxRx1, eata_episodic, scikit-learn 1.9.0                                   confidence_gate minus KGA                        k=12   +0.320 boot [+0.107, +0.548]  t [+0.061, +0.579]
+(e) ** RxRx1, eata_episodic, scikit-learn 1.9.0                                   entropy_gate minus KGA                           k=15   +0.195 boot [+0.072, +0.315]  t [+0.058, +0.333]
+(e)    RxRx1, eata_episodic, scikit-learn 1.9.0                                   entropy_gate minus KGA                           k=12   +0.195 boot [-0.027, +0.445]  t [-0.084, +0.474]
+(e)    RxRx1, eata_episodic, scikit-learn 1.9.0                                   point_rule minus KGA                             k=15   +0.050 boot [-0.023, +0.140]  t [-0.043, +0.142]
+(e)    RxRx1, eata_episodic, scikit-learn 1.9.0                                   point_rule minus KGA                             k=12   +0.050 boot [-0.054, +0.161]  t [-0.076, +0.176]
+(e) ** RxRx1, eata_online, scikit-learn 1.9.0                                     always_adapt minus KGA                           k=15   +0.777 boot [+0.561, +0.983]  t [+0.538, +1.016]
+(e) ** RxRx1, eata_online, scikit-learn 1.9.0                                     always_adapt minus KGA                           k=12   +0.777 boot [+0.180, +1.393]  t [+0.053, +1.500]
+(e)    RxRx1, eata_online, scikit-learn 1.9.0                                     always_freeze minus KGA                          k=15   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e)    RxRx1, eata_online, scikit-learn 1.9.0                                     always_freeze minus KGA                          k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** RxRx1, eata_online, scikit-learn 1.9.0                                     confidence_gate minus KGA                        k=15   +0.613 boot [+0.472, +0.769]  t [+0.445, +0.781]
+(e) *  RxRx1, eata_online, scikit-learn 1.9.0                                     confidence_gate minus KGA                        k=12   +0.613 boot [+0.077, +1.217]  t [-0.068, +1.294]
+(e) ** RxRx1, eata_online, scikit-learn 1.9.0                                     entropy_gate minus KGA                           k=15   +0.564 boot [+0.409, +0.729]  t [+0.384, +0.745]
+(e) *  RxRx1, eata_online, scikit-learn 1.9.0                                     entropy_gate minus KGA                           k=12   +0.564 boot [+0.075, +1.124]  t [-0.060, +1.188]
+(e)    RxRx1, eata_online, scikit-learn 1.9.0                                     point_rule minus KGA                             k=15   -0.065 boot [-0.162, +0.029]  t [-0.172, +0.042]
+(e)    RxRx1, eata_online, scikit-learn 1.9.0                                     point_rule minus KGA                             k=12   -0.065 boot [-0.179, +0.047]  t [-0.199, +0.068]
+(e) ** RxRx1, sar_episodic, scikit-learn 1.9.0                                    always_adapt minus KGA                           k=15   +4.282 boot [+3.726, +4.816]  t [+3.663, +4.900]
+(e) ** RxRx1, sar_episodic, scikit-learn 1.9.0                                    always_adapt minus KGA                           k=12   +4.282 boot [+4.020, +4.579]  t [+3.951, +4.612]
+(e)    RxRx1, sar_episodic, scikit-learn 1.9.0                                    always_freeze minus KGA                          k=15   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e)    RxRx1, sar_episodic, scikit-learn 1.9.0                                    always_freeze minus KGA                          k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** RxRx1, sar_episodic, scikit-learn 1.9.0                                    confidence_gate minus KGA                        k=15   +1.684 boot [+1.314, +2.091]  t [+1.243, +2.125]
+(e) ** RxRx1, sar_episodic, scikit-learn 1.9.0                                    confidence_gate minus KGA                        k=12   +1.684 boot [+0.983, +2.500]  t [+0.785, +2.583]
+(e) ** RxRx1, sar_episodic, scikit-learn 1.9.0                                    entropy_gate minus KGA                           k=15   +0.795 boot [+0.600, +1.005]  t [+0.567, +1.024]
+(e) ** RxRx1, sar_episodic, scikit-learn 1.9.0                                    entropy_gate minus KGA                           k=12   +0.795 boot [+0.229, +1.549]  t [+0.007, +1.583]
+(e)    RxRx1, sar_episodic, scikit-learn 1.9.0                                    point_rule minus KGA                             k=15   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e)    RxRx1, sar_episodic, scikit-learn 1.9.0                                    point_rule minus KGA                             k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** RxRx1, sar_online, scikit-learn 1.9.0                                      always_adapt minus KGA                           k=15  +25.839 boot [+25.534, +26.161]  t [+25.482, +26.195]
+(e) ** RxRx1, sar_online, scikit-learn 1.9.0                                      always_adapt minus KGA                           k=12  +25.839 boot [+24.451, +27.260]  t [+24.161, +27.517]
+(e)    RxRx1, sar_online, scikit-learn 1.9.0                                      always_freeze minus KGA                          k=15   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e)    RxRx1, sar_online, scikit-learn 1.9.0                                      always_freeze minus KGA                          k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** RxRx1, sar_online, scikit-learn 1.9.0                                      confidence_gate minus KGA                        k=15   +2.189 boot [+1.178, +3.295]  t [+0.986, +3.391]
+(e) ** RxRx1, sar_online, scikit-learn 1.9.0                                      confidence_gate minus KGA                        k=12   +2.189 boot [+0.791, +3.848]  t [+0.356, +4.022]
+(e) *  RxRx1, sar_online, scikit-learn 1.9.0                                      entropy_gate minus KGA                           k=15   +0.586 boot [+0.110, +1.166]  t [-0.019, +1.191]
+(e)    RxRx1, sar_online, scikit-learn 1.9.0                                      entropy_gate minus KGA                           k=12   +0.586 boot [+0.000, +1.367]  t [-0.205, +1.377]
+(e)    RxRx1, sar_online, scikit-learn 1.9.0                                      point_rule minus KGA                             k=15   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e)    RxRx1, sar_online, scikit-learn 1.9.0                                      point_rule minus KGA                             k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** RxRx1, tent_episodic, scikit-learn 1.9.0                                   always_adapt minus KGA                           k=15   +0.560 boot [+0.326, +0.786]  t [+0.302, +0.818]
+(e) ** RxRx1, tent_episodic, scikit-learn 1.9.0                                   always_adapt minus KGA                           k=12   +0.560 boot [+0.341, +0.768]  t [+0.306, +0.814]
+(e)    RxRx1, tent_episodic, scikit-learn 1.9.0                                   always_freeze minus KGA                          k=15   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e)    RxRx1, tent_episodic, scikit-learn 1.9.0                                   always_freeze minus KGA                          k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** RxRx1, tent_episodic, scikit-learn 1.9.0                                   confidence_gate minus KGA                        k=15   +0.560 boot [+0.326, +0.786]  t [+0.302, +0.818]
+(e) ** RxRx1, tent_episodic, scikit-learn 1.9.0                                   confidence_gate minus KGA                        k=12   +0.560 boot [+0.341, +0.768]  t [+0.306, +0.814]
+(e) ** RxRx1, tent_episodic, scikit-learn 1.9.0                                   entropy_gate minus KGA                           k=15   +0.560 boot [+0.326, +0.786]  t [+0.302, +0.818]
+(e) ** RxRx1, tent_episodic, scikit-learn 1.9.0                                   entropy_gate minus KGA                           k=12   +0.560 boot [+0.341, +0.768]  t [+0.306, +0.814]
+(e)    RxRx1, tent_episodic, scikit-learn 1.9.0                                   point_rule minus KGA                             k=15   +0.029 boot [-0.030, +0.103]  t [-0.047, +0.105]
+(e)    RxRx1, tent_episodic, scikit-learn 1.9.0                                   point_rule minus KGA                             k=12   +0.029 boot [-0.062, +0.109]  t [-0.070, +0.129]
+(e) ** RxRx1, tent_online, scikit-learn 1.9.0                                     always_adapt minus KGA                           k=15   +5.525 boot [+5.149, +5.947]  t [+5.078, +5.973]
+(e) ** RxRx1, tent_online, scikit-learn 1.9.0                                     always_adapt minus KGA                           k=12   +5.525 boot [+3.277, +7.881]  t [+2.728, +8.322]
+(e)    RxRx1, tent_online, scikit-learn 1.9.0                                     always_freeze minus KGA                          k=15   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e)    RxRx1, tent_online, scikit-learn 1.9.0                                     always_freeze minus KGA                          k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** RxRx1, tent_online, scikit-learn 1.9.0                                     confidence_gate minus KGA                        k=15   +5.525 boot [+5.149, +5.947]  t [+5.078, +5.973]
+(e) ** RxRx1, tent_online, scikit-learn 1.9.0                                     confidence_gate minus KGA                        k=12   +5.525 boot [+3.277, +7.881]  t [+2.728, +8.322]
+(e) ** RxRx1, tent_online, scikit-learn 1.9.0                                     entropy_gate minus KGA                           k=15   +5.525 boot [+5.149, +5.947]  t [+5.078, +5.973]
+(e) ** RxRx1, tent_online, scikit-learn 1.9.0                                     entropy_gate minus KGA                           k=12   +5.525 boot [+3.277, +7.881]  t [+2.728, +8.322]
+(e)    RxRx1, tent_online, scikit-learn 1.9.0                                     point_rule minus KGA                             k=15   +0.017 boot [-0.022, +0.061]  t [-0.029, +0.064]
+(e)    RxRx1, tent_online, scikit-learn 1.9.0                                     point_rule minus KGA                             k=12   +0.017 boot [+0.000, +0.037]  t [-0.004, +0.039]
+(e) ** CIFAR-10.1/tent, B1_protocol_K, scikit-learn 1.9.0                         always_adapt minus KGA                           k=12   +1.731 boot [+0.687, +2.823]  t [+0.464, +2.999]
+(e)    CIFAR-10.1/tent, B1_protocol_K, scikit-learn 1.9.0                         always_freeze minus KGA                          k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** CIFAR-10.1/tent, B1_protocol_K, scikit-learn 1.9.0                         confidence_gate minus KGA                        k=12   +1.748 boot [+0.727, +2.825]  t [+0.501, +2.995]
+(e) ** CIFAR-10.1/tent, B1_protocol_K, scikit-learn 1.9.0                         entropy_gate minus KGA                           k=12   +1.773 boot [+0.762, +2.837]  t [+0.540, +3.006]
+(e)    CIFAR-10.1/tent, B1_protocol_K, scikit-learn 1.9.0                         point_rule minus KGA                             k=12   -0.019 boot [-0.175, +0.119]  t [-0.191, +0.154]
+(e)    CIFAR-10.1/eata, B1_protocol_K, scikit-learn 1.9.0                         always_adapt minus KGA                           k=12   +0.275 boot [-0.088, +0.673]  t [-0.172, +0.722]
+(e)    CIFAR-10.1/eata, B1_protocol_K, scikit-learn 1.9.0                         always_freeze minus KGA                          k=12   +0.017 boot [+0.000, +0.042]  t [-0.009, +0.042]
+(e) ** CIFAR-10.1/eata, B1_protocol_K, scikit-learn 1.9.0                         confidence_gate minus KGA                        k=12   +0.352 boot [+0.083, +0.673]  t [+0.002, +0.702]
+(e) ** CIFAR-10.1/eata, B1_protocol_K, scikit-learn 1.9.0                         entropy_gate minus KGA                           k=12   +0.371 boot [+0.115, +0.683]  t [+0.032, +0.710]
+(e)    CIFAR-10.1/eata, B1_protocol_K, scikit-learn 1.9.0                         point_rule minus KGA                             k=12   -0.100 boot [-0.244, +0.023]  t [-0.257, +0.057]
+(e) ** CIFAR-10.1/sar, B1_protocol_K, scikit-learn 1.9.0                          always_adapt minus KGA                           k=12   -0.279 boot [-0.419, -0.146]  t [-0.442, -0.116]
+(e) ** CIFAR-10.1/sar, B1_protocol_K, scikit-learn 1.9.0                          always_freeze minus KGA                          k=12   +0.498 boot [+0.344, +0.642]  t [+0.321, +0.674]
+(e) ** CIFAR-10.1/sar, B1_protocol_K, scikit-learn 1.9.0                          confidence_gate minus KGA                        k=12   +0.498 boot [+0.344, +0.642]  t [+0.321, +0.674]
+(e) ** CIFAR-10.1/sar, B1_protocol_K, scikit-learn 1.9.0                          entropy_gate minus KGA                           k=12   +0.498 boot [+0.344, +0.642]  t [+0.321, +0.674]
+(e) ** CIFAR-10.1/sar, B1_protocol_K, scikit-learn 1.9.0                          point_rule minus KGA                             k=12   -0.279 boot [-0.419, -0.146]  t [-0.442, -0.116]
+(e) ** CIFAR-10.1/tent, B2_crossfit_five_seeds, scikit-learn 1.9.0                always_adapt minus KGA                           k=12   +1.557 boot [+0.527, +2.617]  t [+0.300, +2.815]
+(e)    CIFAR-10.1/tent, B2_crossfit_five_seeds, scikit-learn 1.9.0                always_freeze minus KGA                          k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** CIFAR-10.1/tent, B2_crossfit_five_seeds, scikit-learn 1.9.0                confidence_gate minus KGA                        k=12   +1.658 boot [+0.694, +2.664]  t [+0.468, +2.849]
+(e) ** CIFAR-10.1/tent, B2_crossfit_five_seeds, scikit-learn 1.9.0                entropy_gate minus KGA                           k=12   +1.691 boot [+0.742, +2.679]  t [+0.522, +2.860]
+(e) ** CIFAR-10.1/tent, B2_crossfit_five_seeds, scikit-learn 1.9.0                point_rule minus KGA                             k=12   -0.128 boot [-0.220, -0.048]  t [-0.231, -0.025]
+(e)    CIFAR-10.1/eata, B2_crossfit_five_seeds, scikit-learn 1.9.0                always_adapt minus KGA                           k=12   +0.207 boot [-0.248, +0.700]  t [-0.358, +0.771]
+(e)    CIFAR-10.1/eata, B2_crossfit_five_seeds, scikit-learn 1.9.0                always_freeze minus KGA                          k=12   +0.011 boot [+0.000, +0.028]  t [-0.007, +0.028]
+(e) *  CIFAR-10.1/eata, B2_crossfit_five_seeds, scikit-learn 1.9.0                confidence_gate minus KGA                        k=12   +0.332 boot [+0.055, +0.664]  t [-0.030, +0.693]
+(e) ** CIFAR-10.1/eata, B2_crossfit_five_seeds, scikit-learn 1.9.0                entropy_gate minus KGA                           k=12   +0.371 boot [+0.113, +0.685]  t [+0.033, +0.709]
+(e)    CIFAR-10.1/eata, B2_crossfit_five_seeds, scikit-learn 1.9.0                point_rule minus KGA                             k=12   -0.118 boot [-0.306, +0.056]  t [-0.333, +0.097]
+(e) ** CIFAR-10.1/sar, B2_crossfit_five_seeds, scikit-learn 1.9.0                 always_adapt minus KGA                           k=12   -0.559 boot [-0.726, -0.396]  t [-0.755, -0.364]
+(e) ** CIFAR-10.1/sar, B2_crossfit_five_seeds, scikit-learn 1.9.0                 always_freeze minus KGA                          k=12   +0.297 boot [+0.198, +0.397]  t [+0.180, +0.415]
+(e) ** CIFAR-10.1/sar, B2_crossfit_five_seeds, scikit-learn 1.9.0                 confidence_gate minus KGA                        k=12   +0.297 boot [+0.198, +0.397]  t [+0.180, +0.415]
+(e) ** CIFAR-10.1/sar, B2_crossfit_five_seeds, scikit-learn 1.9.0                 entropy_gate minus KGA                           k=12   +0.297 boot [+0.198, +0.397]  t [+0.180, +0.415]
+(e) ** CIFAR-10.1/sar, B2_crossfit_five_seeds, scikit-learn 1.9.0                 point_rule minus KGA                             k=12   -0.559 boot [-0.726, -0.396]  t [-0.755, -0.364]
+(e) ** CIFAR-10.1/tent, B3_archived_decisions, scikit-learn 1.9.0                 always_adapt minus KGA                           k=12   +1.557 boot [+0.527, +2.617]  t [+0.300, +2.815]
+(e)    CIFAR-10.1/tent, B3_archived_decisions, scikit-learn 1.9.0                 always_freeze minus KGA                          k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** CIFAR-10.1/tent, B3_archived_decisions, scikit-learn 1.9.0                 confidence_gate minus KGA                        k=12   +1.658 boot [+0.694, +2.664]  t [+0.468, +2.849]
+(e) ** CIFAR-10.1/tent, B3_archived_decisions, scikit-learn 1.9.0                 entropy_gate minus KGA                           k=12   +1.691 boot [+0.742, +2.679]  t [+0.522, +2.860]
+(e) ** CIFAR-10.1/tent, B3_archived_decisions, scikit-learn 1.9.0                 point_rule minus KGA                             k=12   -0.095 boot [-0.183, -0.021]  t [-0.190, -0.000]
+(e)    CIFAR-10.1/eata, B3_archived_decisions, scikit-learn 1.9.0                 always_adapt minus KGA                           k=12   +0.208 boot [-0.247, +0.703]  t [-0.356, +0.773]
+(e)    CIFAR-10.1/eata, B3_archived_decisions, scikit-learn 1.9.0                 always_freeze minus KGA                          k=12   +0.012 boot [+0.000, +0.033]  t [-0.008, +0.033]
+(e) *  CIFAR-10.1/eata, B3_archived_decisions, scikit-learn 1.9.0                 confidence_gate minus KGA                        k=12   +0.333 boot [+0.053, +0.667]  t [-0.030, +0.697]
+(e) ** CIFAR-10.1/eata, B3_archived_decisions, scikit-learn 1.9.0                 entropy_gate minus KGA                           k=12   +0.373 boot [+0.116, +0.687]  t [+0.035, +0.710]
+(e) *  CIFAR-10.1/eata, B3_archived_decisions, scikit-learn 1.9.0                 point_rule minus KGA                             k=12   -0.186 boot [-0.362, -0.023]  t [-0.388, +0.016]
+(e) ** CIFAR-10.1/sar, B3_archived_decisions, scikit-learn 1.9.0                  always_adapt minus KGA                           k=12   -0.436 boot [-0.536, -0.343]  t [-0.549, -0.323]
+(e) ** CIFAR-10.1/sar, B3_archived_decisions, scikit-learn 1.9.0                  always_freeze minus KGA                          k=12   +0.421 boot [+0.334, +0.512]  t [+0.316, +0.525]
+(e) ** CIFAR-10.1/sar, B3_archived_decisions, scikit-learn 1.9.0                  confidence_gate minus KGA                        k=12   +0.421 boot [+0.334, +0.512]  t [+0.316, +0.525]
+(e) ** CIFAR-10.1/sar, B3_archived_decisions, scikit-learn 1.9.0                  entropy_gate minus KGA                           k=12   +0.421 boot [+0.334, +0.512]  t [+0.316, +0.525]
+(e) ** CIFAR-10.1/sar, B3_archived_decisions, scikit-learn 1.9.0                  point_rule minus KGA                             k=12   -0.427 boot [-0.531, -0.329]  t [-0.545, -0.308]
+(e)    cifar10c/tent, pooled-seed study, type held out, scikit-learn 1.9.0        point_rule minus KGA_constant, harm weight 1     k= 6   -0.141 boot [-0.308, +0.008]  t [-0.370, +0.089]
+(e)    cifar10c/tent, pooled-seed study, type held out, scikit-learn 1.9.0        point_rule minus KGA_constant, harm weight 5     k= 6   +0.072 boot [-0.181, +0.293]  t [-0.273, +0.417]
+(e) *  cifar10c/tent, pooled-seed study, type held out, scikit-learn 1.9.0        point_rule minus KGA_constant, harm weight 20    k= 6   +0.868 boot [+0.046, +1.922]  t [-0.530, +2.266]
+(e)    cifar10c/tent, pooled-seed study, type held out, scikit-learn 1.9.0        point_rule minus KGA_scaled, harm weight 1       k= 6   -0.058 boot [-0.200, +0.047]  t [-0.244, +0.128]
+(e)    cifar10c/tent, pooled-seed study, type held out, scikit-learn 1.9.0        point_rule minus KGA_scaled, harm weight 5       k= 6   +0.153 boot [-0.129, +0.467]  t [-0.277, +0.584]
+(e) *  cifar10c/tent, pooled-seed study, type held out, scikit-learn 1.9.0        point_rule minus KGA_scaled, harm weight 20      k= 6   +0.946 boot [+0.082, +2.112]  t [-0.575, +2.467]
+(e) *  cifar10c/eata, pooled-seed study, type held out, scikit-learn 1.9.0        point_rule minus KGA_constant, harm weight 1     k= 6   -0.123 boot [-0.293, -0.008]  t [-0.340, +0.093]
+(e)    cifar10c/eata, pooled-seed study, type held out, scikit-learn 1.9.0        point_rule minus KGA_constant, harm weight 5     k= 6   -0.048 boot [-0.237, +0.107]  t [-0.289, +0.193]
+(e)    cifar10c/eata, pooled-seed study, type held out, scikit-learn 1.9.0        point_rule minus KGA_constant, harm weight 20    k= 6   +0.235 boot [-0.036, +0.577]  t [-0.209, +0.678]
+(e) *  cifar10c/eata, pooled-seed study, type held out, scikit-learn 1.9.0        point_rule minus KGA_scaled, harm weight 1       k= 6   -0.060 boot [-0.118, -0.004]  t [-0.142, +0.023]
+(e)    cifar10c/eata, pooled-seed study, type held out, scikit-learn 1.9.0        point_rule minus KGA_scaled, harm weight 5       k= 6   +0.015 boot [-0.059, +0.117]  t [-0.111, +0.142]
+(e) *  cifar10c/eata, pooled-seed study, type held out, scikit-learn 1.9.0        point_rule minus KGA_scaled, harm weight 20      k= 6   +0.297 boot [+0.089, +0.606]  t [-0.086, +0.680]
+(e)    cifar10c/sar, pooled-seed study, type held out, scikit-learn 1.9.0         point_rule minus KGA_constant, harm weight 1     k= 6   -0.099 boot [-0.217, +0.002]  t [-0.267, +0.068]
+(e)    cifar10c/sar, pooled-seed study, type held out, scikit-learn 1.9.0         point_rule minus KGA_constant, harm weight 5     k= 6   +0.034 boot [-0.163, +0.231]  t [-0.253, +0.321]
+(e)    cifar10c/sar, pooled-seed study, type held out, scikit-learn 1.9.0         point_rule minus KGA_constant, harm weight 20    k= 6   +0.535 boot [-0.066, +1.150]  t [-0.382, +1.453]
+(e)    cifar10c/sar, pooled-seed study, type held out, scikit-learn 1.9.0         point_rule minus KGA_scaled, harm weight 1       k= 6   -0.047 boot [-0.130, +0.002]  t [-0.151, +0.057]
+(e)    cifar10c/sar, pooled-seed study, type held out, scikit-learn 1.9.0         point_rule minus KGA_scaled, harm weight 5       k= 6   +0.084 boot [-0.063, +0.232]  t [-0.137, +0.306]
+(e) *  cifar10c/sar, pooled-seed study, type held out, scikit-learn 1.9.0         point_rule minus KGA_scaled, harm weight 20      k= 6   +0.578 boot [+0.028, +1.141]  t [-0.288, +1.443]
+(e) ** cifar10c/tent, E1_saved_decisions                                          POEM_named_rule minus KGA                        k= 6   +0.706 boot [+0.488, +0.896]  t [+0.406, +1.005]
+(e) ** cifar10c/tent, E1_saved_decisions                                          AETTA_named_rule minus KGA                       k= 6   +0.559 boot [+0.222, +0.817]  t [+0.116, +1.003]
+(e) *  cifar10c/eata, E1_saved_decisions                                          POEM_named_rule minus KGA                        k= 6   +0.224 boot [+0.035, +0.390]  t [-0.024, +0.472]
+(e)    cifar10c/eata, E1_saved_decisions                                          AETTA_named_rule minus KGA                       k= 6   +0.074 boot [-0.088, +0.201]  t [-0.139, +0.287]
+(e) ** cifar10c/pooled_tent_eata, E1_saved_decisions                              POEM_named_rule minus KGA                        k= 6   +0.465 boot [+0.326, +0.577]  t [+0.281, +0.649]
+(e) ** cifar10c/pooled_tent_eata, E1_saved_decisions                              AETTA_named_rule minus KGA                       k= 6   +0.316 boot [+0.096, +0.509]  t [+0.014, +0.619]
+(e) ** cifar10c/tent, E2_functions_on_current_records                             POEM_named_rule minus KGA                        k= 6   +0.706 boot [+0.488, +0.896]  t [+0.406, +1.005]
+(e) ** cifar10c/tent, E2_functions_on_current_records                             AETTA_named_rule minus KGA                       k= 6   +0.559 boot [+0.219, +0.814]  t [+0.116, +1.001]
+(e) *  cifar10c/eata, E2_functions_on_current_records                             POEM_named_rule minus KGA                        k= 6   +0.222 boot [+0.035, +0.388]  t [-0.026, +0.471]
+(e)    cifar10c/eata, E2_functions_on_current_records                             AETTA_named_rule minus KGA                       k= 6   +0.072 boot [-0.088, +0.200]  t [-0.140, +0.284]
+(e) *  cifar10c/sar, E2_functions_on_current_records                              POEM_named_rule minus KGA                        k= 6   +0.476 boot [+0.008, +0.995]  t [-0.285, +1.237]
+(e)    cifar10c/sar, E2_functions_on_current_records                              AETTA_named_rule minus KGA                       k= 6   +0.130 boot [+0.000, +0.374]  t [-0.180, +0.441]
+(e) ** cifar10c/pooled_tent_eata_sar, E2_functions_on_current_records             POEM_named_rule minus KGA                        k= 6   +0.468 boot [+0.373, +0.601]  t [+0.296, +0.640]
+(e) ** cifar10c/pooled_tent_eata_sar, E2_functions_on_current_records             AETTA_named_rule minus KGA                       k= 6   +0.254 boot [+0.114, +0.342]  t [+0.075, +0.432]
+(e) ** cifar10c/tent, E3_as_described_in_words                                    POEM_named_rule minus KGA                        k= 6   +0.632 boot [+0.273, +0.896]  t [+0.167, +1.097]
+(e) ** cifar10c/tent, E3_as_described_in_words                                    AETTA_named_rule minus KGA                       k= 6   +0.616 boot [+0.253, +0.891]  t [+0.142, +1.091]
+(e)    cifar10c/eata, E3_as_described_in_words                                    POEM_named_rule minus KGA                        k= 6   +0.140 boot [-0.004, +0.255]  t [-0.048, +0.328]
+(e)    cifar10c/eata, E3_as_described_in_words                                    AETTA_named_rule minus KGA                       k= 6   +0.109 boot [-0.048, +0.241]  t [-0.102, +0.321]
+(e) *  cifar10c/sar, E3_as_described_in_words                                     POEM_named_rule minus KGA                        k= 6   +0.405 boot [+0.008, +0.821]  t [-0.235, +1.046]
+(e) *  cifar10c/sar, E3_as_described_in_words                                     AETTA_named_rule minus KGA                       k= 6   +0.216 boot [+0.008, +0.495]  t [-0.151, +0.583]
+(e) ** cifar10c/pooled_tent_eata_sar, E3_as_described_in_words                    POEM_named_rule minus KGA                        k= 6   +0.393 boot [+0.351, +0.446]  t [+0.323, +0.462]
+(e) ** cifar10c/pooled_tent_eata_sar, E3_as_described_in_words                    AETTA_named_rule minus KGA                       k= 6   +0.314 boot [+0.206, +0.384]  t [+0.176, +0.452]
+(f) ** officehome/val_to_test                                                     always_freeze minus KGA                          k=18   +0.417 boot [+0.189, +0.681]  t [+0.147, +0.781]
+(f) ** officehome/val_to_test                                                     always_freeze minus KGA                          k=14   +0.417 boot [+0.164, +0.703]  t [+0.104, +0.730]
+(f)    officehome/val_to_test                                                     always_freeze minus KGA                          k= 3   +0.417 boot [+0.000, +1.109]  t [-1.033, +1.905]
+(f) ** officehome/val_to_test                                                     always_adapt minus KGA                           k=18   +2.819 boot [+2.119, +3.480]  t [+1.955, +3.530]
+(f)    officehome/val_to_test                                                     always_adapt minus KGA                           k=14   +2.819 boot [-1.316, +10.325]  t [-4.999, +10.637]
+(f) *  officehome/val_to_test                                                     always_adapt minus KGA                           k= 3   +2.819 boot [+1.414, +4.467]  t [-1.075, +6.634]
+(f) ** officehome/val_to_test                                                     fixed policy per candidate minus KGA             k=18   -1.069 boot [-1.439, -0.739]  t [-1.514, -0.707]
+(f) ** officehome/val_to_test                                                     fixed policy per candidate minus KGA             k=14   -1.069 boot [-1.431, -0.673]  t [-1.507, -0.632]
+(f) ** officehome/val_to_test                                                     fixed policy per candidate minus KGA             k= 3   -1.069 boot [-1.472, -0.618]  t [-2.137, -0.004]
+(f) ** officehome/heldout_domain                                                  always_freeze minus KGA                          k=18   +0.090 boot [+0.044, +0.139]  t [+0.036, +0.140]
+(f) *  officehome/heldout_domain                                                  always_freeze minus KGA                          k=14   +0.090 boot [+0.009, +0.195]  t [-0.017, +0.197]
+(f)    officehome/heldout_domain                                                  always_freeze minus KGA                          k= 3   +0.090 boot [+0.000, +0.156]  t [-0.110, +0.293]
+(f) ** officehome/heldout_domain                                                  always_adapt minus KGA                           k=18   +2.492 boot [+1.561, +3.352]  t [+1.296, +3.437]
+(f)    officehome/heldout_domain                                                  always_adapt minus KGA                           k=14   +2.492 boot [-1.722, +10.061]  t [-5.390, +10.375]
+(f) *  officehome/heldout_domain                                                  always_adapt minus KGA                           k= 3   +2.492 boot [+0.422, +4.622]  t [-2.796, +7.665]
+(f) ** officehome/heldout_domain                                                  fixed policy per candidate minus KGA             k=18   -1.380 boot [-1.870, -0.942]  t [-2.046, -0.878]
+(f) ** officehome/heldout_domain                                                  fixed policy per candidate minus KGA             k=14   -1.380 boot [-1.833, -0.870]  t [-1.941, -0.819]
+(f) *  officehome/heldout_domain                                                  fixed policy per candidate minus KGA             k= 3   -1.380 boot [-2.063, -0.462]  t [-3.471, +0.674]
+
+----- s8 parts A to C, refit with scikit-learn 1.8.0
+(e) ** RxRx1, six candidates pooled, scikit-learn 1.8.0                           always_adapt minus KGA                           k=15   +6.267 boot [+5.995, +6.538]  t [+5.960, +6.575]
+(e) ** RxRx1, six candidates pooled, scikit-learn 1.8.0                           always_adapt minus KGA                           k=12   +6.267 boot [+5.519, +7.033]  t [+5.362, +7.172]
+(e)    RxRx1, six candidates pooled, scikit-learn 1.8.0                           always_freeze minus KGA                          k=15   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e)    RxRx1, six candidates pooled, scikit-learn 1.8.0                           always_freeze minus KGA                          k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** RxRx1, six candidates pooled, scikit-learn 1.8.0                           confidence_gate minus KGA                        k=15   +1.815 boot [+1.554, +2.101]  t [+1.502, +2.128]
+(e) ** RxRx1, six candidates pooled, scikit-learn 1.8.0                           confidence_gate minus KGA                        k=12   +1.815 boot [+1.396, +2.243]  t [+1.305, +2.325]
+(e) ** RxRx1, six candidates pooled, scikit-learn 1.8.0                           entropy_gate minus KGA                           k=15   +1.371 boot [+1.219, +1.536]  t [+1.190, +1.552]
+(e) ** RxRx1, six candidates pooled, scikit-learn 1.8.0                           entropy_gate minus KGA                           k=12   +1.371 boot [+0.884, +1.870]  t [+0.781, +1.961]
+(e)    RxRx1, six candidates pooled, scikit-learn 1.8.0                           point_rule minus KGA                             k=15   +0.008 boot [-0.026, +0.050]  t [-0.034, +0.051]
+(e)    RxRx1, six candidates pooled, scikit-learn 1.8.0                           point_rule minus KGA                             k=12   +0.008 boot [-0.030, +0.038]  t [-0.032, +0.049]
+(e) ** RxRx1, without online SAR, scikit-learn 1.8.0                              always_adapt minus KGA                           k=15   +2.353 boot [+2.077, +2.628]  t [+2.041, +2.665]
+(e) ** RxRx1, without online SAR, scikit-learn 1.8.0                              always_adapt minus KGA                           k=12   +2.353 boot [+1.725, +2.999]  t [+1.591, +3.115]
+(e)    RxRx1, without online SAR, scikit-learn 1.8.0                              always_freeze minus KGA                          k=15   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e)    RxRx1, without online SAR, scikit-learn 1.8.0                              always_freeze minus KGA                          k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** RxRx1, without online SAR, scikit-learn 1.8.0                              confidence_gate minus KGA                        k=15   +1.740 boot [+1.547, +1.949]  t [+1.511, +1.970]
+(e) ** RxRx1, without online SAR, scikit-learn 1.8.0                              confidence_gate minus KGA                        k=12   +1.740 boot [+1.055, +2.454]  t [+0.903, +2.578]
+(e) ** RxRx1, without online SAR, scikit-learn 1.8.0                              entropy_gate minus KGA                           k=15   +1.528 boot [+1.365, +1.696]  t [+1.340, +1.716]
+(e) ** RxRx1, without online SAR, scikit-learn 1.8.0                              entropy_gate minus KGA                           k=12   +1.528 boot [+0.892, +2.186]  t [+0.755, +2.301]
+(e)    RxRx1, without online SAR, scikit-learn 1.8.0                              point_rule minus KGA                             k=15   +0.010 boot [-0.031, +0.060]  t [-0.041, +0.061]
+(e)    RxRx1, without online SAR, scikit-learn 1.8.0                              point_rule minus KGA                             k=12   +0.010 boot [-0.036, +0.046]  t [-0.039, +0.059]
+(e) ** RxRx1, eata_episodic, scikit-learn 1.8.0                                   always_adapt minus KGA                           k=15   +0.622 boot [+0.403, +0.830]  t [+0.381, +0.863]
+(e) ** RxRx1, eata_episodic, scikit-learn 1.8.0                                   always_adapt minus KGA                           k=12   +0.622 boot [+0.380, +0.844]  t [+0.347, +0.896]
+(e)    RxRx1, eata_episodic, scikit-learn 1.8.0                                   always_freeze minus KGA                          k=15   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e)    RxRx1, eata_episodic, scikit-learn 1.8.0                                   always_freeze minus KGA                          k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** RxRx1, eata_episodic, scikit-learn 1.8.0                                   confidence_gate minus KGA                        k=15   +0.320 boot [+0.176, +0.457]  t [+0.161, +0.479]
+(e) ** RxRx1, eata_episodic, scikit-learn 1.8.0                                   confidence_gate minus KGA                        k=12   +0.320 boot [+0.107, +0.548]  t [+0.061, +0.579]
+(e) ** RxRx1, eata_episodic, scikit-learn 1.8.0                                   entropy_gate minus KGA                           k=15   +0.195 boot [+0.072, +0.315]  t [+0.058, +0.333]
+(e)    RxRx1, eata_episodic, scikit-learn 1.8.0                                   entropy_gate minus KGA                           k=12   +0.195 boot [-0.027, +0.445]  t [-0.084, +0.474]
+(e)    RxRx1, eata_episodic, scikit-learn 1.8.0                                   point_rule minus KGA                             k=15   +0.065 boot [-0.005, +0.153]  t [-0.025, +0.155]
+(e)    RxRx1, eata_episodic, scikit-learn 1.8.0                                   point_rule minus KGA                             k=12   +0.065 boot [-0.038, +0.174]  t [-0.060, +0.190]
+(e) ** RxRx1, eata_online, scikit-learn 1.8.0                                     always_adapt minus KGA                           k=15   +0.777 boot [+0.561, +0.983]  t [+0.538, +1.016]
+(e) ** RxRx1, eata_online, scikit-learn 1.8.0                                     always_adapt minus KGA                           k=12   +0.777 boot [+0.180, +1.393]  t [+0.053, +1.500]
+(e)    RxRx1, eata_online, scikit-learn 1.8.0                                     always_freeze minus KGA                          k=15   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e)    RxRx1, eata_online, scikit-learn 1.8.0                                     always_freeze minus KGA                          k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** RxRx1, eata_online, scikit-learn 1.8.0                                     confidence_gate minus KGA                        k=15   +0.613 boot [+0.472, +0.769]  t [+0.445, +0.781]
+(e) *  RxRx1, eata_online, scikit-learn 1.8.0                                     confidence_gate minus KGA                        k=12   +0.613 boot [+0.077, +1.217]  t [-0.068, +1.294]
+(e) ** RxRx1, eata_online, scikit-learn 1.8.0                                     entropy_gate minus KGA                           k=15   +0.564 boot [+0.409, +0.729]  t [+0.384, +0.745]
+(e) *  RxRx1, eata_online, scikit-learn 1.8.0                                     entropy_gate minus KGA                           k=12   +0.564 boot [+0.075, +1.124]  t [-0.060, +1.188]
+(e)    RxRx1, eata_online, scikit-learn 1.8.0                                     point_rule minus KGA                             k=15   -0.072 boot [-0.175, +0.033]  t [-0.188, +0.045]
+(e)    RxRx1, eata_online, scikit-learn 1.8.0                                     point_rule minus KGA                             k=12   -0.072 boot [-0.170, +0.028]  t [-0.190, +0.047]
+(e) ** RxRx1, sar_episodic, scikit-learn 1.8.0                                    always_adapt minus KGA                           k=15   +4.282 boot [+3.726, +4.816]  t [+3.663, +4.900]
+(e) ** RxRx1, sar_episodic, scikit-learn 1.8.0                                    always_adapt minus KGA                           k=12   +4.282 boot [+4.020, +4.579]  t [+3.951, +4.612]
+(e)    RxRx1, sar_episodic, scikit-learn 1.8.0                                    always_freeze minus KGA                          k=15   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e)    RxRx1, sar_episodic, scikit-learn 1.8.0                                    always_freeze minus KGA                          k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** RxRx1, sar_episodic, scikit-learn 1.8.0                                    confidence_gate minus KGA                        k=15   +1.684 boot [+1.314, +2.091]  t [+1.243, +2.125]
+(e) ** RxRx1, sar_episodic, scikit-learn 1.8.0                                    confidence_gate minus KGA                        k=12   +1.684 boot [+0.983, +2.500]  t [+0.785, +2.583]
+(e) ** RxRx1, sar_episodic, scikit-learn 1.8.0                                    entropy_gate minus KGA                           k=15   +0.795 boot [+0.600, +1.005]  t [+0.567, +1.024]
+(e) ** RxRx1, sar_episodic, scikit-learn 1.8.0                                    entropy_gate minus KGA                           k=12   +0.795 boot [+0.229, +1.549]  t [+0.007, +1.583]
+(e)    RxRx1, sar_episodic, scikit-learn 1.8.0                                    point_rule minus KGA                             k=15   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e)    RxRx1, sar_episodic, scikit-learn 1.8.0                                    point_rule minus KGA                             k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** RxRx1, sar_online, scikit-learn 1.8.0                                      always_adapt minus KGA                           k=15  +25.839 boot [+25.534, +26.161]  t [+25.482, +26.195]
+(e) ** RxRx1, sar_online, scikit-learn 1.8.0                                      always_adapt minus KGA                           k=12  +25.839 boot [+24.451, +27.260]  t [+24.161, +27.517]
+(e)    RxRx1, sar_online, scikit-learn 1.8.0                                      always_freeze minus KGA                          k=15   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e)    RxRx1, sar_online, scikit-learn 1.8.0                                      always_freeze minus KGA                          k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** RxRx1, sar_online, scikit-learn 1.8.0                                      confidence_gate minus KGA                        k=15   +2.189 boot [+1.178, +3.295]  t [+0.986, +3.391]
+(e) ** RxRx1, sar_online, scikit-learn 1.8.0                                      confidence_gate minus KGA                        k=12   +2.189 boot [+0.791, +3.848]  t [+0.356, +4.022]
+(e) *  RxRx1, sar_online, scikit-learn 1.8.0                                      entropy_gate minus KGA                           k=15   +0.586 boot [+0.110, +1.166]  t [-0.019, +1.191]
+(e)    RxRx1, sar_online, scikit-learn 1.8.0                                      entropy_gate minus KGA                           k=12   +0.586 boot [+0.000, +1.367]  t [-0.205, +1.377]
+(e)    RxRx1, sar_online, scikit-learn 1.8.0                                      point_rule minus KGA                             k=15   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e)    RxRx1, sar_online, scikit-learn 1.8.0                                      point_rule minus KGA                             k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** RxRx1, tent_episodic, scikit-learn 1.8.0                                   always_adapt minus KGA                           k=15   +0.560 boot [+0.326, +0.786]  t [+0.302, +0.818]
+(e) ** RxRx1, tent_episodic, scikit-learn 1.8.0                                   always_adapt minus KGA                           k=12   +0.560 boot [+0.341, +0.768]  t [+0.306, +0.814]
+(e)    RxRx1, tent_episodic, scikit-learn 1.8.0                                   always_freeze minus KGA                          k=15   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e)    RxRx1, tent_episodic, scikit-learn 1.8.0                                   always_freeze minus KGA                          k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** RxRx1, tent_episodic, scikit-learn 1.8.0                                   confidence_gate minus KGA                        k=15   +0.560 boot [+0.326, +0.786]  t [+0.302, +0.818]
+(e) ** RxRx1, tent_episodic, scikit-learn 1.8.0                                   confidence_gate minus KGA                        k=12   +0.560 boot [+0.341, +0.768]  t [+0.306, +0.814]
+(e) ** RxRx1, tent_episodic, scikit-learn 1.8.0                                   entropy_gate minus KGA                           k=15   +0.560 boot [+0.326, +0.786]  t [+0.302, +0.818]
+(e) ** RxRx1, tent_episodic, scikit-learn 1.8.0                                   entropy_gate minus KGA                           k=12   +0.560 boot [+0.341, +0.768]  t [+0.306, +0.814]
+(e)    RxRx1, tent_episodic, scikit-learn 1.8.0                                   point_rule minus KGA                             k=15   +0.028 boot [-0.031, +0.103]  t [-0.048, +0.105]
+(e)    RxRx1, tent_episodic, scikit-learn 1.8.0                                   point_rule minus KGA                             k=12   +0.028 boot [-0.055, +0.105]  t [-0.065, +0.122]
+(e) ** RxRx1, tent_online, scikit-learn 1.8.0                                     always_adapt minus KGA                           k=15   +5.525 boot [+5.149, +5.947]  t [+5.078, +5.973]
+(e) ** RxRx1, tent_online, scikit-learn 1.8.0                                     always_adapt minus KGA                           k=12   +5.525 boot [+3.277, +7.881]  t [+2.728, +8.322]
+(e)    RxRx1, tent_online, scikit-learn 1.8.0                                     always_freeze minus KGA                          k=15   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e)    RxRx1, tent_online, scikit-learn 1.8.0                                     always_freeze minus KGA                          k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** RxRx1, tent_online, scikit-learn 1.8.0                                     confidence_gate minus KGA                        k=15   +5.525 boot [+5.149, +5.947]  t [+5.078, +5.973]
+(e) ** RxRx1, tent_online, scikit-learn 1.8.0                                     confidence_gate minus KGA                        k=12   +5.525 boot [+3.277, +7.881]  t [+2.728, +8.322]
+(e) ** RxRx1, tent_online, scikit-learn 1.8.0                                     entropy_gate minus KGA                           k=15   +5.525 boot [+5.149, +5.947]  t [+5.078, +5.973]
+(e) ** RxRx1, tent_online, scikit-learn 1.8.0                                     entropy_gate minus KGA                           k=12   +5.525 boot [+3.277, +7.881]  t [+2.728, +8.322]
+(e)    RxRx1, tent_online, scikit-learn 1.8.0                                     point_rule minus KGA                             k=15   +0.029 boot [-0.015, +0.080]  t [-0.025, +0.084]
+(e)    RxRx1, tent_online, scikit-learn 1.8.0                                     point_rule minus KGA                             k=12   +0.029 boot [+0.000, +0.065]  t [-0.008, +0.066]
+(e) ** CIFAR-10.1/tent, B1_protocol_K, scikit-learn 1.8.0                         always_adapt minus KGA                           k=12   +1.731 boot [+0.687, +2.823]  t [+0.464, +2.999]
+(e)    CIFAR-10.1/tent, B1_protocol_K, scikit-learn 1.8.0                         always_freeze minus KGA                          k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** CIFAR-10.1/tent, B1_protocol_K, scikit-learn 1.8.0                         confidence_gate minus KGA                        k=12   +1.748 boot [+0.727, +2.825]  t [+0.501, +2.995]
+(e) ** CIFAR-10.1/tent, B1_protocol_K, scikit-learn 1.8.0                         entropy_gate minus KGA                           k=12   +1.773 boot [+0.762, +2.837]  t [+0.540, +3.006]
+(e)    CIFAR-10.1/tent, B1_protocol_K, scikit-learn 1.8.0                         point_rule minus KGA                             k=12   -0.008 boot [-0.169, +0.133]  t [-0.187, +0.170]
+(e)    CIFAR-10.1/eata, B1_protocol_K, scikit-learn 1.8.0                         always_adapt minus KGA                           k=12   +0.275 boot [-0.088, +0.673]  t [-0.172, +0.722]
+(e)    CIFAR-10.1/eata, B1_protocol_K, scikit-learn 1.8.0                         always_freeze minus KGA                          k=12   +0.017 boot [+0.000, +0.042]  t [-0.009, +0.042]
+(e) ** CIFAR-10.1/eata, B1_protocol_K, scikit-learn 1.8.0                         confidence_gate minus KGA                        k=12   +0.352 boot [+0.083, +0.673]  t [+0.002, +0.702]
+(e) ** CIFAR-10.1/eata, B1_protocol_K, scikit-learn 1.8.0                         entropy_gate minus KGA                           k=12   +0.371 boot [+0.115, +0.683]  t [+0.032, +0.710]
+(e)    CIFAR-10.1/eata, B1_protocol_K, scikit-learn 1.8.0                         point_rule minus KGA                             k=12   -0.104 boot [-0.252, +0.023]  t [-0.266, +0.057]
+(e) ** CIFAR-10.1/sar, B1_protocol_K, scikit-learn 1.8.0                          always_adapt minus KGA                           k=12   -0.231 boot [-0.379, -0.096]  t [-0.397, -0.066]
+(e) ** CIFAR-10.1/sar, B1_protocol_K, scikit-learn 1.8.0                          always_freeze minus KGA                          k=12   +0.546 boot [+0.373, +0.708]  t [+0.348, +0.744]
+(e) ** CIFAR-10.1/sar, B1_protocol_K, scikit-learn 1.8.0                          confidence_gate minus KGA                        k=12   +0.546 boot [+0.373, +0.708]  t [+0.348, +0.744]
+(e) ** CIFAR-10.1/sar, B1_protocol_K, scikit-learn 1.8.0                          entropy_gate minus KGA                           k=12   +0.546 boot [+0.373, +0.708]  t [+0.348, +0.744]
+(e) ** CIFAR-10.1/sar, B1_protocol_K, scikit-learn 1.8.0                          point_rule minus KGA                             k=12   -0.231 boot [-0.379, -0.096]  t [-0.397, -0.066]
+(e) ** CIFAR-10.1/tent, B2_crossfit_five_seeds, scikit-learn 1.8.0                always_adapt minus KGA                           k=12   +1.557 boot [+0.527, +2.617]  t [+0.300, +2.815]
+(e)    CIFAR-10.1/tent, B2_crossfit_five_seeds, scikit-learn 1.8.0                always_freeze minus KGA                          k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** CIFAR-10.1/tent, B2_crossfit_five_seeds, scikit-learn 1.8.0                confidence_gate minus KGA                        k=12   +1.658 boot [+0.694, +2.664]  t [+0.468, +2.849]
+(e) ** CIFAR-10.1/tent, B2_crossfit_five_seeds, scikit-learn 1.8.0                entropy_gate minus KGA                           k=12   +1.691 boot [+0.742, +2.679]  t [+0.522, +2.860]
+(e) ** CIFAR-10.1/tent, B2_crossfit_five_seeds, scikit-learn 1.8.0                point_rule minus KGA                             k=12   -0.158 boot [-0.269, -0.058]  t [-0.283, -0.033]
+(e)    CIFAR-10.1/eata, B2_crossfit_five_seeds, scikit-learn 1.8.0                always_adapt minus KGA                           k=12   +0.207 boot [-0.248, +0.700]  t [-0.358, +0.771]
+(e)    CIFAR-10.1/eata, B2_crossfit_five_seeds, scikit-learn 1.8.0                always_freeze minus KGA                          k=12   +0.011 boot [+0.000, +0.028]  t [-0.007, +0.028]
+(e) *  CIFAR-10.1/eata, B2_crossfit_five_seeds, scikit-learn 1.8.0                confidence_gate minus KGA                        k=12   +0.332 boot [+0.055, +0.664]  t [-0.030, +0.693]
+(e) ** CIFAR-10.1/eata, B2_crossfit_five_seeds, scikit-learn 1.8.0                entropy_gate minus KGA                           k=12   +0.371 boot [+0.113, +0.685]  t [+0.033, +0.709]
+(e)    CIFAR-10.1/eata, B2_crossfit_five_seeds, scikit-learn 1.8.0                point_rule minus KGA                             k=12   -0.118 boot [-0.306, +0.056]  t [-0.333, +0.097]
+(e) ** CIFAR-10.1/sar, B2_crossfit_five_seeds, scikit-learn 1.8.0                 always_adapt minus KGA                           k=12   -0.589 boot [-0.757, -0.428]  t [-0.784, -0.395]
+(e) ** CIFAR-10.1/sar, B2_crossfit_five_seeds, scikit-learn 1.8.0                 always_freeze minus KGA                          k=12   +0.267 boot [+0.181, +0.353]  t [+0.167, +0.368]
+(e) ** CIFAR-10.1/sar, B2_crossfit_five_seeds, scikit-learn 1.8.0                 confidence_gate minus KGA                        k=12   +0.267 boot [+0.181, +0.353]  t [+0.167, +0.368]
+(e) ** CIFAR-10.1/sar, B2_crossfit_five_seeds, scikit-learn 1.8.0                 entropy_gate minus KGA                           k=12   +0.267 boot [+0.181, +0.353]  t [+0.167, +0.368]
+(e) ** CIFAR-10.1/sar, B2_crossfit_five_seeds, scikit-learn 1.8.0                 point_rule minus KGA                             k=12   -0.589 boot [-0.757, -0.428]  t [-0.784, -0.395]
+(e) ** CIFAR-10.1/tent, B3_archived_decisions, scikit-learn 1.8.0                 always_adapt minus KGA                           k=12   +1.557 boot [+0.527, +2.617]  t [+0.300, +2.815]
+(e)    CIFAR-10.1/tent, B3_archived_decisions, scikit-learn 1.8.0                 always_freeze minus KGA                          k=12   +0.000 boot [+0.000, +0.000]  t [+0.000, +0.000]
+(e) ** CIFAR-10.1/tent, B3_archived_decisions, scikit-learn 1.8.0                 confidence_gate minus KGA                        k=12   +1.658 boot [+0.694, +2.664]  t [+0.468, +2.849]
+(e) ** CIFAR-10.1/tent, B3_archived_decisions, scikit-learn 1.8.0                 entropy_gate minus KGA                           k=12   +1.691 boot [+0.742, +2.679]  t [+0.522, +2.860]
+(e) ** CIFAR-10.1/tent, B3_archived_decisions, scikit-learn 1.8.0                 point_rule minus KGA                             k=12   -0.095 boot [-0.183, -0.021]  t [-0.190, -0.000]
+(e)    CIFAR-10.1/eata, B3_archived_decisions, scikit-learn 1.8.0                 always_adapt minus KGA                           k=12   +0.208 boot [-0.247, +0.703]  t [-0.356, +0.773]
+(e)    CIFAR-10.1/eata, B3_archived_decisions, scikit-learn 1.8.0                 always_freeze minus KGA                          k=12   +0.012 boot [+0.000, +0.033]  t [-0.008, +0.033]
+(e) *  CIFAR-10.1/eata, B3_archived_decisions, scikit-learn 1.8.0                 confidence_gate minus KGA                        k=12   +0.333 boot [+0.053, +0.667]  t [-0.030, +0.697]
+(e) ** CIFAR-10.1/eata, B3_archived_decisions, scikit-learn 1.8.0                 entropy_gate minus KGA                           k=12   +0.373 boot [+0.116, +0.687]  t [+0.035, +0.710]
+(e) *  CIFAR-10.1/eata, B3_archived_decisions, scikit-learn 1.8.0                 point_rule minus KGA                             k=12   -0.186 boot [-0.362, -0.023]  t [-0.388, +0.016]
+(e) ** CIFAR-10.1/sar, B3_archived_decisions, scikit-learn 1.8.0                  always_adapt minus KGA                           k=12   -0.436 boot [-0.536, -0.343]  t [-0.549, -0.323]
+(e) ** CIFAR-10.1/sar, B3_archived_decisions, scikit-learn 1.8.0                  always_freeze minus KGA                          k=12   +0.421 boot [+0.334, +0.512]  t [+0.316, +0.525]
+(e) ** CIFAR-10.1/sar, B3_archived_decisions, scikit-learn 1.8.0                  confidence_gate minus KGA                        k=12   +0.421 boot [+0.334, +0.512]  t [+0.316, +0.525]
+(e) ** CIFAR-10.1/sar, B3_archived_decisions, scikit-learn 1.8.0                  entropy_gate minus KGA                           k=12   +0.421 boot [+0.334, +0.512]  t [+0.316, +0.525]
+(e) ** CIFAR-10.1/sar, B3_archived_decisions, scikit-learn 1.8.0                  point_rule minus KGA                             k=12   -0.427 boot [-0.531, -0.329]  t [-0.545, -0.308]
+(e)    cifar10c/tent, pooled-seed study, type held out, scikit-learn 1.8.0        point_rule minus KGA_constant, harm weight 1     k= 6   -0.141 boot [-0.308, +0.008]  t [-0.370, +0.089]
+(e)    cifar10c/tent, pooled-seed study, type held out, scikit-learn 1.8.0        point_rule minus KGA_constant, harm weight 5     k= 6   +0.072 boot [-0.181, +0.293]  t [-0.273, +0.417]
+(e) *  cifar10c/tent, pooled-seed study, type held out, scikit-learn 1.8.0        point_rule minus KGA_constant, harm weight 20    k= 6   +0.868 boot [+0.046, +1.922]  t [-0.530, +2.266]
+(e)    cifar10c/tent, pooled-seed study, type held out, scikit-learn 1.8.0        point_rule minus KGA_scaled, harm weight 1       k= 6   -0.067 boot [-0.205, +0.034]  t [-0.247, +0.112]
+(e)    cifar10c/tent, pooled-seed study, type held out, scikit-learn 1.8.0        point_rule minus KGA_scaled, harm weight 5       k= 6   +0.144 boot [-0.129, +0.457]  t [-0.283, +0.570]
+(e) *  cifar10c/tent, pooled-seed study, type held out, scikit-learn 1.8.0        point_rule minus KGA_scaled, harm weight 20      k= 6   +0.936 boot [+0.082, +2.105]  t [-0.582, +2.455]
+(e) *  cifar10c/eata, pooled-seed study, type held out, scikit-learn 1.8.0        point_rule minus KGA_constant, harm weight 1     k= 6   -0.123 boot [-0.293, -0.008]  t [-0.340, +0.093]
+(e)    cifar10c/eata, pooled-seed study, type held out, scikit-learn 1.8.0        point_rule minus KGA_constant, harm weight 5     k= 6   -0.048 boot [-0.237, +0.107]  t [-0.289, +0.193]
+(e)    cifar10c/eata, pooled-seed study, type held out, scikit-learn 1.8.0        point_rule minus KGA_constant, harm weight 20    k= 6   +0.235 boot [-0.036, +0.577]  t [-0.209, +0.678]
+(e) *  cifar10c/eata, pooled-seed study, type held out, scikit-learn 1.8.0        point_rule minus KGA_scaled, harm weight 1       k= 6   -0.059 boot [-0.113, -0.005]  t [-0.137, +0.020]
+(e)    cifar10c/eata, pooled-seed study, type held out, scikit-learn 1.8.0        point_rule minus KGA_scaled, harm weight 5       k= 6   +0.016 boot [-0.055, +0.116]  t [-0.108, +0.141]
+(e) *  cifar10c/eata, pooled-seed study, type held out, scikit-learn 1.8.0        point_rule minus KGA_scaled, harm weight 20      k= 6   +0.298 boot [+0.089, +0.606]  t [-0.085, +0.681]
+(e)    cifar10c/sar, pooled-seed study, type held out, scikit-learn 1.8.0         point_rule minus KGA_constant, harm weight 1     k= 6   -0.095 boot [-0.204, +0.002]  t [-0.254, +0.064]
+(e)    cifar10c/sar, pooled-seed study, type held out, scikit-learn 1.8.0         point_rule minus KGA_constant, harm weight 5     k= 6   +0.039 boot [-0.154, +0.231]  t [-0.241, +0.318]
+(e)    cifar10c/sar, pooled-seed study, type held out, scikit-learn 1.8.0         point_rule minus KGA_constant, harm weight 20    k= 6   +0.540 boot [-0.057, +1.150]  t [-0.372, +1.452]
+(e)    cifar10c/sar, pooled-seed study, type held out, scikit-learn 1.8.0         point_rule minus KGA_scaled, harm weight 1       k= 6   -0.048 boot [-0.133, +0.002]  t [-0.154, +0.058]
+(e)    cifar10c/sar, pooled-seed study, type held out, scikit-learn 1.8.0         point_rule minus KGA_scaled, harm weight 5       k= 6   +0.083 boot [-0.065, +0.232]  t [-0.139, +0.306]
+(e) *  cifar10c/sar, pooled-seed study, type held out, scikit-learn 1.8.0         point_rule minus KGA_scaled, harm weight 20      k= 6   +0.577 boot [+0.026, +1.141]  t [-0.290, +1.443]
+
+ {"a": {"both_exclude_zero": 4, "bootstrap_only": 1, "neither": 1, "t_only": 0}, "b": {"both_exclude_zero": 16, "bootstrap_only": 14, "neither": 24, "t_only": 0}, "c": {"both_exclude_zero": 12, "bootstrap_only": 4, "neither": 8, "t_only": 0}, "d": {"both_exclude_zero": 90, "bootstrap_only": 29, "neither": 31, "t_only": 0}, "e": {"both_exclude_zero": 85, "bootstrap_only": 17, "neither": 63, "t_only": 0}, "f": {"both_exclude_zero": 10, "bootstrap_only": 4, "neither": 4, "t_only": 0}} 
+ {
+ "formula": "1 - 0.05**(1/k), exact one-sided 95% upper limit for zero of k independent clusters",
+ "upper_limit": {
+  "6": 0.39303776899708276,
+  "15": 0.18103627252208465
+ },
+ "stored_assignment_cifar10c": {
+  "tent": {
+   "false_adaptations": 0,
+   "types": 6,
+   "types_with_at_least_one": 0,
+   "by_type": {
+    "contrast": 0,
+    "defocus_blur": 0,
+    "fog": 0,
+    "gaussian_noise": 0,
+    "jpeg_compression": 0,
+    "pixelate": 0
+   }
+  },
+  "eata": {
+   "false_adaptations": 0,
+   "types": 6,
+   "types_with_at_least_one": 0,
+   "by_type": {
+    "contrast": 0,
+    "defocus_blur": 0,
+    "fog": 0,
+    "gaussian_noise": 0,
+    "jpeg_compression": 0,
+    "pixelate": 0
+   }
+  },
+  "sar": {
+   "false_adaptations": 1,
+   "types": 6,
+   "types_with_at_least_one": 1,
+   "by_type": {
+    "contrast": 0,
+    "defocus_blur": 0,
+    "fog": 0,
+    "gaussian_noise": 0,
+    "jpeg_compression": 0,
+    "pixelate": 1
+   }
+  }
+ },
+ "false_adaptations_under_D3": {
+  "P1/tent": {
+   "types": 6,
+   "false_adaptations": 0
+  },
+  "P1/eata": {
+   "types": 6,
+   "false_adaptations": 0
+  },
+  "P1/sar": {
+   "types": 6,
+   "false_adaptations": 0
+  },
+  "P2/tent": {
+   "types": 15,
+   "false_adaptations": 0
+  },
+  "P2/eata": {
+   "types": 15,
+   "false_adaptations": 0
+  },
+  "P2/sar": {
+   "types": 15,
+   "false_adaptations": 0
+  }
+ }
+}
+run time 18 s
+reproduction of s7: all six panels equal 43 s
+
+## P1/tent (six types, 721 cells with B <= 0)
+  point_rule        n 2160 ADAPT 1473 false  102 =   4.72% in  6 types; worst  11.94% jpeg_compression; regret 0.0488 = harm 0.0328 + missed 0.0160; loss mean 0.695 median 0.450 max 3.000, B=0: 5
+  kga_usual         n 2160 ADAPT 1079 false    3 =   0.14% in  1 types; worst   0.83% jpeg_compression; regret 0.2127 = harm 0.0005 + missed 0.2122; loss mean 0.333 median 0.200 max 0.750, B=0: 0
+  kga_heldout_type  n 2160 ADAPT  899 false    0 =   0.00% in  0 types; worst   0.00% ; regret 0.5761 = harm 0.0000 + missed 0.5761
+  always_adapt      n 2160 ADAPT 2160 false  721 =  33.38% in  6 types; worst  46.39% fog; regret 0.7976 = harm 0.7976 + missed 0.0000; loss mean 2.389 median 2.100 max 9.450, B=0: 7
+  always_freeze     n 2160 ADAPT    0 false    0 =   0.00% in  0 types; worst   0.00% ; regret 12.3937 = harm 0.0000 + missed 12.3937
+  atc_style         n 2160 ADAPT 1467 false  240 =  11.11% in  6 types; worst  39.44% jpeg_compression; regret 0.3504 = harm 0.2593 + missed 0.0912; loss mean 2.333 median 2.100 max 8.750, B=0: 1
+  point_rule_D2     n 2160 ADAPT 1450 false   90 =   4.17% in  6 types; worst  11.67% jpeg_compression; regret 0.0504 = harm 0.0304 + missed 0.0200; loss mean 0.730 median 0.525 max 3.000, B=0: 4
+  wrong sign 170 = 7.87% (adapt side 102, freeze side 68; B=0: 5 of 7, tiny 0); worst {'share_pct': 12.5, 'types': ['jpeg_compression']}
+  false_adapt_share  +4.7222 boot [+2.1759,+7.9630] t [+0.4938,+8.9506] k=6 +6 -0 both_exclude_zero
+  regret             -0.5273 boot [-1.1776,-0.0235] t [-1.3851,+0.3305] k=6 +1 -5 bootstrap_only
+
+## P1/eata (six types, 559 cells with B <= 0)
+  point_rule        n 2160 ADAPT 1584 false   64 =   2.96% in  5 types; worst   6.11% pixelate; regret 0.0246 = harm 0.0110 + missed 0.0136; loss mean 0.372 median 0.300 max 1.150, B=0: 8
+  kga_usual         n 2160 ADAPT 1206 false    1 =   0.05% in  1 types; worst   0.28% jpeg_compression; regret 0.1710 = harm 0.0004 + missed 0.1706; loss mean 0.950 median 0.950 max 0.950, B=0: 0
+  kga_heldout_type  n 2160 ADAPT  883 false    0 =   0.00% in  0 types; worst   0.00% ; regret 0.8539 = harm 0.0000 + missed 0.8539
+  always_adapt      n 2160 ADAPT 2160 false  559 =  25.88% in  5 types; worst  44.17% defocus_blur,fog; regret 0.3276 = harm 0.3276 + missed 0.0000; loss mean 1.266 median 0.900 max 7.150, B=0: 20
+  always_freeze     n 2160 ADAPT    0 false    0 =   0.00% in  0 types; worst   0.00% ; regret 13.1337 = harm 0.0000 + missed 13.1337
+  atc_style         n 2160 ADAPT 1443 false  113 =   5.23% in  5 types; worst  10.28% jpeg_compression,pixelate; regret 0.1982 = harm 0.0778 + missed 0.1205; loss mean 1.487 median 1.100 max 5.350, B=0: 4
+  point_rule_D2     n 2160 ADAPT 1591 false   75 =   3.47% in  5 types; worst   7.78% pixelate; regret 0.0302 = harm 0.0143 + missed 0.0159; loss mean 0.412 median 0.350 max 1.350, B=0: 7
+  wrong sign 145 = 6.71% (adapt side 64, freeze side 81; B=0: 8 of 20, tiny 0); worst {'share_pct': 10.277777777777777, 'types': ['contrast']}
+  false_adapt_share  +2.9630 boot [+1.2963,+4.6296] t [+0.5474,+5.3786] k=6 +5 -0 both_exclude_zero
+  regret             -0.8293 boot [-1.6324,-0.1441] t [-1.9142,+0.2556] k=6 +1 -5 bootstrap_only
+
+## P1/sar (six types, 224 cells with B <= 0)
+  point_rule        n 2160 ADAPT 2002 false  137 =   6.34% in  4 types; worst  17.78% fog; regret 0.0310 = harm 0.0198 + missed 0.0112; loss mean 0.312 median 0.250 max 1.300, B=0: 10
+  kga_usual         n 2160 ADAPT 1436 false    0 =   0.00% in  0 types; worst   0.00% ; regret 0.1596 = harm 0.0000 + missed 0.1596
+  kga_heldout_type  n 2160 ADAPT  867 false    0 =   0.00% in  0 types; worst   0.00% ; regret 1.3451 = harm 0.0000 + missed 1.3451
+  always_adapt      n 2160 ADAPT 2160 false  224 =  10.37% in  4 types; worst  27.50% fog; regret 0.0335 = harm 0.0335 + missed 0.0000; loss mean 0.323 median 0.250 max 1.350, B=0: 17
+  always_freeze     n 2160 ADAPT    0 false    0 =   0.00% in  0 types; worst   0.00% ; regret 14.0471 = harm 0.0000 + missed 14.0471
+  atc_style         n 2160 ADAPT 1081 false    0 =   0.00% in  0 types; worst   0.00% ; regret 0.8810 = harm 0.0000 + missed 0.8810
+  point_rule_D2     n 2160 ADAPT 2001 false  137 =   6.34% in  4 types; worst  18.06% fog; regret 0.0313 = harm 0.0202 + missed 0.0111; loss mean 0.318 median 0.250 max 1.300, B=0: 10
+  wrong sign 208 = 9.63% (adapt side 137, freeze side 71; B=0: 10 of 17, tiny 0); worst {'share_pct': 25.0, 'types': ['defocus_blur']}
+  false_adapt_share  +6.3426 boot [+1.4815,+11.9907] t [-1.3687,+14.0539] k=6 +4 -0 bootstrap_only
+  regret             -1.3141 boot [-2.2164,-0.4465] t [-2.6223,-0.0059] k=6 +0 -6 both_exclude_zero
+
+## P2/tent (15 types, 497 cells with B <= 0)
+  point_rule        n 1350 ADAPT  867 false   52 =   3.85% in  9 types; worst  21.11% jpeg_compression; regret 0.0636 = harm 0.0400 + missed 0.0237; loss mean 1.038 median 0.850 max 4.250, B=0: 1
+  kga_usual         n 1350 ADAPT  693 false    0 =   0.00% in  0 types; worst   0.00% ; regret 0.2184 = harm 0.0000 + missed 0.2184
+  kga_heldout_type  n 1350 ADAPT  665 false    0 =   0.00% in  0 types; worst   0.00% ; regret 0.2786 = harm 0.0000 + missed 0.2786
+  always_adapt      n 1350 ADAPT 1350 false  497 =  36.81% in 14 types; worst  92.22% jpeg_compression; regret 1.0234 = harm 1.0234 + missed 0.0000; loss mean 2.780 median 2.650 max 7.750, B=0: 2
+  always_freeze     n 1350 ADAPT    0 false    0 =   0.00% in  0 types; worst   0.00% ; regret 8.6207 = harm 0.0000 + missed 8.6207
+  atc_style         n 1350 ADAPT 1349 false  496 =  36.74% in 14 types; worst  92.22% jpeg_compression; regret 1.0181 = harm 1.0181 + missed 0.0000; loss mean 2.771 median 2.650 max 7.750, B=0: 2
+  point_rule_D2     n 1350 ADAPT  866 false   56 =   4.15% in  9 types; worst  26.67% jpeg_compression; regret 0.0784 = harm 0.0448 + missed 0.0336; loss mean 1.080 median 0.900 max 4.250, B=0: 1
+  wrong sign 90 = 6.67% (adapt side 52, freeze side 38; B=0: 1 of 2, tiny 0); worst {'share_pct': 23.333333333333332, 'types': ['jpeg_compression']}
+  false_adapt_share  +3.8519 boot [+1.3333,+7.0370] t [+0.5476,+7.1562] k=15 +9 -0 both_exclude_zero
+  regret             -0.2149 boot [-0.3853,-0.0578] t [-0.4014,-0.0285] k=15 +4 -7 both_exclude_zero
+
+## P2/eata (15 types, 261 cells with B <= 0)
+  point_rule        n 1350 ADAPT 1097 false   35 =   2.59% in  9 types; worst   8.89% jpeg_compression; regret 0.0266 = harm 0.0143 + missed 0.0123; loss mean 0.553 median 0.400 max 2.650, B=0: 3
+  kga_usual         n 1350 ADAPT  835 false    3 =   0.22% in  2 types; worst   2.22% jpeg_compression; regret 0.3149 = harm 0.0005 + missed 0.3144; loss mean 0.217 median 0.300 max 0.300, B=0: 0
+  kga_heldout_type  n 1350 ADAPT  749 false    0 =   0.00% in  0 types; worst   0.00% ; regret 0.5120 = harm 0.0000 + missed 0.5120
+  always_adapt      n 1350 ADAPT 1350 false  261 =  19.33% in 11 types; worst  62.22% brightness; regret 0.2829 = harm 0.2829 + missed 0.0000; loss mean 1.463 median 1.350 max 8.100, B=0: 3
+  always_freeze     n 1350 ADAPT    0 false    0 =   0.00% in  0 types; worst   0.00% ; regret 10.4652 = harm 0.0000 + missed 10.4652
+  atc_style         n 1350 ADAPT 1246 false  163 =  12.07% in 11 types; worst  27.78% jpeg_compression; regret 0.1413 = harm 0.1379 + missed 0.0035; loss mean 1.142 median 1.100 max 3.100, B=0: 3
+  point_rule_D2     n 1350 ADAPT 1102 false   37 =   2.74% in  9 types; worst   8.89% jpeg_compression; regret 0.0267 = harm 0.0154 + missed 0.0113; loss mean 0.562 median 0.450 max 1.750, B=0: 3
+  wrong sign 62 = 4.59% (adapt side 35, freeze side 27; B=0: 3 of 3, tiny 0); worst {'share_pct': 12.222222222222221, 'types': ['jpeg_compression']}
+  false_adapt_share  +2.5926 boot [+1.2593,+4.0741] t [+0.9536,+4.2316] k=15 +9 -0 both_exclude_zero
+  regret             -0.4854 boot [-0.6623,-0.3052] t [-0.6874,-0.2834] k=15 +1 -13 both_exclude_zero
+
+## P2/sar (15 types, 64 cells with B <= 0)
+  point_rule        n 1350 ADAPT 1324 false   48 =   3.56% in  4 types; worst  18.89% fog; regret 0.0160 = harm 0.0125 + missed 0.0035; loss mean 0.351 median 0.300 max 1.250, B=0: 5
+  kga_usual         n 1350 ADAPT 1074 false    0 =   0.00% in  0 types; worst   0.00% ; regret 0.2663 = harm 0.0000 + missed 0.2663
+  kga_heldout_type  n 1350 ADAPT  834 false    0 =   0.00% in  0 types; worst   0.00% ; regret 0.8501 = harm 0.0000 + missed 0.8501
+  always_adapt      n 1350 ADAPT 1350 false   64 =   4.74% in  4 types; worst  23.33% brightness; regret 0.0179 = harm 0.0179 + missed 0.0000; loss mean 0.377 median 0.350 max 1.250, B=0: 6
+  always_freeze     n 1350 ADAPT    0 false    0 =   0.00% in  0 types; worst   0.00% ; regret 12.3986 = harm 0.0000 + missed 12.3986
+  atc_style         n 1350 ADAPT  940 false    0 =   0.00% in  0 types; worst   0.00% ; regret 1.6463 = harm 0.0000 + missed 1.6463
+  point_rule_D2     n 1350 ADAPT 1315 false   42 =   3.11% in  4 types; worst  14.44% brightness,fog; regret 0.0149 = harm 0.0101 + missed 0.0048; loss mean 0.325 median 0.300 max 1.250, B=0: 5
+  wrong sign 58 = 4.30% (adapt side 48, freeze side 10; B=0: 5 of 6, tiny 0); worst {'share_pct': 20.0, 'types': ['brightness']}
+  false_adapt_share  +3.5556 boot [+0.7407,+7.1111] t [-0.0488,+7.1600] k=15 +4 -0 bootstrap_only
+  regret             -0.8341 boot [-1.1597,-0.5139] t [-1.2008,-0.4675] k=15 +0 -13 both_exclude_zero
+
+claims that do not agree: [('P1/tent', 'wrong_sign_share_pct', {'claimed': 8.0, 'here': 7.87037037037037, 'agrees': False}), ('P1/eata', 'wrong_sign_share_pct', {'claimed': 7.3, 'here': 6.712962962962964, 'agrees': False}), ('P1/sar', 'wrong_sign_share_pct', {'claimed': 10.0, 'here': 9.62962962962963, 'agrees': False}), ('P2/tent', 'false_adapt_share_pct', {'claimed': 3.1, 'here': 3.851851851851852, 'agrees': False}), ('P2/tent', 'worst_type_share_pct', {'claimed': 16.7, 'here': 21.11111111111111, 'agrees': False}), ('P2/tent', 'wrong_sign_share_pct', {'claimed': 7.0, 'here': 6.666666666666667, 'agrees': False}), ('P2/eata', 'false_adapt_share_pct', {'claimed': 2.8, 'here': 2.5925925925925926, 'agrees': False}), ('P2/eata', 'worst_type_share_pct', {'claimed': 12.2, 'here': 8.88888888888889, 'agrees': False}), ('P2/eata', 'wrong_sign_share_pct', {'claimed': 4.7, 'here': 4.592592592592593, 'agrees': False}), ('P2/sar', 'false_adapt_share_pct', {'claimed': 0.8, 'here': 3.5555555555555554, 'agrees': False}), ('P2/sar', 'worst_type_share_pct', {'claimed': 5.6, 'here': 18.88888888888889, 'agrees': False}), ('P2/sar', 'regret_pp', {'claimed': 0.05, 'here': 0.01599999710365578, 'agrees': False}), ('P2/sar', 'wrong_sign_share_pct', {'claimed': 2.3, 'here': 4.296296296296296, 'agrees': False})] {'claimed': 25.6, 'here': 25.0, 'agrees': False}
+run time 43 s
+Six-type panels (not touched by this run) equal to the stored result: {'P1/tent': True, 'P1/eata': True, 'P1/sar': True}

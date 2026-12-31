@@ -1,0 +1,36 @@
+% supp/suppL_S.tex, label tab:synthesis: present table with the numbers of the corrected CIFAR-10-C records; 4 lines differ. Rows of other panels are as in the present source.
+\begin{table}[tp]
+\centering\scriptsize
+\caption{\rev{Summary of the principal comparisons with fixed policies. Calibration transfer is summarized in Table~12 of the main text, and the additional analyses are in Sections~\ref{sec:additional} and~\ref{sec:further}.} For each track, we summarize the evaluation unit, sample size $n$, baseline contrasts with nominal confidence intervals, multiplicity-adjusted significance, and empirical verdict. Positive values favor KGA.}
+\label{tab:synthesis}
+\begin{tabularx}{\textwidth}{L{2.9cm} L{2.6cm} r L{3.2cm} L{3.1cm}}
+\toprule
+Benchmark track & Evaluation unit & $n$ & Vs always adapt$^\dagger$ & Vs always freeze$^\dagger$ \\
+\midrule
+\multicolumn{5}{l}{\emph{Panel A: primary controlled benchmarks and safety endpoints}} \\
+CIFAR-10-C (Tent) & 6 families (2,160 cells) & 2,160 & $+0.0061$ [0.0022, 0.0095] & $+0.1223$ [0.0632, 0.1777] \\
+\multicolumn{5}{l}{\quad Verdict: $p = 0.0938$ (Holm floor for six clusters); positive empirical gain; Holm unconfirmed} \\
+CIFAR-10-C (EATA) & 6 families (2,160 cells) & 2,160 & $+0.0016$ [$-$0.0015, 0.0043] & $+0.1297$ [0.0688, 0.1875] \\
+\multicolumn{5}{l}{\quad Verdict: $p = 0.3750$; empirical gain positive; CI spans zero} \\
+CIFAR-10-C (SAR) & 6 families (2,160 cells) & 2,160 & $-0.0013$ [$-$0.0027, $-$0.0001] & $+0.1388$ [0.0801, 0.1969] \\
+\multicolumn{5}{l}{\quad Verdict: $p = 0.9062$; conservative regret tradeoff; adapt favored} \\
+CCT-20 safe utility & location $\times$ checkpoint & 45 & $+0.1819$ [0.0937, 0.2914] & 0.0000 [0.0000, 0.0000] \\
+\multicolumn{5}{l}{\quad Verdict: $L > -0.0050$; predeclared safe-utility retention endpoint passed} \\
+\midrule
+\multicolumn{5}{l}{\emph{Panel B: independent checkpoints, \rev{an AETTA-based rule}, and diagnostic transfer panels}} \\
+Independent models (mixed, LOO) & 3 checkpoints (36 cells) & 108 & $+0.0078$ to $+0.0131$ & $+0.1259$ to $+0.1403$ \\
+\multicolumn{5}{l}{\quad Verdict: diagnostic; point-regret ordering replication; no model population inference} \\
+\leavevmode\rev{AETTA-based rule (LOO)} & 3 checkpoints (36 cells) & 108 & \multicolumn{2}{l}{vs \rev{AETTA-based} rule: $+0.09$ to $+0.28$ pp} \\
+\multicolumn{5}{p{\dimexpr\textwidth-2\tabcolsep\relax}}{\quad Verdict: diagnostic; LOO KGA (within-model calibration on evaluated checkpoint) achieves lower point regret ($+0.09$ to $+0.28$ pp) and $\le 1$ observed false adaptation per model ($\FAu = 0.0000$--$0.0278$ vs 4--5 for \rev{the AETTA-based rule}, $\FAu = 0.1111$--$0.1389$)} \\
+\leavevmode\rev{AETTA-based rule (B6 disjoint)} & 3 checkpoints (36 cells) & 108 & \multicolumn{2}{l}{vs \rev{AETTA-based} rule: $-0.78$ to $-0.05$ pp} \\
+\multicolumn{5}{p{\dimexpr\textwidth-2\tabcolsep\relax}}{\quad Verdict: diagnostic; B6 achieves lower regret than both fixed policies but has higher point regret ($-0.78$ to $-0.05$ pp vs \rev{the AETTA-based rule}) with 0 observed false adaptations across all models (vs 4--5 observed for \rev{that rule})} \\
+ImageNet-C (Tent) & \leavevmode\rev{27 conditions (135 cells)} & 135 & $+0.0052$ \rev{[$-$0.0080, 0.0183]} & $+0.0006$ [0.0000, 0.0018] \\
+\multicolumn{5}{l}{\quad Verdict: diagnostic; 1 \ADAPT, 134 \ABSTAIN; \rev{level with always-freeze; neither interval excludes zero}} \\
+Office-Home primary & \leavevmode\rev{9 domain-by-composition groups (35 cells)} & 35 & $+0.0310$ \rev{[$-$0.0125, 0.0777]} & 0.0000 [0.0000, 0.0000] \\
+\multicolumn{5}{l}{\quad Verdict: diagnostic; \rev{zero \ADAPT; lower mean regret than always-adapt, interval includes zero}} \\
+PACS aggregate & domain--seed unit & 12 & $-0.0255$ \rev{[$-$0.0548, $-$0.0019]} & $+0.0015$ \rev{[0.0000, 0.0044]} \\
+\multicolumn{5}{l}{\quad Verdict: diagnostic; small-$n$ exploratory baseline; adapt favored\rev{; calibration domain also used to train the source model}} \\
+\bottomrule
+\multicolumn{5}{p{\dimexpr\textwidth-2\tabcolsep\relax}}{\footnotesize $^\dagger$Nominal 95\% bootstrap CIs for CIFAR-10-C (clustered by 6 corruption families), \rev{ImageNet-C (27 conditions), Office-Home (9 domain-by-composition groups) and PACS (12 domain--seed units). Other units give other answers. For Office-Home against always-adapt, resampling the 35 cells gives [0.0032, 0.0612]. For PACS against always-adapt, resampling the 4 domains gives [$-$0.0528, 0.0018]. The ImageNet-C gap to always-freeze comes from one decision, and the PACS gap to always-freeze from one unit.} For CCT-20, the unadjusted 95\% intervals of the utility-retention check (\rev{Table~9} of the main text) are shown, and the safe-utility non-inferiority check establishes $L > -0.0050$ vs.\ freeze (the Bonferroni-adjusted 97.5\% intervals are in Table~\ref{tab:cct-contrasts}). For the \rev{AETTA-based rule}, columns report KGA regret contrasts against \rev{the recovery rule built on our port of the AETTA estimator}.} \\
+\end{tabularx}
+\end{table}

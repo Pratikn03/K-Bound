@@ -6,7 +6,6 @@
 - `kbound_tmlr.pdf` (55 pages, single-column anonymous TMLR review format, SHA-256: `67024ca156900f76ea5bb51074977046ac04886b510f2f4132472d734ee7ca77`)
 
 **Date:** September 16, 2026  
-**Auditor:** Antigravity AI  
 
 ---
 

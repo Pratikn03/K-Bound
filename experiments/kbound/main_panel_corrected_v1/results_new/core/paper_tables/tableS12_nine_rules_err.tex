@@ -1,0 +1,21 @@
+% supp/suppB.tex, label tab:nine-rules-err: present table with the numbers of the corrected CIFAR-10-C records; 10 lines differ. All other lines are as in the present source.
+\begin{table}[t]
+\centering\small
+\caption{Systematic comparison of nine decision rules: directional errors and benefit capture (same $N = 2{,}160$ Tent panel as above). $\FAu = \PP[\ADAPT, B \le 0]$ (divides by $N = 2{,}160$); $\FAc$ divides by \ADAPT{} count (undefined when $\ADAPT = 0$). $\FFu = \PP[\FREEZE, B \ge 0]$ (divides by $N$); $\FFc$ divides by \FREEZE{} count. Nonpos.\ adapt $=$ fraction of $B \le 0$ cells ($N_{B \le 0} = 719$; $N_{B<0} = 712$, $N_{B=0} = 7$) that received \ADAPT, satisfying $\FAu \times N = \text{Nonpos.\ adapt} \times 719$. Positive benefit captured is the fraction of oracle positive adaptation benefit preserved: $\sum_{i : g_i = \ADAPT}\max(0, B_i) / \sum_{i=1}^N \max(0, B_i)$; forgone is $1 - \text{captured}$. KGA executed \ADAPT{} on 1,094 of 1,441 helpful cells (75.9\% cell capture), abstaining on the remainder where empirical intervals overlap zero; zero nonpositive cells received \ADAPT{} ($\FAu = 0.0000$). \rev{$^{\ddagger}$As in Table~\ref{tab:nine-rules}.}}
+\label{tab:nine-rules-err}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrrr}
+\toprule
+Policy & $\FAu$ & $\FAc$ & $\FFu$ & $\FFc$ & Nonpos.\ adapt & Benefit captured & Benefit forgone \\
+\midrule
+Always adapt & 0.3329 & 0.3329 & 0.0000 & -- & 1.0000 & 1.0000 & 0.0000 \\
+Always freeze & 0.0000 & -- & 0.6704 & 0.6704 & 0.0000 & 0.0000 & 1.0000 \\
+Confidence gate & 0.2500 & 0.2946 & 0.0708 & 0.4679 & 0.7510 & 0.9957 & 0.0043 \\
+Entropy gate & 0.2481 & 0.2958 & 0.0787 & 0.4885 & 0.7455 & 0.9948 & 0.0052 \\
+Drift/KL gate & 0.0000 & -- & 0.6704 & 0.6704 & 0.0000 & 0.0000 & 1.0000 \\
+ATC-style estimator & 0.1102 & 0.1647 & 0.1111 & 0.3357 & 0.3310 & 0.9892 & 0.0108 \\
+Point-benefit gate & 0.0417 & 0.0613 & 0.0310 & 0.0967 & 0.1252 & 0.9989 & 0.0011 \\
+\rev{Median-radius margin gate$^{\ddagger}$} & 0.0000 & 0.0000 & 0.0009 & 0.0060 & 0.0000 & 0.9856 & 0.0144 \\
+KGA calibrated interval gate & 0.0000 & 0.0000 & 0.0005 & 0.0030 & 0.0000 & 0.9854 & 0.0146 \\
+\bottomrule
+\end{tabular}}
+\end{table}

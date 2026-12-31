@@ -1,0 +1,403 @@
+--- code cell 1
+--- code cell 2
+[stand-in] drive.mount /content/drive False
+The code is ready. SHA-256 of the zip begins with 07c45674
+--- code cell 3
+Session A, label bfb86e7c. Files brought back from Drive: 0.
+--- code cell 4
+  gpu: no NVIDIA GPU
+  gpu memory mb: None
+  cpu cores: 10
+  system memory gb: 17.2
+  disk free gb: 14.3
+  python: 3.12.13
+  torch: 2.5.1
+  cuda: None
+--- code cell 5
+[launcher] start train_resnet18_s201 (0 finished)
+Training resnet18_s201: 57,964 numbers, 6,000 images, 20 epochs, attempt 1
+  epoch 1 of 20, 1.5 seconds, mean loss 4.657
+  epoch 10 of 20, 1.1 seconds, mean loss 0.648
+  epoch 20 of 20, 1.3 seconds, mean loss 0.257
+resnet18_s201: accuracy on clean images: 0.9534 on the 5,000 held-out training images, 0.9532 on the 10,000 test images. SHA-256 5e20cb149dcdfd01...
+[launcher] finished train_resnet18_s201
+[launcher] start train_vgg16bn_s202 (0 finished)
+Training vgg16bn_s202: 57,964 numbers, 6,000 images, 20 epochs, attempt 1
+  epoch 1 of 20, 1.4 seconds, mean loss 4.667
+  epoch 10 of 20, 1.8 seconds, mean loss 0.853
+  epoch 20 of 20, 1.4 seconds, mean loss 0.374
+vgg16bn_s202: accuracy on clean images: 0.9384 on the 5,000 held-out training images, 0.9321 on the 10,000 test images. SHA-256 fe86d143245497c3...
+[launcher] finished train_vgg16bn_s202
+Invented images: nothing to check.
+[launcher] start source_resnet18_s201 (0 finished)
+resnet18_s201: source pass finished in 0 min.
+[launcher] finished source_resnet18_s201
+[launcher] start source_vgg16bn_s202 (0 finished)
+vgg16bn_s202: source pass finished in 0 min.
+[launcher] finished source_vgg16bn_s202
+[launcher] start draws (0 finished)
+The random draws of 2 stream seeds are fixed.
+[launcher] finished draws
+21:40:27 Both source models are trained, stored on Drive and checked there. They are never trained again. Sessions B to D can go on now.
+--- code cell 6
+PASSED resnet18_s201: gradients differ from the 64-bit reference by 0.0005% here and by 0.0005% in 32-bit on the processor (limit 2%).
+--- code cell 7
+resnet18_s201: measured. Largest difference of an estimate between 32-bit and 16-bit logits: 7e-07 (limit 0.001); models rebuilt from the stored weights give the same predictions.
+Expected hours of the jobs of this session on this machine, from a short measurement (they can be wrong by a third):
+  job                            whole job  still to do  finished after  by the clock
+  R1_resnet18_s201_seed0             0.0 h        0.0 h           0.0 h     Mon 21:42
+  R1_resnet18_s201_seed1             0.0 h        0.0 h           0.0 h     Mon 21:43
+  R1p_resnet18_s201_seed0            0.0 h        0.0 h           0.0 h     Mon 21:43
+  R1p_resnet18_s201_seed1            0.0 h        0.0 h           0.1 h     Mon 21:44
+  R1a_resnet18_s201_seed0            0.0 h        0.0 h           0.1 h     Mon 21:45
+  R1a_resnet18_s201_seed1            0.0 h        0.0 h           0.1 h     Mon 21:46
+  R3_resnet18_s201_seed0             0.0 h        0.0 h           0.1 h     Mon 21:46
+  R3_resnet18_s201_seed1             0.0 h        0.0 h           0.1 h     Mon 21:47
+The last two columns include 40 seconds for the start of each job. They hold if the long run starts now.
+The program leaves nothing out by itself. Jobs that are not finished when you run FINISH are reported as not run.
+A Colab session ends after at most about 24 hours, often earlier. Nothing finished is lost then: choose Run all again.
+--- code cell 8
+1. Two conditions of two blocks, without a break ...
+2. The same, killed in the second block ...
+3. A copy to Drive that is cut in the middle, and another machine that goes on ...
+4. The interrupted job goes on ...
+5. Copy, bring back, pack ...
+SELF-TEST PASSED: both ways gave the same results in every bit.
+--- code cell 9
+The long run has started in the background.
+21:42:11 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          0 of 2            0.0   not yet
+R1_resnet18_s201_seed1          0 of 2            0.0   not yet
+R1p_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1p_resnet18_s201_seed1         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed1         0 of 2            0.0   not yet
+R3_resnet18_s201_seed0          0 of 1            0.0   not yet
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:42:16 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          0 of 2            0.0   running
+R1_resnet18_s201_seed1          0 of 2            0.0   not yet
+R1p_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1p_resnet18_s201_seed1         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed1         0 of 2            0.0   not yet
+R3_resnet18_s201_seed0          0 of 1            0.0   not yet
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:42:21 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          0 of 2            0.0   running
+R1_resnet18_s201_seed1          0 of 2            0.0   not yet
+R1p_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1p_resnet18_s201_seed1         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed1         0 of 2            0.0   not yet
+R3_resnet18_s201_seed0          0 of 1            0.0   not yet
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:42:26 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          0 of 2            0.0   running
+R1_resnet18_s201_seed1          0 of 2            0.0   not yet
+R1p_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1p_resnet18_s201_seed1         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed1         0 of 2            0.0   not yet
+R3_resnet18_s201_seed0          0 of 1            0.0   not yet
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:42:31 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          1 of 2            0.0   running
+R1_resnet18_s201_seed1          0 of 2            0.0   not yet
+R1p_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1p_resnet18_s201_seed1         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed1         0 of 2            0.0   not yet
+R3_resnet18_s201_seed0          0 of 1            0.0   not yet
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:42:36 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          1 of 2            0.0   running
+R1_resnet18_s201_seed1          0 of 2            0.0   not yet
+R1p_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1p_resnet18_s201_seed1         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed1         0 of 2            0.0   not yet
+R3_resnet18_s201_seed0          0 of 1            0.0   not yet
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:42:41 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          2 of 2            0.0   done
+R1_resnet18_s201_seed1          0 of 2            0.0   running
+R1p_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1p_resnet18_s201_seed1         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed1         0 of 2            0.0   not yet
+R3_resnet18_s201_seed0          0 of 1            0.0   not yet
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:42:46 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          2 of 2            0.0   done
+R1_resnet18_s201_seed1          0 of 2            0.0   running
+R1p_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1p_resnet18_s201_seed1         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed1         0 of 2            0.0   not yet
+R3_resnet18_s201_seed0          0 of 1            0.0   not yet
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:42:51 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          2 of 2            0.0   done
+R1_resnet18_s201_seed1          0 of 2            0.0   running
+R1p_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1p_resnet18_s201_seed1         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed1         0 of 2            0.0   not yet
+R3_resnet18_s201_seed0          0 of 1            0.0   not yet
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:42:56 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          2 of 2            0.0   done
+R1_resnet18_s201_seed1          0 of 2            0.0   running
+R1p_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1p_resnet18_s201_seed1         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed1         0 of 2            0.0   not yet
+R3_resnet18_s201_seed0          0 of 1            0.0   not yet
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:43:01 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          2 of 2            0.0   done
+R1_resnet18_s201_seed1          0 of 2            0.0   running
+R1p_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1p_resnet18_s201_seed1         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed1         0 of 2            0.0   not yet
+R3_resnet18_s201_seed0          0 of 1            0.0   not yet
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:43:06 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          2 of 2            0.0   done
+R1_resnet18_s201_seed1          1 of 2            0.0   running
+R1p_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1p_resnet18_s201_seed1         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed1         0 of 2            0.0   not yet
+R3_resnet18_s201_seed0          0 of 1            0.0   not yet
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:43:11 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          2 of 2            0.0   done
+R1_resnet18_s201_seed1          1 of 2            0.0   running
+R1p_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1p_resnet18_s201_seed1         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed1         0 of 2            0.0   not yet
+R3_resnet18_s201_seed0          0 of 1            0.0   not yet
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:43:16 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          2 of 2            0.0   done
+R1_resnet18_s201_seed1          1 of 2            0.0   running
+R1p_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1p_resnet18_s201_seed1         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed1         0 of 2            0.0   not yet
+R3_resnet18_s201_seed0          0 of 1            0.0   not yet
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:43:21 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          2 of 2            0.0   done
+R1_resnet18_s201_seed1          2 of 2            0.0   done
+R1p_resnet18_s201_seed0         0 of 2            0.0   running
+R1p_resnet18_s201_seed1         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed1         0 of 2            0.0   not yet
+R3_resnet18_s201_seed0          0 of 1            0.0   not yet
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:43:26 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          2 of 2            0.0   done
+R1_resnet18_s201_seed1          2 of 2            0.0   done
+R1p_resnet18_s201_seed0         0 of 2            0.0   running
+R1p_resnet18_s201_seed1         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed1         0 of 2            0.0   not yet
+R3_resnet18_s201_seed0          0 of 1            0.0   not yet
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:43:31 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          2 of 2            0.0   done
+R1_resnet18_s201_seed1          2 of 2            0.0   done
+R1p_resnet18_s201_seed0         2 of 2            0.0   done
+R1p_resnet18_s201_seed1         0 of 2            0.0   running
+R1a_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed1         0 of 2            0.0   not yet
+R3_resnet18_s201_seed0          0 of 1            0.0   not yet
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:43:36 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          2 of 2            0.0   done
+R1_resnet18_s201_seed1          2 of 2            0.0   done
+R1p_resnet18_s201_seed0         2 of 2            0.0   done
+R1p_resnet18_s201_seed1         0 of 2            0.0   running
+R1a_resnet18_s201_seed0         0 of 2            0.0   not yet
+R1a_resnet18_s201_seed1         0 of 2            0.0   not yet
+R3_resnet18_s201_seed0          0 of 1            0.0   not yet
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:43:41 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          2 of 2            0.0   done
+R1_resnet18_s201_seed1          2 of 2            0.0   done
+R1p_resnet18_s201_seed0         2 of 2            0.0   done
+R1p_resnet18_s201_seed1         2 of 2            0.0   done
+R1a_resnet18_s201_seed0         0 of 2            0.0   running
+R1a_resnet18_s201_seed1         0 of 2            0.0   not yet
+R3_resnet18_s201_seed0          0 of 1            0.0   not yet
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:43:46 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          2 of 2            0.0   done
+R1_resnet18_s201_seed1          2 of 2            0.0   done
+R1p_resnet18_s201_seed0         2 of 2            0.0   done
+R1p_resnet18_s201_seed1         2 of 2            0.0   done
+R1a_resnet18_s201_seed0         0 of 2            0.0   running
+R1a_resnet18_s201_seed1         0 of 2            0.0   not yet
+R3_resnet18_s201_seed0          0 of 1            0.0   not yet
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:43:51 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          2 of 2            0.0   done
+R1_resnet18_s201_seed1          2 of 2            0.0   done
+R1p_resnet18_s201_seed0         2 of 2            0.0   done
+R1p_resnet18_s201_seed1         2 of 2            0.0   done
+R1a_resnet18_s201_seed0         2 of 2            0.0   done
+R1a_resnet18_s201_seed1         0 of 2            0.0   running
+R3_resnet18_s201_seed0          0 of 1            0.0   not yet
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:43:56 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          2 of 2            0.0   done
+R1_resnet18_s201_seed1          2 of 2            0.0   done
+R1p_resnet18_s201_seed0         2 of 2            0.0   done
+R1p_resnet18_s201_seed1         2 of 2            0.0   done
+R1a_resnet18_s201_seed0         2 of 2            0.0   done
+R1a_resnet18_s201_seed1         0 of 2            0.0   running
+R3_resnet18_s201_seed0          0 of 1            0.0   not yet
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:44:01 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          2 of 2            0.0   done
+R1_resnet18_s201_seed1          2 of 2            0.0   done
+R1p_resnet18_s201_seed0         2 of 2            0.0   done
+R1p_resnet18_s201_seed1         2 of 2            0.0   done
+R1a_resnet18_s201_seed0         2 of 2            0.0   done
+R1a_resnet18_s201_seed1         2 of 2            0.0   done
+R3_resnet18_s201_seed0          0 of 1            0.0   running
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:44:06 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          2 of 2            0.0   done
+R1_resnet18_s201_seed1          2 of 2            0.0   done
+R1p_resnet18_s201_seed0         2 of 2            0.0   done
+R1p_resnet18_s201_seed1         2 of 2            0.0   done
+R1a_resnet18_s201_seed0         2 of 2            0.0   done
+R1a_resnet18_s201_seed1         2 of 2            0.0   done
+R3_resnet18_s201_seed0          0 of 1            0.0   running
+R3_resnet18_s201_seed1          0 of 1            0.0   not yet
+Expected hours for everything that is not finished: about 0.0
+21:44:11 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          2 of 2            0.0   done
+R1_resnet18_s201_seed1          2 of 2            0.0   done
+R1p_resnet18_s201_seed0         2 of 2            0.0   done
+R1p_resnet18_s201_seed1         2 of 2            0.0   done
+R1a_resnet18_s201_seed0         2 of 2            0.0   done
+R1a_resnet18_s201_seed1         2 of 2            0.0   done
+R3_resnet18_s201_seed0          1 of 1            0.0   done
+R3_resnet18_s201_seed1          0 of 1            0.0   running
+Expected hours for everything that is not finished: about 0.0
+21:44:16 The run is going on.
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          2 of 2            0.0   done
+R1_resnet18_s201_seed1          2 of 2            0.0   done
+R1p_resnet18_s201_seed0         2 of 2            0.0   done
+R1p_resnet18_s201_seed1         2 of 2            0.0   done
+R1a_resnet18_s201_seed0         2 of 2            0.0   done
+R1a_resnet18_s201_seed1         2 of 2            0.0   done
+R3_resnet18_s201_seed0          1 of 1            0.0   done
+R3_resnet18_s201_seed1          0 of 1            0.0   running
+Expected hours for everything that is not finished: about 0.0
+21:44:21 The run is not going on (last state: complete).
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          2 of 2            0.0   done
+R1_resnet18_s201_seed1          2 of 2            0.0   done
+R1p_resnet18_s201_seed0         2 of 2            0.0   done
+R1p_resnet18_s201_seed1         2 of 2            0.0   done
+R1a_resnet18_s201_seed0         2 of 2            0.0   done
+R1a_resnet18_s201_seed1         2 of 2            0.0   done
+R3_resnet18_s201_seed0          1 of 1            0.0   done
+R3_resnet18_s201_seed1          1 of 1            0.0   done
+Expected hours for everything that is not finished: about 0.0
+
+All chosen jobs of session A are finished.
+
+End of the long run: complete - All chosen jobs of session A are finished.
+--- code cell 10
+21:44:21 The run is not going on (last state: complete).
+job                             finished  hours left   state
+R1_resnet18_s201_seed0          2 of 2            0.0   done
+R1_resnet18_s201_seed1          2 of 2            0.0   done
+R1p_resnet18_s201_seed0         2 of 2            0.0   done
+R1p_resnet18_s201_seed1         2 of 2            0.0   done
+R1a_resnet18_s201_seed0         2 of 2            0.0   done
+R1a_resnet18_s201_seed1         2 of 2            0.0   done
+R3_resnet18_s201_seed0          1 of 1            0.0   done
+R3_resnet18_s201_seed1          1 of 1            0.0   done
+Expected hours for everything that is not finished: about 0.0
+
+All chosen jobs of session A are finished.
+--- code cell 11
+All finished work of this session is in the Drive folder.
+part  state         complete jobs   missing jobs (session, finished units)
+R0    complete      -               
+R1    complete      2 of 2          
+R1p   complete      2 of 2          
+R5    not run       0 of 2          resnet18_s201 seed 0 (B, 0 of 2); resnet18_s201 seed 1 (B, 0 of 2)
+R5p   not run       0 of 2          resnet18_s201 seed 0 (B, 0 of 2); resnet18_s201 seed 1 (B, 0 of 2)
+R2    complete      2 of 2          
+R5x   complete      2 of 2          
+R1a   complete      2 of 2          
+R7    not run       -               
+R3    complete      4 of 4          
+R6    not run       0 of 2          resnet18_s201 seed 0 (B, 0 of 2); resnet18_s201 seed 1 (B, 0 of 2)
+R2p   incomplete    1 of 2          vgg16bn_s202 seed 1 (C, 0 of 2)
+R7p   not run       -               
+R2a   not run       0 of 2          vgg16bn_s202 seed 0 (C, 0 of 2); vgg16bn_s202 seed 1 (C, 0 of 2)
+R7a   not run       -               
+[stand-in] drive.flush_and_unmount
+
+Everything of session A is on Google Drive now. You can close this notebook.

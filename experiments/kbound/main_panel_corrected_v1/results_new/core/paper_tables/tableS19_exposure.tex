@@ -1,0 +1,31 @@
+% supp/suppC_F.tex, label tab:exposure: present table with the numbers of the corrected CIFAR-10-C records; 4 lines differ. Rows of other panels are as in the present source.
+\begin{table}[tp]
+\centering\small
+\caption{Action exposure across evaluated tracks. Counts are evaluation units within the protocol shown, not independent experiments. The primary controlled rows reflect Protocol~B cell-outcome-disjoint cross-fitting (matching \rev{Table~6} of the main text), yielding 1,094/328/738 for CIFAR-10-C Tent ($\FAu = 0.0000$), 1,199/107/854 for EATA ($\FAu = 0.0000$), and 1,432/0/728 for SAR ($\FAu = 0.0005$). The earlier historical LOO diagnostic replay (Protocol~A order statistics on archived $\hat b$) yielded 1,111/363/686 for Tent, 1,237/121/802 for EATA, and 1,448/0/712 for SAR (all with $\FAu = 0.0000$). Harm and false adaptation are defined by measured cell outcomes, not population risks. \rev{Evaluations with the scored unit held out from calibration are in Tables~\ref{tab:add-family}, \ref{tab:add-natural-ho}, \ref{tab:add-checkpoint} and~\ref{tab:fur-severity}.}}
+\label{tab:exposure}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrrl}
+\toprule
+Row & $n$ & A & F & U & false A & $\FAu$ & repetition / scope \\
+\midrule
+Office--Home primary & 35 & 0 & 11 & 24 & 0 & .0000 & 2 test-stream seeds; ties freeze \\
+Office--Home stream-seed repl. & 54 & 1 & 14 & 39 & 0 & .0000 & 3 test-stream seeds; point-only edge \\
+ImageNet--C SAR & 135 & 8 & 2 & 125 & 2 & .0148 & 5 seeds $\times$ 27 cells \\
+ImageNet--C Tent & 135 & 1 & 0 & 134 & 0 & .0000 & 5 seeds $\times$ 27 cells \\
+ImageNet--C EATA & 135 & 107 & 1 & 27 & 0 & .0000 & 5 seeds $\times$ 27 cells \\
+ImageNet--R & 480 & 176 & 36 & 268 & 3 & .0063 & 4 seeds $\times$ 10 backbones $\times$ 12 cells \\
+CIFAR--10--C Tent & 2160 & 1094 & 328 & 738 & 0 & .0000 & 5 seeds $\times$ 432 cells \\
+CIFAR--10--C EATA & 2160 & 1199 & 107 & 854 & 0 & .0000 & 5 seeds $\times$ 432 cells \\
+CIFAR--10--C SAR & 2160 & 1432 & 0 & 728 & 1 & .0005 & 5 seeds $\times$ 432 cells \\
+Camelyon17 OOD & 18 & 18 & 0 & 0 & 0 & .0000 & archived opened helpful-only OOD subset \\
+Camelyon17 B--v2 Tent & 108 & 34 & 1 & 73 & 2 & .0185 & 3 within-seed grids; diagnostic \\
+Camelyon17 B--v2 EATA & 108 & 61 & 0 & 47 & 8 & .0741 & 3 within-seed grids; diagnostic \\
+Camelyon17 B--v2 SAR & 108 & 50 & 0 & 58 & 1 & .0093 & 3 within-seed grids; diagnostic \\
+RxRx1 & 60 & 0 & 60 & 0 & 0 & .0000 & displayed model seed 0; separate 3-checkpoint audit also all-freeze \\
+CIFAR--10.1 & 48 & 0 & 22 & 26 & 0 & .0000 & locked cross-seed replay \\
+\rev{CCT-20} & \rev{45} & \rev{0} & \rev{44} & \rev{1} & \rev{0} & \rev{.0000} & \rev{5 checkpoints $\times$ 9 locations; one false \FREEZE} \\
+\rev{Camelyon17 Tent-online} & \rev{72} & \rev{0} & \rev{2} & \rev{70} & \rev{0} & \rev{.0000} & \rev{4 source checkpoints; 24 cells in-distribution; diagnostic} \\
+\rev{So2Sat v2 calibration} & \rev{95} & \rev{2} & \rev{0} & \rev{93} & \rev{0} & \rev{.0000} & \rev{19 cities $\times$ 5 checkpoints; same cells set the radius} \\
+\rev{Office--Home, 14 candidates} & \rev{490} & \rev{67} & \rev{58} & \rev{365} & \rev{1} & \rev{.0020} & \rev{validation to test; Table~\ref{tab:add-natural-oh}} \\
+\bottomrule
+\end{tabular}}
+\end{table}

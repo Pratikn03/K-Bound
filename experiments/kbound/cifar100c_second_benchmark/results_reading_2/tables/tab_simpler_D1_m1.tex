@@ -1,0 +1,48 @@
+% ResNet-18: the gate against simpler rules on the same predictions, types represented (D1)
+\begin{tabular}{@{}llrrrrrlr@{}}
+\toprule
+Candidate & Rule & ADAPT & False ADAPT & Regret & False ADAPT, difference (\% of cells) & Regret, difference (points) & Reading & Loss with the tuned weight: rule / gate, difference \\
+\midrule
+Tent & Gate & 2,379 & 2 & 0.152 &  &  &  &  \\
+ & point rule & 2,725 & 82 & 0.037 & $+$1.67 [$+$0.56, $+$2.98] & $-$0.114 [$-$0.197, $-$0.045] & trade-off &  \\
+ & constant margin, 1 point & 2,617 & 29 & 0.038 & $+$0.56 [$+$0.15, $+$1.06] & $-$0.113 [$-$0.192, $-$0.048] & trade-off &  \\
+ & constant margin, 2 points & 2,503 & 9 & 0.076 & $+$0.15 [$+$0.00, $+$0.33] & $-$0.076 [$-$0.133, $-$0.030] & other rule better &  \\
+ & constant margin, 5 points & 2,205 & 0 & 0.313 & $-$0.04 [$-$0.10, $+$0.00] & $+$0.161 [$+$0.052, $+$0.294] & gate better &  \\
+ & median-radius margin & 2,379 & 2 & 0.149 & $+$0.00 [$+$0.00, $+$0.00] & $-$0.003 [$-$0.007, $+$0.001] & no resolved difference &  \\
+ & tuned margin, regret & 2,686 & 62 & 0.037 & $+$1.25 [$+$0.42, $+$2.25] & $-$0.115 [$-$0.196, $-$0.046] & trade-off &  \\
+ & tuned margin, regret (check: other types) & 2,695 & 62 & 0.033 & $+$1.25 [$+$0.42, $+$2.23] & $-$0.118 [$-$0.199, $-$0.051] & trade-off &  \\
+ & tuned margin, harm weight 5 & 2,623 & 40 & 0.045 & $+$0.79 [$+$0.27, $+$1.40] & $-$0.107 [$-$0.184, $-$0.044] & gate better & 0.079 / 0.152, $-$0.073 [$-$0.153, $-$0.009]$^{\dagger}$ \\
+ & tuned margin, harm weight 20 & 2,576 & 30 & 0.058 & $+$0.58 [$+$0.17, $+$1.08] & $-$0.094 [$-$0.160, $-$0.040] & gate better & 0.170 / 0.152, $+$0.017 [$-$0.083, $+$0.118] \\
+ & tuned margin, few false ADAPT & 2,551 & 20 & 0.062 & $+$0.38 [$+$0.10, $+$0.75]$^{\dagger}$ & $-$0.090 [$-$0.150, $-$0.039] & other rule better &  \\
+ & tuned margin, few false ADAPT (check: other types) & 2,500 & 7 & 0.075 & $+$0.10 [$+$0.00, $+$0.23] & $-$0.077 [$-$0.148, $-$0.026] & other rule better &  \\
+ & same number of ADAPT, by the prediction & 2,379 & 3 & 0.150 & $+$0.02 [$+$0.00, $+$0.06] & $-$0.002 [$-$0.006, $+$0.002] & no resolved difference &  \\
+\midrule
+EATA & Gate & 3,063 & 3 & 0.127 &  &  &  &  \\
+ & point rule & 3,460 & 106 & 0.032 & $+$2.15 [$+$0.31, $+$4.52]$^{\dagger}$ & $-$0.095 [$-$0.231, $-$0.005]$^{\dagger}$ & no resolved difference &  \\
+ & constant margin, 1 point & 3,276 & 23 & 0.045 & $+$0.42 [$+$0.04, $+$0.88]$^{\dagger}$ & $-$0.081 [$-$0.181, $-$0.013]$^{\dagger}$ & no resolved difference &  \\
+ & constant margin, 2 points & 3,113 & 3 & 0.105 & $+$0.00 [$+$0.00, $+$0.00] & $-$0.021 [$-$0.041, $-$0.005] & other rule better &  \\
+ & constant margin, 5 points & 2,681 & 0 & 0.396 & $-$0.06 [$-$0.17, $+$0.00] & $+$0.270 [$+$0.075, $+$0.517] & gate better &  \\
+ & median-radius margin & 3,075 & 3 & 0.122 & $+$0.00 [$+$0.00, $+$0.00] & $-$0.005 [$-$0.014, $+$0.000] & no resolved difference &  \\
+ & tuned margin, regret & 3,464 & 117 & 0.036 & $+$2.38 [$+$0.42, $+$4.83]$^{\dagger}$ & $-$0.091 [$-$0.227, $-$0.001]$^{\dagger}$ & no resolved difference &  \\
+ & tuned margin, regret (check: other types) & 3,493 & 188 & 0.075 & $+$3.85 [$+$0.67, $+$7.90]$^{\dagger}$ & $-$0.052 [$-$0.157, $+$0.018] & no resolved difference &  \\
+ & tuned margin, harm weight 5 & 3,325 & 40 & 0.038 & $+$0.77 [$+$0.06, $+$1.67]$^{\dagger}$ & $-$0.089 [$-$0.205, $-$0.012]$^{\dagger}$ & no resolved difference & 0.059 / 0.128, $-$0.069 [$-$0.185, $+$0.006] \\
+ & tuned margin, harm weight 20 & 3,262 & 25 & 0.053 & $+$0.46 [$+$0.04, $+$1.02]$^{\dagger}$ & $-$0.074 [$-$0.160, $-$0.012]$^{\dagger}$ & no resolved difference & 0.123 / 0.133, $-$0.010 [$-$0.112, $+$0.079] \\
+ & tuned margin, few false ADAPT & 3,187 & 13 & 0.076 & $+$0.21 [$+$0.00, $+$0.46] & $-$0.051 [$-$0.106, $-$0.010]$^{\dagger}$ & no resolved difference &  \\
+ & tuned margin, few false ADAPT (check: other types) & 2,970 & 0 & 0.189 & $-$0.06 [$-$0.17, $+$0.00] & $+$0.062 [$-$0.006, $+$0.175] & no resolved difference &  \\
+ & same number of ADAPT, by the prediction & 3,063 & 2 & 0.127 & $-$0.02 [$-$0.06, $+$0.00] & $+$0.000 [$-$0.006, $+$0.006] & no resolved difference &  \\
+\midrule
+SAR & Gate & 2,977 & 2 & 0.154 &  &  &  &  \\
+ & point rule & 3,388 & 92 & 0.033 & $+$1.88 [$+$0.46, $+$3.67] & $-$0.120 [$-$0.242, $-$0.038]$^{\dagger}$ & gate better &  \\
+ & constant margin, 1 point & 3,233 & 26 & 0.047 & $+$0.50 [$+$0.10, $+$1.12]$^{\dagger}$ & $-$0.106 [$-$0.203, $-$0.035] & other rule better &  \\
+ & constant margin, 2 points & 3,085 & 4 & 0.098 & $+$0.04 [$+$0.00, $+$0.10] & $-$0.056 [$-$0.108, $-$0.016] & other rule better &  \\
+ & constant margin, 5 points & 2,639 & 0 & 0.412 & $-$0.04 [$-$0.10, $+$0.00] & $+$0.258 [$+$0.088, $+$0.466] & gate better &  \\
+ & median-radius margin & 2,973 & 2 & 0.155 & $+$0.00 [$+$0.00, $+$0.00] & $+$0.002 [$-$0.003, $+$0.006] & no resolved difference &  \\
+ & tuned margin, regret & 3,372 & 90 & 0.039 & $+$1.83 [$+$0.42, $+$3.58] & $-$0.115 [$-$0.227, $-$0.037] & trade-off &  \\
+ & tuned margin, regret (check: other types) & 3,471 & 151 & 0.043 & $+$3.10 [$+$0.79, $+$5.88] & $-$0.110 [$-$0.232, $-$0.032]$^{\dagger}$ & gate better &  \\
+ & tuned margin, harm weight 5 & 3,268 & 39 & 0.042 & $+$0.77 [$+$0.17, $+$1.58]$^{\dagger}$ & $-$0.112 [$-$0.217, $-$0.036] & no resolved difference & 0.061 / 0.154, $-$0.093 [$-$0.198, $-$0.023]$^{\dagger}$ \\
+ & tuned margin, harm weight 20 & 3,224 & 27 & 0.051 & $+$0.52 [$+$0.12, $+$1.08]$^{\dagger}$ & $-$0.102 [$-$0.200, $-$0.033] & no resolved difference & 0.111 / 0.158, $-$0.047 [$-$0.151, $+$0.024] \\
+ & tuned margin, few false ADAPT & 3,164 & 20 & 0.078 & $+$0.38 [$+$0.10, $+$0.75]$^{\dagger}$ & $-$0.076 [$-$0.153, $-$0.021]$^{\dagger}$ & no resolved difference &  \\
+ & tuned margin, few false ADAPT (check: other types) & 3,086 & 4 & 0.099 & $+$0.04 [$+$0.00, $+$0.10] & $-$0.055 [$-$0.126, $-$0.007]$^{\dagger}$ & no resolved difference &  \\
+ & same number of ADAPT, by the prediction & 2,977 & 2 & 0.153 & $+$0.00 [$-$0.06, $+$0.06] & $-$0.001 [$-$0.005, $+$0.003] & no resolved difference &  \\
+\bottomrule
+\end{tabular}

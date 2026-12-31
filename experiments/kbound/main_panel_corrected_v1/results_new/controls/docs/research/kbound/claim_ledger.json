@@ -1,0 +1,1406 @@
+{
+  "schema_version": "kbound-claim-ledger-v1",
+  "generated_at": "2026-08-29",
+  "claims": [
+    {
+      "claim_id": "KB-CLAIM-001",
+      "claim_text": "A strict adapt or freeze commitment is uniformly supportable over the declared drift class iff |M| > beta; on |M| <= beta, abstention is the maximal sound three-way action.",
+      "claim_type": "theorem",
+      "claim_tier": "A",
+      "protocol": "theory_validation",
+      "dataset": "synthetic validators",
+      "candidate_adapter": "n/a",
+      "calibration_method": "n/a",
+      "test_split": "n/a",
+      "supporting_artifacts": [
+        "docs/research/kbound/paper/sections/theory_core_main.tex",
+        "docs/research/kbound/formal/KBound/Probability/MeasureTarget.lean",
+        "docs/research/kbound/formal/KBound/Probability/MeasureFrontier.lean"
+      ],
+      "assumptions": [
+        "fixed predictors, score, source law and target-input evidence",
+        "binary zero-one loss, or multiclass target kernels supported only on the two model predictions on their disagreement region",
+        "positive disagreement mass and feasible M as defined in the active population theorem",
+        "nonnegative residual budget beta",
+        "full admissible class contains the constructed opposite-benefit and zero-benefit target kernels; narrower classes need their own richness premise"
+      ],
+      "status": "supported",
+      "allowed_wording": "strict-commitment frontier over the declared drift class",
+      "forbidden_wording": [
+        "assumption-free",
+        "universal",
+        "benefit sign identifiable iff"
+      ],
+      "historical_attempt_artifacts": [
+        "experiments/kbound/theory_validation/results_thm2_regret.json",
+        "experiments/kbound/theory_validation/results_thm5_multiclass.json",
+        "experiments/kbound/theory_validation/results_frontier.json",
+        "experiments/kbound/theory_validation/results_benefit_frontier.json"
+      ],
+      "audit_review_2026_08_31": {
+        "classification": "ACTIVE_THEOREM_ASSUMPTIONS_AND_PROOF_POINTERS_ALIGNED",
+        "record": "docs/research/kbound/audits/research_traceability.json"
+      }
+    },
+    {
+      "claim_id": "KB-CLAIM-002",
+      "claim_text": "Matched-evidence opposite-benefit worlds force abstention (impossibility).",
+      "claim_type": "theorem",
+      "claim_tier": "A",
+      "protocol": "theory_validation",
+      "dataset": "witness",
+      "candidate_adapter": "n/a",
+      "calibration_method": "n/a",
+      "test_split": "n/a",
+      "supporting_artifacts": [
+        "docs/research/kbound/results/witness/witness_clean.json",
+        "experiments/kbound/theory_validation/results_thm1_lecam.json",
+        "experiments/kbound/theory_validation/results_knowability_dichotomy.json"
+      ],
+      "assumptions": [
+        "non-identifiability construction"
+      ],
+      "status": "supported",
+      "allowed_wording": "information-theoretically necessary abstention",
+      "forbidden_wording": "engineering gap only"
+    },
+    {
+      "claim_id": "KB-CLAIM-003",
+      "claim_text": "For a fixed declared scalar target B, marginal coverage P(|B_hat-B|<=epsilon)>=1-alpha implies P(g=ADAPT and B<=0)<=alpha; it does not imply P(B<=0 | g=ADAPT)<=alpha.",
+      "claim_type": "theorem",
+      "claim_tier": "A",
+      "protocol": "certificate",
+      "dataset": "n/a",
+      "candidate_adapter": "mechanism-agnostic",
+      "calibration_method": "split_conformal_quantile",
+      "test_split": "calibration conformal split",
+      "supporting_artifacts": [
+        "docs/research/kbound/paper/sections/theory_certificate.tex",
+        "docs/research/kbound/formal/KBound/Probability/MeasureCertificate.lean",
+        "docs/research/kbound/formal/KBound/Probability/MeasureConformal.lean",
+        "kga/certificate.py"
+      ],
+      "assumptions": [
+        "finite real B and B_hat and a measurable possibly infinite radius on a common probability space including fitting, calibration, candidate construction and evaluation randomness",
+        "valid marginal interval coverage for that same fixed declared scalar target",
+        "prediction and radius available without reading the new unit's evaluation labels",
+        "exchangeability of the actual scores, or another separately justified argument, establishes coverage; the numerical decision rule does not establish this premise"
+      ],
+      "status": "supported",
+      "allowed_wording": "P(g=ADAPT and B<=0) <= alpha under marginal coverage for B",
+      "forbidden_wording": [
+        "FA_c <= alpha",
+        "guaranteed safe in the wild",
+        "assumption-free"
+      ],
+      "historical_attempt_artifacts": [
+        "docs/research/kbound/kbound_pkg/kbound/certificate.py",
+        "experiments/kbound/theory_validation/results_thm3_evalue_alpha005.json"
+      ],
+      "audit_review_2026_08_31": {
+        "classification": "ACTIVE_CERTIFICATE_TARGET_AND_IMPLEMENTATION_POINTERS_ALIGNED",
+        "record": "docs/research/kbound/audits/research_traceability.json",
+        "formal_scope": "Generic fixed-radius and finite-real conformal formal statements support the implication; do not claim literal formal parity with every extended-real random-radius clause."
+      }
+    },
+    {
+      "claim_id": "KB-CLAIM-004",
+      "claim_text": "Conditional false-adapt FA_c is bounded by alpha.",
+      "claim_type": "theorem",
+      "claim_tier": "A",
+      "protocol": "n/a",
+      "dataset": "n/a",
+      "candidate_adapter": "n/a",
+      "calibration_method": "n/a",
+      "test_split": "n/a",
+      "supporting_artifacts": [],
+      "assumptions": [],
+      "status": "withdrawn",
+      "allowed_wording": "report FA_c descriptively only",
+      "forbidden_wording": "FA_c <= alpha guaranteed"
+    },
+    {
+      "claim_id": "KB-CLAIM-010",
+      "claim_text": "CIFAR-10-C stress grid: Tent and EATA beat both fixed policies in pooled point estimates under the current exact-rank replay, while SAR loses to always-adapt. A retrospective current-policy sensitivity over six corruption families gives Tent positive ordinary family-bootstrap intervals against both baselines, but the p-values from retrospective Holm adjustment over the six prospectively named contrasts are 0.09375 for both Tent contrasts; EATA and SAR also fail the two-baseline gate.",
+      "claim_type": "empirical",
+      "claim_tier": "B",
+      "protocol": "STRESS_GRID_MULTISEED_PROTOCOL_A_v1",
+      "dataset": "CIFAR-10-C stress grid",
+      "candidate_adapter": "tent,eata",
+      "calibration_method": "loo_gbr + conformal_on_loo_residuals",
+      "test_split": "per-condition held-out eval within seed",
+      "supporting_artifacts": [
+        "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+        "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+        "experiments/kbound/results/reconciled_panels_v1/current_policy_cluster_inference.json"
+      ],
+      "assumptions": [
+        "controlled cross-fitted grid",
+        "run seeds share the archived checkpoint/protocol",
+        "six observed corruption families are the retrospective sensitivity units"
+      ],
+      "status": "supported",
+      "allowed_wording": "controlled current-policy point-estimate routing gains; retrospective six-family Tent sensitivity with positive unadjusted intervals; retrospective Holm over the six prospectively named contrasts fails",
+      "forbidden_wording": [
+        "five independent model seeds",
+        "current-policy cluster-robust win",
+        "preregistered cluster pass",
+        "confirmatory cluster win",
+        "simultaneous confidence intervals",
+        "universal TTA improvement",
+        "natural-shift win",
+        "official POEM or AETTA superiority"
+      ],
+      "current_policy_family_sensitivity": {
+        "artifact_path": "experiments/kbound/results/reconciled_panels_v1/current_policy_cluster_inference.json",
+        "artifact_sha256": "7246a25ae03d9826a6fcde205b1a9cbcad676bbfb84abf03eae94be391c3aed9",
+        "artifact_bytes": 19517,
+        "status": "retrospective_current_policy_family_sensitivity",
+        "runtime": {
+          "python": "3.12.7",
+          "numpy": "2.4.4",
+          "platform": "macOS-26.6.2-arm64-arm-64bit"
+        },
+        "live_code_bindings": {
+          "crossfit": {
+            "path": "kga/crossfit.py",
+            "sha256": "a82b16337e12f469f09b732caaa7c8305ff05edac8713fe2f4b2d12ff33ec5ac"
+          },
+          "policy": {
+            "path": "kga/policy.py",
+            "sha256": "93152a5b1e8c66d392b9e09b3f28e490591da8f187497d1ef5a4826d5f0d4fce"
+          },
+          "certificate": {
+            "path": "kga/certificate.py",
+            "sha256": "900fc37c4a9c8774e5f092bf359bea931e469ac66566eaa3ef3e5a1350f1bdc5"
+          },
+          "numeric_validation": {
+            "path": "kga/_validation.py",
+            "sha256": "937e21419b8335c24fde86de74ecc67c65e63c5ae41a960bfefa493cc291ef9f"
+          },
+          "preregistered_protocol": {
+            "path": "research_lock/STRESS_GRID_MULTISEED_PROTOCOL_A_v1.yaml",
+            "sha256": "ee6caac547c32c0fb23bc21c2a319cbf166961f50ddc2d8c4bd2cca0626167ca"
+          }
+        },
+        "retrospective_holm_over_six_prospectively_named_contrasts": {
+          "raw_p_values": {
+            "tent::always_adapt": 0.03125,
+            "tent::always_freeze": 0.015625,
+            "eata::always_adapt": 0.1875,
+            "eata::always_freeze": 0.015625,
+            "sar::always_adapt": 0.90625,
+            "sar::always_freeze": 0.015625
+          },
+          "adjusted_p_values": {
+            "tent::always_freeze": 0.09375,
+            "eata::always_freeze": 0.09375,
+            "sar::always_freeze": 0.09375,
+            "tent::always_adapt": 0.09375,
+            "eata::always_adapt": 0.375,
+            "sar::always_adapt": 0.90625
+          },
+          "family_size": 6,
+          "alpha": 0.05
+        },
+        "candidates": {
+          "tent": {
+            "pointwise_family_intervals_positive_vs_both": true,
+            "within_candidate_posthoc_holm_rejects_both": true,
+            "retrospective_six_contrast_holm_rejects_both": false
+          },
+          "eata": {
+            "pointwise_family_intervals_positive_vs_both": false,
+            "within_candidate_posthoc_holm_rejects_both": false,
+            "retrospective_six_contrast_holm_rejects_both": false
+          },
+          "sar": {
+            "pointwise_family_intervals_positive_vs_both": false,
+            "within_candidate_posthoc_holm_rejects_both": false,
+            "retrospective_six_contrast_holm_rejects_both": false
+          }
+        }
+      }
+    },
+    {
+      "claim_id": "KB-CLAIM-011",
+      "claim_text": "ImageNet-C SAR exact-LOO panel has a pooled point estimate below both fixed policies, but the seed-level freeze comparison touches zero and FA_u is 1/135.",
+      "claim_type": "empirical",
+      "claim_tier": "B",
+      "protocol": "imagenetc_protocol_E_v1",
+      "dataset": "ImageNet-C",
+      "candidate_adapter": "sar_fixed",
+      "calibration_method": "exact_rank_leave_one_condition_out_residual_calibration",
+      "test_split": "27 cross-fitted conditions per seed x 5 seeds",
+      "supporting_artifacts": [
+        "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+        "experiments/kbound/results/reconciled_panels_v1/source_manifest.json"
+      ],
+      "assumptions": [
+        "controlled grid",
+        "seed is the primary inference unit"
+      ],
+      "status": "no-harm",
+      "allowed_wording": "pooled point-estimate no-harm; no CI-robust lower regret than both fixed policies claim",
+      "forbidden_wording": [
+        "zero false adaptation",
+        "CI-supported lower regret than both fixed policies",
+        "natural-shift win"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-012",
+      "claim_text": "Finite-sample distribution-free jackknife+ guarantee for stress-grid calibration.",
+      "claim_type": "empirical",
+      "claim_tier": "B",
+      "protocol": "STRESS_GRID_MULTISEED_PROTOCOL_A_v1",
+      "dataset": "CIFAR-10-C",
+      "candidate_adapter": "tent,eata,sar",
+      "calibration_method": "loo_gbr",
+      "test_split": "per condition",
+      "supporting_artifacts": [
+        "docs/research/kbound/scripts/cifar_tent_mps_v2.py"
+      ],
+      "assumptions": [],
+      "status": "withdrawn",
+      "allowed_wording": "split/LOO conformal empirical certificate; assumptions in guarantee box",
+      "forbidden_wording": [
+        "jackknife+",
+        "distribution-free without assumptions"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-020",
+      "claim_text": "Office-Home M-v2 exact-rank source replay ties always-freeze with zero ADAPT decisions under the locked release runtime; a separate test-stream replication has a small point edge, but the A7 stability premise and independent model-seed replication are absent.",
+      "claim_type": "empirical",
+      "claim_tier": "B",
+      "protocol": "OFFICEHOME_PROTOCOL_M_v2",
+      "dataset": "Office-Home",
+      "candidate_adapter": "dev-locked",
+      "calibration_method": "calibration-record LOO residuals + exact-rank transfer radius",
+      "test_split": "held-out target domains",
+      "supporting_artifacts": [
+        "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+        "experiments/kbound/results/reconciled_panels_v1/source_manifest.json"
+      ],
+      "assumptions": [
+        "dev-locked candidate",
+        "A7 full-fit-versus-LOO stability not established"
+      ],
+      "status": "descriptive",
+      "allowed_wording": "primary descriptive no-harm tie; separate replication has a small point edge; no robust natural win",
+      "forbidden_wording": [
+        "CI-robust beats both",
+        "natural-shift win",
+        "uniform no-harm"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-021",
+      "claim_text": "The archived iWildCam numerical and action row is withheld because its scorer does not match the official WILDS label-present macro-F1 contract.",
+      "claim_type": "empirical",
+      "claim_tier": "B",
+      "protocol": "IWILDCAM_PROTOCOL_H_v2",
+      "dataset": "iWildCam",
+      "candidate_adapter": "dev-locked",
+      "calibration_method": null,
+      "test_split": "held-out",
+      "supporting_artifacts": [
+        "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+        "experiments/kbound/results/reconciled_panels_v1/source_manifest.json"
+      ],
+      "assumptions": [
+        "an official-metric rerun is required",
+        "the evaluation population must be sealed before scoring"
+      ],
+      "status": "withheld",
+      "allowed_wording": "numerical and action claims withheld pending a population-sealed official-metric rerun",
+      "forbidden_wording": [
+        "beats both",
+        "powered safety result",
+        "multi-seed natural win",
+        "descriptive no-harm tie"
+      ],
+      "numeric_release_eligible": false,
+      "release_disposition": "WITHHELD_INVALID_METRIC_CONTRACT_DIAGNOSTIC_ONLY",
+      "withheld_reason": "The archived scorer does not implement the official WILDS label-present macro-F1 contract, and no population-sealed official-metric rerun is available."
+    },
+    {
+      "claim_id": "KB-CLAIM-022",
+      "claim_text": "Camelyon17 Protocol G pooled beats-both headline.",
+      "claim_type": "empirical",
+      "claim_tier": "B",
+      "protocol": "CAMELYON17_PROTOCOL_G_v1",
+      "dataset": "Camelyon17",
+      "candidate_adapter": "sar",
+      "calibration_method": "in_sample_radius",
+      "test_split": "pooled id_val (invalid)",
+      "supporting_artifacts": [
+        "research_lock/CAMELYON17_PROTOCOL_G_RECONCILED_v2.yaml",
+        "audits/integrity_2026-06-20/camelyon_reconciliation/recon_results.json",
+        "audits/integrity_2026-06-20/camelyon_reconciliation/VERDICT_phase1.md"
+      ],
+      "assumptions": [],
+      "status": "withdrawn",
+      "allowed_wording": "historical pooled Protocol G headline withdrawn; separate n=18 OOD row is an opened, all-helpful diagnostic",
+      "forbidden_wording": "beats both Camelyon17",
+      "artifact_pointer_correction_2026_08_27": "The sealed reconciliation result and verdict are present and hash-verified. They support withdrawal of the pooled Protocol G headline; they do not turn the separate opened OOD row into a prospective or lower regret than both fixed policies result."
+    },
+    {
+      "claim_id": "KB-CLAIM-023",
+      "claim_text": "Cross-protocol mixed aggregate beats both always-adapt and always-freeze.",
+      "claim_type": "empirical",
+      "claim_tier": "B",
+      "protocol": "KBOUND_MIXED_STREAM_v1",
+      "dataset": "Office-Home+iWildCam+Camelyon",
+      "candidate_adapter": "per-dataset dev lock",
+      "calibration_method": "in_sample_radius (invalid)",
+      "test_split": "aggregated conditions",
+      "supporting_artifacts": [],
+      "assumptions": [],
+      "status": "withdrawn",
+      "allowed_wording": "withdrawn in-sample-radius artifact; superseded by mixed_protocol_oof_v2",
+      "forbidden_wording": [
+        "13x",
+        "24x",
+        "beats both mixed"
+      ],
+      "evidence_tier_2026_07_26": "sealed_not_recomputable_from_release",
+      "evidence_tier_note": "The promoted regret triple 0.0000/0.0000/0.1381 (n=18) is recorded ONLY at research_lock/CAMELYON17_PROTOCOL_G_RECONCILED_v2.yaml:29, a hand-transcribed summary; nothing in the release recomputes it, and the promoted FA_u = 0 is recorded nowhere. SUBMISSION_LEDGER.md section 8a."
+    },
+    {
+      "claim_id": "KB-CLAIM-024",
+      "claim_text": "Cross-protocol mixed aggregate (mixed_protocol_oof_v2) beats both fixed policies under per-dataset OOF conformal calibration.",
+      "claim_type": "empirical",
+      "claim_tier": "B",
+      "protocol": "mixed_protocol_oof_v2",
+      "dataset": "Office-Home+iWildCam+Camelyon OOD",
+      "candidate_adapter": "per-dataset dev lock",
+      "calibration_method": "per_dataset_dev_lock_loo_conformal",
+      "test_split": "n=143 pooled test conditions",
+      "supporting_artifacts": [
+        "research_lock/KBOUND_MIXED_STREAM_v2.json",
+        "experiments/kbound/results/mixed_protocol_oof_v2/mixed_protocol_oof_v2_result.json"
+      ],
+      "assumptions": [
+        "constructed aggregate",
+        "not universal cross-dataset gate"
+      ],
+      "status": "diagnostic",
+      "allowed_wording": "historical researcher-constructed routing aggregate; rerun required under reconciled per-track decisions",
+      "forbidden_wording": [
+        "promoted lower regret than both fixed policies claim",
+        "natural-shift win",
+        "transfer result"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-025",
+      "claim_text": "Historical general one-bit closure is unsupported. The measurable swap establishes evidence-definable-class impossibility; orbit-wise selection does not establish a general identifying supplement.",
+      "claim_type": "theorem",
+      "claim_tier": "A",
+      "protocol": "theory_validation",
+      "dataset": "synthetic validators",
+      "candidate_adapter": "n/a",
+      "calibration_method": "n/a",
+      "test_split": "n/a",
+      "supporting_artifacts": [
+        "docs/research/kbound/formal/KBound/Probability/MeasureSwap.lean",
+        "docs/research/kbound/formal/KBound/Probability/ChannelCounterexample.lean",
+        "docs/research/kbound/kbound_submission_supplement.tex",
+        "docs/research/kbound/audits/research_traceability.json"
+      ],
+      "assumptions": [
+        "fixed evidence law",
+        "declared class contains the measurable opposite-benefit swap when applying impossibility"
+      ],
+      "status": "diagnostic",
+      "allowed_wording": "measurable swap/impossibility is proved; general one-bit sufficiency and H/ratio-rate extension remain unclosed",
+      "forbidden_wording": [
+        "general minimal supplement is one bit",
+        "one representative per swap orbit suffices",
+        "full historical one-bit dichotomy closed"
+      ],
+      "audit_review_2026_08_31": {
+        "classification": "NARROW; composite claim combines a valid impossibility with an unsupported general one-bit closure",
+        "reason": "Measurable evidence-preserving opposite-benefit swaps support impossibility on suitably rich evidence-definable classes. Selecting one representative per swap orbit is not enough for fibre-wide sign identification. A theorem label is not an assumption set, and prohibiting 'conj:gen open' suppresses honest discussion of the unclosed sufficiency/H extension.",
+        "record": "docs/research/kbound/audits/research_traceability.json"
+      },
+      "historical_attempt_artifacts": [
+        "docs/research/kbound/paper/sections/main_theory_5.tex",
+        "docs/research/kbound/theory_v2/conj1_closure_results.json",
+        "experiments/kbound/theory_validation/results_conj1_genpos.json"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-026",
+      "claim_text": "The archived CIFAR-10-C Tent head-to-head compared protocol-matched, non-official historical POEM/AETTA ports against an earlier KGA policy that was not recomputed. Its Holm-adjusted p-values and unadjusted paired intervals are historical only.",
+      "claim_type": "empirical",
+      "claim_tier": "B",
+      "protocol": "MIXED_HEADTOHEAD_PROTOCOL_v1",
+      "dataset": "CIFAR-10-C stress grid (Tent)",
+      "candidate_adapter": "tent",
+      "calibration_method": "loo_gbr + conformal (KGA); protocol-matched, non-official historical POEM/AETTA ports",
+      "test_split": "432 conditions/seed x 5 seeds",
+      "supporting_artifacts": [
+        "experiments/kbound/results/mixed_headtohead_v1/HEADTOHEAD_RESULTS_cifar10c_tent_primary.json",
+        "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+        "experiments/kbound/results/reconciled_panels_v1/source_manifest.json"
+      ],
+      "assumptions": [
+        "archived scorer recorded recompute_kga=false",
+        "current exact-rank KGA policy differs from the archived KGA policy"
+      ],
+      "status": "diagnostic",
+      "allowed_wording": "protocol-matched, non-official historical POEM/AETTA ports; current-policy official native recomputation pending",
+      "forbidden_wording": [
+        "current-policy WIN",
+        "release-eligible WIN",
+        "official POEM reproduction",
+        "official AETTA reproduction",
+        "beats POEM on natural shifts"
+      ],
+      "numeric_release_eligible": false,
+      "policy_synchronized": false,
+      "current_policy_authority": false,
+      "release_eligible_win": false,
+      "ci_convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+      "holm_scope": "archived p-values only; paired confidence intervals are unadjusted"
+    },
+    {
+      "claim_id": "KB-CLAIM-030",
+      "claim_text": "Physical camera package inspection primary result (R2).",
+      "claim_type": "empirical",
+      "claim_tier": "C",
+      "protocol": "edge_real_phone_v1",
+      "dataset": "physical packages P01-P10",
+      "candidate_adapter": "episodic_tent",
+      "calibration_method": "session_split_conformal",
+      "test_split": "S07/S08 held-out; S09/S10 replication",
+      "supporting_artifacts": [
+        "experiments/kbound/results/edge_real_phone_v1/"
+      ],
+      "assumptions": [
+        "real captures",
+        "source gate >= 0.80",
+        "held-out objects distinct"
+      ],
+      "status": "pending",
+      "allowed_wording": "pre-registered protocol only; feasibility/no-harm if helpful-dominated",
+      "forbidden_wording": [
+        "real-world win",
+        "deployment success",
+        "25% balanced acc as headline"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-027",
+      "claim_text": "Controlled multimodal D33: KGA beats both always-fuse and always-single-A with zero false-adapt on injected corruption.",
+      "claim_type": "empirical",
+      "claim_tier": "B",
+      "protocol": "CONTROLLED_MULTIMODAL_PROTOCOL_D33_v1",
+      "dataset": "MNIST two-view controlled",
+      "candidate_adapter": "fusion routing",
+      "calibration_method": "loo_conformal",
+      "test_split": "n=130 conditions",
+      "supporting_artifacts": [
+        "research_lock/CONTROLLED_MULTIMODAL_PROTOCOL_D33_v1.yaml",
+        "experiments/kbound/results/controlled_multimodal_d33/results.json"
+      ],
+      "assumptions": [
+        "controlled construction",
+        "not natural benchmark"
+      ],
+      "status": "supported",
+      "allowed_wording": "mechanism confirmation on controlled multimodal harm",
+      "forbidden_wording": [
+        "natural multimodal SOTA",
+        "universal fusion win"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-040",
+      "claim_text": "Assumption audit stress suite did not falsify deployment safeguards on cached arm.",
+      "claim_type": "protocol",
+      "claim_tier": "C",
+      "protocol": "assumption_audit_v1",
+      "dataset": "stress + deployment slices",
+      "candidate_adapter": "n/a",
+      "calibration_method": "n/a",
+      "test_split": "pre-registered stress suite",
+      "supporting_artifacts": [
+        "docs/research/kbound/results/assumption_audit_v1.json",
+        "docs/research/kbound/kbound_pkg/assumption_audit/"
+      ],
+      "assumptions": [
+        "falsification-oriented only"
+      ],
+      "status": "supported",
+      "allowed_wording": "audit triggered warnings under designed shifts; does not verify exchangeability",
+      "forbidden_wording": [
+        "verified exchangeability",
+        "proved risk alignment"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-028",
+      "claim_text": "Under General Position, C_mono is a weakest one-bit class (conditional).",
+      "claim_type": "theorem",
+      "claim_tier": "A",
+      "protocol": "theory_validation",
+      "dataset": "synthetic",
+      "candidate_adapter": "n/a",
+      "calibration_method": "n/a",
+      "test_split": "n/a",
+      "supporting_artifacts": [
+        "docs/research/kbound/audits/research_traceability.json"
+      ],
+      "assumptions": [
+        "General Position"
+      ],
+      "status": "withdrawn",
+      "allowed_wording": "historical GP weakest-class attempt; only the declared-field identity Delta=sigma*T_E and finite diagnostic checks are retained",
+      "forbidden_wording": [
+        "weakest one-bit class under GP",
+        "GP proves structural bit minimality",
+        "machine-verified weakest-class theorem"
+      ],
+      "audit_review_2026_08_31": {
+        "classification": "RETRACT_UNSUPPORTED_THEOREM; GP alone does not repair the proof",
+        "reason": "The proof infers independently free regional signs from global swap closure, which does not follow. The advertised witness uses a2=+/-2 although a=2 eta_a-1 must be in [-1,1]. Finite simulations do not prove minimality over all structural supplements/classes. Delta=sigma*T_E is a valid identity but not the claimed weakest-class result.",
+        "record": "docs/research/kbound/audits/research_traceability.json"
+      },
+      "historical_attempt_artifacts": [
+        "experiments/kbound/theory_validation/results_conj1_genpos.json"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-029",
+      "claim_text": "Unconditional weakest one-bit classes are explicit dominance polytopes W* (machine-verified).",
+      "claim_type": "theorem",
+      "claim_tier": "A",
+      "protocol": "theory_validation",
+      "dataset": "synthetic enumeration",
+      "candidate_adapter": "n/a",
+      "calibration_method": "n/a",
+      "test_split": "n/a",
+      "supporting_artifacts": [
+        "docs/research/kbound/audits/research_traceability.json"
+      ],
+      "assumptions": [
+        "finite polytope enumeration"
+      ],
+      "status": "withdrawn",
+      "allowed_wording": "finite canonical-model dominance calculations are diagnostics; unconditional weakest-class characterization is unsupported",
+      "forbidden_wording": [
+        "unconditional weakest one-bit classes characterized",
+        "machine-verified unconditional dominance-polytope theorem",
+        "GP as proven collapsing face for all falsifiable classes"
+      ],
+      "audit_review_2026_08_31": {
+        "classification": "RETRACT_UNSUPPORTED_THEOREM; finite enumeration is not a theorem assumption or general proof",
+        "reason": "The canonical-form iff is false for globally swap-closed classes with correlated regional signs; closure under one global involution does not imply independent local sign freedom. The dominance tests are only conditional calculations inside a stipulated finite canonical model, with tie and arbitrary-W interval qualifications.",
+        "record": "docs/research/kbound/audits/research_traceability.json"
+      },
+      "historical_attempt_artifacts": [
+        "docs/research/kbound/theory_v2/unconditional_weakest_results.json",
+        "docs/research/kbound/theory_v2/val_unconditional_weakest.py"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-031",
+      "claim_text": "For a nonnegative e-process with initial expectation at most one under the stated fixed conditional null, the probability of ever crossing 1/alpha is at most alpha; fixed-candidate Bonferroni composition gives a conditional global-null family bound.",
+      "claim_type": "theorem",
+      "claim_tier": "A",
+      "protocol": "theory_v2",
+      "dataset": "synthetic stream",
+      "candidate_adapter": "n/a",
+      "calibration_method": "e-process",
+      "test_split": "n/a",
+      "supporting_artifacts": [
+        "docs/research/kbound/formal/KBound/Probability/FilteredVille.lean",
+        "docs/research/kbound/theory_v2/anytime_multicandidate_theorem.tex",
+        "docs/research/kbound/audits/research_traceability.json"
+      ],
+      "assumptions": [
+        "fixed probability/null law and declared filtration",
+        "predictable admissibly bounded bets",
+        "adapted bounded benefit increments with E[X_t|F_(t-1)]<=0 under null",
+        "nonnegative integrable process, initial expectation <=1",
+        "fixed candidate family and valid component processes for family composition"
+      ],
+      "status": "supported",
+      "allowed_wording": "conditional time-uniform false-adapt control under the declared filtration/null; no benchmark conditional-null validation",
+      "forbidden_wording": [
+        "arbitrary drifting-window harm control",
+        "batch conformal guarantees are automatically anytime valid",
+        "historical H/ratio-rate closure",
+        "benchmark anytime safety established"
+      ],
+      "audit_review_2026_08_31": {
+        "classification": "RETAIN_WITH_ASSUMPTIONS; NARROW closure/operational wording",
+        "reason": "The current filtered probability theorem genuinely constructs predictable bounded betting wealth and proves an anytime bound under a fixed null law and conditional mean inequalities. Neither a marginal mean condition nor repeated application of a batch conformal gate establishes those conditional nulls. Global-harmful multicandidate extension is a conditional union-bound application, not arbitrary current-window harm control.",
+        "record": "docs/research/kbound/audits/research_traceability.json"
+      },
+      "historical_attempt_artifacts": [
+        "docs/research/kbound/theory_v2/val_sequential_anytime_results.json",
+        "docs/research/kbound/kbound_pkg/kbound/eprocess.py"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-032",
+      "claim_text": "For a fixed K-candidate family with valid level-alpha/K lower bounds for the declared benefits, selecting any candidate with positive lower bound controls one-experiment family-wise false-adapt at alpha under arbitrary dependence.",
+      "claim_type": "theorem",
+      "claim_tier": "A",
+      "protocol": "theory_v2",
+      "dataset": "synthetic K candidates",
+      "candidate_adapter": "n/a",
+      "calibration_method": "Bonferroni per-candidate",
+      "test_split": "n/a",
+      "supporting_artifacts": [
+        "docs/research/kbound/theory_v2/multicandidate_theorem.tex",
+        "kga/routing.py",
+        "docs/research/kbound/audits/research_traceability.json"
+      ],
+      "assumptions": [
+        "fixed candidate family/declared estimands",
+        "actual one-sided coverage at alpha/K for each candidate including fitting/calibration randomness",
+        "select only among positive corrected lower bounds"
+      ],
+      "status": "supported",
+      "allowed_wording": "conditional fixed-candidate Bonferroni guarantee for any selector",
+      "forbidden_wording": [
+        "Bonferroni creates per-candidate validity",
+        "two-sided delta automatically gives one-sided delta/2",
+        "best-candidate optimality certified",
+        "automatic simultaneous control for the empirical benchmark protocol"
+      ],
+      "audit_review_2026_08_31": {
+        "classification": "RETAIN_WITH_ASSUMPTIONS; REPAIR assumption and implementation pointers",
+        "reason": "Bonferroni is the construction, not a substitute for valid per-candidate coverage. The theorem's actual lower-bound premise gives selection-proof containment under arbitrary dependence. Its false delta/2 parenthetical is unnecessary to that proof. The cited legacy BenefitRouter is a single-benefit LOO estimator/gate, not the fixed-K Bonferroni router.",
+        "record": "docs/research/kbound/audits/research_traceability.json"
+      },
+      "historical_attempt_artifacts": [
+        "docs/research/kbound/theory_v2/val_multicandidate_results.json",
+        "docs/research/kbound/kbound_pkg/kbound/router.py"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-033",
+      "claim_text": "The historical Gaussian three-world proof gives a continuous certification threshold kappa(alpha)*n_opt; its integer sample-count statement needs a ceiling correction and is not a Lean-proved Gaussian optimality result.",
+      "claim_type": "theorem",
+      "claim_tier": "A",
+      "protocol": "theory_v2",
+      "dataset": "analytic Gaussian validators",
+      "candidate_adapter": "n/a",
+      "calibration_method": "n/a",
+      "test_split": "n/a",
+      "supporting_artifacts": [
+        "docs/research/kbound/theory_v2/tight_constants_closure.tex",
+        "docs/research/kbound/theory_v2/tight_constants_results.json",
+        "docs/research/kbound/audits/research_traceability.json"
+      ],
+      "assumptions": [
+        "three Gaussian location worlds -Delta,0,+Delta with known sigma",
+        "alpha in the stated range",
+        "both alternative-world miss constraints and null-world abstention constraint"
+      ],
+      "status": "diagnostic",
+      "allowed_wording": "narrow Gaussian three-world analytic result retained for correction; continuous threshold and integer ceiling distinguished",
+      "forbidden_wording": [
+        "unrounded expression is exact integer sample complexity",
+        "all constraints bind after integer rounding",
+        "Gaussian three-world constant proved in Rates.lean",
+        "deployed KGA is globally minimax optimal"
+      ],
+      "audit_review_2026_08_31": {
+        "classification": "NARROW; original integer equality false, useful continuous argument retained",
+        "reason": "n*_3 is defined as an integer minimum, but equals a generally noninteger continuous threshold in the cited theorem. Integer complexity is ceil(kappa(alpha)*n_opt), and all three constraints bind only at the continuous threshold. Rates.lean contains no Gaussian Neyman-Pearson theorem: its header explicitly limits scope to radius/nonnegativity/conditional commit.",
+        "record": "docs/research/kbound/audits/research_traceability.json"
+      },
+      "historical_attempt_artifacts": [
+        "docs/research/kbound/theory_v2/tight_constants_closure.tex",
+        "docs/research/kbound/theory_v2/tight_constants_results.json",
+        "docs/research/kbound/formal/KBound/Probability/Rates.lean"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-034",
+      "claim_text": "For fixed multiclass zero-one-loss candidates with valid corrected lower bounds for their declared benefits, Bonferroni selection controls one-experiment family-wise false-adapt; with positive disagreement mass this is the same ordinal harm event.",
+      "claim_type": "theorem",
+      "claim_tier": "A",
+      "protocol": "theory_v2",
+      "dataset": "synthetic multiclass",
+      "candidate_adapter": "n/a",
+      "calibration_method": "Bonferroni per-candidate LCB",
+      "test_split": "n/a",
+      "supporting_artifacts": [
+        "docs/research/kbound/theory_v2/multiclass_multicandidate_theorem.tex",
+        "docs/research/kbound/formal/KBound/Multicandidate.lean",
+        "kga/routing.py",
+        "docs/research/kbound/audits/research_traceability.json"
+      ],
+      "assumptions": [
+        "fixed candidates and coherent per-candidate or common disagreement region",
+        "zero-one population risk and positive relevant disagreement mass",
+        "actual per-candidate one-sided coverage at alpha/K for the same target/unit"
+      ],
+      "status": "supported",
+      "allowed_wording": "conditional multiclass fixed-candidate routing implication; does not construct general label-free benefit bounds",
+      "formal_scope": "Multicandidate.lean proves algebraic harm equivalence and single-candidate soundness; the probabilistic Bonferroni composition is a separate pen-and-paper implication under valid per-candidate coverage.",
+      "forbidden_wording": [
+        "agreement statistics alone certify correctness",
+        "general multiclass bracketing closed",
+        "automatic empirical simultaneous coverage",
+        "Lean proves full multicandidate FWER from benchmark data"
+      ],
+      "audit_review_2026_08_31": {
+        "classification": "RETAIN_WITH_ASSUMPTIONS; clarify estimands and no automatic label-free bracket",
+        "reason": "The benefit identity and conditional Bonferroni implication are valid. For different candidates define D_k for each pair, or a common D outside which every candidate agrees with the baseline; require positive corresponding mass for strict harm equivalence. No label-free estimation of correctness follows solely from agreement statistics. The source itself leaves general bracketing open at 73\u201380.",
+        "record": "docs/research/kbound/audits/research_traceability.json"
+      },
+      "historical_attempt_artifacts": [
+        "docs/research/kbound/theory_v2/multiclass_multicandidate_theorem.tex",
+        "docs/research/kbound/theory_v2/val_multiclass_multicandidate_results.json",
+        "kga/routing.py",
+        "docs/research/kbound/scripts/multicandidate_decide_kga.py"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-035",
+      "claim_text": "No universal scalar multiclass capacity without R1/R2 (impossibility; thm:mc-cap-impossibility).",
+      "claim_type": "theorem",
+      "claim_tier": "A",
+      "protocol": "theory_v2",
+      "dataset": "synthetic K>=3",
+      "candidate_adapter": "n/a",
+      "calibration_method": "n/a",
+      "test_split": "n/a",
+      "supporting_artifacts": [
+        "docs/research/kbound/audits/research_traceability.json"
+      ],
+      "assumptions": [
+        "vector-concept regime",
+        "multi-conflict-pair"
+      ],
+      "status": "withdrawn",
+      "allowed_wording": "historical universal-scalar impossibility is unsupported; a concrete deployed-score/binary-margin reduct can fail in multiclass",
+      "forbidden_wording": [
+        "no universal scalar multiclass capacity proved",
+        "general capacity question closed negatively",
+        "per-component orientation minimality proved",
+        "isolated M1 necessity proved"
+      ],
+      "audit_review_2026_08_31": {
+        "classification": "RETRACT_UNSUPPORTED_UNIVERSAL_THEOREM",
+        "reason": "The claimed failure quantifies over every scalar capacity but does not exclude K=0 or impose nontrivial power. Its component argument assumes arbitrary scalar O(mu) is monotone. Its per-component orientation conclusion is not proved by the cited binary-reduct witness and relies on the flawed one-bit generalization.",
+        "record": "docs/research/kbound/audits/research_traceability.json"
+      },
+      "historical_attempt_artifacts": [
+        "docs/research/kbound/theory_v2/multiclass_capacity_impossibility.tex",
+        "docs/research/kbound/theory_v2/val_multiclass_capacity.py"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-036",
+      "claim_text": "Frontier margin computability dichotomy (conj:dich-compute closed).",
+      "claim_type": "theorem",
+      "claim_tier": "A",
+      "protocol": "theory_v2",
+      "dataset": "structural validators",
+      "candidate_adapter": "n/a",
+      "calibration_method": "n/a",
+      "test_split": "n/a",
+      "supporting_artifacts": [
+        "docs/research/kbound/audits/research_traceability.json"
+      ],
+      "assumptions": [
+        "integral-functional families",
+        "atomless vs atom dichotomy"
+      ],
+      "status": "withdrawn",
+      "allowed_wording": "historical computability closure is unsupported; toy convergence and smooth-family bisection examples are diagnostics",
+      "forbidden_wording": [
+        "frontier-margin computability dichotomy closed",
+        "Specker atom law proved computable",
+        "atomless and transversal alone imply effective computability",
+        "finite validator proves noncomputability"
+      ],
+      "audit_review_2026_08_31": {
+        "classification": "RETRACT_UNSUPPORTED_COMPUTABILITY_CLOSURE",
+        "reason": "For computable o, the proposed atom-location law exposes the noncomputable Specker real through a bounded continuous first-moment test; it is not a computable input law. A finite square-set toy with a known tail cannot repair that proof. The positive atomless/transversal premise also omits effective presentation/modulus requirements.",
+        "record": "docs/research/kbound/audits/research_traceability.json"
+      },
+      "historical_attempt_artifacts": [
+        "docs/research/kbound/theory_v2/margin_computability_closure.tex",
+        "docs/research/kbound/theory_v2/margin_computability_results.json"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-037",
+      "claim_text": "Historical regression work gives a finite-risk squared-loss identity and a sharp bounded-drift interval under explicit integrability and full-class assumptions; its blanket closed-dichotomy wording is not promoted.",
+      "claim_type": "theorem",
+      "claim_tier": "A",
+      "protocol": "theory_v2",
+      "dataset": "regression synthetic",
+      "candidate_adapter": "n/a",
+      "calibration_method": "n/a",
+      "test_split": "n/a",
+      "supporting_artifacts": [
+        "docs/research/kbound/theory_v2/regression_bracketing_closure.tex",
+        "docs/research/kbound/paper/sections/regression_conjecture.tex",
+        "docs/research/kbound/audits/research_traceability.json"
+      ],
+      "assumptions": [
+        "finite squared risks/integrable displayed terms",
+        "all measurable drifts with essential bound B are allowed",
+        "same fixed predictors/input evidence and known source-transfer term or a valid interval for it",
+        "strict directional identification; W>0 when using a radius ratio"
+      ],
+      "status": "diagnostic",
+      "allowed_wording": "scoped regression identity and extremal bracket retained as analytic research; strict-direction and integrability qualifications required",
+      "forbidden_wording": [
+        "general regression program closed",
+        "arbitrary infinite-variance noise permits subtraction of absolute risks",
+        "finite unlabeled data give exact population U and W",
+        "regression result fully Lean verified"
+      ],
+      "audit_review_2026_08_31": {
+        "classification": "NARROW; retain useful algebra without blanket closure",
+        "reason": "The exact bounded-drift interval is valid with integrable terms and a full admissible drift class. Finite squared risks are needed to subtract risks under arbitrary mean-zero noise. Strict-direction/tie semantics matter; W>0 is needed for B-star. General impossibility requires evidence-matched opposite-benefit worlds, not every restricted regression model. Calling all regression bracketing closed overstates these conditions.",
+        "record": "docs/research/kbound/audits/research_traceability.json"
+      },
+      "historical_attempt_artifacts": [
+        "docs/research/kbound/theory_v2/regression_bracketing_closure.tex",
+        "docs/research/kbound/theory_v2/val_regression_bracketing_closure_results.json",
+        "docs/research/kbound/scripts/regression_conjecture_validation.py"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-038",
+      "claim_text": "The exact-source strict-core Lean build/axiom audit passes for 150 registered checks (70 legacy checks plus 80 foundation capstones) under their formal assumptions; the unrestricted historical one-bit/H closure remains incomplete.",
+      "claim_type": "protocol",
+      "claim_tier": "A",
+      "protocol": "formal_audit",
+      "dataset": "n/a",
+      "candidate_adapter": "n/a",
+      "calibration_method": "n/a",
+      "test_split": "n/a",
+      "supporting_artifacts": [
+        "docs/research/kbound/audits/research_traceability.json",
+        "docs/research/kbound/formal/formal_audit.py",
+        "docs/research/kbound/formal/formal_strict_core_receipt_2026_09_22.json",
+        "docs/research/kbound/formal/formal_foundations_report.json",
+        "docs/research/kbound/formal/KBound/TheoremMap.lean",
+        "docs/research/kbound/kbound_submission_supplement.tex"
+      ],
+      "assumptions": [
+        "exact audited source/build identity and declared formal assumptions",
+        "standard allowed axioms only",
+        "registered capstone count is distinct from all authored theorem/lemma declarations"
+      ],
+      "status": "supported",
+      "allowed_wording": "scoped strict-core audit passes for 150 registered checks; foundation layers are mechanized with explicit assumptions; the unrestricted historical extension remains partial",
+      "forbidden_wording": [
+        "closure plan complete",
+        "full-foundations gate passes",
+        "all historical theory closed",
+        "all validators establish mathematical correctness",
+        "142 is the total authored theorem count"
+      ],
+      "audit_review_2026_08_31": {
+        "classification": "RETAIN_NARROW_PROTOCOL_RESULT; STALE_CLOSURE_SOURCE_AND_ALLOWED_WORDING_MUST_BE_REPLACED",
+        "reason": "The earlier 142-capstone receipt was superseded by the exact-source current registry: 70 legacy checks plus 80 foundation capstones, 150 total. The current strict-core receipt passes these registered checks, while the full-foundations gate remains intentionally incomplete for the unrestricted historical one-bit/H extension. Strict-core kernel audit does not certify all theorem validators or all historical mathematical prose.",
+        "record": "docs/research/kbound/audits/research_traceability.json"
+      },
+      "historical_attempt_artifacts": [
+        "docs/research/kbound/THEORY_100_PERCENT_CLOSURE_PLAN.md",
+        "docs/research/kbound/formal/formal_audit.py",
+        "docs/research/kbound/formal/KBound/TheoremMap.lean"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-041",
+      "claim_text": "Completed three-seed PACS evaluation is a null action-safety diagnostic.",
+      "claim_type": "empirical",
+      "claim_tier": "B",
+      "protocol": "PACS_MULTI_SEED_v1",
+      "dataset": "PACS",
+      "candidate_adapter": "tent,eata,sar",
+      "calibration_method": "loo_jackknife_quantile",
+      "test_split": "four leave-one-domain-out targets; 18 cells per target per seed",
+      "supporting_artifacts": [
+        "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+        "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+        "experiments/kbound/results/smoke_pacs_replay_v2/PACS_REPLAY_AUDIT.json"
+      ],
+      "assumptions": [
+        "seed-matched protocol",
+        "descriptive aggregation across targets"
+      ],
+      "status": "diagnostic",
+      "allowed_wording": "three-seed null diagnostic; aggregate seed summaries cross-validated; separate one-domain smoke validates the v2 replay schema",
+      "forbidden_wording": [
+        "decision replay complete",
+        "beats both"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-042",
+      "claim_text": "ImageNet-R Protocol D exact-LOO replay is a negative architecture-panel diagnostic: KGA is worse than always-adapt on 8/10 backbones.",
+      "claim_type": "empirical",
+      "claim_tier": "B",
+      "protocol": "IMAGENETR_PROTOCOL_D_v1",
+      "dataset": "ImageNet-R",
+      "candidate_adapter": "ten independent ImageNet-1K backbones",
+      "calibration_method": "per-backbone/per-seed exact-rank LOO residual calibration",
+      "test_split": "12 conditions per backbone per seed",
+      "supporting_artifacts": [
+        "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+        "experiments/kbound/results/reconciled_panels_v1/source_manifest.json"
+      ],
+      "assumptions": [
+        "four registered seeds",
+        "candidate panels compared separately"
+      ],
+      "status": "diagnostic",
+      "allowed_wording": "negative four-seed architecture-panel diagnostic",
+      "forbidden_wording": [
+        "beats both",
+        "single deployable policy",
+        "7/10 backbones"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-050",
+      "claim_text": "Universal accuracy improvement from KGA.",
+      "claim_type": "limitation",
+      "claim_tier": "A",
+      "protocol": "n/a",
+      "dataset": "all",
+      "candidate_adapter": "all",
+      "calibration_method": "n/a",
+      "test_split": "n/a",
+      "supporting_artifacts": [
+        "docs/research/kbound/kbound_submission_body.tex",
+        "docs/research/kbound/claim_ledger.json"
+      ],
+      "assumptions": [
+        "frontier theorem"
+      ],
+      "status": "withdrawn",
+      "allowed_wording": "conditional insurance against detectable harm",
+      "forbidden_wording": [
+        "universal improvement",
+        "always beats adapt"
+      ],
+      "source_locator": "kbound_submission_body.tex, Limitations and Discussion"
+    },
+    {
+      "claim_id": "KB-CLAIM-043",
+      "claim_text": "The controlled frontier/KGA bridge checks two distinct APIs against the shared benefit target Delta.",
+      "claim_type": "protocol",
+      "status": "diagnostic",
+      "supporting_artifacts": [
+        "experiments/kbound/results/frontier_kga_bridge_v1/bridge_results.json"
+      ],
+      "allowed_wording": "controlled algebraic correspondence check with agreement and disagreement",
+      "forbidden_wording": [
+        "real-data beta estimate",
+        "identical abstention sets"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-044",
+      "claim_text": "No verified unopened natural target was available at the 2026-08-24 prospective-closure audit; this is a point-in-time historical finding that predates the later CCT-20 and So2Sat studies.",
+      "claim_type": "protocol",
+      "status": "diagnostic",
+      "supporting_artifacts": [
+        "experiments/kbound/results/natural_target_provenance_v1/NATURAL_TARGET_PROVENANCE_AUDIT.json"
+      ],
+      "allowed_wording": "historical 2026-08-24 target-search audit, superseded for current project status",
+      "forbidden_wording": [
+        "current natural panel is prospective",
+        "unopened target win",
+        "no prospective target study was ever executed"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-045",
+      "claim_text": "The generic exact split-conformal confirmation draft was never sealed or executed and is retained as a superseded planning artifact; later CCT-20 and So2Sat studies use their own versioned protocols.",
+      "claim_type": "protocol",
+      "status": "diagnostic",
+      "supporting_artifacts": [
+        "research_lock/KBOUND_EXACT_CONFIRMATION_UNSEALED_v1.json"
+      ],
+      "allowed_wording": "superseded, unexecuted draft confirmation design",
+      "forbidden_wording": [
+        "confirmatory result",
+        "sealed preregistration",
+        "current execution protocol"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-046",
+      "claim_text": "Official AETTA and POEM native reproduction requirements are not yet satisfied.",
+      "claim_type": "protocol",
+      "status": "pending",
+      "supporting_artifacts": [
+        "experiments/kbound/results/official_repro_v1/OFFICIAL_BASELINE_AUDIT.json"
+      ],
+      "allowed_wording": "protocol-matched ports; official native reproduction pending",
+      "forbidden_wording": [
+        "official implementation result",
+        "official reproduction complete"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-047",
+      "claim_text": "Camelyon17 OOD exact-rank replay is an opened all-helpful diagnostic: KGA adapts on all 18 conditions and ties always-adapt, so it is neither prospective nor lower regret than both fixed policies.",
+      "claim_type": "empirical",
+      "claim_tier": "B",
+      "protocol": "CAMELYON17_OOD_ARCHIVED_REPLAY",
+      "dataset": "Camelyon17 OOD",
+      "candidate_adapter": "eata_online",
+      "calibration_method": "calibration-record LOO residuals + exact-rank transfer radius",
+      "test_split": "opened OOD test conditions, seeds 2-4",
+      "status": "diagnostic",
+      "supporting_artifacts": [
+        "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+        "experiments/kbound/results/reconciled_panels_v1/source_manifest.json"
+      ],
+      "assumptions": [
+        "opened target",
+        "all scored conditions favor adaptation"
+      ],
+      "allowed_wording": "opened all-helpful OOD diagnostic that ties always-adapt",
+      "forbidden_wording": [
+        "prospective natural result",
+        "beats both",
+        "non-vacuous safety win"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-048",
+      "claim_text": "RxRx1 SAR-online exact-rank replay is a harmful-dominated no-harm diagnostic: KGA freezes on all 60 primary conditions and ties always-freeze; three independently trained model seeds reproduce that tie.",
+      "claim_type": "empirical",
+      "claim_tier": "B",
+      "protocol": "RXRX1_PROTOCOL_J",
+      "dataset": "RxRx1",
+      "candidate_adapter": "sar_online",
+      "calibration_method": "calibration-record LOO residuals + exact-rank transfer radius",
+      "test_split": "test stream seeds 5-9",
+      "status": "diagnostic",
+      "supporting_artifacts": [
+        "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+        "experiments/kbound/results/reconciled_panels_v1/source_manifest.json"
+      ],
+      "assumptions": [
+        "harmful-dominated panel",
+        "A7 stability not established"
+      ],
+      "allowed_wording": "three-model-seed no-harm tie with always-freeze",
+      "forbidden_wording": [
+        "beats both",
+        "mixed-regime routing win",
+        "uniform no-harm"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-049",
+      "claim_text": "CIFAR-10.1 Tent exact-rank replay is a locked negative cross-seed diagnostic: KGA makes no ADAPT decisions and ties always-freeze on 48 test conditions.",
+      "claim_type": "empirical",
+      "claim_tier": "B",
+      "protocol": "CIFAR10_1_PROTOCOL_K",
+      "dataset": "CIFAR-10.1",
+      "candidate_adapter": "tent",
+      "calibration_method": "calibration-record LOO residuals + exact-rank transfer radius",
+      "test_split": "test stream seeds 3-4",
+      "status": "diagnostic",
+      "supporting_artifacts": [
+        "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+        "experiments/kbound/results/reconciled_panels_v1/source_manifest.json"
+      ],
+      "assumptions": [
+        "locked cross-seed diagnostic",
+        "A7 stability not established"
+      ],
+      "allowed_wording": "negative exact-rank diagnostic that ties always-freeze",
+      "forbidden_wording": [
+        "FA_u failure",
+        "beats both",
+        "natural-shift win"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-051",
+      "claim_text": "The prospectively governed CCT-20 target study passed only its locked safe-utility criterion: across 45 checkpoint-location cells KGA issued 44 FREEZE, zero ADAPT, and one ABSTAIN decision, tied always-freeze, and improved over harmful always-adapt.",
+      "claim_type": "empirical",
+      "claim_tier": "B",
+      "protocol": "KBOUND_CCT20_PROSPECTIVE_CONFIRMATION_v1",
+      "dataset": "CCT-20",
+      "candidate_adapter": "Tent",
+      "calibration_method": "locked development ridge gate with location-level target inference",
+      "test_split": "prospective CCT-20 trans-test target",
+      "status": "no-harm",
+      "supporting_artifacts": [
+        "docs/research/kbound/paper/generated/cct20_release_manifest.json",
+        "docs/research/kbound/paper/generated/cct20_release_manifest.json.receipt.json",
+        "research_lock/KBOUND_CCT20_EXECUTION_RUNTIME_ADDENDUM_v2.yaml"
+      ],
+      "assumptions": [
+        "set-membership top-1 accuracy rather than official single-label leaderboard accuracy",
+        "location is the inference cluster",
+        "five independent checkpoint tensors",
+        "outcomes were unopened before execution, but aggregate target metadata had been inspected during dataset ranking",
+        "zero ADAPT exposure prevents a bidirectional routing-success claim"
+      ],
+      "allowed_wording": "prospective CCT-20 SAFE_UTILITY_ONLY result; ties always-freeze and protects against harmful always-adapt with zero ADAPT exposure",
+      "forbidden_wording": [
+        "beats both fixed policies",
+        "strong routing success",
+        "bidirectional natural-shift win",
+        "official CCT-20 leaderboard reproduction",
+        "literally label-unopened target selection"
+      ],
+      "verdict": "SAFE_UTILITY_ONLY",
+      "action_counts": {
+        "ABSTAIN": 1,
+        "ADAPT": 0,
+        "FREEZE": 44
+      },
+      "contrast_convention": "baseline_regret_minus_kga_regret; positive values favor KGA"
+    },
+    {
+      "claim_id": "KB-CLAIM-052",
+      "claim_text": "The locked So2Sat-LCZ42 development gate-fit found no feasible Tent or SAR candidate and stopped before gate calibration; target inputs were empty, target pixels read were zero, target labels read were zero, and no target natural-shift score exists.",
+      "claim_type": "empirical",
+      "claim_tier": "B",
+      "protocol": "KBOUND_SO2SAT_LCZ42_PROSPECTIVE_CONFIRMATION_v1",
+      "dataset": "So2Sat-LCZ42",
+      "candidate_adapter": "Tent and SAR",
+      "calibration_method": "locked leave-one-city-out ridge gate fit on nine development cities",
+      "test_split": "development gate-fit only; Culture-10 target unopened",
+      "status": "diagnostic",
+      "supporting_artifacts": [
+        "experiments/kbound/results/so2sat_lcz42_prospective_v1/development_mps_bn_fix_v1/so2sat_candidate_selection.json",
+        "experiments/kbound/results/so2sat_lcz42_prospective_v1/development_mps_bn_fix_v1/so2sat_candidate_selection.json.receipt.json",
+        "experiments/kbound/results/so2sat_lcz42_prospective_v1/development_mps_bn_fix_v1/so2sat_tent_adam_bn_affine_probe_transfer_v1.gate_fit.json",
+        "experiments/kbound/results/so2sat_lcz42_prospective_v1/development_mps_bn_fix_v1/so2sat_tent_adam_bn_affine_probe_transfer_v1.gate_fit.json.receipt.json",
+        "experiments/kbound/results/so2sat_lcz42_prospective_v1/development_mps_bn_fix_v1/so2sat_sar_sam_bn_affine_probe_transfer_v1.gate_fit.json",
+        "experiments/kbound/results/so2sat_lcz42_prospective_v1/development_mps_bn_fix_v1/so2sat_sar_sam_bn_affine_probe_transfer_v1.gate_fit.json.receipt.json",
+        "research_lock/KBOUND_SO2SAT_DEVELOPMENT_RUNTIME_AMENDMENT_v1.json"
+      ],
+      "assumptions": [
+        "five independent source checkpoints",
+        "nine gate-fit cities with locked west/east spatial partitions",
+        "development outcomes are now open and cannot be reused as fresh confirmation",
+        "v1 target action-unit contract must be resolved before any future target execution"
+      ],
+      "allowed_wording": "negative development-stage gate-fit; no feasible candidate; stopped before gate calibration with no target access and no target score",
+      "forbidden_wording": [
+        "So2Sat target result",
+        "natural-shift routing win",
+        "target confirmation",
+        "Culture-10 score",
+        "retune on the same development panel and call it confirmatory"
+      ],
+      "verdict": "NO_FEASIBLE_CANDIDATE_STOP_BEFORE_GATE_CAL",
+      "target_access": {
+        "target_inputs": [],
+        "target_pixels_read": 0,
+        "target_labels_read": 0,
+        "gate_cal_rows_read_before_selection": 0
+      },
+      "development_summary": {
+        "tent": {
+          "helpful_cities": 4,
+          "harmful_cities": 4,
+          "loco_sign_accuracy": 0.5111111111111111,
+          "loco_gain_over_best_fixed": -0.001544439882840254,
+          "oracle_routing_gap": 0.008848254153237978,
+          "feasible": false
+        },
+        "sar": {
+          "helpful_cities": 0,
+          "harmful_cities": 6,
+          "loco_sign_accuracy": 0.6444444444444445,
+          "loco_gain_over_best_fixed": -0.0008417458089002849,
+          "oracle_routing_gap": 0.005640478061465726,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "claim_id": "KB-CLAIM-053",
+      "claim_text": "Camelyon17 B-v2 SAR has lower point regret than both fixed policies in a three-run within-seed replay, but the run seeds do not record independent checkpoint identities and the study is not an untouched hospital-domain evaluation.",
+      "claim_type": "empirical",
+      "claim_tier": "B",
+      "protocol": "CAMELYON17_B_V2_ARCHIVED_DIAGNOSTIC",
+      "dataset": "Camelyon17 B-v2",
+      "candidate_adapter": "sar",
+      "calibration_method": "per-candidate/per-run-seed exact-rank leave-one-condition-out residual calibration",
+      "test_split": "three opened within-seed 36-condition grids",
+      "status": "diagnostic",
+      "supporting_artifacts": [
+        "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+        "experiments/kbound/results/reconciled_panels_v1/source_manifest.json"
+      ],
+      "assumptions": [
+        "opened diagnostic grid rather than an untouched target-domain evaluation",
+        "run seeds are conditional on archived checkpoint identities",
+        "independent checkpoint identities are not recorded"
+      ],
+      "allowed_wording": "Camelyon17 B-v2 SAR within-seed diagnostic point ordering; no natural-domain or independent-checkpoint promotion",
+      "forbidden_wording": [
+        "prospective Camelyon17 win",
+        "untouched hospital-domain result",
+        "independent-checkpoint confirmation",
+        "CI-robust natural-shift win"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-054",
+      "claim_text": "The historical FMoW Protocol L test did not clear its release gate: KGA matched always-freeze regret and had higher regret than always-adapt.",
+      "claim_type": "empirical",
+      "claim_tier": "C",
+      "protocol": "FMOW_PROTOCOL_L_v1",
+      "dataset": "FMoW",
+      "candidate_adapter": "sar_online",
+      "calibration_method": "historical Protocol L analyze_F",
+      "test_split": "historical WILDS FMoW test, seeds 2-4",
+      "status": "diagnostic",
+      "supporting_artifacts": [
+        "experiments/kbound/results/fmow_protocol_L_v1/VERIFIED_FINDINGS.json",
+        "research_lock/FMOW_PROTOCOL_L_v1.yaml"
+      ],
+      "assumptions": [
+        "historical result outside the source-hashed canonical panel",
+        "stored false_adapt=0.375 is conditional FA_c, not theorem-controlled FA_u"
+      ],
+      "allowed_wording": "historical FMoW non-clearance: KGA matches freeze and trails adapt",
+      "forbidden_wording": [
+        "canonical-panel FMoW result",
+        "FMoW routing win",
+        "FA_u equals 0.375"
+      ]
+    },
+    {
+      "claim_id": "KB-CLAIM-055",
+      "claim_text": "PovertyMap Protocol L stopped at its preregistered development screen because harm AUC was below 0.65; held-out validation and test evaluation did not run.",
+      "claim_type": "empirical",
+      "claim_tier": "C",
+      "protocol": "POVERTY_PROTOCOL_L_v1",
+      "dataset": "PovertyMap",
+      "candidate_adapter": "development screen across Tent, EATA, and SAR",
+      "calibration_method": "development harm-detectability screen",
+      "test_split": "development id_val only; held-out validation/test not run",
+      "status": "diagnostic",
+      "supporting_artifacts": [
+        "experiments/kbound/results/poverty_protocol_L_dev/VERIFIED_FINDINGS.json",
+        "research_lock/POVERTY_PROTOCOL_L_v1.yaml"
+      ],
+      "assumptions": [
+        "development-only screen outside the source-hashed canonical panel",
+        "no held-out score exists"
+      ],
+      "allowed_wording": "PovertyMap development-screen stop; held-out evaluation did not run",
+      "forbidden_wording": [
+        "PovertyMap target result",
+        "PovertyMap routing win",
+        "held-out PovertyMap accuracy"
+      ]
+    }
+  ],
+  "_correction_2026_07_26": "Annotated after an external five-specialist review. This file remains the wording/status authority; its recorded checksum in STORAGE_MANIFEST.json had drifted (F4-15) and has been refreshed. Evidence tiers: SUBMISSION_LEDGER.md section 3.",
+  "reconciliation_source": {
+    "canonical_panel": "experiments/kbound/results/reconciled_panels_v1/canonical_panel_results.json",
+    "canonical_panel_sha256": "7af229610e3c5673a8be278b58b54bd9b56328d2f733301d8c10934be69649be",
+    "source_manifest": "experiments/kbound/results/reconciled_panels_v1/source_manifest.json",
+    "source_manifest_sha256": "e40b780c8e8b92ea0d336ec52bb931d0436d73c47960a0b4bb05ec46291c8e7d",
+    "comparison_ci_convention": "baseline_regret_minus_kga_regret; positive values favor KGA",
+    "current_policy_family_sensitivity": {
+      "artifact": "experiments/kbound/results/reconciled_panels_v1/current_policy_cluster_inference.json",
+      "artifact_sha256": "7246a25ae03d9826a6fcde205b1a9cbcad676bbfb84abf03eae94be391c3aed9",
+      "artifact_bytes": 19517,
+      "status": "retrospective_current_policy_family_sensitivity",
+      "retrospective_six_contrast_holm_gate": "failed_for_all_candidates"
+    },
+    "separate_receipt_linked_authorities": {
+      "cct20": {
+        "claim_id": "KB-CLAIM-051",
+        "artifact": "docs/research/kbound/paper/generated/cct20_release_manifest.json",
+        "artifact_sha256": "722d2ebbe2d883c7eb173d72af9e4aa4c0a99b1ec320d913bf668f07d28eff48",
+        "receipt": "docs/research/kbound/paper/generated/cct20_release_manifest.json.receipt.json",
+        "verdict": "SAFE_UTILITY_ONLY"
+      },
+      "so2sat_development": {
+        "claim_id": "KB-CLAIM-052",
+        "artifact": "experiments/kbound/results/so2sat_lcz42_prospective_v1/development_mps_bn_fix_v1/so2sat_candidate_selection.json",
+        "artifact_sha256": "8db11a797d98c5f104736a5ed982a422982f9f75fc8a7d1c6e13f07a826c0b79",
+        "verdict": "NO_FEASIBLE_CANDIDATE_STOP_BEFORE_GATE_CAL",
+        "target_access": "none"
+      }
+    },
+    "separate_historical_diagnostic_authorities": {
+      "fmow_protocol_l": {
+        "claim_id": "KB-CLAIM-054",
+        "artifact": "experiments/kbound/results/fmow_protocol_L_v1/VERIFIED_FINDINGS.json",
+        "artifact_sha256": "65ccbd7871ea0ac92fedc5e0c5a4bf8ae2e89b19f07fc63e21a4c7c3c31e747e",
+        "artifact_bytes": 939,
+        "verdict": "not-cleared",
+        "canonical_panel_member": false,
+        "headline_promotion_eligible": false
+      },
+      "poverty_protocol_l_development": {
+        "claim_id": "KB-CLAIM-055",
+        "artifact": "experiments/kbound/results/poverty_protocol_L_dev/VERIFIED_FINDINGS.json",
+        "artifact_sha256": "a9a6816ca971569c59e9d11503fe8100df5b905d25f51b05995606874afd2f5d",
+        "artifact_bytes": 509,
+        "verdict": "dev-screen-stop",
+        "held_out_evaluation_run": false,
+        "canonical_panel_member": false,
+        "headline_promotion_eligible": false
+      }
+    },
+    "multiplicity_status": {
+      "cifar_current_policy_scope": "The six candidate-by-fixed-policy contrast family was prospectively specified; the current exact-rank replay and six-corruption-family bootstrap sensitivity are retrospective.",
+      "confidence_intervals": "ordinary unadjusted family-bootstrap intervals",
+      "holm_scope": "six sign-flip p-values only",
+      "tent_adjusted_p_values": {
+        "versus_always_adapt": 0.09375,
+        "versus_always_freeze": 0.09375
+      },
+      "release_verdict": "no candidate passes both baselines at family-wise alpha 0.05; no cluster-robust or confirmatory win",
+      "separate_families": "CCT-20 two-comparison inference and archived POEM/AETTA p-values are not pooled with the CIFAR family"
+    }
+  },
+  "_artifact_audit_2026_08_29": {
+    "checked": "every supporting_artifacts path, resolved against the repository root",
+    "missing_count": 0,
+    "missing": [],
+    "note": "All supporting paths verified after adding receipt-linked CCT-20 and So2Sat claims, hash-bound historical FMoW/PovertyMap diagnostics, and preserving KB-CLAIM-044/045 as superseded historical records."
+  },
+  "theory_review_2026_08_31": {
+    "record": "docs/research/kbound/audits/research_traceability.json",
+    "reviewed_claim_ids": [
+      "KB-CLAIM-001",
+      "KB-CLAIM-003",
+      "KB-CLAIM-025",
+      "KB-CLAIM-028",
+      "KB-CLAIM-029",
+      "KB-CLAIM-031",
+      "KB-CLAIM-032",
+      "KB-CLAIM-033",
+      "KB-CLAIM-034",
+      "KB-CLAIM-035",
+      "KB-CLAIM-036",
+      "KB-CLAIM-037",
+      "KB-CLAIM-038"
+    ],
+    "empirical_values_changed": false,
+    "runtime_semantics_changed": false,
+    "historical_generated_at_preserved": true
+  },
+  "generation_identity": "generated_at records an evidence-synchronization date, not an artifact-creation timestamp."
+}

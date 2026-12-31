@@ -1,0 +1,293 @@
+K-Bound beta-sweep frontier test -- generated tables
+seed=20260726  n_boot=1000
+
+--- dataset sanity
+  cifar10c: 6480 cells, 432 conditions, 6 corruption families, 2 severities, frac(Delta>0)=0.768, mean|Delta|=0.1358, oracle_action mismatches=0
+  imagenetc: 405 cells, 27 conditions, 3 corruption families, 3 severities, frac(Delta>0)=0.756, mean|Delta|=0.0509, oracle_action mismatches=0
+
+--- declared beta vs. the beta the data actually needed
+dataset|split|M                     AUC beta_hat(q90) beta_hat(q95) beta_sound_min   ratio yield@bsm
+cifar10c|loco|M_doc               0.726        0.0425        0.0503         0.2461     5.8     0.211
+cifar10c|loco|M_atc4              0.931        0.0269        0.0343         0.1071     4.0     0.417
+cifar10c|loco|M_gbm               0.978        0.0141        0.0191         0.0266     1.9     0.596
+cifar10c|loso|M_doc               0.739        0.0365        0.0433         0.2377     6.5     0.208
+cifar10c|loso|M_atc4              0.931        0.0242        0.0308         0.1026     4.3     0.415
+cifar10c|loso|M_gbm               0.979        0.0089        0.0111         0.0295     3.3     0.573
+cifar10c|srclike|M_doc            0.790        0.0488        0.0548         0.1531     3.1     0.278
+cifar10c|srclike|M_atc4           0.920        0.0372        0.0429         0.2065     5.6     0.505
+cifar10c|srclike|M_gbm            0.972        0.0414        0.0458         0.0530     1.3     0.525
+cifar10c|shipped|M_bhat           0.979        0.0096        0.0113         0.0257     2.7     0.602
+imagenetc|loco|M_doc              0.351        0.2395        0.4056         0.0166     0.1     0.005
+imagenetc|loco|M_atc4             0.739        0.2036        0.2876         0.1167     0.6     0.020
+imagenetc|loco|M_gbm              0.937        0.0354        0.0564         0.0336     0.9     0.326
+imagenetc|loso|M_doc              0.264        0.2373        0.4033         0.0154     0.1     0.002
+imagenetc|loso|M_atc4             0.733        0.2305        0.2935         0.1918     0.8     0.015
+imagenetc|loso|M_gbm              0.951        0.0420        0.0501         0.0403     1.0     0.341
+imagenetc|srclike|M_doc           0.373        0.1994        0.3436         0.0752     0.4     0.000
+imagenetc|srclike|M_atc4          0.826        0.2156        0.2670         0.2394     1.1     0.000
+imagenetc|srclike|M_gbm           0.882        0.0297        0.0383         0.0861     2.9     0.015
+imagenetc|shipped|M_bhat          0.893        0.0487        0.0848         0.0468     1.0     0.257
+  beta_sound_min = smallest beta with ZERO committed sign errors on the
+  target cells. It is an ORACLE diagnostic (uses labels); it is the number
+  a deployer would have had to declare, versus beta_hat which is what they
+  could have declared from dev data alone.
+
+--- the operating point at the DECLARED beta_hat(q90)
+dataset|split|M                   beta_hat  yield n_commit commit_err frac cells violating C_beta
+cifar10c|loco|M_doc                 0.0425  0.675     4375     0.1653                       0.554
+cifar10c|loco|M_atc4                0.0269  0.601     3897     0.0195                       0.350
+cifar10c|loco|M_gbm                 0.0141  0.660     4275     0.0014                       0.413
+cifar10c|loso|M_doc                 0.0365  0.703     4553     0.1632                       0.540
+cifar10c|loso|M_atc4                0.0242  0.610     3956     0.0185                       0.256
+cifar10c|loso|M_gbm                 0.0089  0.755     4895     0.0047                       0.301
+cifar10c|srclike|M_doc              0.0488  0.688     3344     0.1083                       0.606
+cifar10c|srclike|M_atc4             0.0372  0.740     3596     0.0445                       0.681
+cifar10c|srclike|M_gbm              0.0414  0.687     3337     0.0057                       0.594
+cifar10c|shipped|M_bhat             0.0096  0.743     4816     0.0037                       0.282
+imagenetc|loco|M_doc                0.2395  0.000        0       n/a                        0.044
+imagenetc|loco|M_atc4               0.2036  0.000        0       n/a                        0.044
+imagenetc|loco|M_gbm                0.0354  0.311      126     0.0000                       0.104
+imagenetc|loso|M_doc                0.2373  0.000        0       n/a                        0.044
+imagenetc|loso|M_atc4               0.2305  0.000        0       n/a                        0.044
+imagenetc|loso|M_gbm                0.0420  0.336      136     0.0000                       0.072
+imagenetc|srclike|M_doc             0.1994  0.000        0       n/a                        0.015
+imagenetc|srclike|M_atc4            0.2156  0.007        2     1.0000                       0.044
+imagenetc|srclike|M_gbm             0.0297  0.244       66     0.5606                       0.548
+imagenetc|shipped|M_bhat            0.0487  0.252      102     0.0000                       0.079
+  commit_err is the rate at which the population rule's committed action has
+  the WRONG sign. thm:headline promises 0.000 whenever the declared class holds.
+
+--- sweep: cifar10c|loco|M_atc4
+rule                              yield   regret   FA_u   FA_c commit_acc  nADAPT nFREEZE nABSTAIN
+population(beta=0)                1.000   0.0011  0.050  0.067      0.867    4758    1722        0
+population(beta=0.02)             0.665   0.0021  0.012  0.020      0.973    3884     423     2173
+population(beta=0.02689)          0.601   0.0031  0.010  0.018      0.981    3651     246     2583
+population(beta=0.03434)          0.551   0.0043  0.008  0.016      0.984    3444     126     2910
+population(beta=0.05)             0.488   0.0061  0.005  0.010      0.990    3156       8     3316
+population(beta=0.1)              0.417   0.0081  0.000  0.001      0.999    2702       0     3778
+population(beta=0.2)              0.299   0.0281  0.000  0.000      1.000    1939       0     4541
+empirical(b_hat +/- eps)          0.663   0.0015  0.000  0.000      1.000    3800     498     2182
+always_adapt                      1.000   0.0039  0.232  0.232      0.768    6480       0        0
+always_freeze                     1.000   0.1319  0.000    nan      0.232       0    6480        0
+oracle                            1.000   0.0000  0.000  0.000      1.000    4976    1504        0
+
+--- soundness crux: cifar10c|loco|M_atc4
+    beta  n_out commit_sign_ok           95% CI   n_in in:frac D>0 in:mean|D| in:AUC(M) |gamma|<=beta
+  0.0000   6480         0.8634    [0.855,0.872]      0         -         -          -           0.000
+  0.0200   4307         0.9728    [0.968,0.977]   2173       0.522     0.0115     0.719         0.538
+  0.0269   3897         0.9805    [0.976,0.985]   2583       0.534     0.0138     0.772         0.650
+  0.0343   3570         0.9840    [0.979,0.988]   2910       0.545     0.0162     0.808         0.743
+  0.0500   3164         0.9896    [0.985,0.993]   3316       0.559     0.0190     0.836         0.867
+  0.1000   2702         0.9993    [0.997,1.000]   3778       0.602     0.0205     0.851         0.991
+  0.2000   1939         1.0000    [0.998,1.000]   4541       0.669     0.0457     0.887         1.000
+
+--- sweep: cifar10c|loco|M_gbm
+rule                              yield   regret   FA_u   FA_c commit_acc  nADAPT nFREEZE nABSTAIN
+population(beta=0)                1.000   0.0003  0.045  0.057      0.924    5062    1418        0
+population(beta=0.01414)          0.660   0.0018  0.001  0.001      0.999    3664     611     2205
+population(beta=0.01914)          0.630   0.0020  0.000  0.000      1.000    3584     497     2399
+population(beta=0.02)             0.624   0.0021  0.000  0.000      1.000    3570     471     2439
+population(beta=0.05)             0.465   0.0057  0.000  0.000      1.000    2961      53     3466
+population(beta=0.1)              0.416   0.0082  0.000  0.000      1.000    2695       0     3785
+population(beta=0.2)              0.250   0.0406  0.000  0.000      1.000    1620       0     4860
+empirical(b_hat +/- eps)          0.663   0.0015  0.000  0.000      1.000    3800     498     2182
+always_adapt                      1.000   0.0039  0.232  0.232      0.768    6480       0        0
+always_freeze                     1.000   0.1319  0.000    nan      0.232       0    6480        0
+oracle                            1.000   0.0000  0.000  0.000      1.000    4976    1504        0
+
+--- soundness crux: cifar10c|loco|M_gbm
+    beta  n_out commit_sign_ok           95% CI   n_in in:frac D>0 in:mean|D| in:AUC(M) |gamma|<=beta
+  0.0000   6480         0.9207    [0.914,0.927]      0         -         -          -           0.000
+  0.0141   4275         0.9986    [0.997,0.999]   2205       0.596     0.0078     0.864         0.587
+  0.0191   4081         0.9995    [0.998,1.000]   2399       0.579     0.0086     0.883         0.646
+  0.0200   4041         0.9995    [0.998,1.000]   2439       0.576     0.0088     0.887         0.654
+  0.0500   3014         1.0000    [0.999,1.000]   3466       0.581     0.0169     0.943         0.802
+  0.1000   2695         1.0000    [0.999,1.000]   3785       0.603     0.0206     0.951         0.905
+  0.2000   1620         1.0000    [0.998,1.000]   4860       0.691     0.0593     0.967         1.000
+
+--- sweep: cifar10c|shipped|M_bhat
+rule                              yield   regret   FA_u   FA_c commit_acc  nADAPT nFREEZE nABSTAIN
+population(beta=0)                1.000   0.0003  0.045  0.057      0.924    5064    1416        0
+population(beta=0.009576)         0.743   0.0009  0.002  0.002      0.996    4102     714     1664
+population(beta=0.01129)          0.718   0.0010  0.001  0.001      0.997    4006     648     1826
+population(beta=0.02)             0.628   0.0020  0.000  0.000      1.000    3594     478     2408
+population(beta=0.05)             0.483   0.0047  0.000  0.000      1.000    3071      59     3350
+population(beta=0.1)              0.409   0.0088  0.000  0.000      1.000    2653       0     3827
+population(beta=0.2)              0.331   0.0199  0.000  0.000      1.000    2148       0     4332
+empirical(b_hat +/- eps)          0.663   0.0015  0.000  0.000      1.000    3800     498     2182
+always_adapt                      1.000   0.0039  0.232  0.232      0.768    6480       0        0
+always_freeze                     1.000   0.1319  0.000    nan      0.232       0    6480        0
+oracle                            1.000   0.0000  0.000  0.000      1.000    4976    1504        0
+
+--- soundness crux: cifar10c|shipped|M_bhat
+    beta  n_out commit_sign_ok           95% CI   n_in in:frac D>0 in:mean|D| in:AUC(M) |gamma|<=beta
+  0.0000   6480         0.9202    [0.913,0.927]      0         -         -          -           0.000
+  0.0096   4816         0.9963    [0.994,0.998]   1664       0.526     0.0058     0.795         0.718
+  0.0113   4654         0.9974    [0.996,0.999]   1826       0.531     0.0063     0.823         0.782
+  0.0200   4072         0.9998    [0.999,1.000]   2408       0.574     0.0086     0.889         0.934
+  0.0500   3130         1.0000    [0.999,1.000]   3350       0.569     0.0155     0.942         0.997
+  0.1000   2653         1.0000    [0.999,1.000]   3827       0.607     0.0214     0.955         1.000
+  0.2000   2148         1.0000    [0.998,1.000]   4332       0.653     0.0355     0.963         1.000
+
+--- sweep: imagenetc|loco|M_atc4
+rule                              yield   regret   FA_u   FA_c commit_acc  nADAPT nFREEZE nABSTAIN
+population(beta=0)                1.000   0.0085  0.059  0.099      0.723     242     163        0
+population(beta=0.02)             0.548   0.0145  0.040  0.120      0.775     133      89      183
+population(beta=0.05)             0.212   0.0259  0.027  0.268      0.663      41      45      319
+population(beta=0.1)              0.049   0.0268  0.002  0.250      0.800       4      16      385
+population(beta=0.2)              0.000   0.0268  0.000    nan        nan       0       0      405
+population(beta=0.2036)           0.000   0.0268  0.000    nan        nan       0       0      405
+population(beta=0.2876)           0.000   0.0268  0.000    nan        nan       0       0      405
+empirical(b_hat +/- eps)          0.521   0.0083  0.005  0.010      0.991     194      17      194
+always_adapt                      1.000   0.0240  0.244  0.244      0.756     405       0        0
+always_freeze                     1.000   0.0268  0.000    nan      0.244       0     405        0
+oracle                            1.000   0.0000  0.000  0.000      1.000     306      99        0
+
+--- soundness crux: imagenetc|loco|M_atc4
+    beta  n_out commit_sign_ok           95% CI   n_in in:frac D>0 in:mean|D| in:AUC(M) |gamma|<=beta
+  0.0000    405         0.7210    [0.675,0.764]      0         -         -          -           0.000
+  0.0200    222         0.7748    [0.714,0.828]    183       0.847     0.0248     0.623         0.398
+  0.0500     86         0.6628    [0.553,0.761]    319       0.809     0.0381     0.783         0.793
+  0.1000     20         0.8000    [0.563,0.943]    385       0.779     0.0458     0.713         0.894
+  0.2000      0           -       [  -  ,  -  ]    405       0.756     0.0509     0.739         0.956
+  0.2036      0           -       [  -  ,  -  ]    405       0.756     0.0509     0.739         0.956
+  0.2876      0           -       [  -  ,  -  ]    405       0.756     0.0509     0.739         0.973
+
+--- sweep: imagenetc|shipped|M_bhat
+rule                              yield   regret   FA_u   FA_c commit_acc  nADAPT nFREEZE nABSTAIN
+population(beta=0)                1.000   0.0060  0.077  0.098      0.869     315      90        0
+population(beta=0.02)             0.674   0.0066  0.030  0.057      0.930     212      61      132
+population(beta=0.04871)          0.252   0.0139  0.000  0.000      1.000      84      18      303
+population(beta=0.05)             0.242   0.0142  0.000  0.000      1.000      81      17      307
+population(beta=0.08481)          0.035   0.0268  0.000    nan      1.000       0      14      391
+population(beta=0.1)              0.035   0.0268  0.000    nan      1.000       0      14      391
+population(beta=0.2)              0.032   0.0268  0.000    nan      1.000       0      13      392
+empirical(b_hat +/- eps)          0.521   0.0083  0.005  0.010      0.991     194      17      194
+always_adapt                      1.000   0.0240  0.244  0.244      0.756     405       0        0
+always_freeze                     1.000   0.0268  0.000    nan      0.244       0     405        0
+oracle                            1.000   0.0000  0.000  0.000      1.000     306      99        0
+
+--- soundness crux: imagenetc|shipped|M_bhat
+    beta  n_out commit_sign_ok           95% CI   n_in in:frac D>0 in:mean|D| in:AUC(M) |gamma|<=beta
+  0.0000    405         0.8667    [0.830,0.898]      0         -         -          -           0.000
+  0.0200    273         0.9304    [0.893,0.958]    132       0.750     0.0263     0.697         0.751
+  0.0487    102         1.0000    [0.964,1.000]    303       0.733     0.0309     0.820         0.921
+  0.0500     98         1.0000    [0.963,1.000]    307       0.733     0.0310     0.825         0.928
+  0.0848     14         1.0000    [0.768,1.000]    391       0.783     0.0385     0.876         0.975
+  0.1000     14         1.0000    [0.768,1.000]    391       0.783     0.0385     0.876         0.983
+  0.2000     13         1.0000    [0.753,1.000]    392       0.781     0.0392     0.877         0.990
+
+--- cluster-robust 95% intervals (regret): cifar10c|loco|M_atc4
+      beta                condition (k)        corruption_family (k)                 severity (k)
+       0.0        [0.0009,0.0013] k=432          [0.0005,0.0017] k=6          [0.0003,0.0019] k=2
+      0.02        [0.0018,0.0025] k=432          [0.0010,0.0033] k=6          [0.0003,0.0039] k=2
+   0.02689        [0.0025,0.0036] k=432          [0.0011,0.0055] k=6          [0.0003,0.0058] k=2
+  0.034343        [0.0035,0.0051] k=432          [0.0011,0.0089] k=6          [0.0003,0.0083] k=2
+      0.05        [0.0048,0.0074] k=432          [0.0011,0.0138] k=6          [0.0007,0.0115] k=2
+       0.1        [0.0067,0.0096] k=432          [0.0011,0.0164] k=6          [0.0043,0.0119] k=2
+       0.2        [0.0237,0.0324] k=432          [0.0088,0.0499] k=6          [0.0119,0.0444] k=2
+ empirical        [0.0013,0.0017] k=432          [0.0006,0.0025] k=6          [0.0003,0.0027] k=2
+  (k = number of clusters resampled; k=6 and k=2 are far too few to be
+   primary evidence and are reported only for completeness)
+
+--- sensitivity to beta: cifar10c|loco|M_atc4
+   beta   yield    regret    FA_u commit_acc
+  0.000   1.000    0.0011  0.0495     0.8673
+  0.020   0.665    0.0021  0.0122     0.9731
+  0.040   0.521    0.0051  0.0076     0.9855
+  0.060   0.458    0.0070  0.0037     0.9919
+  0.080   0.421    0.0080  0.0008     0.9982
+  0.100   0.417    0.0081  0.0003     0.9993
+  0.120   0.415    0.0083  0.0000     1.0000
+  0.140   0.408    0.0091  0.0000     1.0000
+  0.160   0.382    0.0128  0.0000     1.0000
+  0.180   0.337    0.0199  0.0000     1.0000
+  0.200   0.299    0.0281  0.0000     1.0000
+  0.220   0.256    0.0391  0.0000     1.0000
+  0.240   0.249    0.0409  0.0000     1.0000
+  0.260   0.244    0.0423  0.0000     1.0000
+  0.280   0.231    0.0461  0.0000     1.0000
+  0.300   0.199    0.0559  0.0000     1.0000
+  over beta in [0, 0.30]: yield 1.000 -> 0.199, regret 0.0011 -> 0.0559 (51x span)
+
+--- cluster-robust 95% intervals (regret): cifar10c|shipped|M_bhat
+      beta                condition (k)        corruption_family (k)                 severity (k)
+       0.0        [0.0002,0.0003] k=432          [0.0002,0.0004] k=6          [0.0001,0.0005] k=2
+  0.009576        [0.0007,0.0010] k=432          [0.0005,0.0012] k=6          [0.0001,0.0016] k=2
+  0.011289        [0.0009,0.0012] k=432          [0.0005,0.0015] k=6          [0.0001,0.0019] k=2
+      0.02        [0.0017,0.0023] k=432          [0.0006,0.0039] k=6          [0.0004,0.0036] k=2
+      0.05        [0.0040,0.0055] k=432          [0.0011,0.0104] k=6          [0.0041,0.0053] k=2
+       0.1        [0.0074,0.0102] k=432          [0.0020,0.0167] k=6          [0.0057,0.0119] k=2
+       0.2        [0.0164,0.0235] k=432          [0.0049,0.0422] k=6          [0.0119,0.0279] k=2
+ empirical        [0.0013,0.0017] k=432          [0.0006,0.0025] k=6          [0.0003,0.0027] k=2
+  (k = number of clusters resampled; k=6 and k=2 are far too few to be
+   primary evidence and are reported only for completeness)
+
+--- sensitivity to beta: cifar10c|shipped|M_bhat
+   beta   yield    regret    FA_u commit_acc
+  0.000   1.000    0.0003  0.0448     0.9241
+  0.020   0.628    0.0020  0.0000     0.9998
+  0.040   0.511    0.0041  0.0000     1.0000
+  0.060   0.448    0.0065  0.0000     1.0000
+  0.080   0.417    0.0081  0.0000     1.0000
+  0.100   0.409    0.0088  0.0000     1.0000
+  0.120   0.402    0.0096  0.0000     1.0000
+  0.140   0.386    0.0118  0.0000     1.0000
+  0.160   0.335    0.0193  0.0000     1.0000
+  0.180   0.333    0.0196  0.0000     1.0000
+  0.200   0.331    0.0199  0.0000     1.0000
+  0.220   0.327    0.0208  0.0000     1.0000
+  0.240   0.319    0.0227  0.0000     1.0000
+  0.260   0.282    0.0321  0.0000     1.0000
+  0.280   0.232    0.0454  0.0000     1.0000
+  0.300   0.198    0.0552  0.0000     1.0000
+  over beta in [0, 0.30]: yield 1.000 -> 0.198, regret 0.0003 -> 0.0552 (185x span)
+
+--- matched-yield head-to-head (population rule vs. empirical rule)
+cifar10c|loco|M_doc              beta*=0.045 pop(y=0.661, reg=0.0068, FA_c=0.1627) vs emp(y=0.663, reg=0.0015, FA_c=0.0000)  regret ratio=4.57
+cifar10c|loco|M_atc4             beta*=0.020 pop(y=0.665, reg=0.0021, FA_c=0.0203) vs emp(y=0.663, reg=0.0015, FA_c=0.0000)  regret ratio=1.42
+cifar10c|loco|M_gbm              beta*=0.015 pop(y=0.652, reg=0.0019, FA_c=0.0011) vs emp(y=0.663, reg=0.0015, FA_c=0.0000)  regret ratio=1.28
+cifar10c|loso|M_doc              beta*=0.045 pop(y=0.656, reg=0.0060, FA_c=0.1545) vs emp(y=0.663, reg=0.0015, FA_c=0.0000)  regret ratio=4.00
+cifar10c|loso|M_atc4             beta*=0.020 pop(y=0.645, reg=0.0022, FA_c=0.0179) vs emp(y=0.663, reg=0.0015, FA_c=0.0000)  regret ratio=1.44
+cifar10c|loso|M_gbm              beta*=0.015 pop(y=0.687, reg=0.0014, FA_c=0.0003) vs emp(y=0.663, reg=0.0015, FA_c=0.0000)  regret ratio=0.91
+cifar10c|srclike|M_doc           beta*=0.030 pop(y=0.796, reg=0.0059, FA_c=0.1580) vs emp(y=0.805, reg=0.0008, FA_c=0.0000)  regret ratio=7.32
+cifar10c|srclike|M_atc4          beta*=0.015 pop(y=0.812, reg=0.0029, FA_c=0.0996) vs emp(y=0.805, reg=0.0008, FA_c=0.0000)  regret ratio=3.64
+cifar10c|srclike|M_gbm           beta*=0.010 pop(y=0.764, reg=0.0007, FA_c=0.0334) vs emp(y=0.805, reg=0.0008, FA_c=0.0000)  regret ratio=0.92
+cifar10c|shipped|M_bhat          beta*=0.015 pop(y=0.679, reg=0.0014, FA_c=0.0005) vs emp(y=0.663, reg=0.0015, FA_c=0.0000)  regret ratio=0.91
+imagenetc|loco|M_doc             beta*=0.005 pop(y=0.422, reg=0.0284, FA_c=0.3235) vs emp(y=0.521, reg=0.0083, FA_c=0.0103)  regret ratio=3.43
+imagenetc|loco|M_atc4            beta*=0.025 pop(y=0.519, reg=0.0146, FA_c=0.1231) vs emp(y=0.521, reg=0.0083, FA_c=0.0103)  regret ratio=1.76
+imagenetc|loco|M_gbm             beta*=0.020 pop(y=0.565, reg=0.0083, FA_c=0.0296) vs emp(y=0.521, reg=0.0083, FA_c=0.0103)  regret ratio=1.00
+imagenetc|loso|M_doc             beta*=0.005 pop(y=0.173, reg=0.0267, FA_c=0.5143) vs emp(y=0.521, reg=0.0083, FA_c=0.0103)  regret ratio=3.21
+imagenetc|loso|M_atc4            beta*=0.020 pop(y=0.538, reg=0.0149, FA_c=0.1190) vs emp(y=0.521, reg=0.0083, FA_c=0.0103)  regret ratio=1.80
+imagenetc|loso|M_gbm             beta*=0.025 pop(y=0.477, reg=0.0089, FA_c=0.0067) vs emp(y=0.521, reg=0.0083, FA_c=0.0103)  regret ratio=1.07
+imagenetc|srclike|M_doc          beta*=0.055 pop(y=0.711, reg=0.0362, FA_c=nan) vs emp(y=0.574, reg=0.0094, FA_c=0.0000)  regret ratio=3.84
+imagenetc|srclike|M_atc4         beta*=0.030 pop(y=0.574, reg=0.0196, FA_c=0.0139) vs emp(y=0.574, reg=0.0094, FA_c=0.0000)  regret ratio=2.09
+imagenetc|srclike|M_gbm          beta*=0.020 pop(y=0.767, reg=0.0182, FA_c=0.0000) vs emp(y=0.574, reg=0.0094, FA_c=0.0000)  regret ratio=1.93
+imagenetc|shipped|M_bhat         beta*=0.025 pop(y=0.563, reg=0.0074, FA_c=0.0402) vs emp(y=0.521, reg=0.0083, FA_c=0.0103)  regret ratio=0.89
+
+--- does ANY beta match the empirical rule (>= its yield AND <= its regret)?
+  beta=0 is the degenerate 'never abstain' plug-in case the paper itself
+  declines to call a guarantee, so it is counted separately.
+dataset|split|M                   any beta any beta>0  matching beta>0 best_pop_reg  emp_reg
+cifar10c|loco|M_doc                  False      False                -       0.0041   0.0015
+cifar10c|loco|M_atc4                  True      False                -       0.0011   0.0015
+cifar10c|loco|M_gbm                   True      False                -       0.0003   0.0015
+cifar10c|loso|M_doc                  False      False                -       0.0039   0.0015
+cifar10c|loso|M_atc4                  True      False                -       0.0012   0.0015
+cifar10c|loso|M_gbm                   True       True 0.008949,0.01106       0.0003   0.0015
+cifar10c|srclike|M_doc               False      False                -       0.0048   0.0008
+cifar10c|srclike|M_atc4              False      False                -       0.0017   0.0008
+cifar10c|srclike|M_gbm               False      False                -       0.0010   0.0008
+cifar10c|shipped|M_bhat               True       True 0.009576,0.01129       0.0003   0.0015
+imagenetc|loco|M_doc                 False      False                -       0.0244   0.0083
+imagenetc|loco|M_atc4                False      False                -       0.0085   0.0083
+imagenetc|loco|M_gbm                  True      False                -       0.0024   0.0083
+imagenetc|loso|M_doc                 False      False                -       0.0211   0.0083
+imagenetc|loso|M_atc4                False      False                -       0.0094   0.0083
+imagenetc|loso|M_gbm                  True       True             0.02       0.0023   0.0083
+imagenetc|srclike|M_doc              False      False                -       0.0358   0.0094
+imagenetc|srclike|M_atc4              True      False                -       0.0091   0.0094
+imagenetc|srclike|M_gbm               True      False                -       0.0071   0.0094
+imagenetc|shipped|M_bhat              True       True             0.02       0.0060   0.0083
+  ALL configs:              10/20 match at some beta; 4/20 match at some beta > 0
+  held-out-M configs only:  8/18 match at some beta; 2/18 match at some beta > 0
