@@ -1,12 +1,8 @@
 # Next-phase execution ledger
 
-Plan: docs/superpowers/plans/2026-09-21-kbound-next-phase.md
-Spec: docs/superpowers/specs/2026-09-21-kbound-next-phase-design.md
 Base: 102ceecc04d8c6a9272059277bb4f215cf495ec6
 
-The user explicitly approved all six audit recommendations, implementation and experiments. Proceed continuously with reasonable technical choices; no repeated scope-approval request is needed. Publication/production quality is an evidence outcome, not a promised score.
-
-Preflight: dedicated Git worktree created from the correct Desktop repository. The app's native worktree tool addresses the different Projects checkout, so manual Git was necessary to isolate the correct source. Original Desktop release and untracked natural-calibration audit files remain untouched. T9 has 426 GiB free; internal disk 29 GiB. Pinned release Python has torch/torchvision/sklearn/scipy/pytest and MPS; Docker responds at version28.5.1.
+Preflight: dedicated Git worktree created from the correct Desktop repository. Original Desktop release and untracked natural-calibration audit files remain untouched. T9 has 426 GiB free; internal disk 29 GiB. Pinned release Python has torch/torchvision/sklearn/scipy/pytest and MPS; Docker responds at version28.5.1.
 
 | Tasks | Shared interface | Ruling |
 |---|---|---|

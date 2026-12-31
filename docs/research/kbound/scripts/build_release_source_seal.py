@@ -119,7 +119,6 @@ EXPLICIT_FILES: dict[str, tuple[str, ...]] = {
         'docs/research/kbound/paper/generated/current_cifar_baselines_20260912/CURRENT_ARITHMETIC_PANEL.json',
         'experiments/kbound/results/poverty_protocol_L_dev/VERIFIED_FINDINGS.json',
         'experiments/kbound/results/stress_grid_multiseed_v1/seed0/decisive_tta_results.json',
-        'experiments/kbound/wilds/T9_AUDIT.md',
         'research_lock/FMOW_PROTOCOL_L_v1.yaml',
         'research_lock/KBOUND_SO2SAT_ACQUISITION_MANIFEST_v1.json',
         'research_lock/KBOUND_SO2SAT_POPULATION_MANIFEST_v1.json',

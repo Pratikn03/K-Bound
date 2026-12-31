@@ -1,7 +1,7 @@
 # K-Bound natural-shift pipeline — WILDS Camelyon17 (v0.5 Part 2)
 
 Stands up the natural (hospital) distribution-shift experiment for the K-Bound paper
-*"When Is Label-Free Adaptation Knowable?"*. Built to DEBUG end-to-end on Camelyon17
+*"K-Bound: An Exact Frontier for When Label-Free Test-Time Adaptation Is Knowable"*. Built to DEBUG end-to-end on Camelyon17
 (smallest WILDS dataset) before scaling to RxRx1 / iWildCam.
 
 ## Files

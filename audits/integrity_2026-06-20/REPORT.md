@@ -4,13 +4,12 @@
 > "legacy-project" throughout this audit trail for the standalone public release.
 > No verdict, number, or finding was altered.
 
-Production-readiness integrity pass on `/Volumes/T9/uav/AutoML_Flagship_V8`.
-Run on the host (desktop-commander). Every changed verdict was **re-derived from the
+Integrity pass on the working copy of the repository. Every changed verdict was **re-derived from the
 underlying numbers**, nothing fabricated, every file backed up before editing, full
 audit trail kept in this directory. Git HEAD at start: `a17d744…` (branch `main`).
 
-Artifacts in this folder: `git_HEAD.txt`, `git_status_before.txt`, `backups/`,
-`audit_beats_both.py` + `audit_console.txt` + `audit_beats_both_raw.json`,
+Artifacts in this folder:
+`audit_beats_both.py` + `audit_beats_both_raw.json`,
 `audit_bugs_true_to_false.json`, `patch_bugs.py` + `patch_changes.json`,
 `verify_after_patch.py`, `extract_benchmark_verdicts.py` + `benchmark_verdicts.json`.
 

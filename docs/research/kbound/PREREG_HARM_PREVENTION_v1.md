@@ -1,6 +1,6 @@
-# Pre-registration: a track where always-adapt visibly loses and KGA does not
+# Plan written before the run: a track where always-adapt visibly loses and KGA does not
 
-**Status: pre-registered, not yet run.** Written before any run so that the analysis
+**Status: planned, not run. Internal plan, not publicly pre-registered.** Written before any run so that the analysis
 cannot be chosen after seeing the outcome (A6). Power analysis:
 `research_lock/CONDITION_UNIT_POWER_v1.json`.
 

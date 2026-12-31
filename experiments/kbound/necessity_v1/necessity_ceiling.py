@@ -56,7 +56,7 @@ from sklearn.metrics import roc_auc_score, balanced_accuracy_score, brier_score_
 from sklearn.model_selection import GroupKFold
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = "/home/claude/kb/experiments/kbound"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # experiments/kbound
 SEED = 20260727
 ALPHA = 0.10                  # (1-alpha) fibre-radius quantile, matches the paper
 MIN_NBRS = 8                  # min other-cell neighbour records

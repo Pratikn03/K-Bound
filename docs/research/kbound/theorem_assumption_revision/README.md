@@ -1,6 +1,6 @@
 # Theorem and statistical-assumption revision
 
-This revision strengthens the maintained K-Bound paper while preserving the frozen 2026-09-23 release. Its baseline is artifact commit `69548cf44bcbede86053ea3ef6572ef57b2a1615`; the revision branch is `codex/kbound-theorem-assumptions-20260923`.
+This revision strengthens the maintained K-Bound paper while preserving the frozen 2026-09-23 release. Its baseline is artifact commit `69548cf44bcbede86053ea3ef6572ef57b2a1615`.
 
 The two original questions have more precise answers after this work:
 
@@ -19,7 +19,7 @@ The two original questions have more precise answers after this work:
 
 ## Evidence and verification
 
-[Read the inspected 69-page revision draft](KBound_Theory_Assumptions_Revision.pdf). Its source and PDF hash are recorded in [verification.json](verification.json). It is separate from the frozen release; no new Word or TMLR export is claimed.
+The inspected 69-page revision draft (`KBound_Theory_Assumptions_Revision.pdf`) is not in Git. Its source and PDF hash are recorded in [verification.json](verification.json). It is separate from the frozen release; no new Word or TMLR export is claimed.
 
 - [Theorem register](theorem_register.json) and [proof review](theorem_review.md): 13 named results, seven supporting claims, explicit formal correspondence and historical exclusions.
 - [Assumption register](assumption_register.json) and [statistical review](statistical_review.md): 20 assumptions and 20 study groups, including unfavorable and withdrawn findings.

@@ -106,8 +106,9 @@ SEED = 20260727
 RNG = np.random.default_rng(SEED)
 
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
-CIFAR_GLOB = "/home/claude/kb/experiments/kbound/results/stress_grid_multiseed_v1/seed*/per_condition_cifar10c_*.json"
-INC_GLOB = "/home/claude/kb/experiments/kbound/results/win_hunt_v5_imagenetc_ms/pooled_5seed/per_condition_imagenetc_*_seed*.json"
+_KBOUND = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # experiments/kbound
+CIFAR_GLOB = _KBOUND + "/results/stress_grid_multiseed_v1/seed*/per_condition_cifar10c_*.json"
+INC_GLOB = _KBOUND + "/results/win_hunt_v5_imagenetc_ms/pooled_5seed/per_condition_imagenetc_*_seed*.json"
 
 N_PERM = 2000
 MIN_ABS_B = 0.01          # 1 accuracy point

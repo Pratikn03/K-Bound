@@ -1,63 +1,51 @@
-# K-Bound Documentation Index
+# Index of the K-Bound documents
 
-This index organizes the public research documentation, manuscript drivers, protocols, and reproducibility guides for the **K-Bound** project.
+## Manuscript
 
----
-
-## 📄 Manuscripts & Submission Drivers
-
-| Document | Format | Description |
-|:---|:---:|:---|
-| [`kbound_submission.tex`](kbound_submission.tex) | LaTeX | Main maintained manuscript driver (body in `kbound_submission_body.tex`, appendix in `kbound_submission_supplement.tex`). |
-| [`kbound_tmlr.tex`](kbound_tmlr.tex) | LaTeX | Synchronized long-format / TMLR driver. |
-| [`kbound_short_main.tex`](kbound_short_main.tex) | LaTeX | Compact manuscript driver. |
-| [`kbound_tmlr.pdf`](kbound_tmlr.pdf) | PDF | Precompiled full-length manuscript PDF. |
-| [`kbound_short_final_draft.pdf`](kbound_short_final_draft.pdf) | PDF | Precompiled compact draft PDF. |
-
----
-
-## 🚀 Reproducibility & Environment Setup
-
-| Guide | Description |
+| Document | Description |
 |:---|:---|
-| [`README.md`](README.md) | Technical overview of the K-Bound formal framework, empirical findings, and quickstart usage. |
-| [`REPRODUCE.md`](REPRODUCE.md) | Step-by-step instructions for reproducing experimental results and benchmarks. |
-| [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | Formal reproducibility statement and verification standards. |
-| [`RUN_ON_MAC.md`](RUN_ON_MAC.md) | Environment setup, dependencies, and execution notes for Apple Silicon (MPS) and Linux. |
-| [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) | Final release verification steps and artifact sanity checks. |
-| [`KBOUND_RELEASE_SHA256SUMS.txt`](KBOUND_RELEASE_SHA256SUMS.txt) | Release SHA-256 cryptographic verification checksums. |
+| [`paper/KBound_main.pdf`](../../../paper/KBound_main.pdf) | Revised manuscript |
+| [`paper/KBound_supplement.pdf`](../../../paper/KBound_supplement.pdf) | Supplementary Materials |
+| [`paper/TABLE_MAP.md`](../../../paper/TABLE_MAP.md) | Result files and scripts behind each table |
+| [`kbound_submission.tex`](kbound_submission.tex) | Source of an earlier version (body in `kbound_submission_body.tex`, appendix in `kbound_submission_supplement.tex`) |
+| [`kbound_tmlr.tex`](kbound_tmlr.tex) | Single-column format of the earlier version |
+| [`kbound_short_main.tex`](kbound_short_main.tex) | Compact format of the earlier version |
 
----
+## Reproduction
 
-## 🔬 Benchmark Protocols & Empirical Methodology
-
-| Protocol / Spec | Description |
+| Document | Description |
 |:---|:---|
-| [`MIXED_BENCHMARK_PROTOCOL.md`](MIXED_BENCHMARK_PROTOCOL.md) | Specification for the mixed helpful/harmful domain-shift benchmark. |
-| [`MIXED_BENCHMARK_EXT_PROTOCOL.md`](MIXED_BENCHMARK_EXT_PROTOCOL.md) | Extended benchmark protocols and stress-test evaluation parameters. |
-| [`INDEPENDENT_REPLICATION_PROTOCOL.md`](INDEPENDENT_REPLICATION_PROTOCOL.md) | Independent replication protocol for external researchers. |
-| [`PREREG_HARM_PREVENTION_v1.md`](PREREG_HARM_PREVENTION_v1.md) | Pre-registered harm prevention contract and error control criteria. |
-| [`RELATED_WORK_POSITIONING.md`](RELATED_WORK_POSITIONING.md) | Literature review and academic positioning relative to prior TTA/conformal works. |
-| [`EXTERNAL_STORAGE_POLICY.md`](EXTERNAL_STORAGE_POLICY.md) | Policy and paths for external datasets, model weights, and heavy arrays. |
-| [`KBOUND_SHORT_CLAIM_MANIFEST.md`](KBOUND_SHORT_CLAIM_MANIFEST.md) | Claim-to-artifact mapping and numerical evidence ledger. |
+| [`README.md`](README.md) | Content of this folder |
+| [`REPRODUCE.md`](REPRODUCE.md) | Reproduction notes of the earlier release |
+| [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | Reproducibility statement of the earlier release |
+| [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) | How to verify the repository and a release |
+| [`KBOUND_RELEASE_SHA256SUMS.txt`](KBOUND_RELEASE_SHA256SUMS.txt) | SHA-256 list |
+| [`EXTERNAL_STORAGE_POLICY.md`](EXTERNAL_STORAGE_POLICY.md) | Data sets, weights and large arrays that are not in Git |
 
----
+## Protocols and claims
 
-## 📐 Formal Verification & Theory
-
-| Directory / File | Description |
+| Document | Description |
 |:---|:---|
-| [`formal/README.md`](formal/README.md) | Lean 4 formalization package and declaration index (142 scoped declarations). |
-| [`theory_v2/`](theory_v2/) | Theoretical derivation notes, validators, and formal proof fragments. |
-| [`claim_ledger.json`](claim_ledger.json) | Machine-readable ledger mapping each claim ID to authoritative evidence files. |
+| [`MIXED_BENCHMARK_PROTOCOL.md`](MIXED_BENCHMARK_PROTOCOL.md) | Benchmark with helpful and harmful shifts |
+| [`MIXED_BENCHMARK_EXT_PROTOCOL.md`](MIXED_BENCHMARK_EXT_PROTOCOL.md) | Extension of that benchmark |
+| [`INDEPENDENT_REPLICATION_PROTOCOL.md`](INDEPENDENT_REPLICATION_PROTOCOL.md) | Protocol for an independent replication |
+| [`PREREG_HARM_PREVENTION_v1.md`](PREREG_HARM_PREVENTION_v1.md) | Plan for a study of prevented harm (internal, not publicly pre-registered, not run) |
+| [`RELATED_WORK_POSITIONING.md`](RELATED_WORK_POSITIONING.md) | Notes on related work |
+| [`KBOUND_SHORT_CLAIM_MANIFEST.md`](KBOUND_SHORT_CLAIM_MANIFEST.md) | Claims of the earlier version and their files |
+| [`claim_ledger.json`](claim_ledger.json) | The same in machine-readable form |
 
----
+## Formal verification and theory
 
-## 🗄️ Historical Development & Archives
+| Document | Description |
+|:---|:---|
+| [`formal/README.md`](formal/README.md) | Lean 4 package (238 declarations) |
+| [`theory_v2/`](theory_v2/) | Derivation notes and validators |
 
-Internal sprint closeouts, working runsheets, intermediate forensic audits, and review response drafts are cataloged under [`archive/`](archive/):
+## Archive
 
-* **[`archive/internal_dev_notes/`](archive/internal_dev_notes/)**: Sprint closeout reports (`TASK1_4_FINAL_CLOSEOUT.md`, `ROOT_FINAL_TASK1_4_CLOSEOUT.md`), execution runsheets, working logs, and editorial changelogs.
-* **[`archive/audits/`](archive/audits/)**: Historical forensic and provenance audits (`KBOUND_PHASE1_PROVENANCE_AUDIT_2026-08-27.md`, `PHASE6_LEAKAGE_AUDIT.md`, etc.).
-* **[`archive/reviews_and_rebuttals/`](archive/reviews_and_rebuttals/)**: Historical reviewer response notes and internal mock review packets.
-* **[`archive/backups/`](archive/backups/)**: Pre-editorial snapshots and legacy manuscript versions.
+The folder [`archive/`](archive/) holds superseded files. They are historical records, not current authority.
+
+* [`archive/stale_publication_builds_2026-09-02/`](archive/stale_publication_builds_2026-09-02/README.md): retired PDF and Word builds.
+* [`archive/superseded_empirical_authorities_2026-09-02/`](archive/superseded_empirical_authorities_2026-09-02/README.md): superseded result files and protocols.
+* [`archive/audits/`](archive/audits/): earlier provenance audits.
+* [`archive/internal_dev_notes/`](archive/internal_dev_notes/): working notes that other records refer to.

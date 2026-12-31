@@ -1,6 +1,6 @@
 # Findings, S10: contrasts over few clusters, percentile bootstrap beside a t interval
 
-Retrospective and descriptive. Added in revision because a referee panel asked for it, after all results it re-examines were known. The panel
+Retrospective and descriptive. Added in revision after a request made in review, after all results it re-examines were known. The panel
 had already named several contrasts that include zero under a t interval, so this is a check of a known concern, not a blind test.
 
     PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 python3.11 experiments/kbound/revision_r5_paper_support/s10_few_cluster_intervals.py

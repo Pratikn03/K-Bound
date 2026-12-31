@@ -227,7 +227,7 @@ Rules 7 to 10 come from `comparators` in the s7 file. That function also returns
 7.7. Statement for the whole study:
 - "KGA selected useful updates on ImageNet-R" may be written only if at least two candidates are STRONG SUCCESS and none is FAILURE.
 - In every other case the paper gives the three verdicts by name and makes no general statement. A single success is described as one of three candidates, without adjustment for multiplicity.
-- If all three are NOT INFORMATIVE, the reviewer's request for a mixed natural benchmark remains unmet, and the paper says so.
+- If all three are NOT INFORMATIVE, the request for a mixed natural benchmark remains unmet, and the paper says so.
 
 7.8. The same verdict table is computed for KGA with the radius from held-out groups and marked as secondary. It cannot replace the primary verdict.
 
@@ -235,7 +235,7 @@ Rules 7 to 10 come from `comparators` in the s7 file. That function also returns
 
 ## 8. Reporting
 
-8.1. Reported in every case: all three candidates, all rules of 6.7, both KGA designs, both intervals, the pilot shares for S1 and S2, the verdicts, and results by type. Unfavourable results appear in the same table and in the same paragraph as favourable ones. If the abstract or the reply to the reviewers mentions the study, it gives all three verdicts.
+8.1. Reported in every case: all three candidates, all rules of 6.7, both KGA designs, both intervals, the pilot shares for S1 and S2, the verdicts, and results by type. Unfavourable results appear in the same table and in the same paragraph as favourable ones. If the abstract or another summary mentions the study, it gives all three verdicts.
 
 8.2. After the results are known, no candidate, type, condition or cell is removed, no threshold is changed, and no second confirmatory run replaces the first. Later analyses are labelled exploratory.
 

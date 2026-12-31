@@ -5,7 +5,7 @@
 # workflow contains the wider K-Bound matrix, including the hash-locked Linux
 # CPU research suite:
 #   * lint      — broad critical-error gate over explicit first-party paths +
-#                 strict ruff lint/format on the maintained A+ surfaces.
+#                 strict ruff lint/format on the strict lint paths.
 #   * kga-package      — import + version + the pure-numpy/scipy package tests.
 #   * unit-tests       — the new package test suite with coverage.
 #   * hermetic-smoke   — scripts/smoke_kbound.sh: zero external data, < 60s.
@@ -30,7 +30,7 @@ permissions:
   contents: read
 
 # The broad gate checks runtime-critical rules throughout maintained first-party
-# trees.  Full lint and formatting remain limited to the explicit A+ allowlist;
+# trees.  Full lint and formatting remain limited to the explicit strict lint paths;
 # this does not claim that historical research scripts are style-clean.
 env:
   FIRST_PARTY_PATHS: >-
@@ -41,7 +41,7 @@ env:
     tests
     experiments/kbound
     docs/research/kbound
-  APLUS_PATHS: >-
+  STRICT_LINT_PATHS: >-
     kga
     src/scripts/kbound/make_synth_archive.py
     src/scripts/kbound/smoke_trichotomy.py
@@ -67,10 +67,10 @@ jobs:
           python -m pip install ruff
       - name: Critical-error gate (first-party paths)
         run: ruff check --select E9,F63,F7,F82 ${{ env.FIRST_PARTY_PATHS }}
-      - name: Full ruff lint (A+ surfaces)
-        run: ruff check ${{ env.APLUS_PATHS }}
-      - name: Ruff format check (A+ surfaces)
-        run: ruff format --check ${{ env.APLUS_PATHS }}
+      - name: Full ruff lint (strict lint paths)
+        run: ruff check ${{ env.STRICT_LINT_PATHS }}
+      - name: Ruff format check (strict lint paths)
+        run: ruff format --check ${{ env.STRICT_LINT_PATHS }}
 
   kga-package:
     runs-on: ubuntu-24.04

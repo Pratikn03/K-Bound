@@ -297,7 +297,7 @@ Menu = the three updates; gated candidates; choice among updates; self-tuning; o
 - **Held-out type, as published.** For each of the 15 types: all conditions of the other 14 types, split at random into two halves (reference, calibration); two
   random splits; seeds fixed in the plan. Give the gate the same 14 types.
 - **The calibration conditions then share their corruption types with the reference conditions, while the scored type is new to both.** The level is
-  therefore set on easier conditions. This is the published protocol, and also the weak point that the third reviewer names for our gate.
+  therefore set on easier conditions. This is the published protocol, and also a known weak point of our gate.
 - **Stricter check (ours).** Split by type: 5 types for reference, 9 for calibration. One score per type is needed for a conformal rank
   over types. With `n = 9` and `alpha = 0.1`, `k = 9`, so `Gamma_hat` is the largest of the nine scores. (With 8 types no deployment is possible.) Two ways to get one score per type:
   (a) one condition per type, drawn at random with a fixed seed: valid if types are exchangeable, but it depends on the draw; (b) the largest score in the type: valid, controls "no harm in any
@@ -394,4 +394,4 @@ So an update would have to look better by far more than 9 points before it is ac
 
 **Recommendation: do not include it.** The row would equal "always freeze", which is already in every table. It would be our imitation of something that its authors do not offer for networks, and a reader could take it as an unfair
 comparison. Better: cite version 2, and say in one sentence that its guarantee needs labeled source data and an assumption or labels for the label law, and that its authors report
-that it rejects every network run. If a reviewer insists, add it later as a supplement row called "certificate-style diagnostic". For that, the run would have to store the state numbers now; we do not think it is worth it.
+that it rejects every network run. It could be added later as a supplement row called "certificate-style diagnostic". For that, the run would have to store the state numbers now; we do not think it is worth it.

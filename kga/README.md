@@ -1,8 +1,8 @@
 # `kga` — Knowability-Guided Adaptation
 
 A small, lightweight `numpy`/`scipy`/`PyYAML`, torch-free implementation of **KGA**,
-the decision algorithm from the paper *K-Bound: When Is Label-Free Adaptation Knowable?*
-([`docs/research/kbound/kbound_short_final_draft.pdf`](../docs/research/kbound/kbound_short_final_draft.pdf)).
+the decision algorithm from the paper *K-Bound: An Exact Frontier for When Label-Free Test-Time
+Adaptation Is Knowable* ([`paper/KBound_main.pdf`](../paper/KBound_main.pdf)).
 
 KGA can decide without **deployment** target labels after a benefit estimator has
 been fitted on labelled development conditions and calibrated on a disjoint

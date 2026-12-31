@@ -2,7 +2,7 @@
 
 The [superseded empirical authority archive](../archive/superseded_empirical_authorities_2026-09-02/MANIFEST.json)
 is authenticated historical evidence, not current authority. Its original-path duplicates
-were moved to a recoverable backup after byte verification. The living Task 1–4 verification ledger is
+were moved to a recoverable backup after byte verification. The Task 1–4 verification ledger is
 `experiments/kbound/results/task_closure_20260911/STATUS.json`; earlier audit passes
 must not be read as full experimental or release closure.
 

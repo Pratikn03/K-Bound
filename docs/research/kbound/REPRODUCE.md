@@ -3,7 +3,7 @@
 ## Current execution boundary — 2026-09-20
 
 The instructions and numerical descriptions below document earlier diagnostic
-workflows. They do not supersede [the living execution ledger](ACTIVE_NATURAL_STUDY_PLAN.md)
+workflows. They do not supersede [the internal study notes](archive/internal_dev_notes/ACTIVE_NATURAL_STUDY_PLAN.md)
 or authorize a rerun of completed experiments. The maintained release route is
 `bash docs/research/kbound/runbooks/release_candidate.sh all`; it remains gated
 on source/runtime identity and does not train backbones. No full release PASS is
@@ -53,7 +53,7 @@ and authenticate all original recording, calibration, split and held-out artifac
 
 This document reproduces the K-Bound short-paper results from committed artifacts. Every headline
 number is either (a) rebuilt from raw per-condition logs by the verifier, or (b) traced to a locked
-JSON. Nothing here needs the external T9 drive.
+JSON. No external drive is needed.
 
 ## 0. Environment
 ```
@@ -106,7 +106,7 @@ Four further facts, all verified:
 **What this permits and forbids.**
 *Permitted:* reporting the five seeds as five runs, and reporting their spread as an upper bound on
 seed variance. *Forbidden:* calling it a five-seed variance estimate, or attributing any seed-0
-outlier to the seed. The CIFAR-10-C SAR quarantine (`CIFAR10C_SAR_QUARANTINE.md`) is the concrete
+outlier to the seed. The CIFAR-10-C SAR quarantine (`archive/internal_dev_notes/CIFAR10C_SAR_QUARANTINE.md`) is the concrete
 instance: seed 0's harmful base rate is 0.53 against ~0.10 on seeds 1-4, and seed 0 is also the one
 seed on a different Python, torch and commit. Those two facts cannot be separated from the release.
 
@@ -197,4 +197,5 @@ python3 docs/research/kbound/scripts/cost_profile.py              # controller o
 ## 5. Full GPU re-run (raw data)
 The WILDS/CIFAR/ImageNet runners live in `docs/research/kbound/scripts/` (e.g.
 `cifar_tent_mps_v2.py`, `run_wilds_camelyon17.py`, `pacs_vlcs_runner.py`) and regenerate the
-per-condition logs consumed above. Protocols are pre-registered in `research_lock/*.yaml`.
+per-condition logs consumed above. The protocols fixed before the runs are in `research_lock/*.yaml`. They are internal and were not publicly
+pre-registered.

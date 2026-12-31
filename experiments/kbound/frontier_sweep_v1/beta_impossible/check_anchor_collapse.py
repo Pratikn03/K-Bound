@@ -24,7 +24,7 @@ Run:  python3 check_anchor_collapse.py
 import json, os, sys
 import numpy as np
 
-FS = "/home/claude/kb/experiments/kbound/frontier_sweep_v1"
+FS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # experiments/kbound/frontier_sweep_v1
 sys.path.insert(0, FS)
 import fs_common as F  # noqa: E402
 from beta_sweep import is_source_like  # noqa: E402

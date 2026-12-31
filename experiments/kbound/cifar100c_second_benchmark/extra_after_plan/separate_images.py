@@ -1,6 +1,6 @@
 """ADDED AFTER THE PLAN. Written on 30 December 2026, after the results of the CIFAR-100-C run had been read. It belongs to no plan.
 
-Question (reviewer 3, comment 2, "genuinely independent environments"): in the run, the cells that fit and calibrate the gate and
+Question (a request made in review): in the run, the cells that fit and calibrate the gate and
 the cells that are scored are built from the same 10,000 test images. Does the gate behave differently when the labels used for
 fitting and calibration and the labels used for scoring come from separate test images?
 

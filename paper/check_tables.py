@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare the numbers in the table files of the paper with the generated tables in this repository.
 
-Run from the repository root:
+Run from the repository root (takes a few minutes):
     python3 paper/check_tables.py
 
 paper/tables/ holds the table files of the revised supplement as they are in the paper source. Captions,
@@ -10,6 +10,7 @@ script therefore compares numbers: for each table file of the paper it looks for
 the result folders (first one of the same name, then any other) and counts how many numbers of the paper
 table occur in it. It writes paper/TABLE_CHECK.md and changes nothing else. No result is recomputed.
 """
+import argparse
 import collections
 import re
 from pathlib import Path
@@ -32,6 +33,7 @@ def numbers(path):
 
 
 def main():
+    argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
     generated = [p for root in SEARCH for p in sorted(root.rglob("*.tex"))]
     counts = {p: numbers(p) for p in generated}
     by_name = collections.defaultdict(list)

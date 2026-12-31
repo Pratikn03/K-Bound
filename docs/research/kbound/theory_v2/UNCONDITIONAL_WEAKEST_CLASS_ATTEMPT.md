@@ -5,7 +5,7 @@ CLOSED
 *Resolving the open piece of `conj:gen` / `rmk:genpos`: minimality of the one-bit
 relative-calibration class **without** Assumption `asm:genpos` (General Position).*
 
-Author: theory pass (claude-opus). Date: 2026-06-23.
+Date: 2026-06-23.
 Companion validator: `val_unconditional_weakest.py` (fixed seeds; fails loudly).
 
 ---

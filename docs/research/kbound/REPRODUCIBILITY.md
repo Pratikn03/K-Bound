@@ -73,4 +73,4 @@ Compilation produces:
 - `docs/research/kbound/kbound_submission.pdf` (Combined manuscript + supplementary)
 - `docs/research/kbound/kbound_short_main.pdf` (Standalone main body, 26 pages)
 - `docs/research/kbound/kbound_short_supplement.pdf` (Standalone supplementary appendices)
-- `docs/research/kbound/kbound_tmlr.pdf` (TMLR format)
+- `docs/research/kbound/kbound_tmlr.pdf` (single-column format)

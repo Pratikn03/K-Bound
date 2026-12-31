@@ -30,7 +30,7 @@ publication package. This audit note changes documentation only.
 
 - `kbound/certificate.py::empirical_bernstein_lcb` here is numerically identical
   to `kga.certificate.empirical_bernstein` (Maurer–Pontil empirical-Bernstein LCB).
-- Layout reference: [`docs/REPO_LAYOUT.md`](../../../REPO_LAYOUT.md).
+- Layout reference: the section "Repository layout" of the [main README](../../../../README.md).
 
 ## Rule to stop drift
 

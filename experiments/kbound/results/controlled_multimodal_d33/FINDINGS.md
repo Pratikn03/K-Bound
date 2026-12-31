@@ -39,5 +39,5 @@ real detectable modality failure.
 ## Bottom line
 This isolates the open problem cleanly: **the KGA mechanism works when the named condition holds and is
 detectable (proven here, significantly).** What's unresolved is purely empirical — finding a *natural*
-multimodal benchmark that exhibits the condition with a fusion gain large enough to matter. That's the
-external-acquisition project scoped in EXTERNAL_BENCHMARK_SCOPING.md.
+multimodal benchmark that exhibits the condition with a fusion gain large enough to matter. Such a
+benchmark has not been acquired.

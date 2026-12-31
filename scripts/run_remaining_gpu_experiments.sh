@@ -182,4 +182,4 @@ esac
 
 echo
 echo "ALL REQUESTED GPU EXPERIMENTS COMPLETE."
-echo "Verify success with the schema check in docs/research/kbound/RUN_ON_MAC.md."
+echo "Check that the per-condition files follow the stress_grid_multiseed schema."

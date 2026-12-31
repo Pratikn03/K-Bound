@@ -135,7 +135,7 @@ For Family D the user must choose and freeze, before evaluation:
 - **(A) deployed seed-ensemble predictor**: same seed-averaged ensemble framework as Family A/B audited reanalysis, but on a previously untouched test partition.
 - **(B) single frozen training seed / model-selection protocol**: a single seed is pre-declared (e.g. seed 42), the model trained on that seed is the deployed model, and inference uses that single trained model. No seed-averaging.
 
-The Family D row in `EXPERIMENT_REGISTRY.csv` must record which option was locked. The choice cannot be made after viewing Family D results.
+The registry row of Family D must record which option was locked. The choice cannot be made after viewing Family D results.
 
 ---
 

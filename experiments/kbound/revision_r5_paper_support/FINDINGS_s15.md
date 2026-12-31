@@ -1,6 +1,6 @@
 # Findings, S15: the simple gates at KGA's own exposure
 
-Retrospective and descriptive, on records that had been opened. Added because a reviewer asked for comparisons under matched adaptation exposure.
+Retrospective and descriptive, on records that had been opened. Added after a request made in review for comparisons under matched adaptation exposure.
 The design is in the script's docstring. It was written before the first run and was not changed afterwards.
 
     PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 python3.11 experiments/kbound/revision_r5_paper_support/s15_gates_matched_exposure.py

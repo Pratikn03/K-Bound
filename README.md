@@ -1,7 +1,16 @@
 # K-Bound: An Exact Frontier for When Label-Free Test-Time Adaptation Is Knowable
 
+**Suboh Alkhushayni<sup>1,*</sup>, Pratik Niroula<sup>2</sup>, Du'a Al-zaleq<sup>3</sup>, Ali Al-yousef<sup>1</sup>**
+
+<sup>1</sup> Department of Information Systems, Faculty of Information Technology and Computer Sciences, Yarmouk University, Irbid, Jordan<br>
+<sup>2</sup> Department of Computer Information Science, Minnesota State University, Mankato, MN, USA<br>
+<sup>3</sup> Department of Computer Engineering, Faculty of Engineering, Al-Balqa Applied University, Al-Salt, Jordan<br>
+<sup>*</sup> Corresponding author
+
+Manuscript submitted to *AI* (MDPI); under revision. The revised manuscript is in [`paper/`](paper/).
+
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
-[![Lean 4](https://img.shields.io/badge/formal_audit-150_registered_checks-purple.svg)](docs/research/kbound/formal/)
+[![Lean 4](https://img.shields.io/badge/Lean_4-238_checked_declarations-purple.svg)](docs/research/kbound/formal/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 **K-Bound** studies a decision that comes before committing a test-time adaptation (TTA) update: **When target labels are unavailable, does the available evidence support adaptation, freezing, or abstention?** Its population result is class-dependent; its practical interval rule requires a justified coverage premise.
@@ -27,45 +36,26 @@ The records added for the revision are under `experiments/kbound/`:
 | `officehome_recomputed_v1/` | Recomputed Office-Home records |
 
 Result files of the earlier release remain under their old paths. Where a number of the revised paper
-depends on a recomputed panel, the table map names the recomputed file. Data sets, model weights and raw
-run archives are not part of this repository.
+depends on a recomputed panel, the table map names the recomputed file. The weights of the three CIFAR-10
+source models are in `experiments/kbound/replication_cifar10c_sources/checkpoints/`, and the raw records of the
+replication and of the comparison with published methods are unpacked in their `colab_results/unpacked/`
+folders; those of the CIFAR-100-C run are in `experiments/kbound/cifar100c_second_benchmark/colab_results/unpacked/`.
+The per-image predictions of the CIFAR-100-C run and its two trained models (about 1.5 GB) are too large for Git;
+they are attached to the release
+[`kbound-revision-r1-data`](https://github.com/Pratikn03/K-Bound/releases/tag/kbound-revision-r1-data).
+Data sets are not part of this repository; [DATA.md](DATA.md) says where to obtain them.
 
 ## Earlier release (September 2026)
 
-The [2026-09-23 frozen publication release](https://github.com/Pratikn03/K-Bound/releases/tag/kbound-frozen-2026-09-23)
-provides the full and appendix-free PDF/Word manuscripts, the TMLR companion,
-source and evidence archives, result JSONs, execution snapshots, verification
-records, and SHA-256 inventories. The repository contains the maintained code,
-protocols, compact historical records, and
-[next-phase evidence manifest](docs/research/kbound/next_phase/evidence_manifest.json).
-The release archive supplies the manifest-bound files under `output/next_phase/`,
-which are intentionally excluded from normal Git tracking.
+The [release of 23 September 2026](https://github.com/Pratikn03/K-Bound/releases/tag/kbound-frozen-2026-09-23)
+holds an earlier version of the manuscript with its source and evidence archives and SHA-256 lists. Its
+evidence archive contains the files under `output/next_phase/`, which are not in Git. The LaTeX sources in
+`docs/research/kbound/` belong to earlier versions. How to obtain the data sets is described in
+[DATA.md](DATA.md).
 
-The bounded final publication edits are recorded in
-[FINAL_PUBLICATION_DECISIONS.md](docs/research/kbound/FINAL_PUBLICATION_DECISIONS.md)
-and the release manifest identifies their exact source commit. The preceding
-[journal release](https://github.com/Pratikn03/K-Bound/releases/tag/kbound-journal-2026-09-22)
-is preserved. Use the PDF as the authoritative mathematical reading copy;
-the editable Word exports include a separate rendering and inspection record.
+## Overview
 
-Start with the release's README and outer archive receipt. The package verifier
-checks archived bytes, including nested source and evidence archives; the
-[release checklist](docs/research/kbound/next_phase/RELEASE_CHECKLIST.md) explains
-how to repeat the source-bound checks. Download all assets from the same release
-and verify their published hashes before combining them. External datasets and
-checkpoint tensors are governed by their original distribution terms; acquisition
-instructions and recorded identities are provided in [DATA.md](DATA.md).
-
-These records support scoped, reproducible claims. Historical provenance gaps,
-poor held-out interval inclusion, stopped natural-shift studies, and conditional
-theory assumptions remain explicit in the paper and
-[scientific assessment](docs/research/kbound/next_phase/FINAL_ASSESSMENT.md).
-
----
-
-## 📌 Executive Summary
-
-Standard Test-Time Adaptation algorithms (e.g., Tent, EATA, SAR) continuously update model parameters on unlabeled incoming data. However, under severe or unexpected domain shifts, adaptation can **silently degrade model performance**, performing significantly worse than the baseline frozen model.
+Standard test-time adaptation algorithms (e.g., Tent, EATA, SAR) continuously update model parameters on unlabeled incoming data. However, under severe or unexpected domain shifts, adaptation can lower accuracy without any visible sign, below that of the frozen model.
 
 The repository contains two related but distinct decision rules. They use
 different inputs and assumptions; the population rule is not a first stage that
@@ -81,18 +71,13 @@ graph LR
     D --> E["Empirical decision: ADAPT / FREEZE / ABSTAIN"]
 ```
 
----
+## What the package does
 
-## ✨ Key Features & Technical Highlights
+* **Conditional error control.** The probability of a false adaptation is at most $\alpha$ when the stated one-sided or split-conformal coverage premise holds. The premise is an assumption; the paper reports where it failed.
+* **Machine-checked statements.** The Lean kernel checks 238 named declarations (70 finite or algebraic, 168 on the measurable layer) under explicit assumptions. This is not a count of theorems of the paper.
+* **Candidate-adapter interface.** The decision layer has integrations for Tent, EATA and SAR. Each adapter needs its own fixed configuration, benefit calibration and validation.
 
-* 🛡️ **Finite-Sample Error Control**: Bounds the unconditional false-adaptation event ($FA_u \le \alpha$) when the declared one-sided or split-conformal coverage premise holds.
-* 📐 **Lean 4 Formal Audit**: 150 registered checks comprise 70 legacy checks and 80 foundation capstones under explicit assumptions. The unrestricted historical one-bit/H extension remains outside the verified scope. This count is not the number of paper theorems or every authored Lean declaration.
-* ⚡ **Candidate-Adapter Interface**: The decision layer has protocol-specific integrations for **Tent**, **EATA**, and **SAR**; each adapter still requires its own locked configuration, benefit calibration, and validation.
-* 📊 **Stress-Grid and Shift Audits**: The repository covers controlled grids and several natural-shift panels. Evidence strength varies by dataset, and iWildCam numerical/action evidence is withheld pending an official-metric rerun; see the table below.
-
----
-
-## 💻 Installation
+## Installation
 
 ```bash
 # Clone the repository
@@ -105,9 +90,7 @@ source .venv/bin/activate
 pip install -e .
 ```
 
----
-
-## 🚀 Quickstart Usage
+## Quickstart
 
 This synthetic example fits and calibrates the benefit estimator on labelled
 development units. At deployment, only schema-bound evidence from model scores
@@ -158,87 +141,69 @@ its heuristic gate and gradient-scaling optimizer do not implement the maintaine
 ABSTAIN/retain-frozen contract. Do not treat their legacy action strings as
 certified decisions or use them as the deployment quickstart.
 
-Research runners have a separate boundary. CCT-20 records ABSTAIN for unavailable
-live features and rejects invalid sealed artifacts. The So2Sat v1 runner aborts
-an incomplete bundle; it does not provide the public service's operational
-ABSTAIN/frozen-return response. Its target execution remains disabled because
-the protocol and runner disagree on the action unit. Neither an exception nor
-that disabled runner is a certified FREEZE or a completed target experiment.
+The experiment runners in `experiments/kbound/` are separate from the package. The target execution of the
+So2Sat study is disabled, and there is no target result for it.
 
----
+## Results
 
-## 📊 Benchmark & Empirical Summary
+The numbers of the revised paper are in the PDFs in [`paper/`](paper/). [`paper/TABLE_MAP.md`](paper/TABLE_MAP.md)
+names the result files and scripts behind each table, and the folder table above lists the records. In short:
 
-| Evidence Domain | Benchmark Datasets | KGA Performance & Behavior | Safety Impact |
-| :--- | :--- | :--- | :--- |
-| **Controlled stress grids** | CIFAR-10-C, ImageNet-C | Tent and EATA have pooled CIFAR-10-C point advantages; SAR does not. Retrospective Holm adjustment over the six prospectively named contrasts gives adjusted Tent p=0.09375; non-confirmatory. | Controlled evidence only; no confirmatory or natural-shift win is claimed. |
-| **Locked natural-shift retention** | CCT-20 | KGA makes 44 FREEZE, 0 ADAPT, and 1 ABSTAIN decisions, tying always-freeze while avoiding the measured degradation from always-adapt. | Passes the locked safe-utility check at its nominal bootstrap level; not a population-safety guarantee or bidirectional routing result. |
-| **Prospective development gate (v1)** | So2Sat-LCZ42 | Adapter selection found no feasible candidate and stopped before gate calibration. The target was never opened, so no target score exists. | Preserved negative development-only evidence. |
-| **Locked calibration gate (v2)** | So2Sat-LCZ42 | All 19 cities × 5 checkpoints completed: 2 ADAPT, 0 direct FREEZE and 93 ABSTAIN. Only one city supplied ADAPT and none supplied FREEZE, failing the fixed seven-city requirements. Target remains unopened. | Two helpful accepted calibration updates do not establish target routing value; the calibration utilities are descriptive. |
-| **Natural diagnostics** | Office-Home, Camelyon17, RxRx1, PACS, ImageNet-R, CIFAR-10.1 | Results are ties, point-only findings, one-sided regimes, or negative diagnostics. iWildCam numbers are withheld pending an official-metric rerun. | No valid natural dataset currently establishes a confidence-supported win over both fixed policies. |
+- **Calibration on the scored corruption types.** The gate made 0, 0 and 1 false adaptations per 2,160
+  CIFAR-10-C cells for Tent, EATA and SAR, and 2 to 14 per 4,800 CIFAR-100-C cells on two models.
+  Always-adapt adapted without benefit in 10 to 44% of cells.
+- **Interval coverage.** The 90% intervals contained 87 to 91% of the benefits for held-out stream settings,
+  and 37 to 75% on unseen corruption types.
+- **Radius from held-out types.** It restored 85 to 92%, with at most two false adaptations, at higher regret.
 
----
-
-## Next-phase research revision — 2026-09-21
-
-The [next-phase evidence reports](docs/research/kbound/next_phase/) add a retrospective shared-predictor calibration comparison, an assumption-explicit paired-transport certificate and synthetic diagnostic, a newly locked So2Sat v2 execution, and measured local deployment costs. The new calibration comparison does not establish general superiority to simple margins; the transport diagnostic retains harmful assumption-violating counterexamples. Historical B6 remains descriptive.
-
-The local production-mode certificate API and the separately tested request lifecycle do not establish neural adaptation deployment or field utility. The lifecycle now enforces calibration expiry, identity binding, durable-journal failure handling and bounded receipt/journal retention. Its statistical assumptions remain separate from these engineering controls. See the [deployment report](docs/research/kbound/next_phase/deployment_results.md) and [release checklist](docs/research/kbound/next_phase/RELEASE_CHECKLIST.md) for exact scope and current artifacts. Physical-device camera work remains deferred until after publication.
-
-## 📂 Repository Layout
+## Repository layout
 
 ```text
-.
-├── kga/                        Core Python package (KGA certificate, decision policy, assumptions)
-├── docs/research/kbound/       Paper source files, figures, submission ledger, & manifests
-│   ├── formal/                 Lean 4 proofs and explicit declaration-scope audit
-│   ├── paper/                  LaTeX manuscript sections & generated numeric tables
-│   └── kbound_tmlr.tex         Authoritative TMLR / single-column manuscript driver
-├── experiments/kbound/         Execution harnesses, result JSONs, & protocol runners
-├── research_lock/              Pre-registered experiment locks & condition matrices
-├── scripts/                    Build, verification, and audit automation tools
-└── tests/                      Pytest suite for certificate validity and assumption gates
+paper/                     Revised manuscript, supplement, table map and table check
+kga/                       Python package of the decision rule
+experiments/kbound/        Experiment code, records and results
+docs/research/kbound/      Lean 4 proofs (formal/), sources of earlier versions, scripts
+docs/research/multiclass_vector_capacity/   Separate theory study
+research_lock/             Protocols fixed before the runs (internal, not publicly pre-registered)
+deploy/                    Reference HTTP service
+AETTA/, external/          Code of published methods (vendored copy; Git submodules)
+scripts/, src/, tests/     Helper scripts and test suite
+audits/                    Integrity log of June 2026
 ```
 
----
+`pip install -e .` is enough for the package. The `requirements*.txt` files pin the environments of the
+experiments and of the continuous integration. A full clone takes several hundred megabytes, because records
+and three model checkpoints are part of the repository.
 
-## 📄 Formal Verification (Lean 4)
+## Formal verification (Lean 4)
 
-K-Bound provides machine-checked proofs for its core theoretical results using **Lean 4**. To audit or build the Lean proofs:
+To build the Lean proofs:
 
 ```bash
 cd docs/research/kbound/formal
 bash build.sh
 ```
 
-Verification details and foundational limits are documented in [`docs/research/kbound/formal/README.md`](docs/research/kbound/formal/).
-The 2026-08-31 kernel build and transitive-axiom audit pass for the registered
-scope. New modules prove exchangeable residual coverage, filtered Ville/betting,
-general KL/TV finite-product testing, bounded concentration, and a measurable
-correctness-field frontier. The full-foundations gate still fails for the
-historical one-bit/H/ratio-rate extension: orbit selection alone is insufficient.
-No formal result certifies empirical preprocessing or calibration transfer.
-Current revision checks and remaining release blockers are recorded in
-[`THEOREM_NOVELTY_BIBLIOGRAPHY_REVIEW.md`](docs/research/kbound/audits/THEOREM_NOVELTY_BIBLIOGRAPHY_REVIEW.md).
+The build and the axiom audit cover the 238 registered declarations. They include exchangeable residual coverage,
+the filtered Ville inequality, finite-product testing bounds, bounded concentration and a measurable
+correctness-field frontier. The unrestricted form of an older one-bit extension is refuted by a counterexample
+and is not claimed. No formal result certifies empirical preprocessing or the transfer of a calibration. Scope and
+limits are described in [`docs/research/kbound/formal/README.md`](docs/research/kbound/formal/README.md).
 
----
-
-## 📝 Citation
+## Citation
 
 If you use K-Bound or KGA in your research, please cite our manuscript:
 
 ```bibtex
-@article{niroula2026kbound,
-  title     = {K-Bound: When Is Label-Free Adaptation Knowable?},
-  author    = {Niroula, Pratik},
-  note      = {Research manuscript},
+@unpublished{alkhushayni2026kbound,
+  title     = {K-Bound: An Exact Frontier for When Label-Free Test-Time Adaptation Is Knowable},
+  author    = {Alkhushayni, Suboh and Niroula, Pratik and Al-zaleq, Du'a and Al-yousef, Ali},
+  note      = {Manuscript submitted to AI (MDPI); under revision},
   year      = {2026},
   url       = {https://github.com/Pratikn03/K-Bound}
 }
 ```
 
----
-
-## 📜 License
+## License
 
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.

@@ -340,7 +340,7 @@ way, and the number belongs in the paper as the honest calibration of how rare t
 ## 7. Reproduction
 
 ```
-python3 /home/claude/kb/experiments/kbound/necessity_v1/necessity_nn.py
+python3 experiments/kbound/necessity_v1/necessity_nn.py
 ```
 
 ~2 minutes, deterministic (`SEED = 20260727`). Writes `necessity_nn_results.json`, which contains

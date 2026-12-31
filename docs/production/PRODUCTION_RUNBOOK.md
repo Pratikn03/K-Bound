@@ -44,5 +44,5 @@ freeze/abstain only until envelope restored.
 
 ## Research Claim Boundary
 
-Gate E remains a scientific gate. Deployment readiness is not a claim of natural
-beats-both or camera publication results.
+Gate E remains a scientific gate: the service is a reference implementation, and running it is
+no evidence for the results of the paper.

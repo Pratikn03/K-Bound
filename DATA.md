@@ -1,23 +1,18 @@
 # DATA.md — Dataset Provenance, Versions, Licences, and Acquisition
 
-**Document created:** 2026-07-26 (closes fix-queue item F4-13).
-**Last updated:** 2026-08-28.
+**Last updated:** 2026-12-31.
 
-Three entries in `docs/research/kbound/STORAGE_MANIFEST.json` previously pointed to this file
-before it existed. One acquisition command in that manifest was not a valid script invocation;
-another referenced a directory absent from the release. This document replaces those stale entries
-as the authoritative provenance record.
+This document records the version, split, licence and source of every data set used in the project. No data set
+is stored in this repository.
 
 **Authoring rule.** Every version string, split definition, corruption list, and grid shape below
 was read from a committed artifact or script in this repository; the source file is named in the
-right-hand column. Where a fact is not recoverable from the release, the row reads **UNPINNED** and
-states what the author must supply. Checksums are recorded as **NOT RECORDED** rather than
-estimated; they must be filled at release time per
-`docs/research/kbound/PLACEHOLDER_INVENTORY.md` Guard 2.
+right-hand column. Where a fact is not recoverable from the release, the row reads **UNPINNED**.
+A checksum that was not recorded reads **NOT RECORDED**.
 
 Current retrospective hash coverage is recorded in
-`docs/research/kbound/KBOUND_PHASE1_PROVENANCE_AUDIT_2026-08-27.md` and its machine-readable
-`audits/phase1_provenance_2026_08_27/provenance_seal.json`. A digest computed there after an
+`docs/research/kbound/archive/audits/KBOUND_PHASE1_PROVENANCE_AUDIT_2026-08-27.md` and its machine-readable
+`docs/research/kbound/audits/phase1_provenance_2026_08_27/provenance_seal.json`. A digest computed there after an
 experiment is explicitly a post-hoc snapshot, not proof of the bytes used at execution time.
 
 ---
@@ -26,7 +21,8 @@ experiment is explicitly a post-hoc snapshot, not proof of the bytes used at exe
 
 | Dataset | Maintained artifact or role | Evidence status |
 |---|---|---|
-| CIFAR-10 + CIFAR-10-C | `tab:primary-numeric`; panel rows CIFAR-10-C Tent / EATA; `tab:gates`; all ablations | Locked — the paper's strongest track |
+| CIFAR-10 + CIFAR-10-C | `tab:primary-numeric`; panel rows CIFAR-10-C Tent / EATA; `tab:gates`; all ablations | Main study of the paper; recomputed panel in `experiments/kbound/main_panel_corrected_v1/` |
+| CIFAR-100-C | Second benchmark of the paper, two source models | `experiments/kbound/cifar100c_second_benchmark/` (§2b) |
 | ImageNet-C | Panel row ImageNet-C SAR; `tab:imagenetc-perseed` | Locked — point-estimate claim only after the radius fix |
 | CIFAR-10.1 v6 | Panel row CIFAR-10.1 K (declared negative result) | Diagnostic fail — no claim |
 | WILDS Camelyon17 | Archived Camelyon diagnostics | Opened/archived diagnostic evidence; the historical OOD row is sealed but not recomputable (§4b) |
@@ -34,7 +30,7 @@ experiment is explicitly a post-hoc snapshot, not proof of the bytes used at exe
 | WILDS RxRx1 | Panel row RxRx1 J | Locked |
 | Office-Home | Canonical primary row, 54-cell replication, and later five-checkpoint candidate audit | Primary and replication evidence remain descriptive; only the later five-checkpoint route is invalid (§4c, §5) |
 | PACS | Panel row PACS (null diagnostic) | Locked diagnostic; cannot be re-scored from the release (§6) |
-| ImageNet-R | Panel row ImageNet-R D (null diagnostic) | Locked diagnostic |
+| ImageNet-R | Study of the revised paper on unseen types; earlier panel row ImageNet-R D | Study in `experiments/kbound/natural_imagenet_r/`; the earlier row is a diagnostic only |
 | CCT-20 | Locked natural-location stress test on the official `trans_test` cameras | Execution was outcome-unopened before model execution; archive, population, protocol, and source-training inputs were sealed (§8a) |
 | So2Sat LCZ42 v4.2 | Acquisition, label-free population manifest, structural protocol, and source-data preflight | Official repository revision and archive bytes are pinned; this document states no empirical outcome (§8b) |
 
@@ -88,6 +84,15 @@ verified by decomposing the `condition` strings in
 Any description of this track as "the official CIFAR-10-C corruptions" is incorrect; it is a
 6-corruption, 2-severity subset.
 
+### 2b. CIFAR-100-C
+
+| Field | Value | Source |
+|---|---|---|
+| **Zenodo record** | 3555552 (Hendrycks & Dietterich, ICLR 2019) | `experiments/kbound/cifar100c_second_benchmark/PLAN.md` |
+| **Archive identity** | 2,918,473,216 bytes; md5 `11f0ed0f1191edbf9fa23466ae6021d3` | Same |
+| **Role** | Second benchmark of the revised paper, with two source models | Same |
+| **Licence** | CC BY 4.0 (Zenodo record) | Upstream |
+
 ---
 
 ## 3. ImageNet-C
@@ -100,7 +105,7 @@ Any description of this track as "the official CIFAR-10-C corruptions" is incorr
 | **Local layout** | `<root>/<corruption>/<severity 1–5>/<class>/*.JPEG` | `download_all_datasets.sh:78` |
 | **Checksum tooling** | `docs/research/kbound/scripts/verify_imagenetc_tars.sh` — md5-verifies each tar against `_zenodo_md5sums.txt`, which the replicator must place next to the tars | That script |
 | **Archive checksum** | **NOT RECORDED in the repository** — the verifier script exists; the reference sums are not committed | — |
-| **Private path in run manifests** | `/Users/pratik_n/imagenetc_local` — replicators must pass `--imagenetc-root` to override | Run manifests |
+| **Path in run manifests** | A local path of the original machine; pass `--imagenetc-root` with your own path | Run manifests |
 
 ### 3a. Operating Point
 
@@ -135,7 +140,8 @@ The promoted 27-cell-per-seed grid, verified by decomposing the `condition` stri
 The successor `research_lock/KBOUND_6_DATASET_PANEL_v2.yaml` is also marked
 SUPERSEDED. Neither historical panel selects the current experiment or establishes
 a natural-shift win. Current work and access boundaries are recorded in
-`docs/research/kbound/ACTIVE_NATURAL_STUDY_PLAN.md` and the accepted study manifest.
+`docs/research/kbound/archive/internal_dev_notes/ACTIVE_NATURAL_STUDY_PLAN.md` (internal working notes) and the
+accepted study manifest.
 
 `download_all_datasets.sh:52` is pinned to `wilds==2.0.0` (updated 2026-08-17). Every committed
 manifest was produced under this version.
@@ -145,11 +151,11 @@ manifest was produced under this version.
 `experiments/kbound/wilds/READINESS.md:18–20` records that the runs used an **internal copy that
 was 90.9% complete**: 414 389 of 455 954 patches. Center 2 (the `test` split, the hardest OOD
 hospital) is recorded as 100% present; the ~41 565 missing patches are in other centers, and the
-loader's disk-filter drops them with a logged warning. `T9_AUDIT.md:17` confirms "active run uses
-internal `~/kbound_cam`, NOT this [complete T9 copy]."
+loader's disk-filter drops them with a logged warning. The runs used this internal copy, not the
+complete one.
 
 A third party downloading the complete `camelyon17_v1.0` will not reproduce the non-test-center
-conditions cell-for-cell. This must be stated in the paper's data availability section.
+conditions cell-for-cell.
 
 ### 4b. Camelyon17 — Historical OOD reconciliation provenance
 
@@ -189,8 +195,8 @@ experiments/kbound/results/iwildcam_full_test/result_e40faf29.json              
 experiments/kbound/results/camelyon17_richZ_F_v1/result_884129ba.json                  (999 KB)
 ```
 
-These files were previously listed as absent because the local working copy resided on an external
-drive (`/Volumes/T9`) where they were inaccessible during the 2026-07-26 audit. They were already
+These files were previously listed as absent because the local working copy was on an external
+drive that could not be read during the 2026-07-26 audit. They were already
 committed to Git at that time. The warning is retracted.
 
 ---
@@ -376,6 +382,7 @@ WILDS-side source models `f0` are trained in-repository: 4 DenseNet-121 seeds,
 | Dataset | Obtainable from this release? |
 |---|---|
 | CIFAR-10, CIFAR-10-C | **Yes** — Zenodo 2535967; command in `run_decisive_cifar.sh` |
+| CIFAR-100-C | **Yes** — Zenodo 3555552 (§2b) |
 | CIFAR-10.1 v6 | **Yes** — automatic download; URLs pinned in the runner |
 | ImageNet-C | **Yes** — Zenodo 2235448; command in `download_all_datasets.sh`; md5 reference file not committed (see §3) |
 | WILDS Camelyon17, iWildCam, RxRx1 | **Yes for the data** (requires `wilds==2.0.0`); **no for the exact Camelyon17 patch set** (90.9% copy, §4a) |
@@ -385,27 +392,19 @@ WILDS-side source models `f0` are trained in-repository: 4 DenseNet-121 seeds,
 | CCT-20 | **Yes** — official LILA benchmark archives, exact URLs, md5 values, SHA-256 values, split hashes, and population contract are recorded in §8a |
 | So2Sat LCZ42 | **Yes** — the official Hugging Face repository revision, archive byte counts, SHA-256 values, split counts, and source-container receipt are recorded in §8b |
 
-All eleven benchmark entries now have an acquisition path; they name twelve datasets when
-CIFAR-10 and CIFAR-10-C are counted separately. Exact byte-level reproduction is still incomplete
+All entries have an acquisition path. Exact byte-level reproduction is still incomplete
 where archive revisions or checksums are explicitly marked unpinned, and the internal Camelyon17
 copy cannot be reconstructed exactly (§4a).
 
 ---
 
-## 11. Release Checklist (Updated 2026-08-28)
+## 11. Open provenance items
 
-| # | Item | Status |
-|---|---|---|
-| 1 | Pin `wilds==2.0.0` in `download_all_datasets.sh:52` | ✅ **Closed 2026-08-17** |
-| 2 | Record the ImageNet-R acquisition URL in §7 | ✅ **Closed 2026-08-17** — tarball URL verified against upstream README |
-| 3 | Restore the Office-Home source, materializer, and split definition (§5) | ✅ **Closed 2026-08-27** — active code is readable and the split is documented |
-| 4 | Commit `_zenodo_md5sums.txt` for ImageNet-C so `verify_imagenetc_tars.sh` runs without manual setup | ⚠️ **Deferred to camera-ready** |
-| 5 | Register dataset/archive identities with `sha256` and `size_bytes` | ⚠️ **Partially closed** — current ImageNet-R, Office-Home, and CIFAR-10.1 bytes are post-hoc hashed; historical binding and the remaining datasets still require pinned archives or sealed reruns |
-| 6 | Verify the four source record files listed in §4c | ✅ **Closed 2026-08-27** — all four are present, tracked, and SHA-256 checked |
-| 7 | Pin the `flwrlabs/office-home` Hugging Face revision and record a materialized-tree checksum | ⚠️ **Deferred to camera-ready** |
-| 8 | Record CCT-20 archive URLs, licence, byte counts, provider md5 values, SHA-256 values, split identities, and the locked target population | ✅ **Closed 2026-08-28** — recorded in §8a and bound by the pre-training seal |
-| 9 | Pin the So2Sat LCZ42 repository revision, archive identities, split counts, label-free population, and source-container preflight | ✅ **Closed 2026-08-28** — recorded in §8b and bound by committed receipts |
+- The md5 reference file for the ImageNet-C archives (`_zenodo_md5sums.txt`) is not committed, so
+  `verify_imagenetc_tars.sh` needs a manual download of the sums.
+- The current ImageNet-R, Office-Home and CIFAR-10.1 files were hashed after the historical runs. These hashes do not
+  prove which bytes the historical runs used.
+- The revisions of the Hugging Face mirrors of Office-Home and PACS were not pinned.
 
-Items 4, 5, and 7 remain provenance-completeness tasks. No maintained empirical claim in the TMLR
-submission depends on treating a post-hoc digest, unpinned dataset, or invalid historical route as
-publication-grade.
+No empirical claim of the paper depends on treating a hash computed after a run, an unpinned dataset, or an
+invalid historical route as proof of the bytes used.

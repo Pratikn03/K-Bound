@@ -21,8 +21,13 @@ Two things to keep in mind when reading the map:
    the revised paper depends on the main CIFAR-10-C panel, the 15-type grid or Office-Home, the map names the
    recomputed file (under `experiments/kbound/main_panel_corrected_v1/results_new/` or
    `experiments/kbound/officehome_recomputed_v1/`).
-2. Raw run archives, data sets, model weights and per-image predictions are not in this repository. Tables can
-   be checked against the saved results; rerunning the GPU experiments needs the data and the run notebooks.
+2. Data sets are not in this repository. The raw run records of the CIFAR-100-C run are unpacked in
+   `experiments/kbound/cifar100c_second_benchmark/colab_results/unpacked/`; its per-image predictions and its two
+   trained models are attached to the release `kbound-revision-r1-data`, because they are too large for Git. The weights of the
+   three CIFAR-10 source models are in `experiments/kbound/replication_cifar10c_sources/checkpoints/`, and the raw
+   records of the replication and of the comparison with published methods are unpacked in the `colab_results/unpacked/`
+   folders of those studies. Where a note further down says that a rerun needs an archive that is not public, the
+   unpacked records and the weights now take its place. Rerunning the GPU experiments still needs the data sets.
 
 ---
 
