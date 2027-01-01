@@ -1,0 +1,320 @@
+\section{Theorem Dependencies and Delimited Scope}\label{sec:dependencies}
+
+The main text uses three related logical statements: the disagreement reduction, an identity under the binary setup; the population frontier, a uniform statement over a rich, declared class; and the empirical certificate, a marginal implication from interval coverage. The population statements concern $\Delta$; the reported empirical calibration concerns $\Dcell$, and connecting these targets requires an additional validity argument. Table~\ref{tab:dependencies} maps each statement to its inputs and to what it does not conclude.
+
+\paragraph{Why the boundary is separate.} For $|M| < \beta$, the construction chooses two latent residuals that yield opposite nonzero benefits. At $|M| = \beta > 0$, one admissible residual can make the benefit zero while another retains the sign of $M$; opposite nonzero signs need not exist. Both cases block a uniform strict commitment, but for different reasons. At $M = \beta = 0$, every law in the zero-residual class has zero benefit under the model. Abstention remains the maximal action only under the paper's strict-direction convention, not because either task-risk choice is worse.
+
+\paragraph{Why a calibration residual need not be drift.} Let $P_T = P_S$, with equiprobable inputs $a, b$, deterministic labels $Y(a) = 1$, $Y(b) = 0$, and candidate $f_a \equiv 1$. Set $f_0(a) = 0$, $f_0(b) = 1$, and $s \equiv \tfrac12$. The candidate is correct on half the source inputs, so this constant score is source-calibrated in the ordinary sense. Yet disagreement occurs only at $a$, where the candidate is always correct. Thus $M = 0$, $\gamma = \tfrac12$, and $\Delta = \tfrac12$, although the source and target laws are identical. Conditioning on disagreement, not a distribution change, explains the nonzero residual. The frontier requires a bound on this residual regardless of its cause.
+
+\paragraph{Why coverage is the premise.} The certificate proof is elementary once Eq.~(10) of the main text holds: on the coverage event, an interval wholly above zero cannot contain a nonpositive $\Dcell$. The burden is therefore to justify coverage for the declared outcome and calibration/deployment pair. Joint exchangeability of the residual scores is one route; known shift correction or another valid construction may be another. Risk alignment can explain why a useful predictor transfers, but it is not an additional logical premise once coverage is given.
+
+\paragraph{Why cell coverage is not population coverage.} Consider the fixed binary predictors $f_0 \equiv 0$ and $f_a \equiv 1$. Let the target input be $a$ with probability 0.45 and $b$ with probability 0.55, with deterministic labels $Y(a) = 1$ and $Y(b) = 0$. Population benefit is $\Delta = -0.10$. In a one-item evaluation cell, a fixed predictor that maps $a$ to $+1$ and $b$ to $-1$ predicts $\Dcell$ perfectly without reading the new label. With radius zero, cell coverage is perfect, yet the gate selects \ADAPT{} with probability 0.45 despite negative benefit under the fixed population law. This constructed example does not contradict Proposition~2 of the main text; it shows why its covered target cannot be changed.
+
+\paragraph{Why exchangeability alone does not validate sign flips.} As a separate null example, let all nine cluster gaps equal the same fair random sign $S$. This vector is exchangeable, each gap is symmetric about zero, and a global sign change preserves its law. Nevertheless, when $S = +1$, independent-coordinate sign-flip enumeration for the mean gives a reference value of $1/512$. That occurs with probability $1/2$, not $1/512$. The vector fails Eq.~(13) of the main text. This example explains the required assumption; it is not a model fitted to the CCT-20 observations.
+
+\paragraph{Why a null is not an impossibility result.} A null benchmark row can arise because the true effects are small, the candidate is one-sided, the evidence map is weak, the benefit model underfits, the radius is wide, or calibration does not transfer. The population impossibility requires evidence-identical target laws inside the declared class with incompatible strict directions. The \rev{final} benchmark table does not estimate that full fibre, so it reports weak or adverse empirical regimes without calling them proven unknowable worlds. \rev{Section~\ref{sec:fur-necessity} searches the logged records for an empirical analogue of such a pair, under a statistical notion of matching evidence.}
+
+\paragraph{What would falsify the practical claim.} The practical claim is conditional and testable. A clean target replay with the \rev{procedure fixed before the run} can show excessive $\FAu$, poor coverage, or regret above both fixed policies. A checkpoint or adapter change can show that calibration does not transfer\rev{, and Section~\ref{sec:replication} shows this for the source model: inclusion was 61.9--79.0\% when one other model supplied both predictor and radius}. \rev{A split that holds out a corruption type or a severity} can show that cell-level cross-fitting was optimistic\rev{, and Sections~\ref{sec:add-family} and~\ref{sec:fur-severity} show this for interval inclusion}. Such failures \rev{are evidence against} the operational assumptions used to obtain a useful empirical interval, not \rev{against} the population identity.
+
+\begin{table}[t]
+\centering\small
+\caption{Dependency map. A check in one row does not validate premises in another row.}
+\label{tab:dependencies}
+\begin{tabularx}{\textwidth}{L{3cm} X X X}
+\toprule
+Statement & Inputs & Conclusion & Not concluded \\
+\midrule
+Disagreement reduction & binary labels, 0/1 loss, $\mu_T(D) > 0$ & $\Delta = 2\mu_T(D)(M+\gamma)$ & calibration transfer or observability of $\gamma$ \\
+Interior impossibility & label-free fibre, $\beta > 0$, $|M| < \beta$, class richness & evidence-identical laws with opposite nonzero benefits & every empirical abstention is structural \\
+Closed-band result & strict directional semantics and boundary law & no uniformly sound strict action on $|M| \le \beta$ & adapt/freeze have different task risk at $\Delta = 0$ \\
+Frontier sufficiency & declared $|\gamma| \le \beta$ and fixed $M$ & direction is fixed when $|M| > \beta$ & label-free estimation of $\beta$ \\
+Coverage-to-action proposition & marginal interval coverage for a declared target $B$ & marginal false-adapt/freeze control for $B$ & conditional error control \rev{at level $\alpha$} or risk alignment \\
+KGA benchmark & fitted $h_\theta$, declared residual rule, frozen protocol & measured regret and actions on saved units & population-benefit coverage or universal transfer to a new domain \\
+Lean build & encoded definitions and assumptions & kernel-checked formal statements & correctness of unencoded data and deployment assumptions \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Formalization and Artifact Scope}\label{sec:formal}
+
+The Lean project in the public release provides \rev{theorems checked by the Lean kernel and a list of their names (the theorem list)}. The manuscript relies on the LaTeX statements; not every sentence has a one-to-one Lean theorem. \rev{In particular, the interior-impossibility theorem is encoded for functions of one input draw with $M$ a free real number, Section~5.4 of the main text has no theorem of its own, and the paired-transport module assumes the coverage of its Clopper--Pearson boxes. The radius of the full declared class is encoded for $\beta \le \tfrac12$ only. The statements of Section~\ref{sec:further-frontier} are not machine-checked, except for the label exchange in Proposition~\ref{prop:definable} and the existence of the opposite-benefit law in its part~(i), both for evidence computed from a single input draw.} In particular, deployment-class richness, risk alignment of a learned evidence map, exchangeability of a benchmark split, and correctness of data preprocessing remain outside the proof assistant unless separately encoded.
+
+\rev{In the current strict-core check, the Lean kernel verifies} 238 named declarations: 70 finite, algebraic, and deterministic population-transfer results, and 168 probability, construction, counterexample, and corrected conditional-extension results. The added modules derive one-shot residual coverage from exchangeable measurable scores, including ties; filtered Ville and bounded optional-stopping bounds; general KL/TV testing bounds for finite product experiments; and independent bounded and martingale-difference concentration inequalities. These results state their assumptions explicitly; they do not establish exchangeability or conditional nulls for the benchmark data, nor do they turn batch-level coverage into population-risk coverage.
+
+The measurable target-law construction also goes beyond the original two-atom example. It fixes the input law and off-disagreement label kernel, varies a measurable correctness field on disagreement, and integrates the actual zero-one loss difference. With labels supported on the two predictions on disagreement, feasible margins, and positive disagreement mass, it proves the clipped identified interval and exact strict \ADAPT/\FREEZE{} frontiers without assuming a richness axiom. It does not prove richness for an arbitrary restricted deployment subclass.
+
+The finite-sample population-transfer procedure has a deterministic machine-checked layer. The population module defines the compound radius $\varepsilon + b$, its interval, and the strict action rule, and proves that a committed action has the correct benefit sign whenever the interval-containment premise holds. The outcome-blind replay script computes the same interval from fitted predictions, cell radii, and fresh-sample sizes while refusing target or outcome fields. The statistical premises remain open: the benchmark tables lack a per-cell sampling and exchangeability record, so they are not population-certified results.
+
+The separate synthetic episode runner checks disjoint episode identities across fitting, calibration, and scoring. Its evidence writer reproduces the supplied decisions from the stated inputs and risk budgets before saving them, and reruns the scored-outcome perturbation check with the same budgets. The perturbation stays within the valid benefit range $[-1,1]$. With one calibration episode at $\alpha_{\text{cell}} = 0.05$, the requested rank is unavailable; the implemented interval is unbounded and the procedure abstains. Saved JSON represents these endpoints as the strings \texttt{-inf} and \texttt{+inf}. These checks concern the synthetic procedure only; they are not an additional benchmark.
+
+One historical extension remains outside the verified scope. A measurable label swap preserves label-free evidence and reverses population benefit, but selecting one representative from each swap orbit need not identify the sign: distinct orbits can share the same evidence law and have opposite selected signs. Lean verifies this counterexample and the corresponding set-theoretic fibre-consistency criterion, not a general measurable decoder. A corrected conditional H/ratio-rate \rev{result} also proves that a source miss budget at most $\alpha$ transfers to a target miss budget at most $H\alpha$, assuming $H \ge 0$ and the supplied domination premise $\text{targetMiss} \le H\,\text{sourceMiss}$. It does not derive that premise or estimate $H$. The unrestricted historical claims are excluded from this submission; the scoped kernel \rev{check covers the results in the theorem list} and rejects nonstandard proof axioms.
+
+The formal and empirical builds answer different questions: Lean checks that a proposition follows from formal assumptions, and the \rev{comparison} scripts check that displayed aggregates match saved records under implemented definitions. Neither checks an unencoded deployment assumption or substitutes for independent experimental replication. The exact evidence-fibre supremum audit, paired-transport true-table feasibility, and finite-extrema layers have scoped one-to-one entries in the \rev{theorem list}. The random-radius certificate module covers the printed coverage-to-action proposition's random radius in $[0,\infty]$, with finite real benefit and prediction. It proves abstention at infinite radius and at zero-touching endpoints, and bounds the union of the two directional errors by the same marginal coverage-failure budget. Coverage remains a premise; calibration transfer and label-blind data collection are not formalized. The randomized matched-evidence bound, conditional episode transfer, and sampled-disagreement procedure have probability-level capstones under their stated premises. No end-to-end formal proof of numerical inverse-beta evaluation or the Python LP solver is claimed; those are covered by separate numerical records and conservative abstention paths.
+
+The release is layered: (1) the manuscript source and its compiled PDF; (2) shared theorem inputs for exact proofs; (3) \rev{reference} JSON and generated LaTeX for numbers; (4) the \rev{list of source files, which states where each record comes from}; and (5) package tests and Lean logs for implementation and formal checks. Historical drafts, dashboards, and exploratory search folders are not evidence sources for this submission unless \rev{they appear in the list of source files (item 4), or are named as exploratory where they are used, as in Section~S23.10}.
+
+\subsection{Population-to-Cell Correspondence}
+Because the \rev{final} benchmark records do not contain fresh-sample draws, no population-transfer number enters the empirical tables. K-Bound's population interval $(M, \gamma, \beta)$ and KGA's fitted cell interval $(\Dhat, \varepsilon)$ remain mathematically distinct; the population procedure additionally uses the separately justified sampling radius $b(m,\delta)$.
+
+\section{Reproducibility and Release Procedures}\label{sec:repro}
+
+\paragraph{\rev{Gradients of the first normalization layer.}} \rev{Several PyTorch versions do not compute the gradient of a normalization layer on the Apple GPU backend when the input of that layer requires no gradient, which is the case for the first BatchNorm layer of the adapters used here. Apart from the two panels named in the next sentence, all adaptation records behind the results reported in this revision were produced with a version and device in which that gradient is correct (PyTorch 2.9.0 or later on the Apple GPU, or an NVIDIA GPU), with that layer evaluated on the CPU (CCT-20), or with the stream batches marked as requiring a gradient; for the runs added in revision the gradients were compared with the CPU before the run. The software versions of the three-checkpoint panel and of the five-arm SAR study were not recorded; five cells of the former were recomputed on the CPU and agree with the saved values to within one image.} \rev{The following panels were recomputed for this revision: the main CIFAR-10-C panel (NVIDIA GPUs of four models) and the CIFAR-10-C grid with 15 corruption types (one NVIDIA GPU model), both with PyTorch 2.14.1 and CUDA 13.0, and Office-Home (PyTorch 2.5.1 on the Apple GPU under macOS 26.6 on arm64, with the stream batches marked as requiring a gradient; before the run the gradients of the 106 adapted tensors agreed with the CPU to within 0.7\% at batch sizes 8, 16 and 64). The two further source models of Section~\ref{sec:replication} were run on the platform of the main panel. Of the earlier records of the original model, 864 cells (Tent and EATA, stream seed~0) were made with a version and device in which the gradient described above is wrong. They are therefore not used as a reference for the new values in Section~\ref{sec:replication}.}
+
+\subsection{Canonical Numerical Source of Truth}\label{sec:repro-source}
+
+\rev{Except for the recomputed Office-Home rows, which have result files of their own,} the CIFAR primary rows and the supplementary reconciled point estimates have one numerical source: the \rev{reference} panel results file of the public release, with record identities and checksums in its \rev{list of source files}. \rev{For the panels recomputed for this revision, these files are released with the revised version (Data Availability Statement of the main text).} Auxiliary \rev{files} support only their stated roles and do not overwrite this panel. Current-policy family sensitivity is retrospective: \rev{Holm adjustment over the six candidate-by-baseline contrasts gives} reference values of 0.09375 for both Tent comparisons, but the corruption-family unit and test were not preregistered. \rev{The six contrasts were listed in a protocol file dated 11 June 2026, after a first run on the same 432-condition grid (5 June 2026) had already shown lower regret than both fixed policies for Tent and EATA but not SAR. The file entered version control on 12 June, just after the first four seeds of the multi-seed run. The contrasts are therefore not prospective.} The earlier Tent cluster \rev{result file} and \rev{the archived comparison with our own ``POEM-style'' and ``AETTA-style'' rules (Section~\ref{sec:native})} are historical. Table~\ref{tab:synthesis} summarizes the \rev{principal comparisons with fixed policies}.
+
+\paragraph{Source traceability and execution mapping.} (1) \emph{Primary CIFAR-10-C (\rev{Table~7} of the main text):} ResNet-18, Tent/EATA/SAR. The current generator refits from saved $Z$, $B$ under Protocol~B and ignores historical prediction/radius/action fields. Per seed: 432 records, five score folds of 86 or 87, 104 residual-calibration records and 242 or 241 estimator-fit records. Calibration rank is $\lceil (104+1)(1-0.10)\rceil = 95$. Exact literal candidate/seed/condition identifiers determine disjoint folds; each pooled row has weight $1/2160$. The earlier Protocol-A description with pool 431 and rank 389 is a historical procedure and does not apply to this table. A pinned-runtime replay reproduced all Tent predictions, radii and actions for five seeds; changing one scored outcome per seed left that cell's decision inputs and action unchanged. This is saved-feature cell-level verification, not upstream or environment-held-out independence. (2) \emph{Current synchronized baselines (\rev{Table~9} of the main text):} Tent, six internal decision rules on the same \rev{reference} paired scores and current predictions as item (1), under Protocol~B. The replay script verifies its inputs against stored \rev{checksums} and does not refit or tune\rev{, but it needs a local check file that is not part of the public release}; its policy arrays and metrics were independently recomputed. \rev{The separate refitting check of item~(1)} used exact five-seed refitting and five outcome interventions in Python \rev{3.12.7}, NumPy 2.4.4 and scikit-learn 1.8.0. Both fixed-policy regrets match item (1) exactly. The historical synchronized tables are excluded from current results: their cited archive has 270 cells per seed, and all inspected 432-cell synchronized paired arrays equal the primary arrays \rev{of the submitted version}. This verifies saved-record calculations, not image-level sample identity, independent source training or native baseline execution. (3) \emph{Matched SAR controls (Table~\ref{tab:sar-arms}):} ResNet-50, five arms on the declared 27-condition panel; \rev{the earlier 60-cell matrix is not used because its 60 cells contain only 10 to 24 distinct feature rows and its apparent advantage disappears when whole noise-by-severity groups are held out.}
+
+\paragraph{Study-specific estimator settings.} Estimator settings differ across studies. Within each fold of the shared-predictor comparison, score-based arms share the fitted point predictor; this does not imply a shared fitted model across folds, candidates or studies. The list below separates recorded replay settings from historical implementation defaults.
+\begin{description}[leftmargin=*]
+\item[Principal CIFAR, Protocol B.] The saved-feature replay specifies GBRT with 250 trees, depth 2, learning rate 0.05, subsample 0.8 and model seed 0.
+\item[Historical Protocol A.] The maintained leave-one-out implementation defaults to the same 250/2/0.05/0.8/0 settings. The historical CIFAR records do not preserve the fitted estimator configuration, so these defaults do not establish the original execution settings.
+\item[Shared-predictor comparison.] The recorded configurations specify GBRT with 100 trees, depth 2, learning rate 0.05, subsample 1.0 and model seed 20260921. The scoring correction rescored saved decisions without refitting, and the group-risk correction scored the saved decisions with no new estimator fit.
+\item[CCT-20.] Standardized ridge with penalty 10 and an unpenalized intercept, consistent with the \rev{archived protocol}.
+\end{description}
+Model seeds above are estimator random-state settings, not stream or checkpoint replications. Parameters omitted from an executed configuration remain library defaults.
+
+\begin{table}[tp]
+\centering\scriptsize
+\caption{\rev{Summary of the principal comparisons with fixed policies. The CIFAR-100-C comparisons are in Section~\ref{sec:c100-gate}. Calibration transfer is summarized in Table~13 of the main text, and the additional analyses are in Sections~\ref{sec:additional} and~\ref{sec:further}. Section~\ref{sec:replication} repeats the CIFAR-10-C panel on two more source models.} For each track, we summarize the evaluation unit, sample size $n$, baseline contrasts with nominal confidence intervals, multiplicity-adjusted significance, and empirical verdict. Positive values favor KGA.}
+\label{tab:synthesis}
+\begin{tabularx}{\textwidth}{L{2.9cm} L{2.6cm} r L{3.2cm} L{3.1cm}}
+\toprule
+Benchmark track & Evaluation unit & $n$ & Vs always adapt$^\dagger$ & Vs always freeze$^\dagger$ \\
+\midrule
+\multicolumn{5}{l}{\emph{Panel A: primary controlled benchmarks and safety endpoints}} \\
+CIFAR-10-C (Tent) & 6 families (2,160 cells) & 2,160 & \rev{$+0.0061$ [0.0022, 0.0095]} & \rev{$+0.1223$ [0.0632, 0.1777]} \\
+\multicolumn{5}{l}{\quad Verdict: $p = 0.0938$ (Holm floor for six clusters); positive empirical gain; Holm unconfirmed} \\
+CIFAR-10-C (EATA) & 6 families (2,160 cells) & 2,160 & \rev{$+0.0016$ [$-$0.0015, 0.0043]} & \rev{$+0.1297$ [0.0688, 0.1875]} \\
+\multicolumn{5}{l}{\quad Verdict: \rev{$p = 0.3750$}; empirical gain positive; CI spans zero} \\
+CIFAR-10-C (SAR) & 6 families (2,160 cells) & 2,160 & \rev{$-0.0013$ [$-$0.0027, $-$0.0001]} & \rev{$+0.1388$ [0.0801, 0.1969]} \\
+\multicolumn{5}{p{\dimexpr\textwidth-2\tabcolsep\relax}}{\quad Verdict: $p = 0.9062$; conservative regret tradeoff; adapt favored\rev{; the Student $t$ interval of the gap to always-adapt includes zero (Table~\ref{tab:fur-few-clusters})}} \\
+CCT-20 safe utility & location $\times$ checkpoint & 45 & $+0.1819$ [0.0937, 0.2914] & 0.0000 [0.0000, 0.0000] \\
+\multicolumn{5}{p{\dimexpr\textwidth-2\tabcolsep\relax}}{\quad Verdict: $L > -0.0050$; predeclared safe-utility retention endpoint passed\rev{; the stronger selective-routing criterion failed (0 \ADAPT, one false \FREEZE)}} \\
+\midrule
+\multicolumn{5}{l}{\emph{Panel B: independent checkpoints, \rev{an AETTA-based rule}, and diagnostic transfer panels}} \\
+Independent models (mixed, LOO) & 3 checkpoints (36 cells) & 108 & $+0.0078$ to $+0.0131$ & $+0.1259$ to $+0.1403$ \\
+\multicolumn{5}{l}{\quad Verdict: diagnostic; point-regret ordering replication; no model population inference} \\
+\leavevmode\rev{AETTA-based rule (LOO)} & 3 checkpoints (36 cells) & 108 & \multicolumn{2}{l}{vs \rev{AETTA-based} rule: $+0.09$ to $+0.28$ pp} \\
+\multicolumn{5}{p{\dimexpr\textwidth-2\tabcolsep\relax}}{\quad Verdict: diagnostic; LOO KGA (within-model calibration on evaluated checkpoint) achieves lower point regret ($+0.09$ to $+0.28$ pp) and $\le 1$ observed false adaptation per model ($\FAu = 0.0000$--$0.0278$ vs 4--5 for \rev{the AETTA-based rule}, $\FAu = 0.1111$--$0.1389$)} \\
+\leavevmode\rev{AETTA-based rule (B6 disjoint)} & 3 checkpoints (36 cells) & 108 & \multicolumn{2}{l}{vs \rev{AETTA-based} rule: $-0.78$ to $-0.05$ pp} \\
+\multicolumn{5}{p{\dimexpr\textwidth-2\tabcolsep\relax}}{\quad Verdict: diagnostic; B6 achieves lower regret than both fixed policies but has higher point regret ($-0.78$ to $-0.05$ pp vs \rev{the AETTA-based rule}) with 0 observed false adaptations across all models (vs 4--5 observed for \rev{that rule})} \\
+\leavevmode\rev{ImageNet-R (Tent)} & \leavevmode\rev{12 rendition types (288 cells)} & \rev{288} & \leavevmode\rev{$+0.0725$ [0.0477, 0.0964]} & \leavevmode\rev{$+0.0032$ [0.0000, 0.0097]} \\
+\multicolumn{5}{p{\dimexpr\textwidth-2\tabcolsep\relax}}{\quad \rev{Verdict: inconclusive under the plan of Section~\ref{sec:imagenetr}; 11 \ADAPT, none false, all on one rendition type; the interval for the gap to always-freeze does not exclude zero}} \\
+\leavevmode\rev{ImageNet-R (EATA)} & \leavevmode\rev{12 rendition types (288 cells)} & \rev{288} & \leavevmode\rev{$-0.0057$ [$-$0.0179, 0.0072]} & \leavevmode\rev{$+0.0309$ [0.0125, 0.0527]} \\
+\multicolumn{5}{p{\dimexpr\textwidth-2\tabcolsep\relax}}{\quad \rev{Verdict: not informative under that plan, because the benchmark is not mixed; always-adapt has the lower regret, with an interval that includes zero}} \\
+\leavevmode\rev{ImageNet-R (SAR)} & \leavevmode\rev{12 rendition types (288 cells)} & \rev{288} & \leavevmode\rev{$-0.0086$ [$-$0.0233, 0.0074]} & \leavevmode\rev{$+0.0224$ [0.0050, 0.0435]} \\
+\multicolumn{5}{p{\dimexpr\textwidth-2\tabcolsep\relax}}{\quad \rev{Verdict: not informative under that plan, because the benchmark is not mixed; always-adapt has the lower regret, with an interval that includes zero; for the gap to always-freeze the Student $t$ interval includes zero}} \\
+Office-Home primary & \leavevmode\rev{9 domain-by-composition groups (35 cells)} & 35 & \rev{$-0.0176$ [$-$0.0247, $-$0.0115]} & \rev{$+0.0087$ [0.0034, 0.0153]} \\
+\multicolumn{5}{l}{\quad Verdict: diagnostic; \rev{10 \ADAPT; regret above always-adapt, below always-freeze; both intervals exclude zero}} \\
+\bottomrule
+\multicolumn{5}{p{\dimexpr\textwidth-2\tabcolsep\relax}}{\footnotesize $^\dagger$Nominal 95\% bootstrap CIs for CIFAR-10-C (clustered by 6 corruption families), \rev{Office-Home (9 domain-by-composition groups) and ImageNet-R (12 rendition types; Table~\ref{tab:inr-gaps} gives the same gaps in percentage points, with Student $t$ intervals). For Office-Home against always-adapt, resampling the 35 cells instead gives [$-$0.0236, $-$0.0121].} For CCT-20, the unadjusted 95\% intervals of the utility-retention check (\rev{Table~10} of the main text) are shown, and the safe-utility non-inferiority check establishes $L > -0.0050$ vs.\ freeze (the Bonferroni-adjusted 97.5\% intervals are in Table~\ref{tab:cct-contrasts}). For the \rev{AETTA-based rule}, columns report KGA regret contrasts against \rev{the recovery rule built on our port of the AETTA estimator}.} \\
+\end{tabularx}%
+\removednote{Removed in revision: the rows on ImageNet-C and PACS.}
+\end{table}
+
+\subsection{Reproduction Pipeline}
+
+The macOS release profile pins Python 3.12.13 and package hashes in a lock file. The Linux API image has a separate Python 3.11 lock; an API or paper-only environment does not satisfy the repository-wide research dependencies, including PyTorch \cite{r32}. \rev{The release checklist and driver script in the public repository were written for an earlier version of this manuscript. They use saved model outputs and do not launch training. One step of the driver needs a local check file that is not in the repository, so the sequence does not run to completion from a fresh copy; table scripts can be run individually, and a table map in the repository states which tables they regenerate and from which inputs.} The document build also checks saved CIFAR arithmetic and regenerates presentation tables and figures, which creates no new empirical evidence.
+
+\subsection{Calibration Identity and Implementation Contract}
+
+The maintained API binds a certificate to the calibration identity of Section~\ref{sec:implcontract}, and the deployment path must \rev{stop} when any element of it differs. The certification entry point requires a frozen estimator, the exact \rev{list of fields}, a \rev{checksum of the protocol}, and a separate residual set. The lower-level certify function does not construct evidence or validate transfer by itself.
+
+\subsection{Formalization and Lean Scope}
+
+Lean \rev{files} and validators check the encoded theorem cores and selected finite constructions; Section~\ref{sec:formal} gives their scope. Formalization of learning-theory results has precedent, including a Rademacher-complexity generalization bound \cite{r42}; \rev{we cite it as context}, not as a proof of K-Bound's assumptions. Machine checking does not validate the benchmark \rev{procedure} outside the statements it encodes.
+
+\subsection{Release Checklist and Audit Logs}
+
+The \rev{check of the origin of the records of the submitted version} \rev{confirmed} all 106 \rev{pairs of checksums (original archive file and compact record)}, all 10 recoverable configuration \rev{checksums}, and all 6 archived checkpoint \rev{checksums}, alongside a 21-file current-code snapshot. Historical runs lacking full serialized identity are marked partial, not backfilled. Release checks cover \rev{tests that the numbers are consistent, validation of the list of result files}, LaTeX builds, and checksum verification\rev{; the archived build logs and PDFs belong to the earlier version of the manuscript. Statements in this document about the order of steps rest on our own records; no study was registered or time-stamped externally}.
+
+\section{Additional Calibration Comparison: Units, Risk, and Provenance}\label{sec:calib-units}
+
+The study in Section~8.7 of the main text uses 32 \rev{input files, named in a fixed list with their checksums,} from opened historical records\rev{; this count includes its ImageNet-C inputs, whose results are no longer reported}. \rev{Its reported results come from} the corrected CIFAR/checkpoint scoring report. These records bind the saved-feature calculations without supplying missing original training or adaptation execution evidence.
+
+\paragraph{Separation and evaluation units.} Each fold fits one benefit predictor shared across all policies. Semantic groups are kept intact across predictor fitting, margin tuning, residual calibration, and scoring. CIFAR outer folds exclude whole corruption types. Checkpoint-only evaluation excludes the scored source model and rotates held-out semantic groups; joint evaluation excludes both the scored checkpoint and the complete corruption type. Local scale estimation uses grouped out-of-fold residuals within the development data. The decision phase consumes prepared feature-only scoring inputs; the separate scoring phase reads the held-out outcome file after decisions have been serialized. Preparation itself reads the historical outcomes to construct the separated files. A synthetic full-fold outcome-perturbation regression preserves the predictor \rev{checksum}, calibrated radii, selected thresholds and returned decision structures for the tested scoring fold. These checks concern saved-feature outcome exclusion, not untouched historical outcomes, upstream image independence or invariance of \rev{records that contain timings}. These computational separations do not make the already opened environments exchangeable or independent deployments.
+
+The main execution has 57 outer folds and 20 arms\rev{; the fold count includes the ImageNet-C folds, whose results are no longer reported}. The two checkpoint designs reuse the same 108 records. Bootstrap sensitivity resamples six CIFAR corruption types or three source checkpoints, with 1,000 resamples. Such small numbers of related units support descriptive sensitivity, not strong deployment-level inference. \rev{All alpha and harm-weight sensitivities in the protocol} are retained, including unbounded intervals and abstaining arms.
+
+Cell risk and group risk are different estimands. For the conditional-risk selection arm, a scored group is a (fold, semantic group) pair. A group is exposed if any constituent cell receives \ADAPT, and is an error group if any accepted cell has $B \le 0$. Conditional group error divides error groups by exposed groups; with zero exposure it is undefined. Unconditional group error divides by all scored groups. Equal-group utility first averages cell utility inside each group and then averages groups; it is kept separate from equal-cell utility.
+
+The corresponding unconditional group rates are \rev{4/216} for EATA, 19/216 for SAR, and 0/216 for Tent (Table~\ref{tab:group-risk}). \rev{For Tent and EATA this low error came at a high cost: the loss $100L_5$ of this arm was 6.99 and 3.18 percentage points, against 0.22 and 0.15 for the constant interval (Table~12 of the main text). For SAR it was 0.06 against 0.14.} In contrast, the 10\% arm exposes no groups, so its conditional risk is undefined rather than zero. The binomial procedure assumes independent identically distributed group outcomes with a common conditional error probability for a fixed threshold. Independence alone does not justify a common-risk binomial model, and neither assumption is established by this historical collection. Bonferroni adjustment covers the 13 candidate thresholds within a fold, not all folds or a deployment lifetime. With $n$ exposed groups and zero errors, its upper bound is $1 - (.05/13)^{1/n}$; reaching $.10$ needs $n \ge 53$, while the largest available calibration partition has 45 groups.
+
+\begin{table}[t]
+\centering\small
+\caption{Descriptive held-out risk for the 20\% group-risk selection sensitivity. The group error event is any accepted $B \le 0$ within a semantic group. Conditional cell and group rates have different denominators and are not interchangeable. Each candidate has 216 scored groups. These observations do not establish population risk control.}
+\label{tab:group-risk}
+\begin{tabular}{lrrrrr}
+\toprule
+CIFAR candidate & Groups & Exposed & Error groups & Conditional group error & Cell error \\
+\midrule
+EATA & 216 & \rev{105} & \rev{4} & \rev{3.81\%} & \rev{0.50\%} \\
+SAR & 216 & 180 & 19 & 10.56\% & 1.59\% \\
+Tent & 216 & \rev{54} & 0 & 0.00\% & 0.00\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Corrections.} An initial strict-JSON serialization failure stopped before scoring. A later scoring correction separated committed false \FREEZE{} ($B \ge 0$) from abstention and forgone helpful non-\ADAPT; it rescored the same \rev{saved decisions, unchanged}. A source identifier correction then removed only literal terminal repeat tags. Finally, the semantic-group report supplied the held-out estimand omitted from the original display; it changed no decision, prior metric, or \rev{reference} result. Original outputs and executed source snapshots are preserved rather than overwritten. The calibration study does not claim novelty for GBRT, split conformal calibration, local residual scaling, or binomial risk selection. Full native TTA/ALine and AETTA comparisons and independent field replications remain outside this saved-feature experiment. \rev{Section~\ref{sec:c100} compares our implementations of TTA/ALine, AETTA, MORPHEUS and POEM with KGA on CIFAR-100-C.}
+
+\section{Paired-Transport Certificate: Construction and Scope}\label{sec:transport}
+
+\rev{Section~\ref{sec:transport-overview} introduces this construction, its transport budget and the synthetic diagnostics, and should be read first.}
+
+\paragraph{Sampling and probability intervals.} Fix $f_0, f_a$ before the evidence samples, or condition on an independent adaptation sample that fixes them. Within source class $y$, observations are independent identically distributed conditional draws, with fixed or conditioned-on class counts. Target evidence consists of independent identically distributed draws from its joint-prediction marginal. Retain all $R$ declared bins, including unobserved bins; a bin can be coarsened only if its loss contrast is unchanged. For the $RK + R$ probabilities $A_{ry}$ and $q_r$, take two-sided Clopper--Pearson intervals at individual error $\alpha/(RK+R)$. A source class with no observations receives $[0,1]$ bounds. A union bound gives simultaneous containment probability at least $1-\alpha$; multinomial cell independence is unnecessary. Conditioning on class counts and averaging preserves this statement.
+
+\paragraph{Linear feasible set.} Writing source interval endpoints as $L^A, U^A$ and target endpoints as $L^q, U^q$, let $\mathcal P_\rho$ contain variables $t, s, \pi, v$ satisfying
+\begin{equation}\label{eq:S-LP}
+\begin{aligned}
+&\sum_y \pi_y = 1, \qquad \sum_r t_{ry} = \sum_r s_{ry} = \pi_y, \\
+&L^A_{ry}\pi_y \le s_{ry} \le U^A_{ry}\pi_y, \qquad L^q_r \le \sum_y t_{ry} \le U^q_r, \\
+&v_{ry} \ge t_{ry} - s_{ry}, \qquad v_{ry} \ge s_{ry} - t_{ry}, \\
+&\tfrac12\sum_{r,y} v_{ry} \le \rho, \qquad 0 \le t, s, \pi, v \le 1 .
+\end{aligned}
+\end{equation}
+Minimal slacks are absolute differences of probabilities, so their unit upper bounds remove no feasible table. Define $c_{ry} = \mathbf 1\{f_a(r) = y\} - \mathbf 1\{f_0(r) = y\}$ and exact extrema $\ell = \min_{\mathcal P_\rho} c^\top t$, $u = \max_{\mathcal P_\rho} c^\top t$ when the set is nonempty.
+
+\begin{proposition}[Conditional paired-benefit coverage]\label{prop:transport}
+Under the sampling assumptions and the declared aggregate conditional-TV bound (\rev{Eq.~\eqref{eq:transport-budget}}), the true benefit belongs to $[\ell, u]$ with probability at least $1-\alpha$. Thus \ADAPT{} for $\ell > 0$ and \FREEZE{} for $u < 0$ has unconditional wrong-direction probability at most $\alpha$, with abstention otherwise and on an empty set.
+\end{proposition}
+
+\begin{proof}
+On the simultaneous interval event, set $\pi$ to the true target prior, $t_{ry} = P_T(r, y)$, $s_{ry} = A_{ry}\pi_y$, and $v_{ry} = |t_{ry} - s_{ry}|$. The marginal and probability-box constraints hold. The external transport bound gives the slack budget. Hence the true table is feasible and its benefit lies between the extrema. A wrong strict sign entails failure of the simultaneous interval event. The proof uses no matrix invertibility or full-rank assumption.
+\end{proof}
+
+The exact nonempty polytope is compact, so its extrema are attained. A feasible table realizes a finite probability model by taking source conditionals $s_{\cdot y}/\pi_y$ for positive-mass classes and any normalized column inside the source box for zero-mass classes, whose existence is required. Sharpness is relative to this finite-table model, not every underlying feature-space model or every confidence procedure. Multiple candidates or repeated decisions require another simultaneous construction or error allocation.
+
+\paragraph{A decision without prior identification.} For classes $0, 1, 2$ and bins $(2,0), (2,1), (2,2)$, take
+\[
+A = \begin{pmatrix} .2 & .2 & 0 \\ .8 & .8 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \qquad q = (.2, .8, 0)^\top .
+\]
+At $\rho = 0$, every prior $(p, 1-p, 0)$ is compatible, while the benefit is $.2p + .8(1-p) \in [.2, .8]$. The prior is unidentifiable but \ADAPT{} is identified. These are exact rational decimals in the mathematical example; floating-point LP checks are not a separate proof of exact feasibility. The smallest transport allowance admitting a nonpositive benefit is $1/6$. Indeed, write the prior as $(a, b, g)$ and let $d$ be moved mass in the first two columns. Nonpositive benefit requires $d \ge .2a + .8b - g$; moving all third-column mass out of its original row costs $g$. Total variation is at least $\max(g, .2a + .8b) \ge \max(g, .2(1-g)) \ge 1/6$. At $(a, b, g) = (5/6, 0, 1/6)$, target columns zero and two equal $(1/6, 2/3, 0)^\top$ and $(1/30, 2/15, 0)^\top$, respectively, attaining zero benefit and TV $1/6$.
+
+\paragraph{Why paired optimization helps.} On any common feasible set,
+\[
+\min(a_a - a_0) \ge \min a_a - \max a_0,
+\]
+with the reversed upper-endpoint inequality. Agreement-bin correctness can vary with an unidentified prior while canceling in the paired difference. For bins $(2,0), (2,1), (0,0), (2,2)$ and
+\[
+A = \begin{pmatrix} .1 & .1 & 0 \\ .4 & .4 & 0 \\ .5 & .5 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \qquad q = (.1, .4, .5, 0)^\top,
+\]
+the paired interval is $[.1, .4]$, whereas separate-accuracy subtraction gives $[-.1, .6]$. Prior $(.8, .2, 0)$ gives benefit $.16$. Reassigning every target label to the frozen prediction preserves all observed bins but gives benefit $-.5$. This counterworld violates the declared transport bound, demonstrating why unlabeled observations cannot establish that bound.
+
+\paragraph{Numerical scope.} Each minimization is $\min c^\top x$ subject to $Bx \le b$, $Ex = d$, and $0 \le x \le 1$. For any finite equality multiplier $\mu$, project inequality multipliers to $\lambda \le 0$ and set $r = c - B^\top\lambda - E^\top\mu$. Weak duality gives the conservative bound
+\begin{equation}\label{eq:S-duality}
+c^\top x \ge b^\top\lambda + d^\top\mu + \sum_j \min(0, r_j) .
+\end{equation}
+The implementation evaluates this bound with directed 60-digit decimal operations starting from exact binary64 coefficients, then rounds outward when converting to binary64. Maximization uses a separately bounded negative objective. The maintained implementation additionally reconstructs a rational primal point and checks every equality, inequality, and variable bound exactly. Numerical feasibility tolerances alone cannot justify a decision. Failure to obtain an exact witness causes abstention; it is not proof that the set is empty. A $10^{-10}$ numerical sign margin remains in force. Binary64 inputs denote their exact represented values. Explicit rational or decimal probability inputs are converted to documented outward boxes; they are not silently normalized.
+
+Binomial quantiles serve only as proposals. Directed arithmetic bounds the positive binomial-tail polynomial, using a geometric remainder bound when truncated; exact comparisons verify outward endpoints on a dyadic grid. Unresolved comparisons or resource limits widen the interval, up to $[0,1]$. Error budgets are allocated by exact rational division; only the displayed floating-point allocation is rounded downward. These numerical certificates preserve the binomial construction's finite-sample coverage under its stated sampling law; they do not establish that law for deployment data or constitute a Lean proof of the Python implementation.
+
+The archived 4,860-trial study (\rev{Table~\ref{tab:transport-synth}}) retains its original execution scope: inverse-beta endpoints expanded by one floating-point unit and approximate primal witnesses. Its saved outputs have not been relabeled as executions of the revised solver. A separate numerical replay spans all nine scenarios, three sample sizes, and three transport budgets once each. All 81 cases obtained exactly checked feasible witnesses, with 16 \ADAPT, 2 \FREEZE, and 63 \ABSTAIN{} outputs. This replay checks the revised numerical procedure; it is not a replacement Monte Carlo study or evidence of natural-shift effectiveness.
+
+The synthetic protocol fixes nine scenarios, three source class sample sizes, three sensitivity budgets, and 60 trials per combination before count sampling. All counts, decisions, outcomes, approximate witnesses, and executed source snapshots are indexed by the study's record in the public release. The separate-accuracy arm is a coupling relaxation on the identical polytope. \rev{No official MaC-LP execution \cite{r57} is included: a check of the primary paper and a targeted code search on 21 September 2026 located no author implementation. The authors have since released a package (\url{https://github.com/carayms/maclp}), which was not run here, and no local code is presented as a native implementation.} Monte Carlo intervals are descriptive within regimes and are not simultaneous inference over all reported configurations.
+
+\section{Additional Comparison Provenance}\label{sec:comparison-provenance}
+
+\paragraph{Independent-checkpoint replication.} The original 2,160-cell CIFAR-10-C panel reused one source checkpoint. Subsequent records describe two independently trained ResNet-18 checkpoints and a mixed-sign 36-condition evaluation (Section~\ref{sec:indep-ckpt}). On the mixed-sign panel, 39--42\% of conditions were harmful; saved summaries report lower KGA point oracle regret than both fixed policies on all three source models. Recovered mixed-sign per-cell decisions and B6 split \rev{records} support the reported arithmetic; original fitted-model/environment identities remain incomplete, and B6 rank clipping prevents a nominal coverage claim. \rev{Section~\ref{sec:add-checkpoint} reports an analysis of the same panel with 36 calibration cells and an exact rank.} \rev{The 2,160-cell panel itself is repeated on the two further models in Section~\ref{sec:replication}.} A retrospective cross-architecture diagnostic is reported in Section~\ref{sec:suppresults} (Table~\ref{tab:arch}). \rev{That diagnostic switches between frozen networks and involves no test-time adaptation. On CIFAR-100-C the inclusion of a gate did not carry over between a ResNet-18 and a VGG-16 (Section~\ref{sec:c100-unseen}).} \rev{Prospective} architecture-level transfer to unseen model families and environments remains untested.
+
+\paragraph{Hardware and external baseline dependencies.} The synchronized baseline comparison (\rev{Table~9} of the main text) \rev{evaluates} fixed policies and internal \rev{decision rules} on common saved features. The multi-model mixed-sign AETTA-estimator comparison and its explicit recovery rule are reported separately in Section~\ref{sec:baseline-audit}, subject to the \rev{qualification above on the origin of the historical KGA records}. Historical scalar proxies and local ports are not validated equivalents of the published methods. \rev{The component tests of Section~\ref{sec:native} do} not verify every original learner loop or retroactively promote the ports. \rev{Our implementations of published accuracy estimators, and their differences to the published procedures, are described in Section~\ref{sec:pubbase}.} In particular, Baek et al.'s ALine \cite{r17} \rev{on fixed adapted models} is not a substitute for unavailable native Kim et al.\ TTA/ALine \cite{r51}. \rev{Kim et al.\ use the same ALine estimators, but on predictions collected while the models adapt.} No complete official-method comparison is inferred from these component results.
+
+\removednote{Removed in revision: the paragraph on the decision history of the Camelyon17 diagnostic.}
+
+\section{Contribution and Empirical Interpretation}\label{sec:interpretation}
+
+\subsection{What the Constructions Add}
+
+The binary result fixes a predictor pair and a label-free evidence law, then varies the conditional label kernel within an explicit residual budget. Its additional content is \rev{the attainable benefit set for this class, the boundary computed from it, and the audit floor. A strict margin condition for general families is already stated in \cite{r56}.} Generic action identification and indistinguishable-world testing are established ideas; adaptation identification is formulated directly on evidence fibres in \cite{r56}. Our necessity statement concerns the full declared rich class. Restricting that class can remove counterworlds, so necessity need not survive; sufficiency remains valid. Zero disagreement instead gives zero benefit, without defining disagreement-conditional moments.
+
+The paired-transport construction addresses a different estimand and assumption class. Relative to the matrix-constraint confidence regions in \cite{r57}, it retains a shared joint table for two predictors and optimizes their accuracy contrast under a supplied conditional-transport budget. Tighter bounds than separate subtraction follow on that same feasible set; no dominance over another method's feasible set is implied. The probability-box theorem, numerical binomial endpoints and floating-point objective bounds have the distinct scopes described in Section~\ref{sec:transport}. \rev{The endpoints used in the archived 4,860-trial study are not certified inverse-CDF bounds; the maintained implementation verifies outward endpoints (Section~\ref{sec:transport}).}
+
+KGA uses historical labeled cell outcomes and is a separate empirical construction. Its interval-to-action implication applies inherited calibration ideas; it does not establish a new conformal validity theorem or estimate the population residual budget. Coverage transfer requires its own assumptions. The analysis in \cite{r37} quantifies coverage loss beyond exchangeability, including for original conformal procedures, and studies modifications that can improve robustness. Learned adaptation selection also predates this work. MORPHEUS \cite{r58} selects before candidate execution, whereas KGA's shadow-candidate features incur candidate computation. A comparison must match both information access and cost.
+
+The theoretical guarantees concern prespecified decisions and sampling \rev{rules}. \rev{Marginal wrong-direction control at level $\alpha$ implies $\PP(B \le 0 \mid \ADAPT) \le \min\{1, \alpha/\PP(\ADAPT)\}$, where $\PP(\ADAPT)$ is the population adaptation probability. This is not a bound at level $\alpha$: with $\alpha = 0.10$ and an adaptation probability of 0.25 it is 0.40.} Candidates selected using evaluation evidence, repeated uses and adaptive searches require additional control. The maintained formalization's scope and exclusions are given in Section~\ref{sec:formal}; its check count is not a measure of originality.
+
+\subsection{Units, Utility and Sensitivity}
+
+The principal CIFAR panel and the shared-predictor study answer different questions. Table~\ref{tab:reconstructed} reconstructs equally weighted mean accuracies and ordinary regret for the principal policy. The KGA minus always-adapt differences are \rev{$+0.6109$}, \rev{$+0.1556$} and \rev{$-0.1307$} percentage points for Tent, EATA and SAR, respectively. The five stream seeds reuse an archived source checkpoint and are not five independent training replications.
+
+In the shared-predictor comparison, $100L_5$ assigns weight five to harmful accepted updates. That declared benchmark loss is separate from accuracy, ordinary regret and interval inclusion. Scaled calibration's observed Tent advantage is smaller after matching \ADAPT{} exposure, and depends on the corruption mix (Table~\ref{tab:tent-sens}). Paired resampling of six corruption types gives wide descriptive ranges for the unmatched point and margin comparisons. Removing JPEG reduces the advantage over point prediction to \rev{0.055500} percentage points and reverses the margin comparison. This deletion is an influence diagnostic, not a revised primary analysis. Within a fixed scoring fold, a constant finite radius preserves the shared point predictor's ordering. The equal-exposure check matches selected cells within that fold using the same tie rule; it does not establish a common ranking across separately fitted folds or studies. Changing exposure alone is not evidence of improved ranking. All candidate, cohort and rule rows, including harmful acceptance, missed helpful opportunities, abstention and harm-weight sensitivity, are available in the accompanying versioned synthesis of the public release.
+
+Table~\ref{tab:group-inclusion} separates cell inclusion from the event that every cell in a complete semantic group is covered. There are 2,160 cells and 216 complete groups per CIFAR candidate, built from six corruption types; neither count is an independent-deployment sample size. A group-max radius does not make its observed cell inclusion a simultaneous-group coverage rate. \rev{All twelve observed rates} remain descriptive evidence of transfer failure. Unavailable finite-rank and zero-exposure quantities remain undefined rather than being reported as successful conditional-risk control.
+
+CCT-20's reconstructed equal-cell mean accuracy is 52.2936\% for both KGA and freeze, versus 34.1034\% for adaptation. Its zero \ADAPT{} exposure supports retention, not useful routing. Secondary CCT macro-F1 uses the preserved 16-indicator class universe and a zero-denominator value of zero, computed per cell from class counts. It is not interchangeable with official single-label macro-F1 or with F1 recomputed after pooling cells. The invalid historical iWildCam macro-F1 comparison remains withheld.
+
+\begin{table}[t]
+\centering\small
+\caption{Observed inclusion on held-out CIFAR corruption cells and complete semantic groups. All four columns use nominal 90\% intervals; simultaneous-group inclusion requires every cell interval in the group to contain its benefit. These are descriptive rates from six historical corruption types, not a transfer guarantee.}
+\label{tab:group-inclusion}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Constant-cell radius} & \multicolumn{2}{c}{Group-max radius} \\
+Method & Cell (\%) & Group (\%) & Cell (\%) & Group (\%) \\
+\midrule
+EATA & \rev{53.84} & \rev{38.89} & \rev{63.43} & \rev{55.56} \\
+SAR & \rev{48.80} & \rev{31.02} & \rev{59.63} & \rev{46.30} \\
+TENT & \rev{61.53} & \rev{44.44} & \rev{72.45} & \rev{63.89} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Reconstructed means for the principal CIFAR policy, distinct from the shared-predictor study. Accuracy is the equally weighted mean of preserved condition/seed-cell accuracies. Regret is unweighted oracle regret in percentage points; exposure is the percentage of cells with \ADAPT. Reconstruction checks stored arithmetic and does not verify missing original image-level execution.}
+\label{tab:reconstructed}
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Mean accuracy (\%)} & Regret & \ADAPT \\
+Method & Frozen & Adapt & KGA & (pp) & (\%) \\
+\midrule
+EATA & 67.0931 & \rev{79.9047} & \rev{80.0604} & \rev{0.1707} & \rev{55.5093} \\
+SAR & 67.0931 & \rev{81.1071} & \rev{80.9763} & \rev{0.1643} & \rev{66.2963} \\
+TENT & 67.0931 & \rev{78.7110} & \rev{79.3219} & \rev{0.1806} & 50.6481 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Retrospective CIFAR Tent sensitivity, scaled calibration minus each comparator in $100L_5$ percentage points; negative favors scaled calibration. The ranges use 1,000 paired resamples of six historical corruption types and are descriptive, not population confidence guarantees. JPEG is omitted only for the influence diagnostic; all six types remain in the primary estimate.}
+\label{tab:tent-sens}
+\begin{tabular}{lrlr}
+\toprule
+Comparator & Mean difference & 95\% descriptive range & Without JPEG \\
+\midrule
+Point & \rev{$-0.169792$} & \rev{$[-0.404227, 0.047044]$} & \rev{$-0.055500$} \\
+Tuned margin & \rev{$-0.130509$} & \rev{$[-0.455579, 0.078102]$} & \rev{$0.035222$} \\
+Point, matched exposure & \rev{$-0.004352$} & \rev{$[-0.011991, 0.000000]$} & \rev{$-0.004583$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scope of Independent Confirmation}
+
+\rev{In a review that read only metadata, no candidate data set qualified for a fresh natural-shift study.} Previously opened environments cannot become fresh by changing a seed. DomainNet's six domains are insufficient even for the minimum finite 90\% environment-level split-conformal rank before reserving development and target units; nine calibration units would only satisfy the rank condition, not establish exchangeability or adequate precision. These limitations leave useful independent natural-shift routing unresolved. \rev{The later ImageNet-R study (Section~\ref{sec:imagenetr}) used a dataset opened earlier in this project. Its verdicts were inconclusive or not informative, so this conclusion stands.} \rev{The eligibility report of the metadata review, in the public release,} specifies the population, access-history, sample-size, protocol and cost requirements for a future study.
+
+\section{Audit-Assisted Bounds for a Fixed Finite Frame}\label{sec:audit-assisted}
+
+Once labels are available for retrospective audit, a different design-based question becomes possible. Fix a finite frame of $N$ observations, its frozen and adapted predictions, and its scoring rule. Draw audit indices independently and uniformly with replacement after fixing these objects. Conditional on the frame and its labels, any fixed correctness indicator evaluated at the sampled indices is i.i.d.\ Bernoulli with its finite-frame frequency as success probability. Dependence among the original images does not invalidate this randomization argument; it does prevent interpreting the frame as independent future environments. Correct labels, faithful identities and the specified randomization remain premises.
+
+\paragraph{Paired accuracy and the binary residual.} Let $D$ be the known prediction-disagreement stratum and $d = |D|/N$. When $d > 0$, audit draws are independently uniform within $D$, with replacement. Outside $D$ the paired correctness difference is zero. Within $D$, let $p_+$ and $p_-$ denote helpful and harmful outcome frequencies. Two outward binomial intervals with error budgets $\alpha/2$ give
+\[
+\Delta_N \in d\,[L_+ - U_-,\ U_+ - L_-]
+\]
+with probability at least $1-\alpha$ over the audit draws. No independence between the two intervals is required. This construction also permits set-valued labels: both differing predictions can be correct, or both wrong. It gives no macro-F1 guarantee.
+
+For a single-label binary task, exactly one prediction is correct on $D$. A single interval $[L, U]$ for adapted correctness gives $\Delta_N \in 2d[L - 1/2, U - 1/2]$. If $\bar s$ is the known fixed score mean on $D$, then $\gamma_N \in [L - \bar s, U - \bar s]$, yielding
+\[
+\hat\beta = \max\{|L - \bar s|, |U - \bar s|\} .
+\]
+This is a labeled-audit confidence bound for the fixed frame, not a label-free estimate of a uniform residual-class radius. When $D$ is empty, $\Delta_N = 0$ and the conditional residual is undefined.
+
+\paragraph{An audit-assisted transport budget.} For a fixed single-label class partition and bin map, independently uniform sampling within each source and target frame gives binomial class-bin counts conditional on their class counts. Allocate $\alpha/(2RK + K)$ to each source and target class-bin interval and target-prior interval. The union bound gives simultaneous containment. Given source bounds $[a^-_{ry}, a^+_{ry}]$ and target bounds $[b^-_{ry}, b^+_{ry}]$, define
+\[
+v_y = \min\Big(1, \tfrac12\sum_r \max\{|b^-_{ry} - a^+_{ry}|,\ |b^+_{ry} - a^-_{ry}|\}\Big).
+\]
+Maximizing $\sum_y \pi_y v_y$ over the simplex intersected with the target-prior boxes gives an upper confidence bound for the aggregate conditional-TV budget. The implementation uses exact rational allocation in descending $v_y$ order. Empty prior intersections return the vacuous bound one. An absent source class has no uniquely defined conditional law; its bounds cover any declared normalized extension. Multilabel memberships are not this partition. The random budget's failure probability must be added to the subsequent paired-transport certificate's budget. These derivations remain written arguments; the Python audit implementation is not claimed as fully mechanized.
+
+\paragraph{Retrospective CCT-20 check.} We applied the paired-accuracy procedure to all 45 previously evaluated checkpoint-by-location cells, preserving the original set-membership correctness rule and excluding only the original adaptation-probe role. Each cell used 512 independent draws with replacement from its disagreement stratum and error budget $1/900$, giving family budget 0.05. All draw \rev{lists} were stored before the new scorer joined the already opened historical labels. The 23,040 draws gave 16,428 distinct label uses when summed across cells and 8,954 distinct image IDs overall. These are simulated label lookups, not measured annotation labor. \rev{In 11 of the 45 cells the disagreement stratum held fewer than 512 images (365 to 505), so labeling all of them would have needed no more labels than draws.} Shared images across checkpoints are not independent deployments. Every full-frame benefit reconstructed the original \rev{reference scores} and lay inside its audit interval. The audit issued 35 \FREEZE{} and 10 \ABSTAIN{} decisions, with no \ADAPT{} decision among 44 harmful and one helpful frame. These are actions from the audit-assisted finite-frame procedure, not actions from the original KGA gate. The primary KGA study in Section~8.4 of the main text remains 0 \ADAPT{} / 44 \FREEZE{} / 1 \ABSTAIN. The audit therefore does not replace or revise the primary CCT result. Thus it did not demonstrate useful adaptation selection. This is a retrospective label-budget simulation on fixed recorded predictions, not a new prospective natural-shift study or validation of KGA's calibration transfer.

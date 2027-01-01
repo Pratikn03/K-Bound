@@ -1,0 +1,281 @@
+\section{Supplementary Results and Diagnostic Studies}\label{sec:suppresults}
+
+This section preserves the evidence outside the two primary protocols. The presentation separates ordinary accuracy from balanced accuracy; no value is pooled across metrics, datasets, candidates, or protocols. Record identities and checksums are retained in the \rev{list of source files} of the public release. Historical, incomplete, and invalid studies are identified where their results appear.
+
+\rev{Auxiliary panels of the submitted version (ImageNet-C apart from two SAR control studies, RxRx1, Camelyon17, PACS, So2Sat, FMoW and PovertyMap) and two later DomainNet pilots were produced with earlier software versions or without a recorded version, were not recomputed in this revision, and are no longer reported; the natural-shift evidence is now CCT-20, the ImageNet-R study with a plan fixed in advance (Section~\ref{sec:imagenetr}), the recomputed Office-Home panel and, for Tent, CIFAR-10.1.}
+
+\subsection{Accuracy-Based Diagnostic Replays}
+
+Table~\ref{tab:acc-rows} collects the remaining ordinary-accuracy replays; the dataset-specific interpretations follow below.
+
+\begin{table}[t]
+\centering\small
+\caption{Supplementary accuracy-regret rows. Lower regret is better. \rev{The Office-Home rows are recomputed for this revision.} Commitment rate counts \ADAPT{} or \FREEZE{} and is not interval coverage. These are protocol-specific point summaries.}
+\label{tab:acc-rows}
+\begin{tabular}{lrrrrrr}
+\toprule
+Protocol & $n$ & KGA & Adapt & Freeze & $\FAu$ & Commitment rate \\
+\midrule
+Office-Home primary & 35 & \rev{0.0176} & \rev{0.0000} & \rev{0.0263} & 0.0000 & \rev{0.2857} \\
+Office-Home stream seeds & 54 & \rev{0.0184} & \rev{0.0009} & \rev{0.0321} & 0.0000 & \rev{0.2963} \\
+CIFAR-10.1 & 48 & 0.0017 & 0.0190 & 0.0017 & 0.0000 & 0.4583 \\
+\bottomrule
+\end{tabular}%
+\removednote{Removed in revision: the rows on ImageNet-C and PACS.}
+\end{table}
+
+\subsection{Balanced-Accuracy Diagnostic Replays}
+
+Table~\ref{tab:bal-rows} reports the \rev{remaining balanced-accuracy replay on its} own metric scale.
+
+\begin{table}[t]
+\centering\small
+\caption{Supplementary balanced-accuracy-regret rows, kept separate from ordinary accuracy. The archived \rev{run definitions} name balanced accuracy for \rev{ImageNet-R}; ordinary accuracy can coincide only under the recorded class-balancing conditions. ImageNet-R aggregates candidate backbones rather than one deployed gate\rev{; there, \ADAPT{} means replacing the frozen ResNet-50 by another frozen network}.}
+\label{tab:bal-rows}
+\begin{tabular}{lrrrrrr}
+\toprule
+Protocol & $n$ & KGA & Adapt & Freeze & $\FAu$ & Commitment rate \\
+\midrule
+ImageNet-R backbones & 480 & 0.0136 & 0.0064 & 0.0325 & 0.0063 & 0.4417 \\
+\bottomrule
+\end{tabular}%
+\removednote{Removed in revision: four rows on Camelyon17 and one on RxRx1.}
+\end{table}
+
+\subsection[SAR Controls on ImageNet-C]{\rev{SAR Controls on ImageNet-C}}\label{sec:imagenetc}
+
+\paragraph{Panel map.} \rev{Two SAR control studies on ImageNet-C remain in this document; they are not pooled.} \rev{(i)} The 27-cell seed-0 calibration \rev{check} (Table~\ref{tab:sar27}) compares Protocol~A and Protocol~B on one grid. \rev{(ii)} The five-arm matched SAR study (Table~\ref{tab:sar-arms}) varies learning rate and parameter mask on the same 27 conditions. \rev{The two tables differ in the accuracy of the frozen model: its mean is 39.76\% in Table~\ref{tab:sar27} and 40.95\% in Table~\ref{tab:sar-arms}, with equal values on Gaussian noise and differences of up to 3.9 points on shot and impulse noise. They should not be compared directly.}
+
+\removednote{Removed in revision: the results of the 135-cell ImageNet-C panel and the corrected-BatchNorm five-seed SAR comparison (Table S7 of the submitted version).}
+
+An earlier development-only matched-control matrix on 60 cells per arm (shot and impulse noise, five severities, three batch sizes, two sample windows, seed 0) \rev{is not used. Its 60 cells contain only 10 to 24 distinct feature rows, and KGA's apparent advantage on it disappears when whole noise-by-severity groups are held out.} The five-arm study on the declared 27-condition panel (Table~\ref{tab:sar-arms}) \rev{is reported instead}.
+
+\paragraph{Pre-repair 27-cell calibration audit (seed 0).} As a \rev{check of the calibration}, we replayed the completed seed-0 reference-SAR records through the \rev{reference} three-way cell-outcome-disjoint cross-fitting implementation (Protocol~B), without altering historical records. This saved-feature \rev{check} evaluates the 27 completed conditions from the historical, pre-repair seed-0 grid (3 corruptions [gaussian, shot, impulse noise] $\times$ 3 severities [1, 3, 5] $\times$ 3 compositions [iid, imbalanced, single\_class]; small batch regime; baseline $a_0 = 0.3976$). \rev{Here ``pre-repair'' refers to the BatchNorm mode of these runs: they excluded the final block from both affine optimization and BatchNorm reconfiguration, whereas the SAR source configures all BatchNorm layers to use batch statistics.} \rev{A later check of these saved records found that in 4 to 6 of the 27 cells the three features of the frozen model differ from the value shared by the other cells of the same image block. The cause is not established, and the table was not recomputed.} Table~\ref{tab:sar27} reports the full performance metrics across all decision policies.
+
+On these 27 \rev{cells}, clean cross-fit KGA (Protocol~B) achieves accuracy 0.4301 (shortfall of only 0.0041 regret vs.\ always adapt), zero false adaptations ($\FAu = 0.000$), and captures 19 of 25 beneficial updates (76.0\%), issuing 19 \adapt, 0 \freeze, and 8 \abstain{} decisions. Historical leave-one-out KGA (Protocol~A) achieves accuracy 0.4318 (0.0024 regret, 20/25 helpful captured, actions 20/0/7). A saved-feature perturbation check changed one scored outcome by a large amount while leaving that cell's fitted prediction, radius, and action unchanged. This supports outcome exclusion for the tested cell and replay path; it does not establish exclusion for every cell or for upstream feature construction. A later replay that retains the original \rev{check}'s literal condition identifiers exactly reproduces every seed-0 prediction, radius, and action. For seeds 0/1/2, Protocol~B accuracy is 43.01/43.20/41.07\%, with \ADAPT/\FREEZE/\ABSTAIN{} counts 19/0/8, 21/0/6, and 13/0/14. For each of the 81 cells individually, replacing its saved benefit by a value within $[-1,1]$ and rerunning fitting and calibration leaves its prediction, radius, interval endpoints, and action unchanged; the decision boundary remains fixed at zero. This verifies exclusion from the saved-feature replay, not upstream feature construction, environment-held-out validity, or prospective coverage. None of these gates achieves lower empirical regret than always-adapt.
+
+\begin{table}[t]
+\centering\small
+\caption{Saved-feature outcome-disjoint calibration \rev{check} on 27 historical, pre-repair seed-0 local SAR records (ResNet-50, reference-matched learning rate $\eta = 2.5 \times 10^{-4}$ and layers 1--3 affine; 3 corruptions $\times$ 3 severities $\times$ 3 compositions = 27 cells; small batch regime, 25 helpful $B > 0$, 0 harmful $B < 0$, 2 neutral $B = 0$). This replay does not repair upstream BatchNorm behavior. Clean cross-fit KGA uses Protocol~B (5-fold outcome-disjoint cross-fitting, $\alpha = 0.10$); historical LOO KGA uses Protocol~A (leave-one-cell-out exact rank, $\alpha = 0.10$). $\FAu = \PP[\adapt, B \le 0]$. Helpful captured is the fraction of the 25 helpful cells ($B > 0$) receiving \adapt. Baseline accuracy $a_0 = 0.3976$.}
+\label{tab:sar27}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrllc}
+\toprule
+Policy & Accuracy & Regret & $\FAu$ & Helpful captured & Actions (A / F / U) \\
+\midrule
+Always adapt & 0.4342 & 0.0000 & 0.074 (2/27) & 25 / 25 (100.0\%) & 27 / 0 / 0 \\
+Always freeze & 0.3976 & 0.0366 & 0.000 (0/27) & 0 / 25 (0.0\%) & 0 / 27 / 0 \\
+Historical LOO KGA (Protocol A) & 0.4318 & 0.0024 & 0.000 (0/27) & 20 / 25 (80.0\%) & 20 / 0 / 7 \\
+Clean cross-fit KGA (Protocol B) & 0.4301 & 0.0041 & 0.000 (0/27) & 19 / 25 (76.0\%) & 19 / 0 / 8 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\removednote{Removed in revision: the development replay of seed 0 of the corrected-BatchNorm five-seed comparison.}
+
+\paragraph{Five-arm matched SAR control study.} \rev{To see whether the accuracy of the SAR candidate depends on the} learning rate ($\eta = 4.0 \times 10^{-3}$), \rev{on} layer-4 affine parameter mask unfreezing, or \rev{on} BatchNorm test statistics, we report a five-arm matched ablation on the shared declared 27-condition ImageNet-C noise panel ($n = 27$ cells, ResNet-50 source checkpoint, small batch regime $b = 16$, seed 0; 135 total evaluations). Table~\ref{tab:sar-arms} presents the comparative evaluation. The reference arm \rev{uses the settings of the official SAR code \cite{r5} on a ResNet-50, but other source weights (IMAGENET1K\_V2)}: SGD with learning rate $\eta = 2.5 \times 10^{-4}$, momentum 0.9, entropy threshold $E_0 = 0.4 \times \ln(1000)$, and gradient updates restricted to affine parameters in layers 1--3 (freezing layer 4)\rev{. In the committed runner each condition starts from a fresh copy of the source model and, as in the official code, the source weights are restored when a moving average of the entropy loss falls below 0.2. The learning rate was not rescaled for batch size; the official code would use $1.25 \times 10^{-4}$ at $b = 16$. The SAR paper gives no SAR accuracy for a network with BatchNorm}. On this matched panel, BN-statistics-only adaptation matched reference SAR candidate accuracy to displayed precision, while $16\times$ learning-rate scaling and layer-4 affine unfreezing changed mean candidate accuracy by at most 0.01 percentage points. Under corrected BatchNorm handling, the tested learning-rate and layer-mask interventions produced negligible differences in candidate accuracy. \rev{In 22 of the 27 cells the recorded net update was exactly zero in Arms~2 to~5, so their accuracy equals that of Arm~1. In all 27 cells the mean entropy of the frozen model (4.53 to 5.90) exceeds the entropy limit of 2.76, which may explain this. The comparison of rate and mask therefore rests on five cells, all with the iid composition, where accuracy differed from Arm~1 by at most 0.15 points.} This conclusion is specific to the evaluated panel and does not imply that SAR gradients, learning rate, or parameter masks are generally irrelevant. Protocol~B KGA achieves competitive routed accuracy (44.05\%--44.26\%), near-zero regret (0.00--0.20 pp), and zero observed false adaptations ($\FAu = 0.0000$) across the five evaluated arms. \rev{In this study all 27 cells of Arm~1 and 22 of the 27 cells in each of Arms~2 to~5 have an exact copy, with the same features and the same benefit; the effect of these copies on the tabulated values was not examined.}
+
+Each arm record contains a sample \rev{checksum}, \rev{checksums of the model state before and after adaptation}, and execution flags describing the declared intervention (BatchNorm statistics active, gradient update active, learning rate). The sample \rev{checksum does not cover} decoded pixels or the complete adaptation stream, and the fields alone do not reconstruct executed-source identity. Across all five arms, Arm~1 (BN-only) records active BatchNorm statistics, no gradient updates, and $\eta = 0.0$ ($\|\Delta\theta\|_2 = 0.0000$). Arm~2 (reference SAR) records active gradients with $\eta = 2.5 \times 10^{-4}$ and layers 1--3 unmasked ($\|\Delta\theta\|_2 = 0.0011$). Arms 3--5 record the rate-scaled and layer-unfrozen configurations with update norms reaching 0.0241.
+
+\removednote{Removed in revision: the paragraph that compared the reference arm of this study with the corrected-BatchNorm five-seed comparison.}
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{Matched SAR control study on ImageNet-C. Five-arm matched ablation varying learning rate $\eta$ and parameter mask (with layer 4 frozen vs.\ adapted) on a shared 27-condition ImageNet-C noise panel ($n = 27$ cells, ResNet-50 source checkpoint, small batch regime $b = 16$, seed 0). Candidate accuracy $a_{\text{cand}}$, benefit $\Delta = a_{\text{cand}} - a_0$, parameter update norm $\|\Delta\theta\|_2$, Protocol~B KGA routed accuracy $a_{\text{KGA}}$, oracle regret $R_{\text{KGA}}$, unconditional false adapt rate $\FAu$, and decision counts (Adapt / Freeze / Abstain) under exact rank conformal routing ($\alpha = 0.10$\rev{; decision boundary at zero}). Always-freeze regret is 3.30--3.31 pp across arms (3.30 pp for Arms 1--4, 3.31 pp for Arm 5); always-adapt regret is 0.00 pp. Benefit $\Delta$, accuracy, and regret are reported in percentage points.}
+\label{tab:sar-arms}
+\resizebox{\textwidth}{!}{\begin{tabular}{llllrrrrrrc}
+\toprule
+Arm & Configuration & $\eta$ & Adapted layers & $a_{\text{cand}}$ & $\Delta$ & $\|\Delta\theta\|_2$ & $a_{\text{KGA}}$ & $R_{\text{KGA}}$ & $\FAu$ & A/F/U \\
+\midrule
+Arm 1 & BN-only (zero grad) & -- & None & 44.25\% & $+3.30\%$ & 0.0000 & 44.05\% & 0.20\% & 0.0\% & 23/0/4 \\
+Arm 2 & \rev{Reference SAR (our runner)} & $2.5 \times 10^{-4}$ & Layers 1--3 & 44.25\% & $+3.30\%$ & 0.0011 & 44.11\% & 0.14\% & 0.0\% & 24/0/3 \\
+Arm 3 & Rate only & $4.0 \times 10^{-3}$ & Layers 1--3 & 44.26\% & $+3.30\%$ & 0.0182 & 44.06\% & 0.19\% & 0.0\% & 23/0/4 \\
+Arm 4 & Mask only & $2.5 \times 10^{-4}$ & Layers 1--4 & 44.25\% & $+3.30\%$ & 0.0015 & 44.25\% & 0.00\% & 0.0\% & 27/0/0 \\
+Arm 5 & Historical combined & $4.0 \times 10^{-3}$ & Layers 1--4 & 44.26\% & $+3.31\%$ & 0.0241 & 44.26\% & 0.00\% & 0.0\% & 27/0/0 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\removednote{Removed in revision: the section ``ImageNet-C Decision Baselines Head-to-Head Comparison'' with its 108-cell rule comparison (Table S10 of the submitted version).}
+
+\subsubsection{CIFAR-10-C Decision-Rule Comparison}\label{sec:cifar-rules}
+
+To comprehensively evaluate decision rules on the identical deployment testbed, we evaluated \rev{nine decision rules} across the 2,160 Protocol~B Tent CIFAR-10-C cells. Table~\ref{tab:nine-rules} reports performance and action counts; Table~\ref{tab:nine-rules-err} reports directional error rates and benefit capture. Heuristic one-dimensional gates (confidence and entropy) suffer high false-adaptation rates ($\FAu \approx 0.25$, committing harmful adaptation updates on 75\% \rev{of the cells without benefit}). Uncalibrated point-benefit regression achieves low regret (0.0004) but accepts a \rev{4.2\%} false adaptation rate (\rev{$\FAu = 0.0417$}, deploying updates on \rev{12.5\%} of cells with $B \le 0$). In contrast, KGA records zero observed false \ADAPT{} decisions on this evaluated panel ($\FAu = 0.0000$, 0\% harmful adaptation) with competitive regret (0.0018) while executing 1,094 \ADAPT{} commitments on \rev{1,441} helpful cells (\rev{75.9\%} cell capture). \rev{The zero count holds for the reported fold assignment. Over 100 alternative assignments KGA made 0 to 3 false adaptations for Tent (none in 71\% of them), 0 to 2 for EATA (none in 66\%) and 0 to 2 for SAR (none in 88\%) (Section~\ref{sec:fur-stability}). The ``Median-radius margin'' row is a derived comparator, not a preset threshold: for each corruption type it uses the median of KGA's calibrated radii over the other corruption types, which is 0.0239 throughout. It comes close to KGA but does not reproduce it: action counts are 1,096/331/733 against 1,094/328/738, and it makes two false \FREEZE{} decisions ($\FFu = 0.0009$) where KGA makes one. Section~\ref{sec:add-margin} evaluates a genuine $\pm 0.02$ margin on this and two further panels.}
+
+\begin{table}[t]
+\centering\small
+\caption{Systematic comparison of nine decision rules on the Protocol~B CIFAR-10-C Tent panel ($N = 2{,}160$ cells): performance and action counts. Regret is mean accuracy shortfall to oracle. A/F/U are Adapt/Freeze/Abstain counts. Commitment $= (A+F)/N$; Abstention $= U/N$. Denominators: $A+F+U = 2{,}160$ for all rows. \rev{$^{\ddagger}$Margin 0.0239, the median KGA radius over the other corruption types.}}
+\label{tab:nine-rules}
+\begin{tabular}{lrrcrr}
+\toprule
+Policy & Mean score & Regret & A / F / U & Commitment & Abstention \\
+\midrule
+Always adapt & \rev{0.7871} & \rev{0.0079} & 2160 / 0 / 0 & 1.0000 & 0.0000 \\
+Always freeze & 0.6709 & \rev{0.1241} & 0 / 2160 / 0 & 1.0000 & 0.0000 \\
+Confidence gate & \rev{0.7871} & \rev{0.0079} & \rev{1833 / 327 / 0} & 1.0000 & 0.0000 \\
+Entropy gate & \rev{0.7870} & 0.0081 & 1812 / 348 / 0 & 1.0000 & 0.0000 \\
+Drift/KL gate & 0.6709 & \rev{0.1241} & 0 / 2160 / 0 & 1.0000 & 0.0000 \\
+\rev{Confidence-map gate} & \rev{0.7912} & \rev{0.0039} & \rev{1445 / 715 / 0} & 1.0000 & 0.0000 \\
+\rev{Point rule} & \rev{0.7946} & 0.0004 & \rev{1467 / 693 / 0} & 1.0000 & 0.0000 \\
+\rev{Median-radius margin gate$^{\ddagger}$} & \rev{0.7932} & 0.0018 & \rev{1096 / 331 / 733} & \rev{0.6606} & \rev{0.3394} \\
+KGA calibrated interval gate & \rev{0.7932} & 0.0018 & \rev{1094 / 328 / 738} & \rev{0.6583} & \rev{0.3417} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Systematic comparison of nine decision rules: directional errors and benefit capture (same $N = 2{,}160$ Tent panel as above). $\FAu = \PP[\ADAPT, B \le 0]$ (divides by $N = 2{,}160$); $\FAc$ divides by \ADAPT{} count (undefined when $\ADAPT = 0$). $\FFu = \PP[\FREEZE, B \ge 0]$ (divides by $N$); $\FFc$ divides by \FREEZE{} count. Nonpos.\ adapt $=$ fraction of $B \le 0$ cells (\rev{$N_{B \le 0} = 719$}; \rev{$N_{B<0} = 712$}, $N_{B=0} = 7$) that received \ADAPT, satisfying \rev{$\FAu \times N = \text{Nonpos.\ adapt} \times 719$}. Positive benefit captured is the fraction of oracle positive adaptation benefit preserved: $\sum_{i : g_i = \ADAPT}\max(0, B_i) / \sum_{i=1}^N \max(0, B_i)$; forgone is $1 - \text{captured}$. KGA executed \ADAPT{} on 1,094 of \rev{1,441} helpful cells (\rev{75.9\%} cell capture), \rev{freezing on one of the others and abstaining on the rest,} where empirical intervals overlap zero; zero nonpositive cells received \ADAPT{} ($\FAu = 0.0000$). \rev{$^{\ddagger}$As in Table~\ref{tab:nine-rules}.}}
+\label{tab:nine-rules-err}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrrr}
+\toprule
+Policy & $\FAu$ & $\FAc$ & $\FFu$ & $\FFc$ & Nonpos.\ adapt & Benefit captured & Benefit forgone \\
+\midrule
+Always adapt & \rev{0.3329} & \rev{0.3329} & 0.0000 & -- & 1.0000 & 1.0000 & 0.0000 \\
+Always freeze & 0.0000 & -- & \rev{0.6704} & \rev{0.6704} & 0.0000 & 0.0000 & 1.0000 \\
+Confidence gate & \rev{0.2500} & \rev{0.2946} & \rev{0.0708} & \rev{0.4679} & \rev{0.7510} & \rev{0.9957} & \rev{0.0043} \\
+Entropy gate & \rev{0.2481} & \rev{0.2958} & \rev{0.0787} & \rev{0.4885} & \rev{0.7455} & 0.9948 & 0.0052 \\
+Drift/KL gate & 0.0000 & -- & \rev{0.6704} & \rev{0.6704} & 0.0000 & 0.0000 & 1.0000 \\
+\rev{Confidence-map gate} & \rev{0.1102} & \rev{0.1647} & \rev{0.1111} & \rev{0.3357} & \rev{0.3310} & \rev{0.9892} & \rev{0.0108} \\
+\rev{Point rule} & \rev{0.0417} & \rev{0.0613} & \rev{0.0310} & \rev{0.0967} & \rev{0.1252} & 0.9989 & 0.0011 \\
+\rev{Median-radius margin gate$^{\ddagger}$} & 0.0000 & 0.0000 & \rev{0.0009} & \rev{0.0060} & 0.0000 & \rev{0.9856} & \rev{0.0144} \\
+KGA calibrated interval gate & 0.0000 & 0.0000 & \rev{0.0005} & \rev{0.0030} & 0.0000 & \rev{0.9854} & \rev{0.0146} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsubsection{Independent-Checkpoint Diagnostics and Calibration Audit}\label{sec:indep-ckpt}
+
+\paragraph{Historical routing qualification.} Table~\ref{tab:indep-models} retains historical reported aggregates. Recovered per-cell records preserve the fold identities of the outcome-disjoint replay (``B6''), 108 per-cell predictions/radii/actions and aligned AETTA/LOO/B6 decisions. All input \rev{checksums} match the saved files; independent arithmetic checks reproduce the B6 action counts and point regrets without refitting. The producer log also reports 108 outcome-perturbation checks; those historical fitting tests were not rerun in this release pass.
+
+A separate limitation remains: each B6 fold uses eight calibration residuals. At $\alpha = 0.10$, the exact split-conformal rank is $\lceil 9(0.9)\rceil = 9$, exceeding the available eight. The historical producer clipped that rank to eight and used the maximum residual. Its finite radii therefore do not establish nominal 90\% split-conformal coverage. The recovered point estimates are descriptive retrospective results, not exact-rank or prospective confirmation. \rev{Section~\ref{sec:add-checkpoint} reports an analysis of the same panel with 36 calibration cells and an exact rank.}
+
+A separate helpful-only presentation on the same three checkpoints (36 uniformly helpful conditions) is not reported: its evaluator used measured frozen accuracy as a label-derived feature, no recovered record establishes that evaluator as the producer of the historical values, and the associated zero-shot gate-transfer summary lacks per-cell decisions and transfer \rev{records}. Only the mixed-sign panel, whose per-cell decisions and split \rev{records} were recovered, is retained below.
+
+The \rev{list of checkpoints in the repository} verifies that CIFAR-10 evaluations in the original panel originate from a single source model checkpoint (ResNet-18, clean test accuracy 0.8737). The evaluation seeds in historical controlled grids represent stream/order permutations over this shared initial checkpoint rather than independently initialized and trained neural networks. To address this, we executed an independent source-model replication suite. Two independent ResNet-18 models were trained from scratch with distinct random initializations (seeds 101 and 102) \rev{with the same optimizer and learning-rate schedule (SGD with OneCycleLR) for 12 epochs}, achieving clean test accuracies of 0.8953 and 0.8956. \rev{The recipe is not that of the original model in every point (Section~\ref{sec:rep-design}). The full 2,160-cell grid is repeated on both models in Section~\ref{sec:replication}.}
+
+We then evaluated Tent adaptation across six representative corruptions (gaussian noise, gaussian blur, fog, contrast, pixelate, jpeg compression) at moderate and severe shifts (severities 3 and 5) across three stream seeds (0, 1, 2) across all three source models (108 condition cell runs total). An empirical variance decomposition reveals a mean between-model standard deviation of $\sigma_{\text{between}} = 0.0211$ (2.11\%) compared to a within-model stream ordering standard deviation of $\sigma_{\text{within}} = 0.00135$ (0.14\%), yielding a standard deviation ratio of $\sigma_{\text{between}}/\sigma_{\text{within}} = 15.60\times$. Across the three evaluated source models, adaptation-benefit direction was consistent away from the near-zero region, while absolute benefit magnitude exhibited nontrivial model-to-model variation.
+
+To evaluate whether KGA reproduces selective adapt-versus-freeze routing across independently trained checkpoints when harmful adaptation is genuinely present, Panel~\rev{A} of Table~\ref{tab:indep-models} reports a historical 36-condition mixed-sign paired-outcome panel deliberately containing 39--42\% negative-benefit conditions ($\Delta < 0$, severe collapse induced by single-class or class-imbalanced streaming under small/tiny batches on mild shifts); separately, 11--14\% of conditions had absolute measured benefit within 1 percentage point of zero ($|\Delta| \le 0.01$). Away from this near-zero margin ($|\Delta| > 0.01$), the sign of adaptation benefit was strictly consistent across all three independently initialized checkpoints, whereas three low-margin mild-shift conditions exhibited minor sign flips across model initializations (e.g., $|\Delta| \le 0.0075$ on mild defocus blur, contrast, and fog), illustrating that routing margins can be checkpoint-specific. Because peer-dependent leave-one-out (LOO) calibration does not automatically inherit ordinary split-conformal coverage theorems, we report empirical cell metrics descriptively. The historical summaries report that exact-rank leave-one-out empirical residual KGA routing achieves lower point oracle regret than both fixed baselines on each evaluated checkpoint: $R_{\text{KGA}} = 0.08\%$ on Model 0 (vs.\ $R_{\text{AF}} = 12.67\%$, $R_{\text{AA}} = 1.39\%$), $R_{\text{KGA}} = 0.09\%$ on Model 101 (vs.\ $R_{\text{AF}} = 14.12\%$, $R_{\text{AA}} = 1.01\%$), and $R_{\text{KGA}} = 0.23\%$ on Model 102 (vs.\ $R_{\text{AF}} = 13.71\%$, $R_{\text{AA}} = 1.01\%$). The unconditional observed false adapt rate remained low across all checkpoints ($\FAu = 0.0000$ on Model 0, 0.0278 on Model 101, and 0.0000 on Model 102, below the nominal $\alpha = 0.10$ benchmark threshold), while actively rejecting harmful updates via 5--9 \FREEZE{} and 9--13 \ABSTAIN{} decisions. Recovered aligned per-cell decisions reproduce this point-regret ordering across the three checkpoints. They do not independently establish original fitted-model/environment identity or prospective transfer.
+
+\subsubsection{Published Baseline Reproducibility Audit and Historical Scope}\label{sec:baseline-audit}
+
+We surveyed third-party published baseline implementations. Native Kim et al.\ (TTA/ALine) source \cite{r51} was unavailable in the recorded comparison; this does not establish why the advertised repository was unavailable. \rev{The comparison below uses an earlier port of AETTA on three checkpoints. Section~\ref{sec:pubbase} uses a second implementation, with dropout after each residual stage, and further published estimators on the main CIFAR-10-C grid.}
+
+To provide a synchronized head-to-head comparison against a closely related comparator on the exact same conditions, we evaluated a deployment recovery decision rule built from \rev{our port of the AETTA accuracy estimator \cite{r18}, with one dropout layer before the classifier,} across all 36 conditions of the mixed-sign panel across all three independent ResNet-18 source checkpoints (108 evaluations total; Table~\ref{tab:indep-models}, Panel~\rev{B}). The comparison equalizes source model, adapted candidate, target conditions, evaluation records, and test-time label access, but not the development-information budget: KGA uses historical labeled shift outcomes for benefit-model fitting and calibration, whereas \rev{the AETTA-based rule uses a label-free accuracy estimate. The port uses 10 MC-dropout draws ($p = 0.4$)}, and the deployment recovery decision rule retains updates (\adapt) only if post-adaptation accuracy is estimated not to degrade relative to the frozen model ($\hat a_{\text{adapt}} \ge \hat a_{\text{frozen}}$) and estimated accuracy remains above the absolute hard-reset threshold ($100 \times \hat a_{\text{adapt}} \ge 20.0$); otherwise the model recovers to the frozen state (\freeze). \rev{The threshold of 20\% is that of the AETTA paper. The published rule compares recent with earlier estimates; the comparison with the frozen model is ours.}
+
+As documented in Table~\ref{tab:indep-models} (Panel~\rev{B}): (1) Under leave-one-out calibration (within-model leave-one-condition-out calibration on the evaluated checkpoint, which pools peer cells from the same model), KGA achieves lower point oracle regret than the AETTA-based rule across every evaluated model: 0.08\% vs.\ 0.36\% on Model 0, 0.09\% vs.\ 0.18\% on Model 101, and 0.23\% vs.\ 0.36\% on Model 102 (a regret advantage of $+0.09$ to $+0.28$ pp), translating to higher realized test accuracy. The point ordering replicated across all three independently trained checkpoints; with three model instances, we treat this as replication evidence rather than population-level inference over model training. (2) \rev{This rule has no uncertainty margin, and our port simplifies the estimator. The port misjudges several severe collapse conditions, with} 4--5 observed false adaptations per model. Consequently, under the same descriptive 0.10 benchmark threshold used to summarize KGA, the AETTA-based rule yielded observed $\FAu = 0.1111$--$0.1389$ across the three checkpoints (0.1389 on Model 0, 0.1111 on Model 101, and 0.1389 on Model 102). (3) In contrast, under LOO calibration, KGA leverages empirical residual calibration to abstain on borderline conditions (issuing 9--13 \abstain{} decisions), with zero observed false adaptations on Models 0 and 102 ($\FAu = 0.0000$) and one on Model 101 ($\FAu = 0.0278$, overall observed $\FAu \le 0.0278$), while achieving lower point oracle regret than the AETTA-based rule and both fixed baselines. The recovered aligned record includes KGA decisions as well as AETTA actions. Historical fitted-model/environment identity and coverage limitations remain as stated in Section~\ref{sec:indep-ckpt}.
+
+\paragraph{Outcome-disjoint calibration replay (B6).} The compact replication above uses peer-dependent LOO calibration, which does not automatically inherit ordinary split-conformal coverage theorems. The saved B6 summary describes an additional retrospective replay of the same mixed-sign panel using three-way outcome-disjoint cross-fitting (Protocol~B variant, $K = 3$ folds, $\alpha = 0.10$) directly on the saved $Z$ feature vectors and measured outcomes $B$ archived in the replication records, without any neural-network retraining. Its stated construction partitions each score-fold complement into disjoint fit and calibration subsets. Recovered per-cell decisions and fold \rev{records} verify the saved arithmetic and disjoint score/fit/calibration membership. They do not independently verify the original fitted-model/environment identity. Each fold has eight calibration residuals, and the historical producer clips the required rank nine to eight; this replay therefore supports descriptive point results, not nominal 90\% split-conformal coverage. Reported results:
+\begin{itemize}[leftmargin=*]
+\item Model 0: A/F/U = 14/2/20; $\FAu = 0.0000$; regret 0.0114 vs.\ always-adapt 0.0139 and always-freeze 0.1267.
+\item Model 101: A/F/U = 17/0/19; $\FAu = 0.0000$; regret 0.0023 vs.\ always-adapt 0.0101 and always-freeze 0.1412.
+\item Model 102: A/F/U = 14/0/22; $\FAu = 0.0000$; regret 0.0046 vs.\ always-adapt 0.0101 and always-freeze 0.1371.
+\end{itemize}
+Under outcome-disjoint calibration, KGA recorded zero observed false adaptations ($\FAu = 0.0000$) across all three checkpoints and achieved lower point oracle regret than both fixed policies ($R_{\text{AF}} = 12.67$--$14.12\%$, $R_{\text{AA}} = 1.01$--$1.39\%$). Compared with the \rev{AETTA-based} recovery rule, B6 cross-fitting achieves lower regret than both fixed policies ($R_{\text{KGA}} < R_{\text{AA}} < R_{\text{AF}}$) but exhibits an empirical tradeoff: B6 incurs higher point regret (0.23--1.14\% vs.\ 0.18--0.36\%, a regret gap of $-0.78$ to $-0.05$ pp relative to \rev{that rule}: $-0.78$ pp on Model 0, $-0.05$ pp on Model 101, $-0.10$ pp on Model 102) with substantially lower observed false-adaptation exposure (zero observed false adaptations across all models vs.\ 4--5 observed false adaptations committed by \rev{the AETTA-based rule}, $\FAu = 0.0000$ vs.\ 0.1111--0.1389). These B6 aggregates describe a retrospective replay, not a prospective experiment or an exact-rank coverage guarantee; recovered per-cell records support their arithmetic.
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{Independent source-model KGA routing evaluation and \rev{comparison with an AETTA-based rule}. Evaluation across three independently trained ResNet-18 source checkpoints ($N = 36$ cells per model; Model 0 \rev{reference} seed 0, Model 101 independent seed 101, Model 102 independent seed 102). \textbf{Panel~\rev{A}} reports the balanced mixed-sign replication panel deliberately containing 39--42\% negative-benefit conditions ($\Delta < 0$); separately, 11--14\% of conditions had absolute measured benefit within 1 percentage point of zero ($|\Delta| \le 0.01$). Under leave-one-out (LOO) empirical residual calibration (within-model leave-one-condition-out calibration on the evaluated checkpoint, peer-dependent calibration pooling the 35 companion conditions from the same evaluated model checkpoint; not a cross-checkpoint transfer certificate), KGA achieved lower point oracle regret than both always freeze ($R_{\text{AF}} = 12.67$--$14.12\%$) and always adapt ($R_{\text{AA}} = 1.01$--$1.39\%$) on each checkpoint ($R_{\text{policy}} = 0.08$--$0.23\%$, $\FAu \le 0.0278$). \textbf{Panel~\rev{B}} compares KGA against \rev{a recovery rule built on our port of the AETTA estimator (Lee et al., CVPR 2024), with one dropout layer before the classifier; rows marked AETTA refer to this rule,} under both within-model LOO and 3-way outcome-disjoint cross-fitting (B6). Under LOO, KGA achieves lower point oracle regret than AETTA (0.08--0.23\% vs.\ 0.18--0.36\%). Under B6, KGA achieves lower regret than both fixed policies on every model but higher point regret than AETTA (0.23--1.14\% vs.\ 0.18--0.36\%) with reduced false-adaptation exposure ($\FAu = 0.0000$ across all models, vs.\ 4--5 observed false adaptations committed by AETTA, $\FAu = 0.1111$--$0.1389$). \rev{The B6 radii use a calibration rank clipped to eight of the nine required at $\alpha = 0.10$, so they do not establish nominal 90\% coverage.}}
+\label{tab:indep-models}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrrrrrc}
+\toprule
+Source model & $a_{\text{clean}}$ & $n$ & $a_0$ & $a_{\text{cand}}$ & $R_{\text{AF}}$ & $R_{\text{AA}}$ & $a_{\text{policy}}$ & $R_{\text{policy}}$ & $\FAu$ & A/F/U \\
+\midrule
+\multicolumn{11}{l}{\emph{Panel \rev{A}: mixed-sign replication panel (39--42\% negative-benefit conditions, $\Delta \lessgtr 0$), KGA LOO}} \\
+Model 0 (\rev{reference}) & 87.37\% & 36 & 68.42\% & 79.71\% & 12.67\% & 1.39\% & 81.01\% & 0.08\% & 0.0000 & 18/9/9 \\
+Model 101 (independent) & 89.53\% & 36 & 68.58\% & 81.69\% & 14.12\% & 1.01\% & 82.61\% & 0.09\% & 0.0278 & 19/5/12 \\
+Model 102 (independent) & 89.56\% & 36 & 69.09\% & 81.78\% & 13.71\% & 1.01\% & 82.57\% & 0.23\% & 0.0000 & 17/6/13 \\
+\midrule
+\multicolumn{11}{l}{\emph{Panel \rev{B}: comparison with the \rev{AETTA-based rule} (AETTA vs.\ KGA LOO and KGA B6 disjoint)}} \\
+Model 0 (AETTA) & -- & 36 & 68.42\% & 79.71\% & 12.67\% & 1.39\% & 80.74\% & 0.36\% & 0.1389 & 26/10/0 \\
+Model 0 (KGA LOO) & 87.37\% & 36 & 68.42\% & 79.71\% & 12.67\% & 1.39\% & 81.01\% & 0.08\% & 0.0000 & 18/9/9 \\
+Model 0 (KGA B6 disjoint) & 87.37\% & 36 & 68.42\% & 79.71\% & 12.67\% & 1.39\% & 79.96\% & 1.14\% & 0.0000 & 14/2/20 \\
+Model 101 (AETTA) & -- & 36 & 68.58\% & 81.69\% & 14.12\% & 1.01\% & 82.52\% & 0.18\% & 0.1111 & 24/12/0 \\
+Model 101 (KGA LOO) & 89.53\% & 36 & 68.58\% & 81.69\% & 14.12\% & 1.01\% & 82.61\% & 0.09\% & 0.0278 & 19/5/12 \\
+Model 101 (KGA B6 disjoint) & 89.53\% & 36 & 68.58\% & 81.69\% & 14.12\% & 1.01\% & 82.47\% & 0.23\% & 0.0000 & 17/0/19 \\
+Model 102 (AETTA) & -- & 36 & 69.09\% & 81.78\% & 13.71\% & 1.01\% & 82.43\% & 0.36\% & 0.1389 & 26/10/0 \\
+Model 102 (KGA LOO) & 89.56\% & 36 & 69.09\% & 81.78\% & 13.71\% & 1.01\% & 82.57\% & 0.23\% & 0.0000 & 17/6/13 \\
+Model 102 (KGA B6 disjoint) & 89.56\% & 36 & 69.09\% & 81.78\% & 13.71\% & 1.01\% & 82.33\% & 0.46\% & 0.0000 & 14/0/22 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Office-Home}
+
+The primary Office-Home row \cite{r29} \rev{covers one candidate, online SAR with aggressive updates, which helped on all 35 cells. KGA regret is 0.0176, below always-freeze (0.0263) and above always-adapt (0.0000), with 10 \adapt{} decisions, none of them wrong, and 25 abstentions. Always adapting is therefore the better policy here, and a panel without a harmful cell cannot show that the gate rejects harm.} The archived protocol does not supply a predeclared uniform stability guarantee for the full-fit versus out-of-fold benefit predictor. \rev{Section~\ref{sec:add-natural} scores all 14 recorded candidates.}
+
+\begin{table}[t]
+\centering\small
+\caption{Office-Home protocols are different experiments, not conflicting versions of one row. Entries are measured accuracy regret to the per-condition oracle; lower is better. \rev{The row is the 54-cell stream-seed replay with fixed SAR; the primary 35-cell row is in Table~\ref{tab:acc-rows}.} A/F/U are \adapt/\freeze/\abstain{} actions.}
+\label{tab:officehome}
+\begin{tabular}{lrlc}
+\toprule
+Protocol & $n$ & Router / Adapt / Freeze & A/F/U \\
+\midrule
+\rev{Stream-seed replay} & 54 & \rev{.0184 / .0009 / .0321} & \rev{16/0/38} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 54-cell Office-Home stream-seed replication \rev{in Tables~\ref{tab:acc-rows} and~\ref{tab:officehome}} has KGA regret \rev{0.0184 versus 0.0009 for always-adapt and 0.0321 for always-freeze; the update helped on 48 of the 54 cells, and always adapting is again the better policy}. The three run seeds do not record independent checkpoint identities, so the comparison remains descriptive.
+
+\rev{\paragraph{A simpler rule with lower regret than KGA on this panel.} On the same 54 cells, the rule ``serve the SAR candidate only if its recorded update norm is exactly zero, and freeze otherwise'' has regret 0.0108. This is lower than KGA (0.0184) and always-freeze (0.0321), but higher than always-adapt (0.0009). We do not propose the rule as a method. It was found after the outcomes had been examined.}
+
+\removednote{Removed in revision: the 15-cell Office-Home audit over five source checkpoints.}
+
+\removednote{Removed in revision: the sections on Camelyon17 (with Table S15 of the submitted version) and on RxRx1.}
+
+\subsection{iWildCam}
+
+iWildCam \cite{r25} is not assigned a \rev{final} numerical row. The archived scorer used scikit-learn macro-F1, which averages prediction-only classes, rather than the official WILDS metric, which averages labels present in the target truth. The archived runtime, sample identities, and target population were not \rev{fixed} under the current \rev{rules}, so its diagnostic scores and routing actions remain \rev{usable for checking only}. A pinned rerun with the official metric, \rev{fixed} sample identifiers, and a \rev{checksum of the target population} is required before \rev{a numerical row can be assigned}. The older binary dominance flag and the later replay under the same invalid metric \rev{definition} remain archived only as superseded \rev{records}.
+
+\subsection{Boundary and Transfer Diagnostics}
+
+\removednote{Removed in revision: the section on PACS.}
+
+\subsubsection{ImageNet-R Backbone Breakdown}\label{sec:inr-backbones}
+
+\rev{This panel chooses between frozen networks and involves no test-time adaptation: \ADAPT{} replaces the frozen ResNet-50 by a candidate network of another architecture, also frozen, and \FREEZE{} keeps the ResNet-50.} On the ImageNet-R \cite{r24} ten-backbone panel ($N = 480$ cells over 4 seeds $\times$ 12 conditions), two reporting snapshots exist: (1) the \rev{final consistent} aggregate reported in Tables~\ref{tab:bal-rows} and~\ref{tab:exposure} records KGA regret 0.0136, compared with 0.0064 for always-adapt and 0.0325 for always-freeze, issuing 176 \adapt, 36 \freeze, and 268 \abstain{} decisions (44.2\% commitment) and 3 false adaptations ($\FAu = 0.0063$); (2) a secondary exploratory cross-fitting run recorded KGA regret 0.0150, with 165 \adapt, 29 \freeze, and 286 \abstain{} decisions (40.4\% commitment) and zero false adaptations ($\FAu = 0.0000$). Under both snapshots, no backbone achieves lower KGA regret than each fixed comparator\rev{, and always switching to the candidate network has the lowest regret of the three policies (0.0064). For candidate networks that are mostly worse than the frozen ResNet-50, such as} \rev{EfficientNet-B0} (100\% harmful) and \rev{Swin-T} (60.4\% harmful), KGA improves over always-adapt by serving the frozen model (matching always-freeze), evaluating conservative retention rather than selective routing.
+
+Table~\ref{tab:arch} consolidates the cross-architecture evaluation across five distinct backbone families on the \rev{earlier} ImageNet-R panel (48 conditions each, $\alpha = 0.10$, leave-one-out exact-rank empirical residual routing). The evaluated backbones span Vision Transformers (ViT-B/16, 86.6M parameters; Swin-T, 28.3M), modern convolutional networks (ConvNeXt-T, 28.6M), deep residual networks (ResNet-101, 44.5M), and compound-scaled models (EfficientNet-B3, 12.2M). Across all five architecture families, observed $\FAu$ was at most 0.0208. However, the table also reports the conditional false-\ADAPT{} rate $\FAc$ (false adaptations divided by \ADAPT{} decisions): ViT-B/16 issued only 1 \ADAPT{} decision, which was false ($\FAc = 1.000$); ConvNeXt-T issued 2 \ADAPT{} decisions, 1 of which was false ($\FAc = 0.500$). This illustrates that low $\FAu$ can coexist with high conditional error when the gate issues very few \ADAPT{} decisions. On Swin-T, where 29/48 (60.4\%) conditions are harmful, KGA matches always-freeze at $R_{\text{policy}} = 0.0047$ and substantially outperforms always-adapt ($R_{\text{adapt}} = 0.0117$) with zero false adaptations. On EfficientNet-B3 (48/48 helpful), KGA actively authorizes 26 \adapt{} decisions, achieving $R_{\text{policy}} = 0.0257$ versus $R_{\text{freeze}} = 0.0494$, with $\FAc = 0.000$. This study provides cross-architecture execution and behavioral evidence across five backbone families. Routing behavior varies substantially by architecture and shift regime, and the experiment does not establish uniform regret improvement or prospective architecture-level transfer.
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{Cross-architecture KGA evaluation across 5 distinct backbone families (48 conditions each, \rev{earlier} ImageNet-R panel, $\alpha = 0.10$, leave-one-out exact-rank empirical residual routing). Results provide cross-architecture selective-routing diagnostics; observed $\FAu$ was at most 0.0208 across the five evaluated architecture panels. Routing behavior varies substantially by architecture and shift regime. $\FAc$ (conditional false-\ADAPT{} rate, divides by \ADAPT{} count) can be high when very few \ADAPT{} decisions were issued; ``--'' indicates undefined (zero \ADAPT{} decisions).}
+\label{tab:arch}
+\resizebox{\textwidth}{!}{\begin{tabular}{llrcrrrrcr}
+\toprule
+Architecture & Model family & Params & Help/Zero/Harm & $R_{\text{freeze}}$ & $R_{\text{adapt}}$ & $R_{\text{policy}}$ & $\FAu$ & Actions (A/F/U) & $\FAc$ \\
+\midrule
+ViT-B/16 & Vision Transformer & 86.6M & 43/0/5 & 3.18\% & 0.21\% & 3.19\% & 0.0208 & 1/0/47 & 1.000 \\
+Swin-T & Hierarchical ViT & 28.3M & 17/2/29 & 0.47\% & 1.17\% & 0.47\% & 0.0000 & 0/0/48 & -- \\
+ConvNeXt-T & Modern ConvNet & 28.6M & 39/4/5 & 2.56\% & 0.08\% & 2.49\% & 0.0208 & 2/0/46 & 0.500 \\
+ResNet-101 & Deep Residual & 44.5M & 46/1/1 & 2.91\% & 0.03\% & 2.65\% & 0.0208 & 5/0/43 & 0.200 \\
+EfficientNet-B3 & Compound Scaled & 12.2M & 48/0/0 & 4.94\% & 0.00\% & 2.57\% & 0.0000 & 26/0/22 & 0.000 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsubsection{CIFAR-10.1}
+
+CIFAR-10.1 \cite{r31} matches always-freeze at 0.0017 and is retained as a low-margin cross-seed transfer diagnostic. \rev{This row is for Tent, where KGA never adapted. Its regret of 0.171 percentage points compares with 1.919 for a confidence gate and 1.944 for an entropy gate, and always freezing has exactly the same advantage; EATA and SAR are in Section~\ref{sec:fur-other-panels}.} This pattern alone does not prove structural non-identifiability; weak evidence, low margin, estimator inadequacy, or calibration transfer can produce the same behavior.
+
+\subsection[Scalar Proxies and Component Tests]{\rev{Scalar Proxies and Component Tests}}\label{sec:native}
+
+\removednote{Removed in revision: the native-component comparison on 45 ImageNet-C cells (Table S17 of the submitted version).}
+
+\paragraph{Separation from historical scalar proxies.} The repository also retains an earlier historical head-to-head \rev{result file} on the \rev{fixed} CIFAR-10-C stress stream, whose KGA actions came from an earlier policy and served as developmental history. \rev{It compares KGA with two project-written scalar rules, an entropy-based rule that borrows POEM's betting formula and a confidence-based rule in the style of AETTA, called the ``POEM-style'' and ``AETTA-style'' rules below. They are not executions of those methods and are not external-method evidence. A rerun of that comparison with the prior policy on the recomputed Tent records gives the following mean regrets: KGA $= 0.0016$, ``AETTA-style'' rule $= 0.0073$, ``POEM-style'' rule $= 0.0088$, always-adapt $= 0.0079$, always-freeze $= 0.1241$. Applying the two rules to the recomputed records and scoring them against the current Protocol~B KGA policy on the same 2,160 cells gives mean regrets of 0.0088 for the ``POEM-style'' rule ($\FAu = 0.2463$), 0.0073 for the ``AETTA-style'' rule ($\FAu = 0.2412$), and 0.0018 for KGA ($\FAu = 0.0000$ in the reported fold assignment, 65.8\% commitment). Under the convention $G_b = R_b - R_{\text{KGA}}$ (positive values favor KGA), the gaps for Tent are $+0.699$ percentage points for the ``POEM-style'' rule (95\% bootstrap interval over the six corruption types $[0.477, 0.891]$) and $+0.552$ for the ``AETTA-style'' rule ($[0.209, 0.812]$). For EATA they are $+0.213$ ($[0.010, 0.382]$) and $+0.065$ ($[-0.115, 0.204]$); the second interval includes zero.} For local decision rules, Section~8.3 of the main text (\rev{Table~9}) reports a regenerated Protocol-B comparison across 2,160 CIFAR-10-C rows using fixed policies, scalar evidence rules, and a same-prediction point gate.
+
+\rev{The ``POEM-style'' rule runs a betting martingale on the mean batch entropy of successive conditions and adapts when the martingale signals a shift and adaptation lowers entropy. POEM itself never decides whether to adapt, and it does not aim at lower entropy; our rule borrows only its betting formula. The betting rate is 1.155, where the paper uses 0.0722, and the reference is the lowest quarter of the tested entropies, not source data. With the paper's rate the mean regret is 0.0106 for Tent and 0.0059 for EATA, against 0.0088 and 0.0038 with ours. The ``AETTA-style'' rule computes an error estimate from prediction balance and mean confidence before and after adaptation, and adapts when the estimated accuracy does not fall. The simpler tests of whether entropy decreases or confidence increases are the entropy and confidence gates of Table~\ref{tab:nine-rules}.} These \rev{rules, and the local scalar comparator inspired by TTA/ALine \cite{r51}, are not validated equivalents of AETTA \cite{r18}, POEM \cite{r14} or TTA/ALine. They} do not execute a native protector, accuracy-estimation procedure, or multi-model agreement fit, and cannot substitute for an authentic comparison.
+
+\paragraph{Component engineering smoke tests.} Separate CPU harnesses execute native POEM and AETTA components on a fixed 104-image Gaussian-noise severity-5 stream (batch size 4, separate fresh-process repetitions). POEM used its full pretrained ResNet-50-GN model, 32 clean reference images, and the native 100-sample warmup; a reduced reference set and a disclosed CPU constructor change make this a smoke test, not unchanged upstream-driver execution. \rev{The model took two steps in this test; the paper uses batch size 1 and a quarter of the validation set as reference.} AETTA used the full torchvision ResNet-50 ImageNet V2 checkpoint and its native four-stage dropout estimator with ten draws. All 26 batches reached the native corrected-error cap. These checks removed a blanket CPU-execution objection, but do not establish CUDA/MPS parity, full ImageNet-C coverage, or external-method superiority. \rev{We did not run the full native benchmark on ImageNet-C:} the official POEM release omits a required model file\rev{, which is public in the SAR repository, and its scripts need a CUDA device and loop over fixed corruption lists.}
+
+The standalone head-to-head analysis script uses the repository's disjoint fit/calibration/score construction (Protocol~B). A synthetic 40-cell regression reruns the full gate calculation after perturbing each scored outcome and confirms that predictions, radii, interval endpoints, and actions remain invariant. Saved-feature outcome exclusion confirms computational separation, but does not establish exchangeability of dependent corruption cells or population coverage under future shifts.
+
+\removednote{Removed in revision: the section on the So2Sat-LCZ42 studies.}
+
+\subsection{Withdrawn Development Proxy for the Population Budget}\label{sec:withdrawn-proxy}
+
+K-Bound characterizes population benefit over a declared residual class $\calC_\beta$. KGA instead predicts measured evaluation-cell benefit $\Dcell$ and uses a separately calibrated residual interval. Its direct mathematical action implication is Proposition~2 of the main text, conditional on coverage for that declared target. It neither estimates the population residual budget $\beta$ nor numerically evaluates the population frontier. Section~\ref{sec:bridge} gives a separate population-transfer implication requiring an additional sampling-error bound $b(m,\delta)$ and an enlarged radius $\varepsilon + b$. The currently reported transductive benchmark panels do not establish these additional premises.
+
+\rev{An earlier version of this analysis} used a development-domain benefit-scale proxy as a surrogate for $\beta$. \rev{Its sweep has since been recovered and rerun (Section~\ref{sec:fur-proxy}). The ranges reported in that draft (1.4--50$\times$ undersizing, 24--73\% proxy interval violations, and 0.4--16.6\% decision errors on CIFAR-10-C) were reproduced on its panel; on the current panel they are 1.3--6.6$\times$, 26--68\% and 0.3--16.6\%. They do not corroborate the evidence-fibre theorem.} They represent the operational failure of a development-based proxy heuristic, not a verified numerical measurement of latent theoretical-class violations on evaluation cells. This estimation route is completely withdrawn. \rev{Section~\ref{sec:add-realgrid} also declares a benefit-scale budget from development cells, but as the largest of five percentiles, each from a held-out corruption type. It rests on the assumption that the scored type resembles those five, and it covered the residual on 93--97\% of cells.} A credible budget $\beta$ must come from domain knowledge, a declared coupling, or historical labeled deployments under an explicit transfer assumption \rev{(Section~\ref{sec:fur-episode} measures how far this goes on the recorded cells)}. Setting $\beta = 0$ assumes zero target disagreement-conditional residual; it is not a safe default.

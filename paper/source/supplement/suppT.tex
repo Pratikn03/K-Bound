@@ -1,0 +1,528 @@
+\begingroup\color{\revcolor}\captionsetup{font={small,color=\revcolor}}
+\section{Further Statements on the Frontier}\label{sec:further-frontier}
+
+The statements of Sections~\ref{sec:ff-multiclass} and~\ref{sec:ff-definable} are elementary consequences of the label-kernel freedom behind Theorem~2 of the main text: the target labels on the disagreement region can be reassigned without changing any label-free observable. Section~\ref{sec:ff-approx} adds a standard two-point argument for evidence laws that nearly match. The later subsections give a cost-weighted rule for the declared class (Section~\ref{prop:passa-t1-sec}), the frontier for squared loss (Section~\ref{sec:passa-t2}), an account of where the bound $\beta$ can come from (Section~\ref{sec:passa-t3}) and a computable budget under a declared smooth residual (Section~\ref{sec:passa-t4}); the last two also use standard concentration and divergence bounds. The statements of Sections~\ref{sec:ff-multiclass}--\ref{sec:ff-approx} are not machine-checked, with one exception. The exchange of the two predicted labels in Proposition~\ref{prop:definable}, and the existence of the opposite-benefit law in its part~(i), correspond to the Lean declaration \texttt{evidence\_definable\_opposite\_target}, which covers evidence computed from a single input draw. Proposition~\ref{prop:passa-t5-regret} and all statements of Sections~\ref{prop:passa-t1-sec}--\ref{sec:passa-t4} are not machine-checked. Proposition~\ref{prop:mcfrontier} covers the accuracy-scale rule of Section~\ref{sec:add-realgrid} at population level only. Sampling error within a cell and a margin fitted on labeled history are outside it.
+
+\paragraph{Conventions.} The labels $Y$ take values in a finite or countable set, the loss is 0/1, and $f_0, f_a$ are fixed measurable predictors with disagreement region $D = \{x : f_0(x) \ne f_a(x)\}$. The benefit of a target law $P$ is $\Delta(P) = \PP_P(Y = f_a(X)) - \PP_P(Y = f_0(X))$. As in Section~5 of the main text, $W$ is all the label-free evidence. We assume that the law of $W$ depends on the target law only through its input marginal. This holds for an i.i.d.\ batch together with source or calibration samples whose laws are fixed. It fails for a batch composed according to the unobserved labels, for example one drawn from a single class. Some stream compositions of the corruption grids are of this kind. Soundness is meant as in Definition~3 of the main text, with the class named in each statement in place of $\calC_\beta$. A label-free rule is a function of $W$ and of independent randomization with the same law under every target law. The superscript b marks quantities on the benefit scale, as in Section~\ref{sec:add-realgrid}.
+
+\subsection{The Frontier on the Benefit Scale for Any Number of Classes}\label{sec:ff-multiclass}
+
+\begin{proposition}[Benefit-scale frontier]\label{prop:mcfrontier}
+Fix the input marginal $\mu_T$ with $d = \mu_T(D) > 0$. Let $M^{\mathrm{b}} \in \Rr$ be determined by the label-free evidence law, let $\beta^{\mathrm{b}} \ge 0$ be declared, and let $\calC^{\mathrm{b}}$ contain every target law with input marginal $\mu_T$ and $|\Delta - M^{\mathrm{b}}| \le \beta^{\mathrm{b}}$, with no other restriction on the label kernel.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Feasible benefits.} The set of benefits attained on $\calC^{\mathrm{b}}$ is
+\[
+\big[\max\{-d,\ M^{\mathrm{b}} - \beta^{\mathrm{b}}\},\ \min\{d,\ M^{\mathrm{b}} + \beta^{\mathrm{b}}\}\big],
+\]
+which is nonempty if and only if $|M^{\mathrm{b}}| \le d + \beta^{\mathrm{b}}$.
+\item \emph{Strict-commitment iff.} If $\calC^{\mathrm{b}}$ is nonempty, \adapt{} is uniformly directionally sound over it if and only if $M^{\mathrm{b}} > \beta^{\mathrm{b}}$, and \freeze{} if and only if $M^{\mathrm{b}} < -\beta^{\mathrm{b}}$. If $|M^{\mathrm{b}}| < \beta^{\mathrm{b}}$, both strict signs are attained. If $|M^{\mathrm{b}}| = \beta^{\mathrm{b}}$, zero benefit is attained.
+\item \emph{Abstention.} If $|M^{\mathrm{b}}| \le \beta^{\mathrm{b}}$ and $\alpha \in (0,\tfrac12)$, every label-free rule $g$ that satisfies $\PP[g = \adapt, \Delta \le 0] \le \alpha$ and $\PP[g = \freeze, \Delta \ge 0] \le \alpha$ under every law in $\calC^{\mathrm{b}}$ abstains with probability at least $1 - 2\alpha$ under every law in $\calC^{\mathrm{b}}$.
+\item \emph{Contrast form.} Let $c : \calX \to [-1,1]$ be a fixed measurable score for the accuracy difference, and set
+\[
+M_c = \E[c(X) \mid D], \qquad \gamma_c = \E\big[\PP(Y = f_a(X) \mid X) - \PP(Y = f_0(X) \mid X) - c(X) \,\big|\, D\big].
+\]
+Then $\Delta = d\,(M_c + \gamma_c)$. For $\beta_c \ge 0$ the class $|\gamma_c| \le \beta_c$ is $\calC^{\mathrm{b}}$ with $M^{\mathrm{b}} = d M_c$ and $\beta^{\mathrm{b}} = d \beta_c$. It is never empty, its feasible benefits are $d\,[\max\{-1, M_c - \beta_c\}, \min\{1, M_c + \beta_c\}]$, and some strict action is sound if and only if $|M_c| > \beta_c$, in the direction of $M_c$.
+\end{enumerate}
+With two classes and $c = 2s - 1$ one has $M_c = 2M$ and $\gamma_c = 2\gamma$, so (iv) with $\beta_c = 2\beta$ gives the feasible benefits and the strict-commitment iff of Theorem~2 of the main text.
+\end{proposition}
+
+\begin{proof}
+Write $L(x) = \PP(Y = f_a(x) \mid X = x) - \PP(Y = f_0(x) \mid X = x)$. Off $D$ the two predictions agree and $L = 0$, so $\Delta = \E[L(X)\mathbf 1\{X \in D\}] = d\,\E[L(X) \mid D]$. On $D$ the two predicted labels are distinct, so $L \in [-1,1]$ and $\Delta \in [-d,d]$ for every label kernel.
+
+(i) Containment follows from $|\Delta| \le d$ and the definition of the class. Conversely, let $v$ lie in the stated interval and put $z = v/d \in [-1,1]$. On $D$ assign conditional mass $(1+z)/2$ to $Y = f_a(x)$ and $(1-z)/2$ to $Y = f_0(x)$, and use any fixed kernel off $D$. This is a measurable label kernel with $L = z$ on $D$. Hence $\Delta = v$, and since $|v - M^{\mathrm{b}}| \le \beta^{\mathrm{b}}$ the law belongs to $\calC^{\mathrm{b}}$. The interval is the intersection of $[-d,d]$ with $[M^{\mathrm{b}} - \beta^{\mathrm{b}}, M^{\mathrm{b}} + \beta^{\mathrm{b}}]$, which is nonempty exactly when $M^{\mathrm{b}} - \beta^{\mathrm{b}} \le d$ and $M^{\mathrm{b}} + \beta^{\mathrm{b}} \ge -d$, that is, when $|M^{\mathrm{b}}| \le d + \beta^{\mathrm{b}}$.
+
+(ii) A nonempty class attains both endpoints, so \adapt{} is sound if and only if the lower endpoint is positive, and \freeze{} if and only if the upper endpoint is negative. Since $d > 0$, the first holds if and only if $M^{\mathrm{b}} > \beta^{\mathrm{b}}$ and the second if and only if $M^{\mathrm{b}} < -\beta^{\mathrm{b}}$. If $|M^{\mathrm{b}}| < \beta^{\mathrm{b}}$, the lower endpoint is negative and the upper one positive. If $|M^{\mathrm{b}}| = \beta^{\mathrm{b}}$, the interval contains zero.
+
+(iii) By (i) the class contains a law with $\Delta = 0$. Under that law both error events occur whenever the rule commits, so each strict action has probability at most $\alpha$. All laws in the class have the input marginal $\mu_T$, so by assumption $W$, and hence the action, has the same law under each of them.
+
+(iv) By the first paragraph $M_c + \gamma_c = \E[L(X) \mid D] = \Delta/d$, so $|\gamma_c| \le \beta_c$ is equivalent to $|\Delta - dM_c| \le d\beta_c$. Since $|M_c| \le 1$, the class is nonempty by (i). The rest is (i) and (ii) divided by $d$. With two classes $L = 2\eta_a - 1$ on $D$, hence $\gamma_c = \E[2\eta_a(X) - 1 - (2s(X) - 1) \mid D] = 2\gamma$ and $M_c = 2\,\E[s(X) \mid D] - 1 = 2M$.
+\end{proof}
+
+The restriction to two classes is not needed once the margin predicts the difference between the two accuracies and not the accuracy of the candidate alone. With more than two classes a score for the candidate alone does not serve both directions. A candidate accuracy above one half on $D$ still implies positive benefit, but a low one does not imply harm, because both models may be wrong. If $|M^{\mathrm{b}}| > d + \beta^{\mathrm{b}}$ the class is empty and the declared budget contradicts the label-free evidence; an implementation should then abstain.
+
+\paragraph{A three-class illustration.}
+This example shows how the sign can be lost when the score of one model alone is used with more than two classes. It is an illustration and not a further result. Let the labels be $\{1,2,3\}$, let $X \sim N(0,1)$, let $f_0 \equiv 1$, and let $f_a = 2$ on $(0,2)$ and $f_a = 1$ elsewhere. Then $D = (0,2)$ and $d = \mu_T(D) = 0.4772$. On $D$ the label probabilities do not depend on $x$; off $D$ let $Y = 1$. Write
+\[
+p_0 = \PP(Y = f_0(X) \mid D), \qquad p_a = \PP(Y = f_a(X) \mid D), \qquad r = 1 - p_0 - p_a ,
+\]
+so that $r$ is the probability on $D$ that both models are wrong. Then
+\[
+\Delta = d\,(p_a - p_0) = d\,(2p_a - 1 + r) = d\,(1 - 2p_0 - r).
+\]
+With two classes $r = 0$, and $d$ and the accuracy of either model on $D$ determine $\Delta$. With three classes, setting $r = 0$ gives the \emph{two-class reading} of an accuracy, $d(2p_a - 1)$ from the candidate and $d(1 - 2p_0)$ from the frozen model. The first is too low by $dr$ and the second too high by $dr$. In the first two rows below the candidate reports confidence $0.45$ in its label on $D$; in the last two the frozen model does. In every row that confidence equals the true accuracy of the model on $D$.
+
+\begin{center}\small
+\begin{tabular}{lccccc}
+\toprule
+Score used & $p_0$ & $p_a$ & $r$ & Two-class reading & True $\Delta$ \\
+\midrule
+candidate, $0.45$ & $0.5225$ & $0.4500$ & $0.0275$ & $-0.048$ & $-0.035$ \\
+candidate, $0.45$ & $0.0275$ & $0.4500$ & $0.5225$ & $-0.048$ & $+0.202$ \\
+\midrule
+frozen, $0.45$ & $0.4500$ & $0.5225$ & $0.0275$ & $+0.048$ & $+0.035$ \\
+frozen, $0.45$ & $0.4500$ & $0.0275$ & $0.5225$ & $+0.048$ & $-0.202$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two rows of each pair have the same input marginal, the same predictors and the same score, and hence the same law of $W$, but opposite benefits. Assumption~1 of the main text requires two classes and does not hold here. If its formulas for $M$ and $\gamma$ are applied to the candidate's score all the same, the second row gives $M = -0.05$ and $\gamma = 0$, and the two-class rule with any $\beta < 0.05$ would freeze an update that helps. In the fourth row the two-class reading of the frozen model's score would adapt to an update that harms.
+
+The errors have a fixed direction when the accuracy itself is known. Suppose there are at least three labels, $d$ is fixed and only $p_a$ is known. The remaining mass $1 - p_a$ can be divided in any way between the label of $f_0$ and the other labels, so $r$ can be any value in $[0, 1-p_a]$ and the compatible benefits are exactly $d\,[2p_a - 1,\ p_a]$. The two-class reading of $p_a$ is therefore the smallest compatible benefit: a positive reading establishes benefit, and a negative one never establishes harm. If only $p_0$ is known, the compatible benefits are exactly $d\,[-p_0,\ 1-2p_0]$ and the reading is the largest of them: a negative reading establishes harm, and a positive one never establishes benefit. A score that differs from the true accuracy has no such guarantee.
+
+Proposition~\ref{prop:mcfrontier}(iv) remains valid for the contrast score $c = 2s - 1$ built from a candidate score $s$. With more than two classes, however, its residual is $\gamma_c = 2\gamma + r$ and not $2\gamma$, where $\gamma = p_a - \E[s(X) \mid D]$, so the budget $\beta_c$ must bound $|2\gamma + r|$. An exactly accurate score, $\gamma = 0$, still needs $\beta_c \ge r$. In the first two rows $M_c = -0.1$, and the budget needed is $0.0275$ in the first and $0.5225$ in the second. A budget that covers both rows leads to abstention.
+
+Proposition~\ref{prop:mcfrontier} does not supply $\beta^{\mathrm{b}}$, and it does not cover macro-F1. The necessity in~(ii) and the bound in~(iii) concern population benefit over the unrestricted class; they say nothing about the measured benefit of a cell. For a measured benefit only the arithmetic remains: if $|\Dcell - M^{\mathrm{b}}| \le \beta^{\mathrm{b}} < |M^{\mathrm{b}}|$, then $\Dcell$ has the sign of $M^{\mathrm{b}}$. When the margin and budget are estimated from labeled history, the budget holds only with some probability, and the probability of a wrong direction is at most the probability that it fails.
+
+\subsection{Assumptions That Label-Free Evidence Can Decide}\label{sec:ff-definable}
+
+For a target law $P$ let $P^{\mathrm{sw}}$ be the law with the same input marginal and the same label kernel, except that on $D$ the conditional masses of $Y = f_a(x)$ and $Y = f_0(x)$ are exchanged. With two classes this replaces $\eta_a$ by $1 - \eta_a$ on $D$.
+
+\begin{proposition}[Classes decided by the evidence law]\label{prop:definable}
+For every target law $P$, $\Law(W \mid P^{\mathrm{sw}}) = \Law(W \mid P)$ and $\Delta(P^{\mathrm{sw}}) = -\Delta(P)$. Consequently:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item Let $\calC$ be a set of target laws such that any two target laws with the same evidence law are either both in $\calC$ or both outside it. If $P \in \calC$ has $\Delta(P) \ne 0$, then $P^{\mathrm{sw}} \in \calC$ has the same evidence law and the opposite benefit. Hence neither strict action is uniformly directionally sound on any nonempty fibre $\calC(z)$.
+\item Suppose instead that a set $\calC$ excludes $P^{\mathrm{sw}}$ for some $P \in \calC$ with $\Delta(P) \ne 0$. Then any label-free test that rejects membership in $\calC$ with probability at most $\delta$ under every law in $\calC$ also rejects with probability at most $\delta$ under $P^{\mathrm{sw}}$, where the benefit is reversed.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The exchange leaves the input marginal unchanged, so by assumption it leaves the law of $W$ unchanged. Off $D$ the two predictions agree and contribute nothing to $\Delta$. On $D$ the difference $\PP(Y = f_a(x) \mid x) - \PP(Y = f_0(x) \mid x)$ changes sign, so $\Delta$ changes sign. For~(i), $P^{\mathrm{sw}}$ has the evidence law of $P$ and hence belongs to $\calC$, and to the same fibre. A nonempty fibre therefore contains either two laws with opposite nonzero benefits or only laws with zero benefit, and in both cases no strict action is sound. For~(ii), the decision of the test is a function of $W$ and independent randomization, so its rejection probability is the same under $P$ and $P^{\mathrm{sw}}$, and under $P \in \calC$ it is at most $\delta$.
+\end{proof}
+
+For two classes, (i) is Lemma~1 of the main text with $\eta_a$ replaced by $1 - \eta_a$, combined with Lemma~2. The condition in~(i) refers to all target laws and not to the members of an already restricted set. The conclusion concerns a strict direction only: zero benefit can be identified without labels when $\mu_T(D) = 0$. An assumption strong enough to fix a strict direction must therefore restrict the target labels in a way that the unlabeled evidence cannot confirm. Such an assumption may still have consequences that unlabeled data can refute, and labeled target data can carry information about it that unlabeled data cannot.
+
+The obstruction needs only two laws, which gives a version of Theorem~2 for restricted classes.
+
+\begin{remark}[Restricted classes]\label{rem:restricted}
+Under Assumption~1 of the main text, fix the observables and let $\mathcal R$ be a nonempty subset of $\calC_\beta$. Suppose that, if $|M| \le \beta$, then $\mathcal R$ contains a law with $\Delta \le 0$ and a law with $\Delta \ge 0$, possibly the same one. Then \adapt{} is uniformly directionally sound over $\mathcal R$ if and only if $M > \beta$, and \freeze{} if and only if $M < -\beta$. If $|M| \le \beta$ and $\alpha \in (0,\tfrac12)$, every label-free rule that satisfies both error bounds of Proposition~\ref{prop:mcfrontier}(iii) under every law in $\mathcal R$ abstains with probability at least $1 - 2\alpha$ under every law in $\mathcal R$.
+
+\emph{Proof.} If $|M| > \beta$, every law in $\mathcal R \subseteq \calC_\beta$ has $\sign\Delta = \sign M$ by Theorem~2(ii); since $\mathcal R$ is nonempty, only the action in the direction of $M$ is sound. If $|M| \le \beta$, the law with $\Delta \le 0$ excludes \adapt{} and the law with $\Delta \ge 0$ excludes \freeze{}. Under the first law \adapt{} is always an error, so it has probability at most $\alpha$; under the second the same holds for \freeze{}. All laws in $\mathcal R$ share the input marginal, so the action probabilities are the same under each of them. \hfill$\square$
+
+It is sufficient for the condition that $\mathcal R$ contains, when $|M| < \beta$, the two laws of Theorem~1 with constant correctness $\tfrac12 \pm \tau$ on $D$ for one $\tau$ with $0 < \tau < \min\{\beta - |M|, \tfrac12\}$, and, when $|M| = \beta$, the law with constant correctness $\tfrac12$. These particular laws are not necessary. The condition is an assumption about $\mathcal R$: we do not show that any realistic deployment class satisfies it. If it fails inside the band, a strict action can be sound there. This remark is not part of the audited formalization of this paper.
+\end{remark}
+
+\subsection{Nearly Matched Evidence}\label{sec:ff-approx}
+
+Corollary~1 of the main text assumes that two target laws with opposite benefits induce exactly the same evidence law. The bound degrades by the distance between the two evidence laws when they differ. Propositions~\ref{prop:approx} and~\ref{prop:passa-t5-regret} rest on a standard two-point total-variation argument; Corollary~1 of Jhawar and Wang \cite{r56} is a version of it for the error of selecting an action and, when every wrong action costs at least a fixed amount, for the regret; the case $a, b \ge L$ of Proposition~\ref{prop:passa-t5-regret} follows from theirs.
+
+\begin{proposition}[Nearly matched evidence]\label{prop:approx}
+Let $\alpha \in [0,\tfrac12)$, let $P^+$ and $P^-$ be target laws with $\Delta(P^+) > 0 > \Delta(P^-)$, and let $V$ be all the label-free evidence that a rule $g$ reads. Let $t = \sup_A |\PP_{P^+}(V \in A) - \PP_{P^-}(V \in A)|$ be the total-variation distance between the laws of $V$ under $P^+$ and $P^-$. If a possibly randomized rule satisfies $\PP_{P^+}[g = \freeze] \le \alpha$ and $\PP_{P^-}[g = \adapt] \le \alpha$, then under each of the two laws
+\[
+\PP[g = \abstain] \ge 1 - 2\alpha - t .
+\]
+As a function of $\alpha$ and $t$ alone the bound cannot be improved when $2\alpha + t \le 1$: for each such $(\alpha,t)$ some pair of evidence laws attains it, although a particular pair may force more abstention. With $t = 0$ it is the bound of Corollary~1 of the main text.
+\end{proposition}
+
+\begin{proof}
+The rule is a function of $V$ and independent randomization with the same law in both worlds. The probability of each action is therefore the mean of one $[0,1]$-valued function of $V$, and it differs between the two worlds by at most $t$. Under $P^+$ this gives $\PP[g = \adapt] \le \alpha + t$, together with $\PP[g = \freeze] \le \alpha$. Under $P^-$ the two bounds are exchanged. The three action probabilities sum to one.
+
+For the second claim let first $t < 1$. Let $V$ take the value $u_+$ with probability $t$ under $P^+$, the value $u_-$ with probability $t$ under $P^-$, and otherwise the common value $u_0$; the distance between these laws is $t$. Let the rule adapt at $u_+$, freeze at $u_-$, and at $u_0$ take each strict action with probability $\alpha/(1-t)$, which is possible because $2\alpha \le 1-t$. Both error probabilities equal $\alpha$, and in both worlds the abstention probability is $(1-t)\big(1 - 2\alpha/(1-t)\big) = 1 - 2\alpha - t$. If $t = 1$, then $\alpha = 0$, and adapting at $u_+$ and freezing at $u_-$ attains the value $0$.
+\end{proof}
+
+Three points limit the use of this bound. First, $V$ must be what the rule actually reads. If it contains the exact population margin and that margin differs between the two worlds, then $t = 1$ and the bound is empty. Second, for a batch $t$ is the distance between the laws of the whole batch, which can grow with the batch size. Third, a test that does not reject equality gives no upper bound on $t$, so we assign no value of $t$ to the conditions of Section~\ref{sec:fur-necessity}.
+
+\paragraph{Regret under nearly matched evidence.}
+Proposition~\ref{prop:approx} bounds how often a rule with small error probabilities must abstain. The next statement bounds the regret of every rule, with no condition on its errors. It is the standard two-point argument (Le Cam's method) applied to the adapt-or-not decision, and we claim no novelty for it. The model pair is fixed, as in the main text; if $f_a$ was produced from an unlabeled batch, the laws of the evidence are conditional on that batch. Both \freeze{} and \abstain{} serve $f_0$. The \emph{population regret} of a rule $g$ under a target law $P$, against the better of the two models, is therefore
+\[
+\mathrm{Reg}_P(g) = \max\{\Delta(P), 0\} - \Delta(P)\,\PP_P[g = \adapt] .
+\]
+
+\begin{proposition}[Regret floor under nearly matched evidence]\label{prop:passa-t5-regret}
+Let $P^+$, $P^-$, $V$ and $t$ be as in Proposition~\ref{prop:approx}, and put $a = \Delta(P^+) > 0$ and $b = -\Delta(P^-) > 0$. Let $g$ be any rule that is a function of $V$ and of independent randomization with the same law under $P^+$ and $P^-$; it may abstain. Then
+\[
+\max\big\{\mathrm{Reg}_{P^+}(g),\ \mathrm{Reg}_{P^-}(g)\big\} \ \ge\ \frac{ab}{a+b}\,(1-t) .
+\]
+In particular, if $a \ge L$ and $b \ge L$ for some $L > 0$, the larger regret is at least $\tfrac{L}{2}(1-t)$. As a function of $a$, $b$ and $t$ alone the bound cannot be improved: for all $a, b \in (0,1]$ and $t \in [0,1]$ some pair of target laws and some rule attain it, although a particular pair may force more regret.
+\end{proposition}
+
+\begin{proof}
+Let $q_+$ and $q_-$ be the probabilities of $g = \adapt$ under $P^+$ and $P^-$. By the definition of regret, $\mathrm{Reg}_{P^+}(g) = a(1-q_+)$ and $\mathrm{Reg}_{P^-}(g) = b\,q_-$. As in the proof of Proposition~\ref{prop:approx}, $q_+$ and $q_-$ are the means of one $[0,1]$-valued function of $V$, so $q_+ - q_- \le t$. A maximum is at least any weighted average, so
+\[
+\max\big\{\mathrm{Reg}_{P^+}(g), \mathrm{Reg}_{P^-}(g)\big\}
+\ge \frac{b\,\mathrm{Reg}_{P^+}(g) + a\,\mathrm{Reg}_{P^-}(g)}{a+b}
+= \frac{ab\,(1 - q_+ + q_-)}{a+b} \ge \frac{ab}{a+b}\,(1-t) .
+\]
+Since $ab/(a+b) = (1/a + 1/b)^{-1}$ is increasing in $a$ and in $b$, it is at least $L/2$ when $a, b \ge L$.
+
+For attainment let the input take the values $u_+, u_-, u_0$ with probabilities $(t, 0, 1-t)$ under $P^+$ and $(0, t, 1-t)$ under $P^-$. Let the labels be binary, let $f_0$ and $f_a$ disagree at all three points, and let the candidate be correct with probability $(1+a)/2$ at every input under $P^+$ and $(1-b)/2$ under $P^-$. The benefits are $a$ and $-b$. Let $V$ be one input draw; the distance is then $t$. The rule that adapts at $u_+$, does not adapt at $u_-$, and adapts at $u_0$ with probability $a/(a+b)$ has $1 - q_+ = (1-t)\,b/(a+b)$ and $q_- = (1-t)\,a/(a+b)$, so both regrets equal $ab(1-t)/(a+b)$.
+\end{proof}
+
+With $t = 0$ this applies inside the band of Theorem~2 of the main text. If $|M| < \beta$, part~(v) of that theorem gives two laws in $\calC_\beta$ with benefits $a = 2d\min\{\tfrac12, \beta + M\}$ and $-b = -2d\min\{\tfrac12, \beta - M\}$. They share the input marginal and hence the evidence law, so every label-free rule has regret at least $ab/(a+b) \ge d\min\{\tfrac12, \beta - |M|\}$ under some law in $\calC_\beta$. The value $ab/(a+b)$ is exact for this class: every benefit in $\calC_\beta$ lies in $[-b, a]$, so the rule that adapts with probability $a/(a+b)$, whatever the evidence, has at most this regret under every law in the class. For $|M| \ge \beta$ the interval of part~(v) has no two strict signs, and one fixed action has regret zero.
+
+Small regret and directional soundness are different requirements. The rule just described adapts with probability $a/(a+b)$ under a law in which the update harms, so inside the band it is not sound in the sense of Definition~3 of the main text. Conversely, a rule with $\PP_{P^-}[g = \adapt] \le \alpha$, as in Proposition~\ref{prop:approx}, has $q_+ \le \alpha + t$ and therefore regret at least $a(1 - \alpha - t)$ under $P^+$. Abstention does not avoid regret, because it serves $f_0$: a rule that always abstains has regret $a$ under $P^+$. What abstention avoids is an unsupported directional claim. A different fallback, such as acquiring labels, is outside the statement.
+
+The floor concerns one decision, population benefit and the worse of two laws. It does not bound the mean regret over the cells of a benchmark, and the three limits on $t$ given above apply here as well.
+
+\subsection{A Cost-Weighted Rule for the Same Class}\label{prop:passa-t1-sec}
+
+Theorem~2 of the main text asks when a strict action is sound for every law in the declared class. A different question is which model to serve when a harmful update costs $\lambda$ times as much as a missed gain and one action must be chosen inside the band as well. The answer follows from the two endpoints of the feasible benefit interval. The comparison is elementary, and choosing an action by its worst case over an identified set is not new; the general decision problem is the subject of the work cited in Section~2 of the main text, and only this two-action case is treated here.
+
+\paragraph{Setting.} Let Assumption~1 of the main text hold, with the observables $(\mu_T, P_S, f_0, f_a, s)$ fixed, $d = \mu_T(D) > 0$, and $\beta \ge 0$ declared. As there, the model pair is fixed: if $f_a$ was produced from an unlabeled batch, everything below is conditional on that batch. Let $\lambda \ge 1$. For a target law $P$ with benefit $\Delta(P)$ the loss of an action is
+\[
+\ell_\lambda(\adapt, P) = \lambda \max\{-\Delta(P), 0\}, \qquad
+\ell_\lambda(\freeze, P) = \ell_\lambda(\abstain, P) = \max\{\Delta(P), 0\}.
+\]
+\freeze{} and \abstain{} have the same loss because both serve $f_0$; we call either one \emph{not adapting}. At $\lambda = 1$ the loss is the regret against the better of the two models. A \emph{deterministic population rule} assigns one action to each augmented evidence law, given $\beta$ and $\lambda$. All laws in $\calC_\beta$ share this evidence law, so such a rule takes one action for the whole class, and its worst-case loss is $\sup_{P \in \calC_\beta} \ell_\lambda(\cdot, P)$. A rule that reads further random label-free evidence may take different actions on different draws; Remark~\ref{prop:passa-t1-rand} covers it. Write $(x)_+ = \max\{x, 0\}$ and
+\[
+h_- = \min\{\tfrac12, (\beta - M)_+\}, \qquad h_+ = \min\{\tfrac12, (\beta + M)_+\}, \qquad
+m_\lambda(\beta) = \max\Big\{\beta\,\frac{\lambda-1}{\lambda+1},\ \beta - \frac{1}{2\lambda}\Big\}.
+\]
+
+\begin{proposition}[Cost-weighted worst-case rule]\label{prop:passa-t1}
+In this setting:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Worst-case losses.} Over $\calC_\beta$ the worst-case loss is $2d\lambda h_-$ for \adapt{} and $2d h_+$ for not adapting. Both values are attained.
+\item \emph{Optimal action.} \adapt{} has strictly smaller worst-case loss than not adapting if and only if $M > m_\lambda(\beta)$. If $\lambda > 1$ or $\beta \le \tfrac12$, the two are equal if and only if $M = m_\lambda(\beta)$. If $\lambda = 1$ and $\beta > \tfrac12$, they are equal if and only if $|M| \le \beta - \tfrac12$. Hence the rule that adapts if and only if $M > m_\lambda(\beta)$ minimizes the worst-case loss among deterministic population rules, and either action may be taken at a tie.
+\item \emph{Threshold.} $m_\lambda(\beta) = \beta(\lambda-1)/(\lambda+1)$ if and only if $\beta \le (\lambda+1)/(4\lambda)$; in particular this holds for every $\lambda \ge 1$ when $\beta \le \tfrac14$. If $\beta \le \tfrac12$, then $m_1(\beta) = 0$ and the rule at $\lambda = 1$ is the sign of $M$. If $\beta > 0$, then $0 \le m_\lambda(\beta) < \beta$, and $m_\lambda(\beta)$ is strictly increasing in $\lambda$ with limit $\beta$ as $\lambda \to \infty$. If $\beta = 0$, then $m_\lambda(\beta) = 0$ for every $\lambda$.
+\item \emph{Boundary cases.} If $M \ge \beta$ and $(M,\beta) \ne (0,0)$, \adapt{} has worst-case loss zero and is the only optimal choice for every $\lambda$. If $M \le -\beta$ and $(M,\beta) \ne (0,0)$, the same holds for not adapting. If $M = \beta = 0$, every action has loss zero. If $|M| < \beta$, both worst-case losses are positive.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) By Theorem~2(v) of the main text, the benefits attained on $\calC_\beta$ form the interval $2d\,[t_-, t_+]$ with $t_- = \max\{-\tfrac12, M - \beta\}$ and $t_+ = \min\{\tfrac12, M + \beta\}$, and both endpoints are attained. The loss of \adapt{} is nonincreasing in $\Delta$, so its supremum is attained at $2dt_-$ and equals $2d\lambda(-t_-)_+$. Here $-t_- = \min\{\tfrac12, \beta - M\}$, whose positive part is $h_-$. The loss of not adapting is nondecreasing in $\Delta$, so its supremum is attained at $2dt_+$ and equals $2d(t_+)_+ = 2dh_+$.
+
+(ii) Since $d > 0$, compare $\lambda h_-$ with $h_+$.
+
+\emph{Strict preference.} Suppose first that $\beta - M \ge \tfrac12$. Then $\lambda h_- = \lambda/2 \ge \tfrac12 \ge h_+$, so \adapt{} is not strictly better; and $M \le \beta - \tfrac12 \le \beta - 1/(2\lambda) \le m_\lambda(\beta)$, as claimed. Suppose next that $\beta - M < \tfrac12$, so that $h_- = (\beta - M)_+$. Then $\lambda h_- < h_+$ holds if and only if
+\[
+\text{(a)}\ \ \lambda(\beta - M)_+ < \tfrac12 \qquad\text{and}\qquad \text{(b)}\ \ \lambda(\beta - M)_+ < (\beta + M)_+ .
+\]
+Condition~(a) is equivalent to $M > \beta - 1/(2\lambda)$. Condition~(b) is equivalent to $M > \beta(\lambda-1)/(\lambda+1)$, by three cases. If $M \le -\beta$, then (b) fails because its right side is zero, and the inequality fails because $M \le 0 \le \beta(\lambda-1)/(\lambda+1)$. If $M > -\beta$ and $M \ge \beta$, then (b) holds because its left side is zero and its right side positive; the inequality holds because $M \ge \beta > \beta(\lambda-1)/(\lambda+1)$ when $\beta > 0$, and $M > 0$ when $\beta = 0$. If $-\beta < M < \beta$, then (b) reads $\lambda(\beta - M) < \beta + M$, which rearranges to the inequality. Together, (a) and (b) say $M > m_\lambda(\beta)$.
+
+\emph{Ties.} Regard $H(M) = \lambda h_- - h_+$ as a function of $M \in \Rr$. It is continuous and nonincreasing, being the sum of the nonincreasing functions $\lambda h_-$ and $-h_+$, and the argument above, which does not use $|M| \le \tfrac12$, shows that $H(M) < 0$ if and only if $M > m_\lambda(\beta)$. By continuity $H(m_\lambda(\beta)) = 0$. Suppose $H(M_1) = 0$ for some $M_1 < m_\lambda(\beta)$. Then $H = 0$ on $J = [M_1, m_\lambda(\beta)]$, so both summands are constant on $J$. Since $m_\lambda(\beta) \le \beta$, the function $h_-$ is positive on $J$ except possibly at its right end, and there it is constant only where it equals $\tfrac12$. So $h_+ = \lambda h_- = \lambda/2$ on $J$, and $h_+ \le \tfrac12$ gives $\lambda = 1$ and $h_- = h_+ = \tfrac12$ on $J$, that is, $\tfrac12 - \beta \le M \le \beta - \tfrac12$ there. As $J$ has positive length, $\beta > \tfrac12$. This proves the claim for $\lambda > 1$ or $\beta \le \tfrac12$. If $\lambda = 1$ and $\beta > \tfrac12$, then $m_1(\beta) = \beta - \tfrac12$; on $|M| \le \beta - \tfrac12$ both $h_-$ and $h_+$ equal $\tfrac12$, and for $M < \tfrac12 - \beta$ we have $h_- = \tfrac12 > h_+$.
+
+The last sentence of~(ii) follows because a deterministic population rule takes one of the two choices on the whole class.
+
+(iii) The difference $\beta - \beta(\lambda-1)/(\lambda+1) = 2\beta/(\lambda+1)$ is at most $1/(2\lambda)$ if and only if $\beta \le (\lambda+1)/(4\lambda)$, and $(\lambda+1)/(4\lambda) > \tfrac14$. For $\lambda = 1$ the threshold is $\max\{0, \beta - \tfrac12\}$. For $\beta > 0$ both terms of the maximum are strictly below $\beta$, strictly increasing in $\lambda$, and converge to $\beta$. For $\beta = 0$ the terms are $0$ and $-1/(2\lambda)$.
+
+(iv) If $M \ge \beta$ then $h_- = 0$, and $h_+ > 0$ unless $M = \beta = 0$. If $M \le -\beta$ then $h_+ = 0$, and $h_- > 0$ unless $M = \beta = 0$. If $|M| < \beta$ then $\beta - M$ and $\beta + M$ are both positive.
+\end{proof}
+
+If $\mu_T(D) = 0$, which Assumption~1 excludes, then $\Delta = 0$ for every target law and every action has loss zero. For $\beta > 0$ the rule adapts on $m_\lambda(\beta) < M \le \beta$, where Theorem~2 abstains: there harm remains possible (at $M = \beta$ only zero benefit does), but its weighted worst case is smaller than the largest missed gain. Such an \adapt{} is not sound in the sense of Definition~3 of the main text, and the proposition does not certify a positive benefit. For $M < \beta$, not adapting is optimal once $\lambda$ is large enough, so the \adapt{} region of Theorem~2 is recovered in the limit $\lambda \to \infty$, up to the single point $M = \beta$. The loss does not distinguish \freeze{} from \abstain{}, so the rule gives no reason to prefer one over the other. For a nonempty subclass of $\calC_\beta$ the values in~(i) remain upper bounds. The comparison in~(ii) remains valid if the subclass contains laws attaining both endpoints of the interval in Theorem~2(v), and can fail otherwise: over a subclass in which every law has positive benefit, \adapt{} has loss zero even when $M < m_\lambda(\beta)$. Replacing $\beta$ by the radius $\min\{\beta, \tfrac12 + |M|\}$ given after Theorem~3 leaves the class, and hence the losses and the rule, unchanged. On the scale of Proposition~\ref{prop:mcfrontier}(iv), for any number of classes, the same proof with the cap $\tfrac12$ replaced by $1$ and the factor $2d$ by $d$ gives the threshold $\max\{\beta_c(\lambda-1)/(\lambda+1),\ \beta_c - 1/\lambda\}$ for $M_c$.
+
+\begin{remark}[Randomized rules]\label{prop:passa-t1-rand}
+Consider a label-free rule that adapts with probability $p$, either by added randomization or because its action varies with label-free evidence that is still random once the model pair is fixed. By the conventions of this section $p$ is the same under every law in $\calC_\beta$. In terms of \emph{expected} loss, some $p \in (0,1)$ has strictly smaller worst case than both deterministic choices if and only if $|M| < \beta$. The minimizing value is then
+\[
+p^\star = \frac{h_+}{\lambda h_- + h_+}, \qquad \text{with worst-case expected loss } \ 2d\,\frac{\lambda h_- h_+}{\lambda h_- + h_+},
+\]
+which is at least half of the smaller deterministic value $2d\min\{\lambda h_-, h_+\}$.
+
+\emph{Proof.} The expected loss under $P$ is $p\lambda(-\Delta(P))_+ + (1-p)(\Delta(P))_+$, and at most one of the two terms is nonzero. By Proposition~\ref{prop:passa-t1}(i) its supremum over $\calC_\beta$ is therefore $2d\max\{p\lambda h_-, (1-p)h_+\}$. If $|M| \ge \beta$, then $h_-$ or $h_+$ is zero, so a deterministic choice already has worst-case loss zero. If $|M| < \beta$, both are positive; the first term is strictly increasing and the second strictly decreasing in $p$, so the maximum is minimized where they agree, at $p^\star \in (0,1)$. With $x = \lambda h_-$ and $y = h_+$ the value is $2d\,xy/(x+y)$, and $\tfrac12 \le \max\{x,y\}/(x+y) < 1$ gives $\tfrac12\min\{x,y\} \le xy/(x+y) < \min\{x,y\}$. \hfill$\square$
+
+The gain is in expectation only: on each draw one of the two models is served, and the loss of that choice can be as large as the value in Proposition~\ref{prop:passa-t1}(i). Moreover $p^\star > 0$ throughout $|M| < \beta$, including negative margins, so the randomized rule sometimes adapts where the deterministic rule never does. It does not control the errors of Corollary~1 of the main text at level $\alpha$ when $p^\star > \alpha$, because $\calC_\beta$ then contains a law with negative benefit under which it adapts with probability $p^\star$.
+\end{remark}
+
+At $\lambda = 1$ the randomized value is the regret $ab/(a+b)$ found after Proposition~\ref{prop:passa-t5-regret} for the same class. Proposition~\ref{prop:passa-t1} is a worst-case statement for the declared class at population level: it does not describe average regret on a benchmark, does not supply $\beta$, and does not say that the rule or KGA has the lower weighted loss in the comparisons of Section~\ref{sec:add-cost}. Neither the proposition nor the remark is machine-checked.
+
+\paragraph{A test on saved records.} Table~\ref{tab:fur-cost-weighted} applies the short form of the threshold to the records behind Table~\ref{tab:fur-harm-weights}. KGA's predicted benefit takes the place of the margin and its conformal radius $r$ the place of $\beta$, so the gate adapts if the prediction exceeds $r\,(w-1)/(w+1)$ at harm weight $w$. The proposition does not cover this substitution: $r$ is a 90\% quantile of past residuals and not a declared worst-case budget, and an average loss over cells is not a worst case, so the losses do not test it. At $w = 1$ the gate is the point rule by construction. The comparison is retrospective, and the losses of the other rules were known when the gate was chosen.
+
+On CIFAR-10-C, with the corruption type held out, the gate with the scaled radius had a lower weighted loss than the point rule and than KGA with either radius for all three candidates at weights 5 and 20, except for Tent at weight 20, where it was above KGA with the scaled radius (0.105 against 0.102). At weight 5 its loss was 0.078, 0.062 and 0.050 points for Tent, EATA and SAR, against 0.269, 0.113 and 0.168 for the point rule. It was also below the tuned margin, except for SAR at weight 5 (0.050 against 0.047). Only the difference from the point rule for EATA at weight 20 excludes zero under both kinds of interval, and at weight 20 the gain over KGA with the same radius was between $-0.003$ and $0.010$ points. The gate with the constant radius was below the point rule in all six cases, but at weight 20 it was above KGA with the scaled radius for all three candidates.
+
+\begin{table}[p]
+\centering\small\color{\revcolor}
+\caption{A cost-weighted gate at harm weights $w = 5$ and 20, on the cells, predictions and radii of Table~\ref{tab:fur-harm-weights} (corruption type held out; 2,160 cells per candidate on CIFAR-10-C). The gate adapts if the predicted benefit exceeds $r\,(w-1)/(w+1)$, where $r$ is the KGA radius, and otherwise keeps the frozen model; the factor is $2/3$ at $w = 5$ and $19/21$ at $w = 20$. At $w = 1$ it is the point rule by construction, so no row is given. This is the short form of the threshold in Proposition~\ref{prop:passa-t1}(iii). On the benefit scale the full form is $\max\{r\,(w-1)/(w+1),\, r - d/w\}$, with $d$ the disagreement rate of the cell; no stored feature gives $d$ for these cells, so the full form was not evaluated. Top: weighted loss in percentage points (pp), the mean over cells of $w\max(-B,0)$ if the rule adapts and $\max(B,0)$ if it does not, with $B$ the measured benefit; in parentheses the number of \ADAPT{} decisions and of false ones ($B \le 0$). The constant radius is the same for all cells of a fold; the scaled radius is proportional to a predicted residual size. The point rule adapts if the prediction is positive, KGA if it exceeds $r$, and the tuned margin if it exceeds a threshold chosen at the same $w$ on tuning cells. Bottom: loss of the point rule minus loss of the gate with the scaled radius, so a positive difference means that the gate has the lower loss. Both 95\% intervals, a percentile bootstrap and a Student $t$ interval, are over the units counted in the third column, the six corruption types. A bullet marks differences for which both intervals exclude zero; an end printed as 0.000 does not exclude zero. On CIFAR-10-C only one difference between the gate, with either radius, and the point rule, either KGA gate or the tuned margin excludes zero under both kinds of interval: the gate with the scaled radius against the point rule for EATA at $w = 20$. Some others do under the bootstrap only, which tends to be too narrow with six units. The rule was chosen with the losses of the other rules known, and its worst-case optimality for a declared budget does not carry over to a conformal radius. The comparison is retrospective, conditions on one source checkpoint, and is not adjusted for multiplicity.}
+\label{tab:fur-cost-weighted}
+\resizebox{\textwidth}{!}{\input{tab_n21}}
+\end{table}
+
+The same gate, with KGA's constant radius, was applied to the 490 Office-Home test cells of Section~\ref{sec:fur-officehome}. At harm weight 5 it had a lower weighted loss than KGA and than always-freeze in both designs (0.721 against 1.339 and 1.804 points from validation to test; 1.119 against 1.671 and 1.804 with the scored domain held out), and the intervals over the 18 cells formed by domain, stream composition and batch regime and over the 14 candidates both exclude zero. From validation to test it adapted on 185 cells with 5 non-beneficial updates, where KGA adapted on 78 with none and the point rule on 400 with 41. With the scored domain held out it adapted on 175 cells with 15 non-beneficial updates, KGA on 58 with 9 and the point rule on 420 with 53. These counts are from a rerun with scikit-learn 1.9.0; the run of Table~\ref{tab:add-natural-oh} (version 1.8.0) has 76 updates by KGA, also none of them non-beneficial. It was not the rule with the lowest loss. A margin tuned on validation cells was lower in all four combinations of design and weight, with both intervals excluding zero in each. From validation to test at weight 5, two more rules were lower with both intervals excluding zero: a fixed policy chosen per candidate at the same weight (0.211 points) and a margin tuned only on validation cells that the predictor was not fitted on (0.414 points). The last of these was also lower at weight 20 (0.553 against 1.188), with both intervals excluding zero. No difference from the point rule is established at either weight; at weight 5 the point rule had the lower loss in both designs. At weight 20 the advantage over KGA holds from validation to test only (1.188 against 1.339), where both intervals exclude zero at all 100 regressor seeds. With the domain held out the gate's loss at weight 20 was 1.729 against 1.801 for KGA, and no difference is established. The panel was chosen after saved records had been examined, and the losses of the other rules were known. There are one source checkpoint and three target domains, and nothing is adjusted for multiplicity.
+
+\subsection{Squared Loss and Real-Valued Outcomes}\label{sec:passa-t2}
+
+The population frontier has a direct analogue for real-valued outcomes under squared loss. We claim no novelty for it. The calculation is elementary, and sharp bounds on risk differences of two fixed prediction models exist in related settings, for example the bounds of Choi, Kim and Kim \cite{r68} on Brier-risk differences under bounded shifts of conditional survival log-odds.
+The results are not machine-checked, and no experiment in this paper uses them.
+
+\paragraph{Setting.} In this subsection only, $Y$ takes values in a Borel set $\mathcal Y \subseteq \Rr$ and the loss is squared error. Let $l = \inf\mathcal Y$ and $u = \sup\mathcal Y$, with $-\infty \le l < u \le \infty$. We assume that every finite endpoint belongs to $\mathcal Y$, so the convex hull of $\mathcal Y$ is the closed interval $I = [l,u] \cap \Rr$. Fix the source law, the input marginal $\mu_T$, real-valued measurable predictors $f_0, f_a$, and a measurable reference regression $r_S : \calX \to \Rr$ obtained from source information, for example $r_S(x) = \E_{P_S}[Y \mid X = x]$. Write
+\[
+h = f_a - f_0, \qquad \bar f = \tfrac12(f_0 + f_a), \qquad D = \{h \ne 0\}, \qquad \sigma = \sign h, \qquad \kappa = \E|h(X)|,
+\]
+where expectations of functions of $X$ are under $\mu_T$. Assume $\mu_T(D) > 0$, $\E[|h|(|f_0| + |f_a| + |r_S|)] < \infty$, and $r_S \in I$ almost everywhere on $D$. Since $|h| \le |f_0| + |f_a|$, this gives $\E[h^2] < \infty$, hence $0 < \kappa < \infty$. For a function $q$ on $D$ let $\E_h[q] = \E[|h(X)|\,q(X)\mathbf 1\{X \in D\}]/\kappa$, the mean of $q$ over $D$ with weights proportional to $|h|$.
+
+A target law $P$ is \emph{admissible} if it has input marginal $\mu_T$, $Y \in \mathcal Y$ almost surely, and $\E_P[|h(X)|\,|Y|] < \infty$. Let $r_P(x) = \E_P[Y \mid X = x]$ on $D$; it lies in $I$ almost everywhere on $D$. The benefit is $\Delta(P) = \E_P[(Y - f_0(X))^2 - (Y - f_a(X))^2]$, which equals $R_T(f_0) - R_T(f_a)$ whenever both risks are finite. Define the margin and the residual, both in outcome units, by
+\[
+M^{\mathrm r} = \E_h[\sigma(r_S - \bar f)], \qquad \gamma^{\mathrm r}(P) = \E_h[\sigma(r_P - r_S)] .
+\]
+The margin depends only on $(\mu_T, f_0, f_a, r_S)$. For a declared $\beta^{\mathrm r} \in [0,\infty)$ consider the two classes of admissible laws
+\[
+\calC^{\mathrm r} = \{P : |\gamma^{\mathrm r}(P)| \le \beta^{\mathrm r}\}, \qquad
+\calC^{\mathrm r}_\infty = \{P : |r_P - r_S| \le \beta^{\mathrm r} \text{ almost everywhere on } D\} \subseteq \calC^{\mathrm r} .
+\]
+The first bounds an average drift, as $\calC_\beta$ does in the main text, but with weights $|h|$. The second bounds the drift at every input. Finally let $e_-$ be the endpoint of $I$ least favorable to $f_a$ and $e_+$ the most favorable one: $(e_-, e_+) = (l,u)$ where $h > 0$ and $(u,l)$ where $h < 0$. Put $A_\pm = \E_h[\sigma(e_\pm - \bar f)]$. Then $A_- \le M^{\mathrm r} \le A_+$ and $A_- < A_+$, where $A_- = -\infty$ and $A_+ = \infty$ are possible. The convention on the evidence $W$ and the meaning of soundness are those stated at the start of Section~\ref{sec:further-frontier}.
+
+\begin{proposition}[Squared-loss frontier]\label{prop:passa-t2}
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Reduction.} For every admissible $P$, $\Delta(P) = 2\kappa\,(M^{\mathrm r} + \gamma^{\mathrm r}(P))$. In particular $\Delta(P)$ depends on the label kernel only through $r_P$, so label noise with conditional mean zero does not affect it.
+\item \emph{Sufficiency.} If $|M^{\mathrm r}| > \beta^{\mathrm r}$, then $\sign\Delta(P) = \sign M^{\mathrm r}$ for every $P \in \calC^{\mathrm r}$, and hence for every law in any subset of $\calC^{\mathrm r}$. No condition on the outcome range is needed.
+\item \emph{Feasible benefits.} The set of benefits attained on $\calC^{\mathrm r}$ is the nonempty interval
+\[
+2\kappa\,\big[\max\{M^{\mathrm r} - \beta^{\mathrm r},\ A_-\},\ \min\{M^{\mathrm r} + \beta^{\mathrm r},\ A_+\}\big].
+\]
+Every value is attained by a law with bounded outcomes.
+\item \emph{Strict-commitment iff.} Over $\calC^{\mathrm r}$, \adapt{} is uniformly directionally sound if and only if $M^{\mathrm r} > \beta^{\mathrm r}$ or $A_- > 0$, and \freeze{} if and only if $M^{\mathrm r} < -\beta^{\mathrm r}$ or $A_+ < 0$. Consequently, if
+\begin{equation}\label{eq:passa-t2-range}
+A_- \le 0 \le A_+ ,
+\end{equation}
+some strict action is sound if and only if $|M^{\mathrm r}| > \beta^{\mathrm r}$, in the direction of $M^{\mathrm r}$. Conversely, if~\eqref{eq:passa-t2-range} fails, this equivalence is false for every $\beta^{\mathrm r} \ge |M^{\mathrm r}|$. Condition~\eqref{eq:passa-t2-range} holds if $I = \Rr$, and also if $\bar f \in I$ almost everywhere on $D$, in particular if both predictors take values in $I$.
+\item \emph{Abstention.} If~\eqref{eq:passa-t2-range} holds, $|M^{\mathrm r}| \le \beta^{\mathrm r}$ and $\alpha \in (0,\tfrac12)$, every label-free rule that satisfies both error bounds of Proposition~\ref{prop:mcfrontier}(iii) under every law in $\calC^{\mathrm r}$ abstains with probability at least $1 - 2\alpha$ under every law in $\calC^{\mathrm r}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Pointwise, $(Y - f_0)^2 - (Y - f_a)^2 = (f_a - f_0)(2Y - f_0 - f_a) = 2h(Y - \bar f)$. This is integrable by assumption and vanishes off $D$. Conditioning on $X$ gives $\Delta(P) = 2\,\E[h(r_P - \bar f)\mathbf 1\{X \in D\}] = 2\kappa\,\E_h[\sigma(r_P - \bar f)]$, because $h = |h|\sigma$. Adding and subtracting $r_S$ gives the claim.
+
+(ii) If $|\gamma^{\mathrm r}| \le \beta^{\mathrm r} < |M^{\mathrm r}|$, then $M^{\mathrm r} + \gamma^{\mathrm r}$ has the sign of $M^{\mathrm r}$, and $\kappa > 0$.
+
+(iii) For measurable $r : D \to \Rr$ with $\E[|h||r|\mathbf 1\{X \in D\}] < \infty$ put $T(r) = \E_h[\sigma(r - \bar f)]$. By~(i), $\Delta(P) = 2\kappa\,T(r_P)$ and $\gamma^{\mathrm r}(P) = T(r_P) - M^{\mathrm r}$. If $r$ takes values in $I$, then $\sigma(e_- - \bar f) \le \sigma(r - \bar f) \le \sigma(e_+ - \bar f)$, hence $A_- \le T(r) \le A_+$. With $|T(r_P) - M^{\mathrm r}| \le \beta^{\mathrm r}$ this gives containment.
+
+Conversely, let $t$ be a real number with $\max\{M^{\mathrm r} - \beta^{\mathrm r}, A_-\} \le t \le \min\{M^{\mathrm r} + \beta^{\mathrm r}, A_+\}$. Choose $a_n, b_n \in \mathcal Y$ with $a_n$ nonincreasing to $l$ and $b_n$ nondecreasing to $u$, and take $a_n = l$ if $l$ is finite and $b_n = u$ if $u$ is finite. Let $e_-^n$ equal $a_n$ where $h > 0$ and $b_n$ where $h < 0$, and let $e_+^n$ be the opposite choice. By monotone convergence $T(e_-^n)$ decreases to $A_-$ and $T(e_+^n)$ increases to $A_+$. If $A_-$ is finite, then $e_-$ is finite almost everywhere on $D$ and $T(e_-^n) = A_-$ for all $n$; the same holds for $A_+$. So some $n$ satisfies $T(e_-^n) \le t \le T(e_+^n)$, and there is $\lambda \in [0,1]$ with $(1-\lambda)T(e_-^n) + \lambda T(e_+^n) = t$. On $D$ let $Y$ equal $e_+^n(X)$ with conditional probability $\lambda$ and $e_-^n(X)$ otherwise, and off $D$ let $Y = a_n$. This is a measurable label kernel on the two points $a_n, b_n$ of $\mathcal Y$, so the resulting law $P$ is admissible. It has $T(r_P) = t$, hence $|\gamma^{\mathrm r}(P)| = |t - M^{\mathrm r}| \le \beta^{\mathrm r}$ and $\Delta(P) = 2\kappa t$. The interval contains $2\kappa M^{\mathrm r}$.
+
+(iv) Both endpoints in (iii) are attained, so \adapt{} is sound if and only if the lower one is positive, that is, $M^{\mathrm r} - \beta^{\mathrm r} > 0$ or $A_- > 0$. The argument for \freeze{} is symmetric. If~\eqref{eq:passa-t2-range} fails, then $A_- > 0$ or $A_+ < 0$, and a strict action is sound for every $\beta^{\mathrm r}$, including those with $\beta^{\mathrm r} \ge |M^{\mathrm r}|$. If $I = \Rr$, then $A_\pm = \pm\infty$. If $\bar f \in I$, then $\sigma(e_- - \bar f) \le 0 \le \sigma(e_+ - \bar f)$ almost everywhere on $D$.
+
+(v) By (iii) the class contains a law with $\Delta = 0$. Under it both error events of Proposition~\ref{prop:mcfrontier}(iii) occur whenever the rule commits, so each strict action has probability at most $\alpha$. All laws in the class have the input marginal $\mu_T$, so the action has the same law under each of them.
+\end{proof}
+
+If $|M^{\mathrm r}| < \beta^{\mathrm r}$ and $A_- < 0 < A_+$, both strict signs of the benefit are attained. If $f_0$ and $f_a$ are square integrable under $\mu_T$, the laws constructed in~(iii) give both models finite risk, so (iii)--(v) are unchanged when finite risks are added to the definition of the class.
+
+With $\mathcal Y = \{0,1\}$ and predictors with values in $\{0,1\}$, squared loss is 0/1 loss, $\kappa = \mu_T(D)$ and $\bar f = \tfrac12$ on $D$. Take $r_S = s$ where $f_a = 1$ and $r_S = 1 - s$ where $f_a = 0$. Then $M^{\mathrm r} = M$, $\gamma^{\mathrm r} = \gamma$ and $A_\pm = \pm\tfrac12$, so the proposition gives the feasible benefits and the strict-commitment iff of Theorem~2 of the main text. With $\mathcal Y = \{0,1\}$ and predicted probabilities the loss is the Brier score, and~\eqref{eq:passa-t2-range} holds.
+
+If the drift is bounded at every input and not only on average, the necessity half needs more room in the outcome range.
+
+\begin{proposition}[Pointwise drift bound]\label{prop:passa-t2-pointwise}
+Let $b_\pm = \E_h[\min\{\beta^{\mathrm r}, |r_S - e_\pm|\}] \le \beta^{\mathrm r}$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item The set of benefits attained on $\calC^{\mathrm r}_\infty$ is $2\kappa\,[M^{\mathrm r} - b_-,\ M^{\mathrm r} + b_+]$. Hence \adapt{} is sound over $\calC^{\mathrm r}_\infty$ if and only if $M^{\mathrm r} > b_-$, and \freeze{} if and only if $M^{\mathrm r} < -b_+$.
+\item If $|M^{\mathrm r}| > \beta^{\mathrm r}$, the action in the direction of $M^{\mathrm r}$ is sound. If $r_S - \beta^{\mathrm r}$ and $r_S + \beta^{\mathrm r}$ lie in $I$ almost everywhere on $D$, in particular if $I = \Rr$, then some strict action is sound if and only if $|M^{\mathrm r}| > \beta^{\mathrm r}$.
+\item Without such room the ``only if'' can fail. Let $\beta^{\mathrm r} > 0$, let $r_S \in I$ almost everywhere with $\E|r_S| < \infty$, and suppose that $r_S - \beta^{\mathrm r}$ or $r_S + \beta^{\mathrm r}$ lies outside $I$ with positive $\mu_T$-probability. Then there are constant predictors for which $|M^{\mathrm r}| = \beta^{\mathrm r}$ and a strict action is nevertheless sound over $\calC^{\mathrm r}_\infty$. These predictions may lie outside $I$. A failure of the ``only if'' with both predictors and $r_S$ in $I$ exists for some $\mu_T$, $r_S$, $f_0$ and $f_a$ if and only if $I \ne \Rr$ and $0 < \beta^{\mathrm r} < u - l$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Kernels with a given mean.} Let $r : D \to I$ be measurable with $\E[|h||r|\mathbf 1\{X \in D\}] < \infty$. We show that some admissible $P$ has $r_P = r$ on $D$. Fix $c \in \mathcal Y$ and let $a_n \le c \le b_n$ be sequences in $\mathcal Y$ as in the previous proof. Where $r(x) \ge c$, let $n$ be the first index with $b_n \ge r(x)$ and give $Y$ the law on $\{c, b_n\}$ with mean $r(x)$. Where $r(x) < c$, use $\{a_n, c\}$ in the same way. Off $D$ put $Y = c$. This kernel is measurable. On $D$, $Y - c$ does not change sign given $x$, so $\E[|Y - c| \mid x] = |r(x) - c|$ and $\E[|h||Y|] \le \E[|h||r|\mathbf 1\{X \in D\}] + 2|c|\kappa < \infty$.
+
+(i) For $P \in \calC^{\mathrm r}_\infty$, $r_P \in I$ and $|r_P - r_S| \le \beta^{\mathrm r}$ give $-\min\{\beta^{\mathrm r}, |r_S - e_-|\} \le \sigma(r_P - r_S) \le \min\{\beta^{\mathrm r}, |r_S - e_+|\}$ almost everywhere on $D$, so $-b_- \le \gamma^{\mathrm r}(P) \le b_+$. The functions $r_S - \sigma\min\{\beta^{\mathrm r}, |r_S - e_-|\}$ and $r_S + \sigma\min\{\beta^{\mathrm r}, |r_S - e_+|\}$ attain the two bounds, and their convex combinations attain every value between them. All of these functions take values in $I$, are within $\beta^{\mathrm r}$ of $r_S$ and satisfy the integrability condition, so each is $r_P$ for a law in $\calC^{\mathrm r}_\infty$ by the first step. Proposition~\ref{prop:passa-t2}(i) gives the benefits, and the two criteria are the signs of the endpoints.
+
+(ii) The first claim is Proposition~\ref{prop:passa-t2}(ii). Under the stated condition $|r_S - e_\pm| \ge \beta^{\mathrm r}$ almost everywhere on $D$, so $b_- = b_+ = \beta^{\mathrm r}$, and (i) applies.
+
+(iii) Write $\beta = \beta^{\mathrm r}$. Suppose first that $r_S - \beta < l$ with positive probability. Put $m = \E[r_S] - \beta$, $f_0 = m - 1$ and $f_a = m + 1$. Then $D = \calX$, $\sigma = 1$, $|h|$ is constant and $e_- = l$, so $M^{\mathrm r} = \E[r_S] - m = \beta$ and $b_- = \E[\min\{\beta, r_S - l\}] < \beta$. By (i), \adapt{} is sound. If instead $r_S + \beta > u$ with positive probability, the same predictors with $m = \E[r_S] + \beta$ give $M^{\mathrm r} = -\beta$ and $b_+ < \beta$, and \freeze{} is sound.
+
+Now let the predictors and $r_S$ take values in $I$. For existence, replacing $(Y, f_0, f_a, r_S)$ by its negative changes neither $\Delta$ nor $M^{\mathrm r}$, so we may assume that $l$ is finite. Choose $\eta > 0$ with $\beta + 2\eta \le u - l$. Let $X \in \{1,2\}$ with $\mu_T(1) = p = (\beta + \eta)/(\beta + 2\eta) < 1$. Let $f_0 = l$ and $f_a = l + 2\eta$ at both points, $r_S(1) = l + \beta + 2\eta$ and $r_S(2) = l$. Then $\sigma = 1$, $\bar f = l + \eta$, $e_- = l$, and
+\[
+M^{\mathrm r} = p(\beta + \eta) - (1-p)\eta = \frac{(\beta + \eta)^2 - \eta^2}{\beta + 2\eta} = \beta, \qquad b_- = p\beta, \qquad M^{\mathrm r} - b_- = (1-p)\beta > 0 .
+\]
+By (i), \adapt{} is sound, although $M^{\mathrm r} = \beta^{\mathrm r}$. For the other direction, if $I = \Rr$ or $\beta = 0$, part~(ii) applies. If $\beta \ge u - l$, then $\min\{\beta, |r_S - e_\pm|\} = |r_S - e_\pm|$, so $M^{\mathrm r} - b_- = A_-$ and $M^{\mathrm r} + b_+ = A_+$. Since $\bar f \in I$, these satisfy~\eqref{eq:passa-t2-range}. No strict action is then sound, and the ``only if'' holds.
+\end{proof}
+
+For a failure strictly inside the band take $\mathcal Y = [0,1]$, $\beta^{\mathrm r} = 0.3$, $f_0 = 0$, $f_a = 0.1$, and $r_S = 0.4$ or $r_S = 0$ on parts of mass $0.6$ and $0.4$. Then $M^{\mathrm r} = 0.19 < \beta^{\mathrm r}$, but $b_- = 0.18$, so every law in $\calC^{\mathrm r}_\infty$ has benefit at least $0.002$. On the second part the mean outcome cannot fall below zero, so the drift cannot use its full budget there. Over $\calC^{\mathrm r}$ no strict action is sound in this example, because the average bound allows a larger drift on the first part.
+
+\begin{remark}[Scope]\label{rem:passa-t2-scope}
+For a class $\mathcal R \subseteq \calC^{\mathrm r}$ with further restrictions only sufficiency is automatic. No strict action is sound over a nonempty $\mathcal R$ if and only if $\mathcal R$ contains a law with $\Delta \le 0$ and a law with $\Delta \ge 0$, possibly the same one. If $r_S$ is the source regression, it must be determined $\mu_T$-almost everywhere on $D$ by the source law, which requires that source inputs cover $D$; elsewhere its value is a convention and $\beta^{\mathrm r}$ has to account for that. The propositions give no value for $\beta^{\mathrm r}$. It is in outcome units and is not comparable with $\beta$ or $\beta^{\mathrm b}$. If $M^{\mathrm r}$ is replaced by an estimate with $\PP(|\widehat M^{\mathrm r} - M^{\mathrm r}| \le \varepsilon) \ge 1 - \alpha$, then committing in the direction of $\widehat M^{\mathrm r}$ only when $|\widehat M^{\mathrm r}| > \beta^{\mathrm r} + \varepsilon$ gives a wrong direction with probability at most $\alpha$ under each law in $\calC^{\mathrm r}$, by~(ii) of Proposition~\ref{prop:passa-t2}.
+\end{remark}
+
+\subsection{Where Can the Bound Come From?}\label{sec:passa-t3}
+
+Theorem~3 of the main text says that the unlabeled target data cannot supply a residual bound below the declared one. This subsection asks the same question of four other sources: labels from another domain, unlabeled past deployments, labeled examples from the target, and labeled past deployments. Table~\ref{tab:passa-t3-sources} collects the answers. All tools are standard: two-point lower bounds, Hoeffding's inequality and split conformal prediction. We claim no novelty for them; the subsection only assembles what they give for this decision. Related limits are known. Wang et al.\ \cite{r67} show that unlabeled data cannot narrow the identified set of the target conditional under a drift class, although labeled history can help to estimate it. Moussa \cite{r79} shows that label-free data leave the coverage of a conformal predictor unidentified under unrestricted conditional shift and repairs it with target labels. For the same quantity as here, the risk difference of two fixed models, Balachandran \cite{r83} labels only the inputs on which the models disagree. With disagreement rate $\rho$ and a declared tolerance $\eta$ on the risk difference, that paper proves that a sequential audit needs of order $\rho^2/\eta^2$ labels up to logarithmic factors, with a matching lower bound when $\rho \ge 2\eta$. Proposition~\ref{prop:passa-t3-sign} gives the same order for a fixed number of labels and a rule that may abstain, with the necessary part stated over the declared class $\calC_\beta$. The statements are not machine-checked. Propositions~\ref{prop:passa-t3-domain} and~\ref{prop:passa-t3-unlabeled} follow from label-kernel freedom; the two propositions on target labels also use the concentration and divergence bounds just named.
+
+The setting is Assumption~1 of the main text: two classes, 0/1 loss, a region $D$ with $d = \mu_T(D) > 0$, and $\Delta = 2d(M+\gamma)$. Every target law satisfies $-\tfrac12 - M \le \gamma \le \tfrac12 - M$, because $M + \gamma + \tfrac12 = \abar \in [0,1]$. By Lemma~1 of the main text each value in this range is attained, for instance by a kernel that is constant on $D$. Write
+\[
+r_\beta(M) = \min\{\beta,\ \tfrac12 + |M|\}, \qquad \beta \ge 0 .
+\]
+This is the largest $|\gamma|$ on $\calC_\beta$; it is attained at $\gamma = -r_\beta(M)$ if $M \ge 0$ and at $\gamma = r_\beta(M)$ if $M < 0$. It equals $\beta$ when $\beta \le \tfrac12$, and it equals the trivial bound $\tfrac12 + |M|$ when $\beta \ge \tfrac12 + |M|$, that is, when the declaration excludes nothing. As in the rest of this section, a rule or a budget may use independent randomization with the same law under every law considered.
+
+\begin{proposition}[Labels from another domain]\label{prop:passa-t3-domain}
+Let $V$ be a labeled sample of any size from a law $Q$ on $\calX \times \{0,1\}$. Fix $\mu_T, f_0, f_a, s$ and suppose that the joint law of $(W,V)$ depends on the target law $P$ and on $Q$ only through $(\mu_T, Q)$; under the conventions of this section this holds, for example, when $V$ is drawn independently of $W$. A declared link is a set $\mathcal L$ of admissible pairs $(P,Q)$, where each $P$ has input marginal $\mu_T$. For a fixed $Q$ let $\mathcal L_Q = \{P : (P,Q) \in \mathcal L\}$ be nonempty.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item Let $\delta \in [0,1)$ and let $\bhat$ be a nonnegative function of $(W,V)$ and randomization with $\PP_{P,Q}(|\gamma(P)| \le \bhat) \ge 1-\delta$ for every $P \in \mathcal L_Q$. Then, under $(P,Q)$ for every $P \in \mathcal L_Q$,
+\[
+\PP\Big(\bhat \ge \sup_{P' \in \mathcal L_Q} |\gamma(P')|\Big) \ge 1-\delta .
+\]
+\item \emph{No link.} If $\mathcal L_Q = \calC_\beta$, that is, if $Q$ does not restrict the target law beyond the declared bound, the supremum in~(i) is $r_\beta(M)$, whatever $Q$ and the size of $V$. If moreover $|M| \le \beta$ and $\alpha \in (0,\tfrac12)$, every rule based on $(W,V)$ that satisfies $\PP[g = \adapt, \Delta \le 0] \le \alpha$ and $\PP[g = \freeze, \Delta \ge 0] \le \alpha$ for every $P \in \calC_\beta$ abstains with probability at least $1 - 2\alpha$ for every $P \in \calC_\beta$.
+\item \emph{A link.} If $\mathcal L_Q \subseteq \calC_\beta$, the supremum in~(i) is at most $r_\beta(M)$, and it is smaller only if $\mathcal L_Q$ excludes laws of $\calC_\beta$. The coupling of Proposition~\ref{prop:threeterm}, with $P_{\mathrm{cal}} = Q$ and a declared class $\mathcal F$ and defect $\bar\rho$, is one way to declare a link. Under it the supremum is at most $\beta' = |\gamma_{\mathrm{cal}}| + \mathrm d_{\mathcal F}(\nu_{\mathrm{cal}},\nu_T) + \bar\rho$, which is an improvement when $\beta' < r_\beta(M)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) For fixed $Q$ all pairs $(P,Q)$ with $P \in \mathcal L_Q$ give the same law of $(W,V)$, hence the same law of $\bhat$. So $\PP(\bhat \ge |\gamma(P')|) \ge 1-\delta$ under this common law for every $P' \in \mathcal L_Q$. Let $|\gamma(P_i)|$ increase to the supremum along a sequence in $\mathcal L_Q$. The events $\{\bhat \ge |\gamma(P_i)|\}$ decrease to $\{\bhat \ge \sup\}$, and continuity of probability gives the claim. This is the proof of Theorem~3 of the main text with $(W,V)$ in place of $W$.
+
+(ii) The supremum was computed before the proposition and does not involve $Q$ or $V$. If $|M| \le \beta$, the law $P^0$ with $\gamma = -M$, that is, with constant correctness $\tfrac12$ on $D$, belongs to $\calC_\beta$ and has $\Delta = 0$. Under $P^0$ every commitment is an error of the corresponding type, so each strict action has probability at most $\alpha$. The action has the same law under every $P \in \calC_\beta$.
+
+(iii) The supremum over a subset is at most the supremum over $\calC_\beta$, and the two are equal if $\mathcal L_Q = \calC_\beta$. The bound $\beta'$ is Proposition~\ref{prop:threeterm}.
+\end{proof}
+
+Part~(ii) makes the argument of Section~5.4 of the main text explicit. Even exact knowledge of $Q$ would not help, because the obstacle is the missing relation between $Q$ and the target labels, not the sample size. The same proof covers labeled samples from several other domains, with $Q$ read as the list of their laws.
+
+\begin{proposition}[Unlabeled history]\label{prop:passa-t3-unlabeled}
+Let deployment $e = 1,\ldots,K+1$ have observables $O_e = (\mu_e, f_{0,e}, f_{a,e}, s_e)$ with $\mu_e(D_e) > 0$ and margin $M_e$, a measurable function of $O_e$, together with a label kernel that determines $\gamma_e$ and $\Delta_e$. Let $H$ be all unlabeled data of the $K+1$ deployments, and suppose that the law of $H$ given the deployments depends on $(O_1,\ldots,O_{K+1})$ only. Fix a law $\Pi$ of observables, and let $\mathcal E_\beta(\Pi)$ be the set of laws under which the deployments are i.i.d., $O_e \sim \Pi$, and $|\gamma_e| \le \beta$ almost surely, where $\beta \ge 0$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item The law of $H$ is the same for every member of $\mathcal E_\beta(\Pi)$. For every measurable function $\rho$ with $0 \le \rho(O_e) \le r_\beta(M_e)$, some member has $|\gamma_e| = \rho(O_e)$ for all $e$. In particular, for each $b \in [0, \min\{\beta,\tfrac12\}]$ some member has $|\gamma_e| = b$ for all $e$. If $\beta > 0$, the law of $H$ therefore does not determine the $(1-\alpha)$-quantile of $|\gamma_{K+1}|$ for any $\alpha \in (0,1)$.
+\item Let $0 < \alpha < 1$ and let $\bhat$ be a function of $H$, of $O_1,\ldots,O_{K+1}$ and of randomization with $\PP(|\gamma_{K+1}| \le \bhat) \ge 1-\alpha$ under every law in $\mathcal E_\beta(\Pi)$. Then $\PP(\bhat \ge r_\beta(M_{K+1})) \ge 1-\alpha$ under every law in $\mathcal E_\beta(\Pi)$.
+\item Let $0 < \alpha < 1$ and let a rule based on $H$, $O_1,\ldots,O_{K+1}$ and randomization satisfy
+\[
+\PP\big(\{\adapt,\ \Delta_{K+1} \le 0\} \cup \{\freeze,\ \Delta_{K+1} \ge 0\}\big) \le \alpha
+\]
+under every law in $\mathcal E_\beta(\Pi)$. Then $\PP(\text{the rule commits and } |M_{K+1}| \le \beta) \le \alpha$ under every law in $\mathcal E_\beta(\Pi)$.
+\end{enumerate}
+All three statements hold for every $K$.
+\end{proposition}
+
+\begin{proof}
+(i) The law of $H$ is determined by the law of $(O_1,\ldots,O_{K+1})$, which is $\Pi^{K+1}$. For the second claim let deployment $e$ have the constant correctness $\tfrac12 + M_e + \gamma_e$ on $D_e$, with $\gamma_e = -\rho(O_e)$ if $M_e \ge 0$ and $\gamma_e = \rho(O_e)$ if $M_e < 0$, and let $Y = f_{0,e}(X)$ off $D_e$. Since $\rho(O_e) \le \tfrac12 + |M_e|$, the correctness lies in $[0,1]$, and by Lemma~1 of the main text its residual is $\gamma_e$. As $\gamma_e$ is a function of $O_e$, the deployments are i.i.d. A constant $b \le \min\{\beta, \tfrac12\}$ is an admissible choice of $\rho$.
+
+(ii) Take the member of~(i) with $\rho(O_e) = r_\beta(M_e)$. Under it the assumption reads $\PP(\bhat \ge r_\beta(M_{K+1})) \ge 1-\alpha$. The joint law of $H$, $O_1,\ldots,O_{K+1}$ and the randomization, hence that of $(\bhat, M_{K+1})$, is the same for every member.
+
+(iii) Take the member with constant correctness $\tfrac12$ on $D_e$ if $|M_e| \le \beta$, that is, $\gamma_e = -M_e$, and with $\gamma_e = 0$ otherwise. If $|M_{K+1}| \le \beta$, then $\Delta_{K+1} = 0$ and every commitment is an error. So the probability in question is at most $\alpha$ under this member. It is the same under every member.
+\end{proof}
+
+An average guarantee is therefore not enough without historical labels: the probability of committing inside the band cannot exceed the allowed probability of error. Historical labels are not enough without the average either. If the guarantee must hold for a fixed current law that no declaration relates to the past, the labeled history is a sample $V$ from other domains and the argument of Proposition~\ref{prop:passa-t3-domain}(ii) applies. Proposition~\ref{prop:history} uses both ingredients.
+
+For target labels, call a \emph{probe} a labeled example $(X_i, Y_i)$ with $X_i \sim \mu_T(\cdot \mid D)$. Let $C_i = \mathbf 1\{f_a(X_i) = Y_i\}$ and $\theta = M + \gamma = \abar - \tfrac12 = \Delta/(2d)$. Probes are i.i.d.\ and independent of $W$, and $f_a$ was fixed without them. They are therefore fresh examples and not points of the batch on which $f_a$ was adapted; given that batch, its points are no longer draws from $\mu_T(\cdot \mid D)$. Then $C_1,\ldots,C_k$ are i.i.d.\ Bernoulli$(\tfrac12 + \theta)$. The number $k$ is fixed in advance. For $a,b \in (0,1)$ let $\mathrm{kl}(a,b) = a\ln\frac ab + (1-a)\ln\frac{1-a}{1-b}$.
+
+\begin{proposition}[Labels needed to settle the sign]\label{prop:passa-t3-sign}
+Let $\alpha, \omega \in (0,1)$ with $2\alpha + \omega < 1$, and let $0 < \varepsilon < \tfrac12$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Necessary.} Let $|M| \le \beta$ and $\varepsilon \le |M| + \beta$. Suppose a rule based on $W$ and $k$ probes satisfies $\PP[g = \adapt, \Delta \le 0] \le \alpha$ and $\PP[g = \freeze, \Delta \ge 0] \le \alpha$ under every law in $\calC_\beta$, and abstains with probability at most $\omega$ under every law in $\calC_\beta$ with $|\theta| = \varepsilon$. Then
+\[
+k \ \ge\ \max\left\{ \frac{\mathrm{kl}(1-2\alpha,\, \omega)}{-\tfrac12\ln(1-4\varepsilon^2)},\ \ \frac{\mathrm{kl}(1-\alpha-\omega,\, \alpha)}{\mathrm{kl}(\tfrac12+\varepsilon,\, \tfrac12)} \right\} .
+\]
+The first term is at least $\frac{3}{8\varepsilon^2}\big[(1-2\alpha)\ln\frac1\omega - \ln 2\big]$ if $\varepsilon \le \tfrac14$, and the second is at least $\frac{1}{4\varepsilon^2}\big[(1-\alpha-\omega)\ln\frac1\alpha - \ln 2\big]$.
+\item \emph{Sufficient.} Let $\overline C$ be the mean of $C_1,\ldots,C_k$ and $t = \sqrt{\ln(1/\alpha)/(2k)}$. The rule that adapts if $\overline C - \tfrac12 > t$, freezes if $\overline C - \tfrac12 < -t$ and otherwise abstains satisfies both error bounds under every target law, with no declared $\beta$. If
+\[
+k \ \ge\ \frac{\big(\sqrt{\ln(1/\alpha)} + \sqrt{\ln(1/\omega)}\big)^2}{2\varepsilon^2},
+\]
+then under every target law with $|\theta| \ge \varepsilon$ it takes the action in the direction of $\Delta$ with probability at least $1-\omega$.
+\item \emph{Comparison.} If $\alpha, \omega \le \tfrac1{20}$ and $\varepsilon \le \tfrac14$, the threshold in~(ii) is at most $12$ times the bound in~(i).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $\sigma = 1$ if $M \ge 0$ and $\sigma = -1$ otherwise. Let $P^0$ and $P^1$ have constant correctness $\tfrac12$ and $\tfrac12 + \sigma\varepsilon$ on $D$ and the same kernel off $D$. Their residuals satisfy $|\gamma(P^0)| = |M| \le \beta$ and $|\gamma(P^1)| = |\varepsilon - |M||\le \beta$, because $\varepsilon \le |M| + \beta$ and $|M| \le \beta$. So both laws are in $\calC_\beta$. Take $\sigma = 1$; the other case follows by exchanging the two actions. Since $\Delta(P^0) = 0$, every commitment under $P^0$ is an error, so \adapt{} has probability at most $\alpha$ and abstention at least $1-2\alpha$. Since $\Delta(P^1) > 0$, under $P^1$ \freeze{} has probability at most $\alpha$ and abstention at most $\omega$, so \adapt{} has probability at least $1-\alpha-\omega$.
+
+The law of $W$ is the same in both worlds. For constant correctness $C_i$ is independent of $X_i$, and $Y_i$ is a function of $(X_i,C_i)$, so the two laws of the whole input of the rule differ only in the $k$ independent Bernoulli variables. Their Kullback--Leibler divergences are $k\,\mathrm{kl}(\tfrac12, \tfrac12+\varepsilon) = -\tfrac k2\ln(1-4\varepsilon^2)$ from $P^0$ to $P^1$ and $k\,\mathrm{kl}(\tfrac12+\varepsilon,\tfrac12)$ from $P^1$ to $P^0$. By the data-processing inequality the first is at least the divergence between the two abstention indicators, and the second at least the divergence between the two indicators of \adapt{}. For $a > b$ the function $\mathrm{kl}(a,b)$, with its values at the endpoints read as limits in $[0,\infty]$, increases in $a$ and decreases in $b$. Since $1-2\alpha > \omega$ and $1-\alpha-\omega > \alpha$, the first divergence is at least $\mathrm{kl}(1-2\alpha,\omega)$ and the second at least $\mathrm{kl}(1-\alpha-\omega,\alpha)$. This is the bound.
+
+For the explicit forms, $\mathrm{kl}(a,b) \ge a\ln\frac1b - \ln 2$, because $a\ln a + (1-a)\ln(1-a) \ge -\ln 2$ and $(1-a)\ln\frac1{1-b} \ge 0$. From $-\ln(1-x) \le x/(1-x)$ with $x = 4\varepsilon^2 \le \tfrac14$ we get $-\tfrac12\ln(1-4\varepsilon^2) \le \tfrac83\varepsilon^2$. Finally $\mathrm{kl}(p,q) \le (p-q)^2/(q(1-q))$ gives $\mathrm{kl}(\tfrac12+\varepsilon,\tfrac12) \le 4\varepsilon^2$.
+
+(ii) If $\Delta \le 0$ then $\theta \le 0$, and \adapt{} requires $\overline C - \tfrac12 - \theta > t$, which has probability at most $e^{-2kt^2} = \alpha$ by Hoeffding's inequality. The case $\Delta \ge 0$ is symmetric. Let $\theta \ge \varepsilon$. The condition on $k$ says $\varepsilon - t \ge \sqrt{\ln(1/\omega)/(2k)}$. If the rule does not adapt, $\overline C - \tfrac12 - \theta \le t - \varepsilon$, which has probability at most $e^{-2k(\varepsilon-t)^2} \le \omega$. The case $\theta \le -\varepsilon$ is symmetric.
+
+(iii) Let $\ell = \max\{\ln\frac1\alpha, \ln\frac1\omega\} \ge \ln 20$. The threshold in~(ii) is at most $2\ell/\varepsilon^2$. By the explicit forms in~(i) the necessary number is at least $(0.9\,\ell - \ln 2)/(4\varepsilon^2) \ge \big(0.9 - \tfrac{\ln 2}{\ln 20}\big)\,\ell/(4\varepsilon^2) \ge 0.167\,\ell/\varepsilon^2$, and $2/0.167 < 12$.
+\end{proof}
+
+The number of labels is thus of order $1/\varepsilon^2$, from below and from above, with different constants. If $|M| > \beta$ and the declaration is trusted, no label is needed (Theorem~2 of the main text); the lower bound concerns the band $|M| \le \beta$. The guarantee in~(ii) is an error probability over the probes, not soundness in the sense of Definition~3 of the main text. In terms of the benefit, $\varepsilon = |\Delta|/(2d)$, so the order is $d^2/\Delta^2$ probes. For example, with $\alpha = \omega = 0.05$ and $\varepsilon = 0.05$ (a benefit of $0.1\,d$) at least 475 probes are necessary and 2,397 suffice. The disagreement region is known without labels, so only disagreement examples need labels; finding $k$ of them takes $k/d$ unlabeled examples on average. If instead $n$ examples are labeled at random from the target, the divergences in the proof are multiplied by $d$, and~(i) holds with $nd$ in place of $k$. The bound in~(i) uses the convention that a commitment at zero benefit is an error. If $|M| < \beta$ the convention is not essential: with $k$ fixed, the two bounds used at $P^0$ also follow, by continuity in the correctness, from the error bounds at laws with slightly negative and slightly positive benefit. If $|M| = \beta > 0$ it is essential, because the class then contains no law whose benefit has the sign opposite to $M$. Rules that choose the number of probes while sampling are not covered.
+
+Probes can also be used to bound $|\gamma|$ itself. The precision is then limited as follows.
+
+\begin{proposition}[Precision of a bound computed from target labels]\label{prop:passa-t3-floor}
+Let $k \ge 1$ and $\delta, \xi \in (0,1)$ with $\delta + \xi < 1$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Floor.} Let $\bhat$ be a function of $W$, of $k$ probes and of randomization with $\PP_P(|\gamma(P)| \le \bhat) \ge 1-\delta$ for every $P \in \calC_\beta$. Let $P^0 \in \calC_\beta$ have constant correctness $a_0 \in [\tfrac14,\tfrac34]$ on $D$ and residual $\gamma_0 = a_0 - \tfrac12 - M$. If $\PP_{P^0}(\bhat \le \kappa) \ge 1-\xi$, then
+\[
+\kappa \ \ge\ |\gamma_0| + \min\Big\{\beta - |\gamma_0|,\ \tfrac18,\ (1-\delta-\xi)\sqrt{\tfrac{7}{32k}}\Big\} .
+\]
+\item \emph{Attainment of the rate.} With $\widehat\gamma = \overline C - \tfrac12 - M$, the budget $\bhat = \min\big\{\beta,\ |\widehat\gamma| + \sqrt{\ln(1/\delta)/(2k)}\big\}$ satisfies the validity condition of~(i), and under every $P \in \calC_\beta$, with probability at least $1-\xi$,
+\[
+\bhat \le |\gamma(P)| + \sqrt{\ln(1/\delta)/(2k)} + \sqrt{\ln(2/\xi)/(2k)} .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Validity at $P^0$ gives $\PP_{P^0}(\bhat \ge |\gamma_0|) \ge 1-\delta$. Since $(1-\delta) + (1-\xi) > 1$, the events $\{\bhat \ge |\gamma_0|\}$ and $\{\bhat \le \kappa\}$ intersect, so $\kappa \ge |\gamma_0|$. If the minimum is $0$ we are done. Otherwise let $t$ be positive and smaller than the minimum, let $\sigma = 1$ if $\gamma_0 \ge 0$ and $\sigma = -1$ otherwise, and let $P^1$ have constant correctness $a_1 = a_0 + \sigma t$ on $D$ and the kernel of $P^0$ off $D$. Then $a_1 \in [\tfrac18,\tfrac78]$ and $|\gamma(P^1)| = |\gamma_0| + t < \beta$, so $P^1 \in \calC_\beta$. Suppose $\kappa < |\gamma_0| + t$ and let $A = \{\bhat \ge |\gamma_0| + t\}$. Validity gives $\PP_{P^1}(A) \ge 1-\delta$, and $\PP_{P^0}(A) \le \PP_{P^0}(\bhat > \kappa) \le \xi$. The total variation distance between the two laws of the input of $\bhat$ is therefore at least $1-\delta-\xi$. As in the proof of Proposition~\ref{prop:passa-t3-sign}, these laws differ only in $k$ independent Bernoulli variables. By Pinsker's inequality and $\mathrm{kl}(a_0,a_1) \le (a_0-a_1)^2/(a_1(1-a_1)) \le \tfrac{64}{7}t^2$ the distance is at most $\sqrt{k\,\mathrm{kl}(a_0,a_1)/2} \le t\sqrt{32k/7}$, which is smaller than $1-\delta-\xi$ by the choice of $t$. This is a contradiction, so $\kappa \ge |\gamma_0| + t$ for every such $t$.
+
+(ii) If $|\gamma| > |\widehat\gamma| + u$ with $u = \sqrt{\ln(1/\delta)/(2k)}$, then $\overline C$ deviates from its mean by more than $u$ in the one direction opposite to $\sign\gamma$, which has probability at most $\delta$ by Hoeffding's inequality. Taking the minimum with $\beta \ge |\gamma|$ does not affect validity. The two-sided inequality gives $|\widehat\gamma - \gamma| \le \sqrt{\ln(2/\xi)/(2k)}$ with probability at least $1-\xi$.
+\end{proof}
+
+A bound valid over $\calC_\beta$ can therefore be lowered by target labels, but at a law of this kind it cannot reliably come closer to the true $|\gamma_0|$ than a distance of order $1/\sqrt k$, unless the declared $\beta$ is itself that close. The term $\tfrac18$ plays no role for $k \ge 14$. The condition on $a_0$ cannot be dropped, because near correctness $0$ or $1$ the Bernoulli variance vanishes. For example, let $M = \tfrac12$ and $\beta = \tfrac12$. The budget that equals $\min\{\beta, \ln(1/\delta)/k\}$ if all $k$ probes are correct, and $\beta$ otherwise, is valid at level $1-\delta$, and at the law with $a_0 = 1$, where $\gamma_0 = 0$, it is always at most $\ln(1/\delta)/k$. Part~(ii) treats the population margin $M$ as known. If it is not, $C_i - s(X_i)$ may be averaged instead; its values lie in an interval of length $2$, and both radii double. When the probes come from the current target, the direct test of Proposition~\ref{prop:passa-t3-sign}(ii) needs neither $M$ nor $\beta$.
+
+\begin{table}[tp]
+\color{\revcolor}\centering\small
+\caption{Where can the bound come from? Each row gives one source, for two classes and 0/1 loss. Here $\varepsilon = |\Delta|/(2d)$ is the distance of the candidate's accuracy on the disagreement region from one half. The tools are standard.}
+\label{tab:passa-t3-sources}
+\begin{tabularx}{\textwidth}{L{2.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X L{3.2cm} L{2.5cm}}
+\toprule
+Source & What it can give & Under which assumption & Cost & Statement \\
+\midrule
+Unlabeled target data & The margin $M$ and the disagreement rate $d$, up to sampling error. No bound on $|\gamma|$ below the declared one. & The law of the evidence depends on the target only through its inputs. & No amount lowers the bound. & Theorem~3 (main text); Proposition~\ref{prop:definable} \\
+\addlinespace
+Labels from another domain & Without a declared link, no bound below the declared one. With a link, a bound equal to the residual there plus the transfer terms. & A declared link between the label behavior of the two domains; target data without labels cannot verify it. & Without a link no amount is enough. With one, estimating the residual there from $n$ labels adds a term of order $1/\sqrt n$. & Proposition~\ref{prop:passa-t3-domain}; with a link, Proposition~\ref{prop:threeterm} \\
+\addlinespace
+Unlabeled past deployments & No bound below the declared one, even if only an average over deployments is required. & None helps short of a restriction on the labels; i.i.d.\ deployments are not enough. & No number is enough. & Proposition~\ref{prop:passa-t3-unlabeled} \\
+\addlinespace
+Labeled target probes & The sign of the benefit for this target, with error at most $\alpha$ in each direction. Alternatively a bound on $|\gamma|$ within order $1/\sqrt k$. & Probes are fresh i.i.d.\ target examples on $D$, not used to build the candidate. No $\beta$ is needed for the sign. & For the sign, of order $1/\varepsilon^2$ labels on $D$; for the bound, $k$ labels. They serve this deployment only. & Propositions~\ref{prop:passa-t3-sign} and~\ref{prop:passa-t3-floor} \\
+\addlinespace
+Labeled past deployments & A bound that holds with probability $1-\alpha$ on average over deployments, not for each target. & Past and current deployments, with their residuals, are exchangeable. & At least $1/\alpha - 1$ labeled deployments (nine at $\alpha = 0.10$), in the sense of Proposition~\ref{prop:history-length}; more if residuals are estimated. & Propositions~\ref{prop:history} and~\ref{prop:history-length} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+KGA uses the last row of Table~\ref{tab:passa-t3-sources}, applied to the measured benefit of a cell and not to $\gamma$. The necessity of $1/\alpha - 1$ deployments holds in the sense of Proposition~\ref{prop:history-length}: with fewer, a nonrandomized budget that uses only population observables, ignores the order of the past deployments and is valid for every exchangeable law cannot be below the trivial bound $\tfrac12 + |M|$.
+
+\subsection{A Computable Budget under a Declared Smooth Residual}\label{sec:passa-t4}
+
+Proposition~\ref{prop:threeterm} bounds the target residual by a calibration residual, a distance $\mathrm d_{\mathcal F}$ between two input laws, and a coupling defect $\rho$. It gives no estimator for the distance. This subsection gives one for a class of functions that are Lipschitz in a one-dimensional representation. The ingredients are standard: Hoeffding's inequality, the Dvoretzky--Kiefer--Wolfowitz (DKW) inequality with Massart's constant \cite{massart1990}, and the one-dimensional form of the Wasserstein distance. We claim no novelty for them, and the statement is not machine-checked. Only part~(iv) below follows from label-kernel freedom.
+
+\paragraph{Setting.} Let $P_{\mathrm{cal}}$, $P_T$, $f_0$, $f_a$, $s$, $D$, $\nu_{\mathrm{cal}}$, $\nu_T$, $\eta_{\mathrm{cal}}$, $\eta_T$, $u_{\mathrm{cal}} = \eta_{\mathrm{cal}} - s$, $\gamma_{\mathrm{cal}}$ and $\gamma_T$ be as in Proposition~\ref{prop:threeterm}, with labels in $\{0,1\}$ and $s$ valued in $[0,1]$, and let $M$ be the target margin. We assume the following.
+\begin{enumerate}[label=(L\arabic*),leftmargin=*]
+\item \emph{Representation.} $\psi : D \to [a,b]$ is measurable, with $a < b$ known; the range $[a,b]$ holds for both domains. For example, $\psi = s$ with $[a,b] = [0,1]$.
+\item \emph{Smooth residual on the calibration law.} For a declared $L \ge 0$ there is an $L$-Lipschitz function $g : [a,b] \to \Rr$ with $\E_{\nu_{\mathrm{cal}}}[u_{\mathrm{cal}}(X) \mid \psi(X)] = g(\psi(X))$ almost surely. Fix one such $g$. Where $\psi(X)$ has no calibration mass, (L2) does not determine $g$. There (L3) is an assumption about extrapolation, and it refers to the chosen $g$.
+\item \emph{Same residual function on the target, up to a declared defect.} For a declared $\bar\rho \ge 0$,
+\[
+\rho_\psi := \Big| \gamma_T - \int g \circ \psi \, d\nu_T \Big| \le \bar\rho .
+\]
+The case $\bar\rho = 0$ says that the calibration residual function $g$ also gives the correct mean residual on the target. It holds, for example, if $\E_{\nu_T}[\eta_T(X) - s(X) \mid \psi(X)] = g(\psi(X))$ almost surely under $\nu_T$. A defect bound below $\tfrac12$ cannot be confirmed without target labels; see~(iv) below.
+\item \emph{Samples.} The objects $f_0, f_a, s, \psi, a, b, L, \bar\rho$ are fixed before the samples below are drawn. The samples are $n$ labeled draws $(X_i,Y_i)$ from $P_{\mathrm{cal}}$ conditional on $D$, $m_{\mathrm{cal}}$ unlabeled draws from $\nu_{\mathrm{cal}}$, and $m_T$ unlabeled draws from $\nu_T$. Each sample is i.i.d.; no independence between samples is needed, so the labeled inputs may be reused as the second sample. If the samples are the points in $D$ of larger i.i.d.\ samples, everything below holds conditionally on the numbers of points kept, provided these are positive; otherwise the rule abstains.
+\end{enumerate}
+Let $F_{\mathrm{cal}}$ and $F_T$ be the distribution functions of $\psi(X)$ under $\nu_{\mathrm{cal}}$ and $\nu_T$, let $\widehat F_{\mathrm{cal}}$ and $\widehat F_T$ be the empirical ones from the two unlabeled samples, and put
+\[
+\mathrm W = \int_a^b |F_{\mathrm{cal}}(t) - F_T(t)|\,dt, \qquad
+\widehat{\mathrm W} = \int_a^b |\widehat F_{\mathrm{cal}}(t) - \widehat F_T(t)|\,dt .
+\]
+These are the Wasserstein-1 distances between the respective laws on $[a,b]$. Let $\widehat\gamma_{\mathrm{cal}} = \frac1n\sum_{i=1}^n \big(\mathbf 1\{f_a(X_i) = Y_i\} - s(X_i)\big)$.
+
+\begin{proposition}[Budget under a declared smooth residual]\label{prop:passa-t4-smooth}
+Assume (L1)--(L4) and let $\delta, \delta' \in (0,1)$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Population bound.} $|\gamma_T| \le |\gamma_{\mathrm{cal}}| + L\,\mathrm W + \rho_\psi$.
+\item \emph{Computable budget.} Let
+\[
+\bhat = |\widehat\gamma_{\mathrm{cal}}| + 2\sqrt{\frac{\ln(2/\delta)}{2n}}
++ L\bigg(\widehat{\mathrm W} + (b-a)\sqrt{\frac{\ln(8/\delta)}{2m_{\mathrm{cal}}}} + (b-a)\sqrt{\frac{\ln(8/\delta)}{2m_T}}\bigg) + \bar\rho .
+\]
+Then $\PP(|\gamma_T| \le \bhat) \ge 1 - \delta$. No target label is used.
+\item \emph{Decision.} If the population margin $M$ is known, the rule that adapts if $M > \bhat$, freezes if $M < -\bhat$ and otherwise abstains makes a wrong strict commitment (\adapt{} with $\Delta \le 0$ or \freeze{} with $\Delta \ge 0$) with probability at most $\delta$. If $M$ is unknown and is replaced by $\Mhat$, the mean of $s - \tfrac12$ over the $m_T$ target draws, and $\bhat$ by $\bhat + \sqrt{\ln(2/\delta')/(2m_T)}$, the probability is at most $\delta + \delta'$.
+\item \emph{The defect cannot be confirmed without target labels.} Fix $P_{\mathrm{cal}}$, $g$ and the input marginal $\mu_T$, and let $W$ be the label-free evidence of this section, which may include the calibration samples. Any test of ``$\rho_\psi \le \bar\rho$'' based on $W$ and independent randomization has the same rejection probability under every target law with input marginal $\mu_T$. One of these laws has $\rho_\psi \ge \tfrac12$. Hence, if $\bar\rho < \tfrac12$ and the test rejects with probability at most $\delta$ whenever $\rho_\psi \le \bar\rho$, and if some target law with input marginal $\mu_T$ satisfies this condition, then the test also rejects with probability at most $\delta$ under a law that violates it.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) By (L2) and the tower property, $\gamma_{\mathrm{cal}} = \int u_{\mathrm{cal}}\,d\nu_{\mathrm{cal}} = \int g\circ\psi\,d\nu_{\mathrm{cal}}$. Hence
+\[
+\gamma_T = \gamma_{\mathrm{cal}} + \Big(\int g\circ\psi\,d\nu_T - \int g\circ\psi\,d\nu_{\mathrm{cal}}\Big) + \Big(\gamma_T - \int g\circ\psi\,d\nu_T\Big),
+\]
+and the last term has absolute value $\rho_\psi$. A Lipschitz function is absolutely continuous, with $|g'| \le L$ almost everywhere, so $g(z) = g(b) - \int_a^b g'(t)\mathbf 1\{z \le t\}\,dt$ for $z \in [a,b]$. Integrating over the law of $\psi(X)$ and using Fubini's theorem gives $\int g\circ\psi\,d\nu = g(b) - \int_a^b g'(t) F(t)\,dt$ for either law $\nu$ with its distribution function $F$. Therefore
+\[
+\Big|\int g\circ\psi\,d\nu_T - \int g\circ\psi\,d\nu_{\mathrm{cal}}\Big| = \Big|\int_a^b g'(t)\big(F_{\mathrm{cal}}(t) - F_T(t)\big)\,dt\Big| \le L\,\mathrm W .
+\]
+
+(ii) The variables $\mathbf 1\{f_a(X_i) = Y_i\} - s(X_i)$ are i.i.d.\ with mean $\gamma_{\mathrm{cal}}$ and values in $[-1,1]$, an interval of length $2$. If $|\gamma_{\mathrm{cal}}|$ exceeds $|\widehat\gamma_{\mathrm{cal}}|$ plus the first radius, then $\widehat\gamma_{\mathrm{cal}}$ deviates from $\gamma_{\mathrm{cal}}$ by more than that radius in the direction opposite to $\sign\gamma_{\mathrm{cal}}$. Hoeffding's one-sided inequality bounds the probability of this by $\delta/2$. The DKW inequality, $\PP(\sup_t|\widehat F(t) - F(t)| > \varepsilon) \le 2e^{-2m\varepsilon^2}$, holds for every law on the line, atoms included. With $\varepsilon = \sqrt{\ln(8/\delta)/(2m)}$ its right side is $\delta/4$. We apply it once to each unlabeled sample. By the union bound all three events hold with probability at least $1-\delta$. On them, the triangle inequality under the integral gives
+\[
+\mathrm W \le \widehat{\mathrm W} + \int_a^b|\widehat F_{\mathrm{cal}} - F_{\mathrm{cal}}|\,dt + \int_a^b|\widehat F_T - F_T|\,dt ,
+\]
+where each of the last two integrals is at most $b-a$ times the corresponding supremum. Insert this and $\rho_\psi \le \bar\rho$ into (i).
+
+(iii) On the event $|\gamma_T| \le \bhat$, $M > \bhat$ implies $M + \gamma_T > 0$ and $M < -\bhat$ implies $M + \gamma_T < 0$. By Lemma~2 of the main text $\Delta$ has the sign of $M + \gamma_T$. For the second rule, $s$ takes values in $[0,1]$, so Hoeffding's inequality gives $|\Mhat - M| \le \sqrt{\ln(2/\delta')/(2m_T)}$ with probability at least $1-\delta'$. On both events $\Mhat > \bhat + \sqrt{\ln(2/\delta')/(2m_T)}$ implies $M > \bhat$, and symmetrically for \freeze{}.
+
+(iv) All target laws with input marginal $\mu_T$ give $W$ the same law, and hence the test the same rejection probability. Let $\abar = \int \eta_T\,d\nu_T$ and $c_\psi = M + \tfrac12 + \int g\circ\psi\,d\nu_T$. Since $\gamma_T = \abar - \tfrac12 - M$, we have $\rho_\psi = |\abar - c_\psi|$, where $c_\psi$ depends only on $\mu_T$, $P_{\mathrm{cal}}$ and the fixed functions. By Lemma~1 of the main text $\abar$ can be $0$ or $1$, and $\max\{|c_\psi|, |1-c_\psi|\} \ge \tfrac12$. The last claim combines the two facts.
+\end{proof}
+
+\begin{remark}[How this fills the gap in Proposition~\ref{prop:threeterm}]\label{rem:passa-t4-gap}
+Let $\mathcal F_L$ be the class of functions $h\circ\psi$ with $h : [a,b] \to [-1,1]$ $L$-Lipschitz. The proof of (i) shows $\mathrm d_{\mathcal F_L}(\nu_{\mathrm{cal}},\nu_T) \le L\,\mathrm W$. If $L(b-a) \le 2$ this is an equality: a function $h$ with $h' = L\,\sign(F_{\mathrm{cal}} - F_T)$ varies by at most $2$, so a constant shift puts it in $[-1,1]$. The parenthesis multiplied by $L$ in (ii) is therefore an upper confidence bound for the middle term of Proposition~\ref{prop:threeterm} with $\mathcal F = \mathcal F_L$, with error probability at most $\delta/2$. That proposition can be used with $\mathcal F_L$ only if $u_{\mathrm{cal}} \in \mathcal F_L$. If $u_{\mathrm{cal}} = g\circ\psi$ on all of $D$ with $g$ valued in $[-1,1]$, then $u_{\mathrm{cal}} \in \mathcal F_L$ and $\rho_\psi$ equals the $\rho$ of that proposition. In general (L2) asks less, because the residual need not be a function of $\psi$, and then
+\[
+\rho_\psi \le \rho + \Big|\int (u_{\mathrm{cal}} - g\circ\psi)\,d\nu_T\Big| .
+\]
+The additional term vanishes if $\nu_{\mathrm{cal}}$ and $\nu_T$ share the conditional law of $X$ given $\psi(X)$ and, in addition, the law of $\psi(X)$ under $\nu_T$ is absolutely continuous with respect to its law under $\nu_{\mathrm{cal}}$. Without the second condition it need not vanish, because (L2) says nothing about $u_{\mathrm{cal}}$ at values of $\psi$ that have no calibration mass. An unchanged label kernel, $\eta_T = \eta_{\mathrm{cal}}$, is therefore not enough for $\rho_\psi = 0$ when the residual depends on more than $\psi$, or when the target reaches such values of $\psi$. Only the middle term is supplied. The first term still needs calibration labels, and $L$ and $\bar\rho$ remain declarations.
+\end{remark}
+
+There is no conflict with Theorem~3 of the main text. The guarantee holds over the target laws that satisfy (L3), and not over the declared class $\calC_\beta$ without a link to the calibration law. Fix $P_{\mathrm{cal}}$, $g$ and $\mu_T$. All target laws that satisfy (L3) then share one evidence law, and each has $|\gamma_T| \le |\int g\circ\psi\,d\nu_T| + \bar\rho$. On the event used for (ii), $\bhat$ is at least this bound, and hence at least the radius of that fibre, as Theorem~3 requires.
+
+If $\bar\rho$ is set too small, the budget can fail. Take a target law with $\rho_\psi = 0$ and exchange its labels on $D$. The unlabeled data and $\bhat$ keep their law, the benefit changes sign, and $\rho_\psi$ becomes $|1 - 2\abar|$, where $\abar$ is the original mean correctness. Every commitment that was correct is then wrong. Labeled calibration data can lead to the rejection of a declared $L$, but if $\psi(X)$ has a continuous law no finite sample can confirm it, because the conditional mean in (L2) may jump on a set of arbitrarily small mass.
+
+Even with $\widehat\gamma_{\mathrm{cal}} = \widehat{\mathrm W} = \bar\rho = 0$, the sampling radii are a floor on the budget: for $\delta = 0.05$, $L = 1$, $b-a = 1$ and $n = m_{\mathrm{cal}} = m_T = 2{,}000$ they sum to $0.13$, and for sizes of $500$ to $0.26$. All sizes count examples inside $D$ only. Since $|M| \le \tfrac12$, a budget of $\tfrac12$ or more never permits a commitment. The target draws must also be separate from the unlabeled batch that produced $f_a$, because (L4) requires them to be i.i.d.\ given $f_a$. Likewise the calibration samples must be separate from the data used to fit $s$ or to choose $\psi$ and $L$. We have not applied this budget to the recorded panels, and we offer no realistic value of $L$ or $\bar\rho$.
+\endgroup

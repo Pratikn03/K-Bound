@@ -1,0 +1,22 @@
+\begin{tabular}{L{3.6cm} L{12.0cm}}
+\toprule
+Item & Setting \\
+\midrule
+Source model & torchvision ResNet-50, ImageNet weights IMAGENET1K\_V1, not trained further \\
+Data & ImageNet-R, 30,000 images of 200 classes; 29,778 images kept after removal of identical files and detected near-copies \\
+Groups & 15 rendition types, given by the file name. Development: art, cartoon, deviantart (7,372 images). Confirmatory: embroidery, graffiti, graphic, misc, origami, painting, sculpture, sketch, sticker, tattoo, toy, videogame (22,406 images) \\
+Candidates & Tent, EATA and SAR; all BatchNorm weights and biases adapted; fresh copy of the source model in every cell \\
+Stream of a cell & 4 batches of 16 or 8 images from one type, passed over repeatedly \\
+Stream composition & iid; imbalanced (85\% from one class); single class \\
+Adaptation strength & mild: 10 passes at learning rate 0.001; aggressive: 50 passes at 0.004 \\
+Evaluation pool & 400 other images of the same type, scored in one batch; accuracy among the 200 classes \\
+Benefit $B$ & adapted minus frozen accuracy on the pool; the adapted model uses BatchNorm statistics of the pool \\
+Size & 12 types $\times$ 24 cells = 288 cells per candidate, 864 in all; 2 replicates \\
+Primary gate (D2) & usual radius; scored type absent from fitting and calibration; 184 cells fit, 80 calibrate; radius = residual of rank 73 \\
+Secondary gate (D3) & radius from held-out types; 264 cells fit; radius = residual of rank 239 of 264 \\
+Secondary gate (DS) & scaled radius of Section~\ref{sec:fur-other-panels}; 132 cells fit, 66 calibrate; rank 61; its own predictor \\
+Chosen on the development types & only the aggressive learning rate (0.0025 or 0.004), by the rule that the share of helpful cells be closest to one half (18 cells per candidate and rate). Helpful cells for Tent, EATA and SAR: 5/18, 17/18, 16/18 at 0.0025 and 4/18, 17/18, 14/18 at 0.004; average distance 0.352 and 0.333 \\
+Unit of all intervals & the rendition type (12): percentile bootstrap with 10,000 resamples, and Student $t$ with 11 degrees of freedom \\
+Software & Python 3.12.13, PyTorch 2.5.1, torchvision 0.20.1, NumPy 2.4.6, SciPy 1.17.1, scikit-learn 1.9.0; Apple GPU for the cells \\
+\bottomrule
+\end{tabular}

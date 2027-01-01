@@ -1,0 +1,316 @@
+\section{Primary Results}\label{sec:results}
+
+\rev{Table~\ref{tab:summary} summarizes the main comparisons of this section. In short: when calibration covered the corruption types, KGA lost 0.09 to 0.18 percentage points of accuracy against always serving the better model, on the main CIFAR-10-C panel and on both CIFAR-100-C models, for all three candidates. It made 0 to 14 false adaptations per panel, at most 0.29\% of the cells, where always-adapt made hundreds to thousands. The point rule and margins tuned for regret lost less (0.03 to 0.04 points for these margins on CIFAR-100-C) and made 62 to 137 false adaptations. On unseen corruption types and under natural shift the picture is weaker (Sections~\ref{sec:calib-value}, \ref{sec:adverse} and~\ref{sec:limitations}).}
+
+\begin{table}[p]
+\centering\small
+\caption{\rev{Summary of the main comparisons. A false \ADAPT{} is an update that brought no benefit; the table gives their number among all \ADAPT{} decisions of KGA. Regret is the mean accuracy lost against serving the better model in each cell, in percentage points (lower is better), for KGA and the two fixed policies. A gap is resolved if its bootstrap interval and its $t$ interval both exclude zero (Section~\ref{sec:protocols}). ``Radius from held-out types'' means that the interval radius comes from corruption types not used to fit the predictor. All numbers are repeated from the table or section named in the last column.}}
+\label{tab:summary}
+\rev{\fontsize{6.5}{7.3}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.98}\begin{tabularx}{\textwidth}{@{}L{2.4cm}L{1.4cm}L{1.7cm}L{1.45cm}L{1.45cm}L{1.75cm}>{\raggedright\arraybackslash}XL{1.5cm}@{}}
+\toprule
+ & & KGA: false / & \multicolumn{3}{c}{Regret (percentage points)} & & \\
+\cmidrule(lr){4-6}
+Panel & Candidate & all \ADAPT{} & KGA & Always adapt & Always freeze & Finding & Shown in \\
+\midrule
+CIFAR-10-C, six corruption types & Tent & 0 / 1,094 & 0.18 & 0.79 & 12.41 & KGA below both fixed policies; both gaps resolved & Table~\ref{tab:primary} \\
+ & EATA & 0 / 1,199 & 0.17 & 0.33 & 13.14 & KGA below both fixed policies; gap to always-adapt not resolved & Table~\ref{tab:primary} \\
+ & SAR & 1 / 1,432 & 0.16 & 0.03 & 14.05 & always-adapt lower; not resolved & Table~\ref{tab:primary} \\
+\addlinespace[0.5pt]
+Same grid, two more source models & Tent, EATA, SAR & 4 / 7,165 & -- & -- & -- & with the usual radius, every gap to a fixed policy kept its sign; three verdicts only partly replicated, one not (Suppl.\ Table~S71) & Section~\ref{sec:routing} \\
+\addlinespace[0.5pt]
+Same grid, radius from held-out types & Tent & 0 / 881 & 0.67 & 0.79 & 12.41 & below always-adapt, not resolved; above it on two more models & Section~\ref{sec:calib-value} \\
+ & EATA / SAR & 0 / 893,\newline 0 / 885 & 0.79 / 1.22 & 0.33 / 0.03 & 13.14 / 14.05 & above always-adapt, not resolved & Section~\ref{sec:calib-value} \\
+\addlinespace[0.5pt]
+CIFAR-10-C, 15 types (exploratory), radius from held-out types & Tent & 0 / 665$^{*}$ & 0.28 & 1.02 & 8.62 & KGA below both fixed policies; resolved & Section~\ref{sec:calib-value}; Suppl.\ Table~S54 \\
+ & EATA / SAR & 0 / 749,\newline 0 / 834$^{*}$ & 0.51 / 0.85 & 0.28 / 0.02 & 10.47 / 12.40 & always-adapt lower (EATA not resolved, SAR resolved) & Section~\ref{sec:calib-value}; Suppl.\ Table~S54 \\
+\addlinespace[0.5pt]
+ImageNet-R, unseen rendition types & Tent & 0 / 11 & 0.84 & 8.09 & 1.16 & inconclusive; gap to always-freeze not resolved & Table~\ref{tab:imagenetr} \\
+ & EATA / SAR & 6 / 155,\newline 5 / 103 & 1.05 / 1.66 & 0.48 / 0.79 & 4.14 / 3.89 & not informative; always-adapt lower (not resolved) & Table~\ref{tab:imagenetr} \\
+\addlinespace[0.5pt]
+Office-Home, retrospective$^{\ddagger}$ & 14\newline candidates & 0 / 76 & 1.34 & 3.76 & 1.80 & below both, but neither gap is resolved over every unit tested (Suppl.\ Section~S23.9); without one candidate always-adapt is lower (0.24 against 1.45) & Section~\ref{sec:adverse} \\
+\addlinespace[0.5pt]
+\chrow
+CCT-20 (regret relative to KGA)$^{\dagger}$ & Tent & 0 / 0 & 0 & $+18.19$ & $+0.00$ & kept the frozen model in all 45 cells; one false \FREEZE{} & Table~\ref{tab:cct20} \\
+\bottomrule
+\end{tabularx}}
+
+\vspace{2pt}
+\rev{\parbox{\textwidth}{\fontsize{6.5}{7.3}\selectfont\emph{Notes.} Pairs are in the order EATA / SAR. A dash: the values are in Supplementary Section~S26. Table~\ref{tab:primary} gives the regret of the first three rows as a proportion; the fixed policies of rows five and six are those of the first three rows (same cells). The point rule, which uses the same predictions without the interval, had lower regret than KGA on every CIFAR-10-C panel and on ImageNet-R; on the panel of the first three rows it made 90, 67 and 137 false adaptations (Section~\ref{sec:baselines}). With the corruption type held out its false adaptations cost 0.31--1.04 points each on average (Supplementary Section~S23.13). Interval inclusion is summarized in Table~\ref{tab:transfer}. $^{*}$With the radius from seen types KGA made 3 false adaptations in 2,602 \ADAPT{} decisions on this grid. $^{\ddagger}$The panel was chosen after a search of the saved records. In the primary Office-Home comparison (online SAR with aggressive updates; Supplementary Table~S4), always-adapt had the lower regret (0.00 against 1.76 points). $^{\dagger}$The three regret values of this row are relative to that of KGA (Table~\ref{tab:cct20}).}}
+\end{table}
+
+\subsection[Harmful Updates and Regret on the Controlled Grids]{\protect\del{Controlled Routing Depends on the Candidate}\protect\rev{Harmful Updates and Regret on the Controlled Grids}}\label{sec:routing}
+
+\rev{KGA made no false adaptation in 1,094 and 1,199 \ADAPT{} decisions for Tent and EATA, and one in 1,432 for SAR. Always-adapt brought no benefit on 33.3, 25.7 and 10.4\% of the cells, and on 46.4, 44.4 and 27.5\% of the cells of its worst corruption type (fog in all three cases, identified after the fact).} \del{All three CIFAR-10-C candidates go through the same current rule in}\rev{In} Table~\ref{tab:primary}, \del{and they do not behave alike. With}\rev{with} Tent and with EATA, KGA's measured \del{point }regret comes in under both always-adapt and always-freeze. With SAR it does not; there, always-adapt beats KGA. \rev{The regret of always-freeze is the gain that an oracle collects. A policy's share of this attainable gain is one minus the ratio of its regret to that of always-freeze. KGA kept 98.5, 98.7 and 98.8\% for Tent, EATA and SAR; always-adapt kept 93.6, 97.5 and 99.8\%.} \del{Our reading of the panel is that routing has to be judged candidate by candidate, and we would not take it as evidence that gating helps every adapter.} \rev{Routing must be judged candidate by candidate.}
+
+\del{The figures are as follows. Tent: KGA regret 0.0018, against 0.0080 for always-adapt and 0.1239 for always-freeze. EATA: 0.0016, 0.0033, and 0.1313 in the same order. On the canonical primary panel (Table 6) the Tent action counts are 1,094/334/732 and the EATA counts 1,207/118/835, and in neither case was a single false adaptation observed ($\FAu = 0.0000$). SAR's counts are 1,430/0/730, its regret 0.0017 versus 0.0003 for always-adapt, and it records one false adaptation ($\FAu = 0.0005$).} \rev{The counts of false adaptations are for the reported fold assignment. Over 100 alternatives KGA made 0 to 3 for Tent and 0 to 2 for EATA and SAR (none in 71, 66 and 88\%), and its order against the fixed policies never changed (Supplementary Section~S23.7). In the reported folds, none of the six corruption types had a false adaptation for Tent or EATA. If types are independent draws, up to 39.3\% of types could still have at least one (one-sided 95\% confidence).}
+
+\begin{table}[t]
+\centering\small
+\caption{Primary controlled CIFAR-10-C results. Regret is the mean accuracy shortfall from the per-cell oracle, on the proportion scale; lower is better. A/F/U denotes \ADAPT/\FREEZE/\ABSTAIN. Commitment rate is $(A+F)/n$, not interval coverage. Cells share checkpoints and residual pools.}
+\label{tab:primary}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Candidate & $n$ & KGA & Adapt & Freeze & A/F/U & $\FAu$ & Commitment rate \\
+\midrule
+Tent & 2160 & 0.0018 & \rev{0.0079} & \rev{0.1241} & \rev{1094/328/738} & 0.0000 & \rev{0.6583} \\
+EATA & 2160 & \rev{0.0017} & 0.0033 & \rev{0.1314} & \rev{1199/107/854} & 0.0000 & \rev{0.6046} \\
+SAR  & 2160 & \rev{0.0016} & 0.0003 & 0.1405 & \rev{1432/0/728}   & 0.0005 & \rev{0.6630} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The SAR row of Table~\ref{tab:primary} has an arithmetic explanation and an open causal one. Arithmetically, always-adapt already has a paired-oracle regret of only 0.0003 on the recorded CIFAR SAR panel, \del{so each of the 730 cells on which KGA kept the frozen predictor cost it some net benefit} \rev{and KGA gave up a positive benefit on 505 of the 728 cells on which it kept the frozen predictor,} with little room to gain anything back. \rev{Where adaptation helps in every cell no rule can have lower regret than always-adapt, and SAR helped on 89.6\% of these cells.} Causally, nothing in the present results tells us whether those retentions came mostly from prediction error, from conservative calibration, or from the dynamics of the SAR update itself\del{; normalization and sample-filtering effects are the natural suspects, and we record them here as hypotheses rather than findings}.
+
+\del{Tent and EATA tell the opposite story: under severe corruptions they degrade, and that is exactly where selective freezing and abstention earn their keep, bringing} \rev{For Tent and EATA almost all harm occurs at the lower severity: severity~1 accounts for 94\% and 98\% of the total accuracy loss from adapting. At severity~5 the mean benefit is $+24$ and $+25$ percentage points.} \del{net regret reductions over always-adapt of $+0.0062$ for Tent and $+0.0017$ for EATA on the canonical primary panel, consistent with the synchronized baseline study.} Figure~\ref{fig:mixture} varies the mixture of helpful and harmful cells within \del{a preserved historical Tent seed-0 run} \rev{stream seed 0 of the Tent records}. \del{We include it as an illustration only; the constructed mixture curve is not the current Protocol B aggregate discussed above, not an additional deployment, and not a new cross-fitting evaluation.}
+
+\del{How stable is the Tent result?} A retrospective cluster bootstrap over the six observed CIFAR-10-C corruption families (Supplementary Table~\del{S20}\rev{S15}) puts the paired regret reduction for Tent at \rev{$+0.0061$} relative to always-adapt, with a 95\% \del{CI}\rev{confidence interval (CI)} of \rev{$[+0.0022, +0.0095]$}, and at \rev{$+0.1223$} relative to always-freeze\del{, with a 95\% CI of} \rev{$[+0.0632, +0.1777]$}. \rev{For EATA the reduction relative to always-adapt is $+0.0016$ $[-0.0015, +0.0043]$, which includes zero. For SAR it is $-0.0013$ $[-0.0027, -0.0001]$, against KGA; this interval excludes zero but a $t$ interval does not. Both Tent contrasts are resolved (Supplementary Table~S57).} Across the five stream and evaluation runs on the archived source checkpoint (seeds 0--4) the Tent reductions are \rev{$+0.0069$}, \rev{$+0.0066$}, \rev{$+0.0057$}, $+0.0061$, and \rev{$+0.0053$}, so every run is positive\del{, though what these repetitions vary is the stream and not the source model}. The retrospective six-way Holm adjustment of the family-level sign-flip values equals \rev{its minimum,} $0.09375$\rev{,} for both Tent contrasts\rev{ (Section~\ref{sec:protocols})}. \del{As explained in Section 7, that is the lowest value six clusters can produce, which is why we present these numbers as sensitivity summaries and not as confirmatory tests.} \del{Supplementary Table S20 breaks the result down by corruption family.}
+
+\rev{\paragraph{Two more source models.} With criteria fixed in advance, but not blind or pre-registered, we repeated the panel on two further, independently trained ResNet-18 models (Supplementary Section~S26; fitted with scikit-learn 1.9.0 instead of 1.8.0). KGA made 0--2 false adaptations per 2,160 cells, 4 in 7,165 \ADAPT{} decisions in total. Always-adapt brought no benefit on 13.1--35.9\% of the cells. With the usual radius, every regret gap to a fixed policy kept its sign, so always-adapt again had lower regret for SAR. For Tent KGA's regret was 0.44 and 0.49 points below that of always-adapt; the bootstrap intervals exclude zero, but the $t$ intervals include it, so these gaps are not resolved. Three verdicts are only ``partly replicated'': EATA against always-adapt (one gap was too small, both are not resolved), SAR against always-adapt (not resolved), and EATA against the simple gates. One was not replicated: with the radius from held-out types, KGA had no advantage over always-adapt for Tent (both gaps negative, not resolved). Inclusion was 36.7--57.6\% on unseen types, with up to 32 false adaptations.}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.72\textwidth, height=0.42\textwidth,
+  xlabel={harmful fraction $p$ of deployment stream},
+  ylabel={mean regret vs.\ oracle},
+  xmin=-0.02, xmax=1.02, ymin=-0.005, ymax=0.155,
+  legend pos=north east, legend style={font=\small,draw=none,fill=none},
+  grid=none, tick label style={font=\small}, label style={font=\small},
+  ytick={0,0.02,...,0.14}, yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},
+]
+\addplot[color=red!70!orange, mark=*, mark size=1.6pt, thick] coordinates {
+(0.0,0.00155) (0.1,0.00541) (0.2,0.00922) (0.3,0.01305) (0.4,0.01690) (0.5,0.02070) (0.6,0.02458) (0.7,0.02833) (0.8,0.03232) (1.0,0.03990)};
+\addlegendentry{always-adapt}
+\addplot[color=blue!60!black, mark=*, mark size=1.6pt, thick] coordinates {
+(0.0,0.15064) (0.1,0.13600) (0.2,0.12050) (0.3,0.10487) (0.4,0.09011) (0.5,0.07571) (0.6,0.06037) (0.7,0.04534) (0.8,0.02973) (1.0,0.00000)};
+\addlegendentry{always-freeze}
+\addplot[color=teal!80!black, mark=*, mark size=1.6pt, thick] coordinates {
+(0.0,0.00171) (0.1,0.00159) (0.2,0.00135) (0.3,0.00120) (0.4,0.00104) (0.5,0.00087) (0.6,0.00071) (0.7,0.00053) (0.8,0.00038) (1.0,0.00000)};
+\addlegendentry{KGA}
+\end{axis}
+\end{tikzpicture}
+\caption{Mean oracle regret of always-adapt, always-freeze, and KGA as the harmful fraction $p$ of a constructed CIFAR-10-C Tent stream varies (\del{historical stress-grid run, }stream seed 0\rev{; recomputed records; decisions of the cross-fitted gate of Table~\ref{tab:primary}, refitted with scikit-learn 1.9.0}). The curve illustrates sensitivity to the mixture of helpful and harmful cells within that saved run; it is not the Protocol~B aggregate of Table~\ref{tab:primary} and not an independently sampled deployment.}
+\label{fig:mixture}
+\end{figure}
+
+\subsection[How Often the Interval Contains the Benefit]{\protect\del{Observed Interval Inclusion Is a Separate Diagnostic}\protect\rev{How Often the Interval Contains the Benefit}}\label{sec:inclusion}
+
+\del{Two diagnostics are easy to run together: the commitment rate, which is how often the interval excludes zero, and interval inclusion, which is how often the interval contains the observed cell outcome.} Table~\ref{tab:inclusion} \del{keeps them apart}\rev{reports interval inclusion separately from the commitment rate}\del{ and reports both under Protocol B (disjoint fit/calibrate/score cross-fitting) at the nominal target $1-\alpha = 0.90$}.
+
+On this panel the observed inclusion came out close to the 90\% nominal level for all three candidates\del{, with 1,954 of 2,160 Tent outcomes inside their intervals (90.46\%), 1,957 EATA outcomes (90.60\%), and 1,933 SAR outcomes (89.49\%)}. \del{We measured these as out-of-fold inclusion rates on a benchmark that had already been opened and whose cells are dependent, and we make no claim that they establish coverage on distributions the gate has never seen.} \rev{These are out-of-fold rates on an opened benchmark with dependent cells, not coverage on unseen distributions (Section~\ref{sec:limitations}).} Counting directional errors against the decisions actually committed \del{revealed an asymmetry between candidates:} \rev{gave isolated events only:} \del{EATA produced one false FREEZE among its 118 FREEZE decisions ($\FFc = 0.0085$, on a Gaussian-noise cell), Tent produced none among 334 ($\FFc = 0.0000$), and SAR, which never froze, produced one false ADAPT among 1,430 ADAPT decisions ($\FAc = 0.0007$, on a pixelate cell).} \rev{one false \FREEZE{} each for Tent and EATA (on Gaussian-noise cells) and one false \ADAPT{} for SAR (on a pixelate cell).} \del{These conditional denominators describe the directional errors among committed decisions on the evaluated records, where such errors were rare, and} Section~\ref{sec:calib-value} shows \del{what became of the within-panel inclusion}\rev{that this inclusion was lost} once whole corruption types were held out.
+
+\begin{table}[t]
+\centering\small
+\caption{Retrospective interval diagnostics for the controlled cells under Protocol~B (disjoint fit/calibrate/score cross-fitting), at nominal target $1-\alpha = 0.90$. Observed inclusion concerns $\Dcell$. Candidate/family breakdowns and directional-error denominators are provided in Supplementary Table~\del{S21}\rev{S16}. \rev{By corruption type inclusion ranged from 80.8\% to 98.3\%; it was lowest on contrast for Tent and EATA and on Gaussian noise for SAR, although these types were in the calibration data.}}
+\label{tab:inclusion}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrrll}
+\toprule
+Candidate & $n$ & Nominal & Inclusion & Mean width & Median width & Commitment & $\FAu/\FAc$ & $\FFu/\FFc$ \\
+\midrule
+TENT & 2160 & 0.9000 & \rev{0.9088} & \rev{0.0474} & \rev{0.0478} & \rev{0.6583} & 0.0000/0.0000 & \rev{0.0005/0.0030} \\
+EATA & 2160 & 0.9000 & \rev{0.9111} & \rev{0.0395} & \rev{0.0382} & \rev{0.6046} & 0.0000/0.0000 & \rev{0.0005/0.0093} \\
+SAR  & 2160 & 0.9000 & \rev{0.8986} & \rev{0.0281} & \rev{0.0280} & \rev{0.6630} & 0.0005/0.0007 & 0.0000/-- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection[KGA Against Simpler Rules and Published Methods]{\protect\del{Synchronized Development Baseline Comparison}\protect\rev{KGA Against Simpler Rules and Published Methods}}\label{sec:baselines}
+
+Table~\ref{tab:baselines} sets KGA against the fixed policies, two scalar heuristics, and an uncalibrated point \del{gate}\rev{rule} on the 2,160 CIFAR-10-C Tent rows. \del{All of them use the same saved features and the same candidate-specific oracles under Protocol B.}
+
+KGA's \del{point }regret\del{ (0.0018, mean accuracy 0.7931)} is lower than that of either fixed policy\del{ (always-adapt 0.0080, always-freeze 0.1239)}\del{, and it commits no false adaptation at all}\del{ ($\FAu = 0.000$; zero false ADAPT decisions among 1,094 ADAPT commitments)}. The point \del{gate that uses the very same predictions does even better on point regret}\rev{rule, which uses the same predictions, has even lower regret}\del{ (0.0004, mean accuracy 0.7945)}, because it adapts whenever $\Dhat > 0$ without any uncertainty margin\del{, but on this panel that costs it 88 nonpositive adaptations ($\FAu = 0.041$, $88/2{,}160$)}. \del{So KGA is trading a little point regret for directional conservatism: it abstains on the 732 cells whose intervals contain zero and, on these evaluated cells, never adapts wrongly.} The two scalar heuristics, confidence increase and entropy decrease, \del{reach regrets of 0.0080 and 0.0081 while adapting falsely far more often ($\FAu = 0.250$ and $0.249$), and neither has any formal calibration.} \rev{have about the regret of always-adapt, adapt falsely on a quarter of the cells, and have no formal calibration.} \del{A broader nine-policy comparison that also includes drift monitors, ATC-style estimators, and fixed margins is reported in Supplementary Table S11.} \rev{On all three CIFAR-10-C panels the point rule made more false adaptations than KGA (90, 67 and 137 against 0, 0 and 1 for Tent, EATA and SAR) but had lower regret.}
+
+\rev{On CIFAR-10-C we compared KGA with four simple gates (confidence, entropy, drift and fitted confidence map; Supplementary Section~S23.8). These are our own implementations of generic rules, not the published AETTA, POEM or ATC pipelines. The first two are the heuristics of Table~\ref{tab:baselines}. KGA had lower regret than each gate for all three candidates. No gap between KGA and the closest gate is resolved. The confidence, entropy and confidence-map gates made 121 to 540 false adaptations for Tent and EATA, where KGA made none, and none for SAR, where KGA made one. On two further source models KGA had lower regret than each gate for Tent and SAR, but not for EATA (Supplementary Section~S26). KGA was fitted on labeled cells that include the scored corruption types. With the radius from held-out types (Section~\ref{sec:calib-value}), its regret is above that of the confidence-map gate for all three candidates. Our port of the AETTA estimator, on three independently trained checkpoints (Section~\ref{sec:limitations}), also had lower regret than KGA, with more false adaptations. So did a threshold on the drop in prediction balance, tuned after the fact.}
+
+\rev{Seven published label-free accuracy estimators, including ATC, COT and AETTA, served as decision rules on a new computation of this grid (Supplementary Section~S27). They are our implementations, and four need labeled source images; COT \cite{r92} is confidence optimal transport. KGA made 0, 0 and 1 false adaptations. In their primary forms these rules made at least 84 for Tent and EATA; for SAR two made as few as KGA. But most had lower regret than KGA: in 14 of 21 estimator--candidate pairs without a calibrated threshold and in 18 of 21 with one. None of these differences is resolved. Three differences in favor of KGA are resolved (average confidence twice, AETTA once).}
+
+\del{The same table} \rev{Table~\ref{tab:baselines}} also shows \del{the main weakness of the interval gate}\rev{how the interval works} on this panel. Within a scoring fold the residual radius is a constant, so KGA is effectively a margin rule applied to the shared point prediction\del{, and indeed a fixed $\pm 0.02$ margin reproduces its operating point exactly (regret 0.0018, zero false ADAPT decisions; Supplementary Table~S11). The value of the calibrated radius here is that it sets that margin from data without tuning on outcomes; it is not a better ranking of the cells.}\rev{. A simple threshold comes close to it: a constant $\pm 0.02$ margin has slightly lower regret (0.16 against 0.18 percentage points), with one false \ADAPT{} and two false \FREEZE{} decisions where KGA makes one false \FREEZE{}. Across the three CIFAR-10-C panels that margin has lower regret than KGA on one and higher regret on two (Supplementary Section~S20.2).}
+
+\rev{What the calibrated radius adds is therefore specific. It sets the scale from held-out residuals and is not chosen to minimize a decision loss. This matters because the median radius ranges from 0.014 to 0.024 across those panels. The radius also carries a coverage statement under exchangeability. It does not rank the cells better. Restricted to the same number of \ADAPT{} decisions, the point rule selects at least 98.4\% of the same CIFAR-10-C cells and has nearly the same regret; KGA made at most one more false \ADAPT{} decision, and up to four more with the corruption type held out (Supplementary Table~S37).} \rev{An exploratory control with random gates is in Supplementary Sections~S23.14 and~S31.}
+
+\rev{Under a loss that weights harm from accepted updates by $\lambda$ and missed gain by one, the point rule has the lower loss at $\lambda = 1$ on all six panels of Supplementary Table~S37. On CIFAR-10-C, KGA has the lower loss only above $\lambda = 5.6$--$12.4$ in that table's per-seed study and above 1.5--6.9 in the pooled-seed study of Table~\ref{tab:calibvalue}. In the pooled-seed study every CIFAR-10-C interval for KGA against the point rule includes zero at the primary weight of 5. The results at weight 20 are in Supplementary Sections~S23.11 and~S31.}
+
+\rev{In retrospect a cost-weighted gate, which adapts when the prediction exceeds $(\lambda-1)/(\lambda+1)$ times the scaled radius, had lower loss than the point rule and both KGA gates at $\lambda = 5$ and 20 in five of six cases, with one resolved difference. For SAR at $\lambda = 5$ a tuned margin was lower still (Supplementary Table~S62 and Section~S31). With a labeled sample from the deployment regime, a tuned margin is a reasonable alternative.} \del{Whether the calibration transfers when whole corruption types are held out is the question of Section 8.7.}
+
+\begin{table}[t]
+\centering\small
+\caption{Current outcome-disjoint saved-feature comparison on 2,160 CIFAR-10-C Tent rows, computed from the same paired scores. All rows have the same oracle and weights; both fitted gates use identical predictions. Lower regret is better. $\FAu$ is the fraction of all rows with \ADAPT{} and $B \le 0$\rev{, where $B$ is the measured benefit}; commitment is $(A+F)/n$.}
+\label{tab:baselines}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrrr}
+\toprule
+Policy & Regret & Mean acc. & $\FAu$ & Commitment & \ADAPT & \FREEZE & \ABSTAIN \\
+\midrule
+Always Adapt & \rev{0.0079} & \rev{0.7871} & \rev{0.333} & 1.000 & 2160 & 0 & 0 \\
+Always Freeze & \rev{0.1241} & 0.6709 & 0.000 & 1.000 & 0 & 2160 & 0 \\
+Confidence increase & \rev{0.0079} & \rev{0.7871} & 0.250 & 1.000 & \rev{1833} & \rev{327} & 0 \\
+Entropy decrease & 0.0081 & \rev{0.7870} & \rev{0.248} & 1.000 & 1812 & 348 & 0 \\
+Point \del{benefit}\rev{rule} (same prediction) & 0.0004 & \rev{0.7946} & \rev{0.042} & 1.000 & \rev{1467} & \rev{693} & 0 \\
+Current KGA & 0.0018 & \rev{0.7932} & 0.000 & \rev{0.658} & 1094 & \rev{328} & \rev{738} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\chpar
+
+\subsection[CCT-20: KGA Keeps the Frozen Model]{CCT-20: \protect\del{Conservative Retention, Not Selective Routing}\protect\rev{KGA Keeps the Frozen Model}}\label{sec:cct20}
+
+\del{On the recorded CCT-20 cells KGA served the frozen model from start to finish. Over the 45 evaluation cells it issued} \rev{Over the 45 evaluation cells KGA issued} 0 \ADAPT, 44 \FREEZE, and 1 \ABSTAIN{} decisions\del{, and since every non-adapt decision serves the base model, the frozen predictions were what the whole benchmark received}. \del{That was enough to avoid the measured loss of always adapting.}
+
+\del{In other words,} KGA matched always-freeze and stayed clear of the measured degradation of always-adapt (Table~\ref{tab:cct20}), so the predeclared utility-retention endpoint was met. The stronger selective-routing criterion was not. Of the 45 cells, 44 had negative measured benefit and one, \del{camera}\rev{at camera} location 7, had positive benefit; KGA froze on that helpful cell too, which leaves the panel with one false \FREEZE{} ($\FFu = 1/45$, $\FFc = 1/44$)\del{ and no ADAPT decision}. Part of the explanation is that every recorded development cell for Tent had negative measured benefit, so the benefit predictor had never seen a helpful update.
+
+\rev{With nine calibration locations, each scored by its largest absolute error over five checkpoints, the exact rank at $\alpha = 0.10$ is the largest residual, $\varepsilon = 0.1514$, so every interval has width 0.3029 (Supplementary Section~S20.3). On the target the interval contained the measured benefit in 35 of 45 cells (77.8\%), below the nominal 90\%. All 45 predictions were negative, including that of the helpful cell ($-0.2285$ against a measured $+0.0164$), so no radius could have produced \ADAPT. The sampled frontier rule of Supplementary Section~S1.6, applied to a binary task derived from the same records, abstained on all 45 cells: the transferred budget was 0.447 and no margin exceeded 0.127 (Supplementary Section~S20.5).}
+
+\begin{table}[t]
+\centering\small
+\caption{CCT-20 utility-retention endpoint defined in Eq.~\eqref{eq:retention}. Contrasts are baseline regret minus KGA regret on the set-membership accuracy-proportion scale. Contrasts report nominal pointwise 95\% two-way bootstrap intervals (the Bonferroni-adjusted 97.5\% intervals used for the locked two-comparator family are in Supplementary Table~\del{S23}\rev{S18}). Location-level records are detailed in Supplementary Table~\del{S24}\rev{S19}.}
+\label{tab:cct20}
+\begin{tabular}{lrrl}
+\toprule
+Comparator & Mean contrast & Nominal 95\% CI & Required lower bound \\
+\midrule
+Always adapt & 0.1819 & $[0.0937, 0.2914]$ & $L > 0.0000$ \\
+Always freeze & 0.0000 & $[0.0000, 0.0000]$ & $L > -0.0050$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection[Natural Shift: Office-Home, ImageNet-R and Other Panels]{\protect\del{Development Stops and Adverse Diagnostics}\protect\rev{Natural Shift: Office-Home, ImageNet-R and Other Panels}}\label{sec:adverse}
+
+\moved{Removed in revision: the paragraph on the first So2Sat-LCZ42 study (v1), which stopped at development.}
+
+\del{Each of the auxiliary studies in the Supplementary Material comes with a limitation of its own.}\rev{The Supplementary Material reports further natural-shift studies (Supplementary Sections~S2.4, S2.6 and~S23.11).} On \del{ImageNet-R} \rev{an earlier ImageNet-R panel} \cite{r24} \rev{(a choice between frozen networks, with no test-time adaptation)} \del{and PACS} always-adapt was the better policy; \del{on ImageNet-C the outcome depended on the candidate and its operating point;} on Office-Home \cite{r29}\del{, RxRx1,} and CIFAR-10.1 \cite{r31} \rev{(Tent)} the gate mostly kept the frozen model. \rev{In the primary Office-Home comparison (online SAR with aggressive updates; Supplementary Table~S4), always-adapt had the lower regret (0.00 against 1.76 percentage points).} \moved{Removed in revision: the two sentences on Camelyon17 (18-cell and 72-condition panels).}\del{Like CCT-20 and RxRx1, it is evidence of retention without any ADAPT exposure, and none of these studies establishes prospective selective routing on natural shifts that were never seen.}
+
+\rev{Two retrospective analyses of the saved Office-Home records test selection more directly, on 14 candidates: 12 gradient-based variants of Tent, EATA and SAR and two others (Supplementary Sections~S20.11 and~S23.9). We chose this panel after searching the saved results for ones with \ADAPT{} decisions. KGA was fitted and calibrated on the validation split and scored on the test split. KGA issued 76 \ADAPT, 46 \FREEZE{} and 368 \ABSTAIN{} decisions over the 490 cells of 14 candidates. No decision was wrong, and interval inclusion was 91.2\%. Over 100 regressor seeds there were 0 to 4 wrong decisions, and inclusion was 90.0--93.5\%.}
+
+\rev{KGA's pooled regret was 1.34 percentage points, against 1.80 for always-freeze. The interval of this gap excludes zero over the 18 distinct cells (domain, stream composition and batch regime) and over the 14 candidates, but not over the three target domains, and there is one checkpoint. The point rule had lower regret than KGA. So did a fixed policy chosen per candidate on the validation cells (0.10), which we added after the first run. KGA's lower regret than always-adapt (3.76) comes from one label-shift-correction candidate; without it always-adapt is better (0.24 against 1.45). None of KGA's 76 updates was without benefit, against 49 of the fixed policy's 420. But 76 random picks from the fixed policy's updates, with KGA's number per candidate, average 2.7 without benefit. The difference does not hold at every regressor seed.}
+
+\rev{When the scored domain was absent from fitting and calibration, inclusion fell to 79.8\% on Office-Home (79.4--82.9\% over the seeds). Five of 54 \ADAPT{} decisions brought no benefit (0 to 10 over the seeds), more than random picks at that exposure (3.1), and the advantage over always-freeze shrank to about 0.2 points (the exact counts depend on the regressor seed; Supplementary Section~S31). All of these targets had already been opened, so the analyses are not prospective evidence.}
+
+\rev{\paragraph{ImageNet-R: natural images with constructed streams.} We also ran a study whose design, measures and verdict rules were fixed in advance according to our records. It was not pre-registered, and ImageNet-R had been used in this project before (Supplementary Section~S25). A ResNet-50 was adapted with Tent, EATA and SAR on streams of 32 or 64 images from one of 12 rendition types \cite{r24} and scored on 400 other images of that type, which gives 288 cells per candidate. KGA scored each type without having seen it in fitting or calibration. The learning rate was chosen on three other types to obtain helpful and harmful cells, so their shares do not estimate how often adaptation helps. The idea of crossing rendition types with class priors and batch sizes is from Zheng et al.\ \cite{r66}. The verdicts are inconclusive for Tent and not informative for EATA and SAR (Table~\ref{tab:imagenetr}).}
+
+\rev{Of the \ADAPT{} decisions for Tent, EATA and SAR, 0 of 11, 6 of 155 and 5 of 103 were false. Without the gate, 207, 45 and 65 of the 288 updates of each candidate brought no benefit. Mean accuracy rose from 32.59\% for the frozen model to 32.91\%, 35.68\% and 34.83\% with KGA; always-adapt gave 25.66\%, 36.26\% and 35.69\%. So KGA kept 84\% and 72\% of the accuracy gain of EATA and SAR, and it avoided the loss of 6.9 points that Tent caused. These shares and accuracies are descriptive; the plan defines no verdict for them. Harm accounts for 0, 0.02 and 0.01 points of KGA's regret, and the rest is missed gain. KGA's total regret was therefore above that of always-adapt for EATA and SAR (1.05 and 1.66; not resolved).}
+
+\rev{For Tent the benchmark contained enough helpful and harmful cells. KGA's regret was 0.84 points, against 1.16 for always-freeze and 8.09 for always-adapt. The gap to always-freeze is not resolved and comes from one of the 12 types. All 11 \ADAPT{} decisions were made on embroidery, at the mild adaptation strength; the plan required at least 29. For EATA and SAR harm was too rare (18 and 26 clearly harmful cells, where 29 were required), so we make no claim about selection for them. Inclusion was below nominal for all three candidates (85.4\%, 69.1\% and 77.4\%; Table~\ref{tab:imagenetr}). For EATA and SAR this confirms that the radius from seen types is too small on unseen shift types.}
+
+\rev{Replacing the BatchNorm statistics alone, without any gradient step, was more accurate than KGA for all three candidates (Table~\ref{tab:imagenetr}); in our settings the gradient steps lowered accuracy on average. The point rule on the same predictions had lower regret than KGA (0.31, 0.49 and 0.59 points; not resolved) and made 18, 44 and 44 false adaptations against 0, 6 and 5. A fixed policy chosen per strength and batch size from the other types had regrets of 0.88, 0.48 and 0.79 points; its gap to KGA is not resolved for any candidate. After the analysis we refitted KGA with 20 other regressor seeds: no verdict changed, and Tent had 5 to 12 \ADAPT{} decisions, none false. A pooled, descriptive comparison over the three candidates is in Supplementary Sections~S25.4 and~S31. The three candidates share streams and images, so their results are not independent, and there is one source model.}
+
+\begin{table}[t]
+\centering\small
+\caption{\rev{ImageNet-R: natural images with constructed streams, 288 cells per candidate, each scored with its rendition type absent from fitting and calibration. Regret is in percentage points, lower is better; accuracy is the mean on the same cells. ``Statistics'' replaces the BatchNorm statistics without any gradient step. ``Mixed'' says whether the benchmark had enough helpful and harmful cells, and the number of false \ADAPT{} decisions is in brackets. ``Mixed'' and the verdicts follow rules that were fixed in advance according to our records, not pre-registered: ``inconclusive'' means that lower regret than both fixed policies was not established, and ``not informative'' that harmful cells were too rare for any claim about selection. Inclusion is for nominal 90\% intervals. The learning rate was chosen to obtain helpful and harmful cells, so their shares do not estimate how often adaptation helps. Details are in Supplementary Section~S25.}}
+\label{tab:imagenetr}
+\rev{\resizebox{\textwidth}{!}{\begin{tabular}{lcrrrrrrrrrl}
+\toprule
+ & & \multicolumn{3}{c}{Regret (points)} & \multicolumn{4}{c}{Accuracy (\%)} & \ADAPT{} & Inclusion & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-9}
+Candidate & Mixed & Freeze & Adapt & KGA & Freeze & Adapt & KGA & Statistics & (false) & (\%) & Verdict \\
+\midrule
+Tent & yes & 1.16 & 8.09 & 0.84 & 32.6 & 25.7 & 32.9 & 36.4 & 11 (0) & 85.4 & inconclusive \\
+EATA & no & 4.14 & 0.48 & 1.05 & 32.6 & 36.3 & 35.7 & 36.4 & 155 (6) & 69.1 & not informative \\
+SAR & no & 3.89 & 0.79 & 1.66 & 32.6 & 35.7 & 34.8 & 36.4 & 103 (5) & 77.4 & not informative \\
+\bottomrule
+\end{tabular}}}
+\end{table}
+
+\subsection[Compound Population Interval: Synthetic Diagnostics]{Compound Population Interval: \protect\del{Benchmark Replay and} Synthetic Diagnostics}\label{sec:replay108}
+
+\moved{The replay of the compound interval on 108 ImageNet-C development cells, with Table 10 of the submitted version, has been removed.}
+
+
+
+\moved{The two paragraphs of this section, on a diagnostic with an imperfect predictor and on a design without ties, have been moved to Supplementary Section~S31. A summary follows.}
+
+\rev{In simulations with an imperfect linear predictor (1,000 trials for each of 16 configurations), the unhedged point rule $\sign(\Dhat)$ never abstained and made a directional error in 30.9\%--35.6\% of trials, all on tie states. With a finite radius neither the cell interval nor the compound interval made a wrong-direction decision; the compound interval abstained in 99.9\%--100\% of trials at $m = 32$. In a second design without ties (20,000 trials per setting), neither interval made a wrong-direction decision, but both had higher regret than the point rule for every effect size up to $0.40$ (Supplementary Sections~S20.4 and~S31). The intervals limit wrong commitments; they do not minimize average regret.}
+
+\subsection[What Calibration Adds to a Shared Predictor]{\protect\del{What Does Calibration Add to a Shared Predictor?}\protect\rev{What Calibration Adds to a Shared Predictor}}\label{sec:calib-value}
+
+\del{Three questions remain, each at its own level. First, does residual calibration add any decision value on top of a shared point predictor? Second, can paired multiclass transport reach a decision once a structural assumption has been declared explicitly (Section 8.8)? Third, can a natural-shift calibration screen generate enough evidence to authorize scoring on the target (Section 8.9)? Whatever the answers, none of them converts a conditional or retrospective finding into a general deployment guarantee.}
+
+\del{To address the first question we} \rev{We} set up a new retrospective comparison on the CIFAR\del{, ImageNet,} and mixed-checkpoint records, all of which had already been opened, with every arm sharing one fitted \rev{model of gradient-boosted regression trees (}GBRT\rev{)} inside each fold. In the CIFAR \del{and ImageNet} folds, complete scored corruption types are held out from fitting, tuning, and calibration; in the checkpoint-only folds the scored source model is held out and held-out semantic groups are rotated; in the joint folds both the scored source model and the complete corruption type are held out. \del{Compared with the earlier cell-wise splits this is a tougher test of transfer, though the historical data carry the same provenance and dependence limits as before and the exercise is not an independent deployment study.} \del{We} \rev{According to our own records, we} fixed the loss grid, the fold construction, and the policy family before any new fitting, and held-out outcomes entered the scoring only once the decisions had been saved.
+
+The primary loss uses a \del{prespecified} harm weight of five:
+\begin{equation}\label{eq:L5}
+L_5 = \frac1N \sum_{i=1}^N \big[(1-a_i)(B_i)_+ + 5a_i(-B_i)_+\big],
+\end{equation}
+in which $B_i$ is the measured paired cell benefit and $a_i$ equals one for \ADAPT{} and zero otherwise. For the fixed-margin arm we chose the margin that minimized this loss on tune-only groups, and for the constant and locally scaled residual intervals we used the exact conformal rank and left a rank exceeding the calibration sample size unclipped. Table~\ref{tab:calibvalue} reports $100L_5$ in percentage points, so lower values are better. The complete study\del{, which also ran harm weights of 1, 5, and 20, nominal levels of 80, 90, and 95\%, group-maximum residuals, exposure-matched controls, and binomial risk-selection arms,} \rev{(other harm weights and nominal levels, group-maximum residuals, exposure-matched controls, and arms that limit the share of accepted groups with a non-beneficial update to 10\% or 20\%)} is in \del{the Supplementary Material.} \rev{the public code release; Supplementary Sections~S15 and~S18 report selected results.}
+
+\del{Table~\ref{tab:calibvalue} does not show a general advantage for calibration. The clearest gain is on CIFAR Tent, where}\rev{In Table~\ref{tab:calibvalue} calibration helps most on CIFAR Tent, where} scaled calibration brings the loss down from \rev{0.2687} percentage points under point prediction, and from \rev{0.2294} under the tuned margin, to \rev{0.0989}. \rev{Both differences have 95\% intervals over the six corruption types that include zero.} \del{Even there, at matched exposure its loss is only modestly below point ranking}\rev{At matched exposure its loss is close to that of point ranking} (\rev{0.0989} against \rev{0.1032; the bootstrap range of the difference reaches zero}). On CIFAR EATA and SAR simple margins do better, and in the other cohorts either point or margin policies win\rev{, so the table shows no general advantage for calibration}.
+
+\del{There is a structural reason for the matched-exposure result. Within a fixed scoring fold, subtracting the same finite radius from the same point predictions leaves their ordering unchanged, so at matched ADAPT exposure the constant-radius rule picks exactly the cells that the point-ranking control picks, under the same tie rule.} \del{(This says nothing about rankings across separately fitted folds or studies, and locally varying radii can reorder cells.)} The favorable Tent comparison is a point estimate over six observed corruption types, and it is sensitive to the corruption mix: dropping JPEG alone, as an influence diagnostic, \del{nearly removes} \rev{reduces} the advantage over point prediction \rev{by about two thirds} and reverses the comparison with the tuned margin. \del{All six corruption types stay in the primary estimate. The paired bootstrap ranges across those types describe sensitivity; they are not a population confidence interval and not a multiplicity-adjusted discovery (Supplementary Section S18).}
+
+\del{Interval inclusion is where the limits show most clearly.}\rev{Interval inclusion differs most between seen and unseen corruption types.} Nominal 90\% constant-cell intervals include only \rev{48.80--61.53\%} of the held-out CIFAR benefits, and neither scaling nor group maxima bring inclusion back to nominal. \rev{To find the cause, we crossed the factors that separate this study from the primary panel of Table~\ref{tab:inclusion}, on the same records (Supplementary Section~S20.1). With everything else matched, holding out complete corruption types instead of random cells lowered inclusion by 25.5, 31.5 and 40.9 percentage points for Tent, EATA and SAR. The radius hardly moved, while the prediction error on the unseen type grew three- to sixfold. By type, inclusion ranged from 20.8\% to 95.3\% and was below 90\% for 16 of 18 candidate--type pairs (Supplementary Table~S36). Decision errors remained rare, with 4 wrong-direction commitments among about 2,900 missed cells, because the missed benefits were large (Supplementary Section~S20.8). This count is for the stored split; over 30 other splits there were up to 37 (Table~\ref{tab:transfer}). This is a property of the benchmark and is not guaranteed once coverage fails.} \del{Decision loss and interval inclusion answer different questions, so a lower observed loss does not establish nominal coverage, and observed inclusion does not establish useful routing.}
+
+Every arm that calibrates on independently held-out environments abstains, because this split offers no calibration environments that were independently excluded from fitting and tuning. The 10\% conditional group-risk arm abstains throughout as well\del{: even with zero observed errors, its 13-threshold family would need 53 exposed calibration groups at a within-fold confidence error of $.05$, more than the largest available partition of 45}\rev{, because the calibration partitions hold too few groups}. \del{These are limits of information and transfer, not evidence that every conceivable policy is unsafe.} The 20\% sensitivity does select some CIFAR updates, but its held-out group error rates differ materially from the cell rates (Supplementary Section~S15). \del{The outcome-disjoint replay on the independently trained checkpoints (Supplementary Section S2.3.3) is still descriptive only, since nothing in this study repairs its historical rank clipping.}
+
+\rev{On the six-type grid, taking the radius from residuals on corruption types held out of the fit gave no false adaptation in 881, 893 and 885 \ADAPT{} decisions for Tent, EATA and SAR. Single random divisions into fitting and calibration types made up to 4. Pooled inclusion on the unseen type was 87.9, 88.1 and 91.7\% (50--100\% by type), against the 48.8--61.5\% above. KGA's regret rose to 0.67, 0.79 and 1.22 percentage points. For all three candidates it was above that of the confidence-map gate (resolved for SAR only). It was below always-adapt for Tent and above it for EATA and SAR (none resolved). On two further source models it was above always-adapt for Tent too (not resolved; Supplementary Section~S26).}
+
+\rev{On an exploratory grid of 15 corruption types (1,350 cells per candidate) the same design made no false adaptation. For Tent, KGA with the radius from held-out types had lower regret than both fixed policies (0.28 against 1.02 and 8.62 percentage points; resolved). For EATA and SAR always-adapt had lower regret than KGA: 0.28 against 0.51 (not resolved) and 0.02 against 0.85 (resolved). Results favorable to KGA were sought in the campaign that produced this grid, and its SAR configuration is not the reference one. According to the project's records, which were not recomputed, KGA had no such advantage in that campaign on CIFAR-10.1 (Tent only), and no run was found for Office-Home (Supplementary Section~S23.10).}
+
+\rev{With the type held out, the interval gives fewer false adaptations than the point rule (Supplementary Table~S58). On the six types the point rule made them on 5.4, 3.2 and 6.8\% of cells for Tent, EATA and SAR, and on the 15 types on 2.6--3.9\% of cells. With the radius from held-out types KGA made no false adaptation on any type; the reduction is resolved for Tent and EATA, not for SAR (details in Supplementary Section~S31). The cost is regret: the point rule had lower regret than KGA, both fixed policies and each of the four gates on both grids for all three candidates.}
+
+\begin{table}[t]
+\centering\small
+\caption{Retrospective shared-predictor comparison. Losses are $100L_5$ in percentage points (\rev{Eq.~\eqref{eq:L5}: harm from an accepted update weighs five times a missed gain; }lower is better). \rev{Point adapts when the predicted benefit is positive. }Margin is selected on tuning data; Constant and Scaled use nominal 90\% cell residual intervals. Inclusion C/S is observed held-out interval inclusion for those two arms, not a coverage guarantee. The same 108 mixed-checkpoint records \rev{(the mixed-sign panel of the Supplementary Materials)} appear in two evaluation designs; they are not 216 independent observations. \rev{These records are Tent cells of 36 conditions, chosen to include harmful updates, on each of three independently trained ResNet-18 models (Supplementary Section~S2.3.2).}}
+\label{tab:calibvalue}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrrr}
+\toprule
+Cohort / outer hold-out & Cells & Point & Margin & Constant & Scaled & Inclusion C & Inclusion S \\
+\midrule
+CIFAR EATA / corruption & 2160 & \rev{0.1134} & \rev{0.0666} & \rev{0.1506} & \rev{0.0875} & \rev{53.84\%} & \rev{50.42\%} \\
+CIFAR SAR / corruption & 2160 & \rev{0.1678} & 0.0465 & \rev{0.1350} & \rev{0.0813} & \rev{48.80\%} & \rev{45.37\%} \\
+CIFAR Tent / corruption & 2160 & \rev{0.2687} & \rev{0.2294} & \rev{0.2212} & \rev{0.0989} & \rev{61.53\%} & \rev{57.73\%} \\
+Mixed Tent / checkpoint & 108 & 0.3236 & 0.4032 & 0.7954 & 5.2708 & 85.19\% & 90.74\% \\
+Mixed Tent / checkpoint + corruption & 108 & 0.5829 & 0.4611 & 0.9403 & 2.6329 & 79.63\% & 87.96\% \\
+\bottomrule
+\end{tabular}}%
+\moved{Removed in revision: the three ImageNet-C rows of this table.}
+\end{table}
+
+\subsection[Where Calibration Transfers]{\protect\rev{Where Calibration Transfers}}\label{sec:transfer-map}
+
+\rev{Table~\ref{tab:transfer} collects the analyses above and in Supplementary Sections~S20, S23 and~S31 by held-out unit. We are not aware of an earlier report of interval inclusion for paired adaptation benefit across these units.}
+
+\begin{table}[!tp]
+\centering\small
+\caption{\rev{Where KGA's calibration transferred and where it did not. Each row names the unit that was absent from fitting and calibration when cells were scored. Inclusion is the share of nominal 90\% intervals containing the measured benefit. Wrong / committed counts wrong-direction decisions (\ADAPT{} with $B \le 0$ or \FREEZE{} with $B \ge 0$) among all \ADAPT{} and \FREEZE{} decisions. The notes below the table give the groups, the sources and the limits.}}
+\label{tab:transfer}
+\rev{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.05}\begin{tabular}{@{}L{3.45cm}L{4.25cm}rL{1.75cm}rL{2.65cm}@{}}
+\toprule
+Held-out unit & Records & Cells & Inclusion (\%) & \makecell[r]{Wrong /\\committed} & Source \\
+\midrule
+Random cells & CIFAR-10-C; Tent, EATA, SAR & $3 \times 2{,}160$ & 89.9--91.1 & 3 / 4,160 & Table~\ref{tab:inclusion} \\
+Stream seed & CIFAR-10-C; Tent, EATA, SAR & $3 \times 2{,}160$ & 90.0--90.6 & 3 / 4,163 & Suppl.\ Table~S48 \\
+Stream replicate & CIFAR-10-C; Tent, EATA, SAR & $3 \times 2{,}160$ & 89.1--91.1 & 2 / 4,149 & Suppl.\ Table~S48 \\
+Class-balance protocol & CIFAR-10-C; Tent, EATA, SAR & $3 \times 2{,}160$ & 88.1--89.8 & 5 / 4,176 & Suppl.\ Table~S48 \\
+Batch regime & CIFAR-10-C; Tent, EATA, SAR & $3 \times 2{,}160$ & 86.9--91.2 & 5 / 3,797 & Suppl.\ Table~S48 \\
+Test split, same domains & Office-Home; 14 candidates & 490 & 91.2 & 0 / 122 & Suppl.\ Table~S39 \\
+\midrule
+Source model & CIFAR-10-C mixed-checkpoint records; Tent & 108 & 92.6 & 0 / 46 & Suppl.\ Table~S42 \\
+Source model, stricter split & CIFAR-10-C mixed-checkpoint records; Tent & 108 & 85.2 & 0 / 44 & Table~\ref{tab:calibvalue} \\
+Source model, full grid & CIFAR-10-C; Tent, EATA, SAR; six ordered pairs of models & $18 \times 2{,}160$ & 61.9--79.0 & 79 / 24,343 & Suppl.\ Section~S26 \\
+Source model, full grid, radius across two models & CIFAR-10-C; Tent, EATA, SAR; three scored models & $9 \times 2{,}160$ & 90.1--99.5 & 0 / 9,695 & Suppl.\ Section~S26 \\
+\midrule
+Corruption type (radius from seen types) & CIFAR-10-C; Tent, EATA, SAR & $3 \times 2{,}160$ & 48.8--61.5 & 4 / 4,206 & Table~\ref{tab:calibvalue}, Suppl.\ Table~S36 \\
+Corruption type, radius from held-out types & CIFAR-10-C; Tent, EATA, SAR & $3 \times 2{,}160$ & 87.9--91.7 & 0 / 2,665 & Suppl.\ Table~S53 \\
+Rendition type (radius from seen types) & ImageNet-R; Tent, EATA, SAR & $3 \times 288$ & 69.1--85.4 & 11 / 269$^{\ddagger}$ & Suppl.\ Table~S67 \\ % typed number: label tab:inr-verdicts of the supplement
+Rendition type, radius from held-out types & ImageNet-R; Tent, EATA, SAR & $3 \times 288$ & 89.9--92.0 & 2 / 122$^{\ddagger}$ & Suppl.\ Table~S67 \\ % typed number: label tab:inr-verdicts of the supplement
+Severity & CIFAR-10-C; Tent, EATA, SAR & $3 \times 2{,}160$ & 9.0--51.7 & 230 / 4,537 & Suppl.\ Table~S47 \\
+Adaptation strength & CIFAR-10-C; Tent, EATA, SAR & $3 \times 2{,}160$ & 35.1--89.3 & 129 / 3,983 & Suppl.\ Table~S48 \\
+Domain & Office-Home; 14 candidates & 490 & 79.8 & 5 / 92 & Suppl.\ Table~S40 \\
+Camera location & CCT-20; Tent & 45 & 77.8 & 1 / 44 & Section~\ref{sec:cct20} \\
+\bottomrule
+\end{tabular}}
+
+\vspace{2pt}
+\rev{\parbox{\textwidth}{\scriptsize\emph{Notes.} The first group differs from the calibration cells only in stream settings (stream seed, stream replicate, class balance or batch regime; for Office-Home, in the split), the second in the source model, and the third by a shift that the calibration cells did not contain. Inclusion is pooled over the levels of the held-out factor; ranges are over candidates. Except for ImageNet-R, whose plan was fixed in advance, the rows are analyses of records that had already been opened, with one source checkpoint (three in the second group) for the CIFAR-10-C grid and one source model for ImageNet-R. Counts are for one stored development split or regressor seed; several vary widely with it. Over 30 other splits the wrong decisions were 1--37, 0--8 and 0--2 for Tent, EATA and SAR with the corruption type held out; they reached 499 for EATA with severity held out and 232 for Tent with adaptation strength held out (Supplementary Section~S23.7). $^{\ddagger}$For ImageNet-R the count is false \ADAPT{} among \ADAPT{} decisions only. The radius from held-out types is a leave-one-type-out cross-validation without the exact guarantee of split conformal prediction; its inclusion ranged from 50 to 100\% by corruption type and from 29 to 100\% by rendition type, and its regret is higher (Section~\ref{sec:calib-value}; for ImageNet-R, Supplementary Section~S31). Further notes on single rows are in Supplementary Section~S31, and details in Supplementary Sections~S20.11, S23.5--S23.7 and~S23.10.}}
+\end{table}
+
+\rev{When only stream settings were held out (first group), pooled inclusion on CIFAR-10-C was 86.9--91.2\%. For the held-out large batches alone it was 73.9\% for Tent and 70.7\% for EATA. When the source model was held out (second group), inclusion on the full grid was lost if one other model supplied both predictor and radius. With the radius from errors made across two models it was at or above nominal, at higher regret (0.26--0.53 points; above always-adapt for SAR and, on one model, EATA). Under a new kind of shift (third group) inclusion was lost, except for SAR with adaptation strength held out, for the radius from held-out types, and for the two open cases named below.}
+
+\rev{Two cases are open: Tent on unseen rendition types (85.4\%) and cameras (77.8\%, with only nine locations). Wrong decisions followed the size of the benefits, not the coverage: with severity 1 held out, 224 of the 1,080 \ADAPT{} decisions for SAR were wrong. KGA should be calibrated on the shift family and adapter settings it will face (Section~\ref{sec:limitations}). Zheng et al.\ \cite{r66} reached a similar conclusion before this map was completed.}
+
+\moved{Former Section 8.8, ``A Conditional Paired-Transport Certificate'', with Table 12 and Equations (15)--(16), has been moved unchanged to Supplementary Section~S21.}
+
+\moved{Removed in revision: Section 8.9, ``Natural-Shift Calibration and Execution Costs'', on the second So2Sat-LCZ42 study (v2). Computational cost is now reported in Section~\ref{sec:actionrule} and Supplementary Section~S20.10.}
+
+\moved{Former Section 8.10, ``A Local Deployment Integration'', has been moved unchanged to Supplementary Section~S22.}

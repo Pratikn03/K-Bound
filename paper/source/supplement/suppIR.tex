@@ -1,0 +1,205 @@
+% ImageNet-R study (label sec:imagenetr). Input after suppT in supp.tex. Needs tab_r1.tex to tab_r7.tex.
+\FloatBarrier
+\begingroup\color{\revcolor}\captionsetup{font={small,color=\revcolor}}
+\section{ImageNet-R: Natural Images with Constructed Streams}\label{sec:imagenetr}
+
+This section tests KGA on a natural shift, in a study planned to contain both helpful and harmful cells. The images are real renditions of ImageNet classes \cite{r24} in 15 rendition types. The streams are constructed. Over the three candidates, KGA made 11 false adaptations in 269 \ADAPT{} decisions, and always-adapt made 317 in 864. For EATA and SAR, always-adapt still had lower regret than KGA. The verdicts of the primary gate are: Tent, inconclusive; EATA, not informative; SAR, not informative. The study makes no general statement about selection. It is separate from the ImageNet-R panel of Section~\ref{sec:inr-backbones}, which chooses between frozen networks and involves no test-time adaptation.
+
+\subsection{Design}\label{sec:inr-design}
+
+Table~\ref{tab:inr-design} gives the design. A \emph{condition} is one rendition type, batch size, stream composition, adaptation strength and replicate. A \emph{cell} is a condition with one candidate. In each cell the candidate adapts a fresh copy of the source model on a stream of 64 or 32 images, and both models are scored on 400 other images of the same type. The three candidates of a condition share the stream, the pool and the frozen accuracy.
+
+The benefit $B$ combines two things: new BatchNorm statistics, taken from the pool, and the gradient updates. We therefore also recorded, for every condition, the accuracy of the source weights with the statistics of the pool and no gradient step (``statistics replacement alone''). It enters no gate and no verdict.
+
+Each gate is fitted separately for each candidate. When a type is scored, all 24 of its cells are absent from fitting and calibration. The primary gate, D2, uses the predictor, the calibration share and the radius rule of the main paper. The secondary gates are D3 (radius from held-out types, Section~\ref{sec:fur-type-radius}) and DS (scaled radius, Section~\ref{sec:fur-other-panels}). DS has its own predictor and fewer fitting cells, so it differs from D2 in more than the radius.
+
+\begin{table}[tp]
+\centering\small\color{\revcolor}
+\caption{Design of the ImageNet-R study. The rendition type is a noisy label taken from the file name. All 15 types met the eligibility limits, which were set after the image counts were known; the development types are the first three in alphabetical order.}
+\label{tab:inr-design}
+\resizebox{\textwidth}{!}{\input{tab_r1}}
+\end{table}
+
+\paragraph{Mixed benchmark.} A cell is \emph{clearly helpful} or \emph{clearly harmful} if a one-sided exact binomial test on the images that only one of the two models gets right gives $p \le 0.05$ in that direction. The benchmark of a candidate is mixed if (i) at least 15\% of its cells have $B > 0$ and at least 15\% have $B < 0$; (ii) at least 10\% are clearly helpful and at least 10\% clearly harmful; and (iii) the clearly helpful cells come from at least four types, and so do the clearly harmful ones.
+
+\paragraph{Verdicts.} If the benchmark is not mixed, the verdict is \emph{not informative}, and no claim about selection is made for that candidate, whatever its regret. If it is mixed, three conditions are checked. (a) The regret gaps of KGA against always-adapt and against always-freeze are positive, each with both 95\% intervals excluding zero. (b) KGA adapts on at least 29 cells (10\%), and at most 10\% of these decisions are false. (c) Inclusion is at least 85\%. The verdict is \emph{strong success} if all three hold, \emph{partial success} if (a) holds and (b) or (c) fails, \emph{inconclusive} if (a) fails but the gap to the better fixed policy is positive, and \emph{failure} if that gap is zero or negative. The better fixed policy is the one with the lower regret on the same cells. This choice favours the comparator, because a user would not know which policy it is.
+
+\subsection{What Was Fixed in Advance and What Was Not}\label{sec:inr-fixed}
+
+The plan fixed the grid, the primary gate, the 17 rules, the measures, the intervals, the test for a mixed benchmark and the verdicts. It was fixed, and its checksums were recorded, before the first confirmatory cell was computed. The analysis script was fixed while the run was in progress, before any confirmatory record was read. The analysis was run once. All this is fixed in advance according to our records. It was not pre-registered, and a time written in a local file proves nothing to a reader.
+
+This was not a first look at ImageNet-R and not a blind study:
+\begin{itemize}[leftmargin=*]
+\item Earlier runs of this project had used the same three adapters on ImageNet-R with all types pooled. In the larger one (other source weights) the update helped in 248 of 288 cells; for the online versions this was 40 of 48 for Tent, 46 of 48 for EATA and 34 of 48 for SAR. A smaller run at learning rate 0.004 helped in 4 of 12 cells for Tent, 12 of 12 for EATA and 6 of 12 for SAR. Two further searches had looked for favourable gate variants on the first set.
+\item The grid, the two learning rates and the use of rendition types were chosen with knowledge of these counts and of results by type from the public code repository of Zheng et al.\ \cite{r66}. No result by type was known for our three adapters. The development types were not chosen from any result.
+\item The idea of crossing rendition types with class priors and batch sizes comes from Zheng et al.\ \cite{r66}. They score the images on which the update was fitted and we score other images, so the numbers of the two studies are not compared.
+\item The learning rate of the aggressive level was chosen on the development types so that the share of helpful cells was closest to one half. The share of helpful cells is therefore a property of the design.
+\item Twenty-four development cells had been computed before a defect of the software was found (Section~\ref{sec:inr-valid}). They were discarded. The benefits of nine of them had been looked at; in the three SAR cells among these, SAR lost 41 to 45 points, and with the correct gradient the same cells gain 1.5 to 4.0 points.
+\item After the SAR losses under the defect had been seen, a further set of source weights was considered as a pilot variant. The idea was dropped when the cause was found.
+\item After the pilot, its benefits were inspected by adapter, strength and composition. A verdict for the three candidates pooled was considered and not added.
+\end{itemize}
+
+\subsection{Validity Checks}\label{sec:inr-valid}
+
+The cells were computed on an Apple GPU with PyTorch 2.5.1. This version returns a wrong gradient for the first BatchNorm layer when nothing before that layer requires a gradient. This is the case here, because the first convolution is frozen. So the runner marks the stream batches as requiring a gradient. CPU and GPU then agree. Before every run the gradient is compared between CPU and GPU, and the run stops if any adapted parameter differs by more than 2\%. This covers the first gradient at the source weights, not later updates and not the second pass of SAR.
+
+Three further checks were added while the run was in progress, before any confirmatory outcome had been seen (Table~\ref{tab:inr-valid}). The reason was a check that had found wrong frozen-model features in older records of this project, from a panel that is no longer reported. The rule set at that time was: if the check of a value that does not depend on the adaptation fails, the records are not analysed. All three passed. As a loading check, the frozen accuracy over all images of the development types was 42.3\% (art), 20.2\% (cartoon) and 46.8\% (deviantart), inside the planned range of 20\% to 50\%. No confirmatory cell had a non-finite feature.
+
+\begin{table}[tp]
+\centering\small\color{\revcolor}
+\caption{Validity checks of the ImageNet-R records. Checks 1 to 3 and their limits were fixed before any confirmatory outcome had been seen. Check~1 compares the frozen accuracy and the three features of the frozen model. Check~2 covers the frozen model, the model with replaced statistics and the three adapted models. The logit difference is relative to the largest absolute logit of the pass.}
+\label{tab:inr-valid}
+\resizebox{\textwidth}{!}{\input{tab_r6}}
+\end{table}
+
+\subsection{Results}\label{sec:inr-results}
+
+\paragraph{Is the benchmark mixed?} For Tent it is (Table~\ref{tab:inr-mixed}). For EATA and SAR it is not, in both cases because harm is too rare. EATA has 43 cells with $B < 0$, one fewer than required, and 18 clearly harmful cells, 11 fewer than required, all from one type (videogame). SAR has 26 clearly harmful cells, 3 fewer than required.
+
+\begin{table}[tp]
+\centering\small\color{\revcolor}
+\caption{Is the benchmark mixed? Counts of the 288 cells of each candidate. ``Clearly'' refers to the exact test of Section~\ref{sec:inr-design}; the number of types with such cells is in brackets. The last row gives the smallest number that conditions (i) to (iii) allow. The learning rate was chosen to obtain helpful and harmful cells, so these shares do not estimate how often adaptation helps.}
+\label{tab:inr-mixed}
+\resizebox{\textwidth}{!}{\input{tab_r4}}
+\end{table}
+
+\begin{table}[tp]
+\centering\small\color{\revcolor}
+\caption{Verdicts, regret and accuracy on ImageNet-R, 288 cells per candidate, each scored with its rendition type absent from fitting and calibration. Regret and gaps are in percentage points (pp). A/F/U are \ADAPT{}, \FREEZE{} and \ABSTAIN{} counts; a false \ADAPT{} has $B \le 0$. ``Clear'' counts the clearly harmful ones among them. Inclusion is pooled, with the range over types in brackets; the radius is the mean. The gap in the lower part is the regret of the better fixed policy minus that of KGA, so a positive gap favours KGA. Both 95\% intervals take the 12 rendition types as units; an end printed as 0.000 does not exclude zero. (a), (b) and (c) are the conditions of Section~\ref{sec:inr-design}. ``Statistics replacement alone'' makes no gradient step. D2 is the primary gate; D3 and DS are secondary and cannot replace its verdict.}
+\label{tab:inr-verdicts}
+\resizebox{\textwidth}{!}{\input{tab_r2}}
+\end{table}
+
+\paragraph{Harm, and what avoiding it cost.} We first report what the gate did about harm; the verdicts follow. A false \ADAPT{} is an \ADAPT{} decision on a cell with $B \le 0$. KGA made 0 false \ADAPT{} decisions in 11 for Tent, 6 in 155 for EATA and 5 in 103 for SAR, and none of the false ones was on a clearly harmful cell (Table~\ref{tab:inr-verdicts}). The update did not help in 207 (72\%), 45 (16\%) and 65 (23\%) of the 288 cells, and on videogame, the worst type, in all 24 cells of each candidate. The harm part of regret is the accuracy lost through accepted updates with $B < 0$, averaged over all cells. It equals the difference of the two weighted losses of Table~\ref{tab:inr-rules}, divided by 15. It was 0.00, 0.02 and 0.01 points for KGA, against 8.09, 0.48 and 0.79 points for always-adapt. The regret of always-adapt is all harm. The rest of KGA's regret is missed benefit: 0.84, 1.04 and 1.64 points. For EATA and SAR this is more than always-adapt lost through harm, so always-adapt had the lower regret there. These numbers describe the cells of this study and support no claim about selection.
+
+\paragraph{Tent: inconclusive.} KGA made 11 \ADAPT{} decisions and none was false, but the plan required at least 29. All 11 were made on one type, embroidery, and all of them in mild cells. KGA had a regret of 0.84 points, against 1.16 for always-freeze and 8.09 for always-adapt (Table~\ref{tab:inr-verdicts}). The gap to always-adapt excludes zero under both intervals. The gap to always-freeze, $+0.32$ (bootstrap [$0.00$, $+0.97$], Student $t$ [$-0.39$, $+1.03$]), does not. This gap is positive on embroidery and zero on the other 11 types, so without embroidery it is zero. Inclusion was 85.4\% (246 of 288 cells), just above the limit of 85\%. Conditions (a) and (b) fail and (c) holds. The secondary gates give the same verdict.
+
+\paragraph{EATA and SAR: not informative.} No claim about selection is made for these candidates. We report the numbers as the plan requires. KGA made 6 false adaptations in 155 for EATA and 5 in 103 for SAR, none of them clearly harmful. Its regret was above that of always-adapt: 1.05 against 0.48 points for EATA and 1.66 against 0.79 for SAR. For both, the two intervals include zero. Its regret was below that of always-freeze (4.14 and 3.89; for SAR the $t$ interval includes zero). Inclusion was 69.1\% and 77.4\%, below the band of 85\% to 100\% that the plan accepts. On videogame, the only type on which both updates always hurt, it was 4.2\% and 8.3\%. The secondary gates give the same verdicts.
+
+\paragraph{The three candidates pooled.} The plan defines no verdict for the pooled cells, so this paragraph is descriptive. The gates stay fitted per candidate. Over the 864 cells KGA made 11 false adaptations in 269, and always-adapt 317 in 864. KGA had a regret of 1.18 points, against 3.12 for always-adapt and 3.07 for always-freeze. Both gaps exclude zero under both intervals: $+1.94$ (bootstrap [$+0.58$, $+3.51$], Student $t$ [$+0.18$, $+3.69$]) and $+1.88$ ([$+0.62$, $+3.47$], [$+0.20$, $+3.57$]). Other rules had lower regret than KGA on the pooled cells. The point rule had 0.47 points with 106 false adaptations in 608, a fixed policy per candidate 0.81 and a fixed policy per setting 0.72; none of these three gaps excludes zero. The cost-weighted gate had 0.74 points at $w = 5$ and 1.06 at $w = 20$, with 29 and 15 false adaptations, and for it both intervals exclude zero.
+
+\paragraph{Statistics replacement alone was more accurate than KGA for all three candidates.} Its accuracy was 36.42\%, against 32.91\%, 35.68\% and 34.83\% for KGA with Tent, EATA and SAR, and 25.66\%, 36.26\% and 35.69\% for always-adapt. The new statistics added 3.83 points to the frozen accuracy on average. The gradient updates then changed it by $-10.76$, $-0.16$ and $-0.73$ points for Tent, EATA and SAR. So in our settings the gradient steps did not help on average for any candidate. With batches of 64, one pass and lower rates, the EATA paper \cite{r4} reports the opposite for Tent and EATA on ImageNet-R. What KGA accepts or rejects here is largely the change of statistics. In 74 EATA cells and 87 SAR cells no parameter moved at all, because no image passed the entropy threshold.
+
+\paragraph{Adaptation strength.} For Tent, 140 of the 144 aggressive cells were harmful and 3 helpful; of the 144 mild cells, 62 were harmful and 78 helpful. A user knows the strength and the batch size. A fixed policy chosen per setting from the other types had a regret of 0.88, 0.48 and 0.79 points for Tent, EATA and SAR, against 0.84, 1.05 and 1.66 for KGA. For Tent the gap to it, $+0.04$ (bootstrap [$-0.94$, $+1.02$], Student $t$ [$-1.12$, $+1.20$]), is not resolved and changes sign when any one of five types is left out.
+
+\paragraph{All rules.} Tables~\ref{tab:inr-rules} and~\ref{tab:inr-gaps} give the 17 rules of the plan. KGA made fewer false adaptations than the point rule on the same predictions: 0, 6 and 5 against 18, 44 and 44 for Tent, EATA and SAR. But the point rule had lower regret for every candidate, and no gap to it is resolved. The list below names every rule with lower regret than the primary gate. The brackets give regret in points and the number of false adaptations.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Tent (KGA: 0.84; 0). KGA, radius from held-out types (D3) (0.82; 0). KGA, scaled radius (DS) (0.82; 0). Point rule, D2 prediction (0.31; 18). Point rule, D3 prediction (0.34; 22). Point rule, DS prediction (0.37; 18). Tuned threshold, balance drop (0.75; 21). Cost-weighted gate, $w = 5$ (0.76; 1). Cost-weighted gate, $w = 20$ (0.82; 0).
+\item EATA (KGA: 1.05; 6). Point rule, D2 prediction (0.49; 44). Point rule, D3 prediction (0.52; 44). Point rule, DS prediction (0.50; 45). Always adapt (0.48; 45). Fixed policy per candidate (0.48; 45). Fixed policy per setting (0.48; 45). Tuned threshold, marginal KL (0.48; 45). Tuned threshold, balance drop (0.48; 45). Cost-weighted gate, $w = 5$ (0.79; 14). Cost-weighted gate, $w = 20$ (0.98; 8).
+\item SAR (KGA: 1.66; 5). KGA, scaled radius (DS) (1.34; 10). Point rule, D2 prediction (0.59; 44). Point rule, D3 prediction (0.54; 45). Point rule, DS prediction (0.70; 54). Always adapt (0.79; 65). Fixed policy per candidate (0.79; 65). Fixed policy per setting (0.79; 65). Tuned threshold, confidence drop (1.28; 63). Tuned threshold, entropy drop (1.27; 62). Tuned threshold, marginal KL (0.86; 65). Tuned threshold, balance drop (0.78; 64). Cost-weighted gate, $w = 5$ (0.68; 14). Cost-weighted gate, $w = 20$ (1.39; 7).
+\end{itemize}
+The confidence, entropy, drift/KL and confidence-map gates had higher regret than KGA for every candidate.
+
+\begin{table}[p]
+\centering\small\color{\revcolor}
+\renewcommand{\arraystretch}{1.0}
+\caption{All rules on the same 288 cells per candidate. Rules 4 and 9 to 17 are defined as in Sections~\ref{sec:fur-rules}, \ref{sec:fur-type-radius} and~\ref{prop:passa-t1-sec}. Rules 7, 8 and 11 to 16 use the outcomes of the 11 other types; the primary gate fits on 184 of these 264 cells. Rule 8 chooses a fixed policy for each combination of strength and batch size. Rule 17 uses the prediction and the radius of D2. Regret is in percentage points. False: number of \ADAPT{} decisions with $B \le 0$, with the clearly harmful ones in brackets. Loss, 5 and Loss, 20: mean of $w\max(-B,0)$ if the rule adapts and $\max(B,0)$ if it does not, at $w = 5$ and 20, in percentage points. Accuracy is in percent. The disclosure row shows how DS behaves with one constant radius; it has no verdict.}
+\label{tab:inr-rules}
+\resizebox{\textwidth}{!}{\input{tab_r3}}
+\end{table}
+
+\begin{table}[p]
+\centering\small\color{\revcolor}
+\caption{Regret of each other rule minus regret of the primary gate, in percentage points; positive favours KGA. Both 95\% intervals take the rendition type as the unit and hold decisions fixed; they are not adjusted for multiplicity. $^{\ast}$Both intervals exclude zero. $^{\dagger}$The sign changes when one type is left out (named in the text). $+$: number of the 12 types with a positive gap. Values are rounded to two decimals; the released analysis file has more. For EATA and SAR the benchmark is not mixed, so no gap supports a claim about selection.}
+\label{tab:inr-gaps}
+\resizebox{\textwidth}{!}{\input{tab_r7}}
+\end{table}
+
+The sign of some gaps in Table~\ref{tab:inr-gaps} changes when one type is left out. The list names the type and then the rules whose gap changes its sign without it. ``Weighted loss'' marks the last two rows of the table.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Tent, without embroidery: KGA with the radius from held-out types (D3); always freeze; fixed policy per candidate; drift/KL gate; tuned threshold on the confidence drop; cost-weighted gate with $w = 20$; always freeze in mild cells; cost-weighted gate with $w = 20$ (weighted loss).
+\item Tent, without tattoo: KGA with the scaled radius (DS); tuned threshold on the balance drop; cost-weighted gate with $w = 5$ (weighted loss).
+\item Tent, without any one of embroidery, graphic, origami, sculpture, videogame: fixed policy per setting.
+\item Tent, without any one of sticker, tattoo: always adapt in mild cells.
+\item EATA, without any one of tattoo, videogame: tuned threshold on the confidence drop; tuned threshold on the entropy drop.
+\item EATA, without any one of graphic, misc, painting, sketch, sticker, toy: cost-weighted gate with $w = 5$ (weighted loss).
+\item EATA, without origami: cost-weighted gate with $w = 20$ (weighted loss).
+\item SAR, without sticker: KGA with the scaled radius (DS); tuned threshold on the confidence drop; tuned threshold on the entropy drop.
+\item SAR, without graphic: cost-weighted gate with $w = 20$ (weighted loss).
+\end{itemize}
+
+\paragraph{Results by type.} Table~\ref{tab:inr-types} shows that the types differ a great deal. On videogame no update helped in any of the 72 cells, and the change of statistics alone cost 4.99 points. On embroidery and tattoo it added 11.19 and 9.13 points. KGA adapted for Tent on embroidery only. It never adapted on misc, sculpture and toy for EATA, or on sculpture and toy for SAR, although more than half of the updates helped on each of them.
+
+\begin{table}[p]
+\centering\small\color{\revcolor}
+\renewcommand{\arraystretch}{1.0}
+\caption{Results of the primary gate by rendition type (24 cells per type and candidate). ``Per setting'' is the fixed policy chosen per strength and batch size from the other types. These rows are descriptive and carry no interval. The 24 pools of a small type share many images.}
+\label{tab:inr-types}
+\resizebox{0.9\textwidth}{!}{\input{tab_r5}}
+\end{table}
+
+\paragraph{The radius from held-out types.} D3 made 0, 2 and 0 false adaptations for Tent, EATA and SAR. As on CIFAR-10-C (Section~\ref{sec:fur-type-radius}), it brought pooled inclusion close to nominal: 89.9\%, 89.9\% and 92.0\%. On single types inclusion still went down to 45.8\%, 50.0\% and 29.2\%. The cost was regret: 2.39 points for EATA and 2.53 for SAR. Both are higher than under D2, and both intervals exclude zero.
+
+\paragraph{Expectations recorded in the plan.} The plan recorded four expectations. EATA would be one-sided, the point rule would have lower regret than KGA with more false adaptations, the inclusion of the usual radius would be below 90\%, and a single radius might leave the gate abstaining. All four were seen: KGA abstained on 155, 133 and 182 of 288 cells.
+
+\paragraph{Other random states of the regressor (exploratory).} This check was added after the analysis and is not in the plan. The primary gate was fitted again with 20 other random states of the regressor. No verdict changed for any candidate. For Tent the number of \ADAPT{} decisions ranged from 5 to 12, and none was false in any fit. The gap to always-freeze ranged from 0.175 to 0.337 points and inclusion from 84.0\% to 87.8\%, so condition (c) can fail in another fit. The count of 11 \ADAPT{} decisions therefore belongs to this one fit.
+
+\subsection{Statements That Must Accompany the Results}\label{sec:inr-statements}
+
+The plan requires the following statements. They are taken from the output of the analysis, with small changes of wording. ``Item 1.6 of the plan'' is the list of earlier uses in Section~\ref{sec:inr-fixed}.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Tent: INCONCLUSIVE with the primary gate (D2).
+\item Tent: the better fixed policy on these cells is always freeze; the primary gap is $+$0.322 points; the gap against the fixed policy per setting is $+$0.036 points.
+\item Tent: mean accuracy of always freeze 32.59\%, always adapt 25.66\%, KGA 32.91\%, statistics replacement alone 36.42\%; statistics replacement alone, without any gradient step, is at least as accurate as KGA.
+\item Tent: the gap against always freeze changes its sign when one of these types is left out: embroidery.
+\item Tent: the gap against the fixed policy per setting changes its sign when one of these types is left out: embroidery, graphic, origami, sculpture, videogame.
+\item EATA: NOT INFORMATIVE with the primary gate (D2).
+\item EATA: no claim about selection is made, whatever the regret, because the benchmark is not mixed: (i) 43 of 288 cells have $B < 0$, 1 fewer than the 44 required; (ii) 18 cells are clearly harmful, 11 fewer than the 29 required; (iii) the clearly harmful cells come from 1 type, 4 are required.
+\item EATA: the better fixed policy on these cells is always adapt; the primary gap is $-$0.574 points; the gap against the fixed policy per setting is $-$0.574 points.
+\item EATA: inclusion is 69.1\%, below the accepted band of 85\% to 100\%. Section~S20.1 had already shown that the usual radius covers too little on unseen shift types; this confirms the known limit.
+\item EATA: mean accuracy of always freeze 32.59\%, always adapt 36.26\%, KGA 35.68\%, statistics replacement alone 36.42\%; statistics replacement alone, without any gradient step, is at least as accurate as KGA.
+\item SAR: NOT INFORMATIVE with the primary gate (D2).
+\item SAR: no claim about selection is made, whatever the regret, because the benchmark is not mixed: (ii) 26 cells are clearly harmful, 3 fewer than the 29 required.
+\item SAR: the better fixed policy on these cells is always adapt; the primary gap is $-$0.863 points; the gap against the fixed policy per setting is $-$0.863 points.
+\item SAR: inclusion is 77.4\%, below the accepted band of 85\% to 100\%. Section~S20.1 had already shown that the usual radius covers too little on unseen shift types; this confirms the known limit.
+\item SAR: mean accuracy of always freeze 32.59\%, always adapt 35.69\%, KGA 34.83\%, statistics replacement alone 36.42\%; statistics replacement alone, without any gradient step, is at least as accurate as KGA.
+\item The three candidates share streams and pools, so agreement between them is not independent confirmation.
+\item The learning rate was chosen to obtain both helpful and harmful cells; the share of helpful cells is a property of the design and does not estimate how often adaptation helps on ImageNet-R or in use.
+\item Fixed in advance according to our records, not pre-registered; earlier use of ImageNet-R in this project is disclosed in item 1.6 of the plan.
+\item Intervals treat the rendition type as the unit, hold decisions fixed, are not adjusted for multiplicity, and with 12 types can cover less than 95\%.
+\item No prospective guarantee: exchangeability between calibration and scored cells is not established for an unseen rendition type.
+\item One source model, one dataset, three adapters; natural images with constructed streams, a stress test and not a deployment.
+\end{itemize}
+
+\subsection{Deviations and Choices Left Open by the Plan}\label{sec:inr-deviations}
+
+\paragraph{Deviations.} Three deviations are recorded. None was made after a confirmatory outcome had been seen, and none changed a cell, a gap or a verdict.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item The analysis script contains a rounding check that the plan does not name (described below).
+\item The deadline of the run is written in the lock without a time-zone offset; the script reads it with the offset of the lock's own time stamp. The run was complete before the deadline. The ``lock'' is two files that hold dates, checksums and fixed choices. Part~1 was written before the first confirmatory cell was computed, part~2 before any confirmatory record was read.
+\item The three checks of Table~\ref{tab:inr-valid} were added while the run stood at 122 of 288 conditions. Two of them open the confirmatory records before the analysis does. They store differences only. To save time, check~1 was divided over four processes. One of them checked the first 65 conditions and was stopped before it wrote its report, so for these conditions only its log exists; the other three checked the remaining 223.
+\end{enumerate}
+
+\paragraph{Rounding check.} $B$ takes few distinct values, so many tree splits tie, and rounding errors far below one image can decide them. The three gates were therefore fitted a second time on the stored single-precision values. For Tent, EATA and SAR this changed 1, 5 and 7 \ADAPT{} decisions of D2, 0, 5 and 0 of D3 and 3, 18 and 11 of DS. No verdict changed. The regret of D2 became 0.82, 1.07 and 1.66 points and its inclusion 85.4\%, 69.4\% and 77.4\%.
+
+\paragraph{Choices.} The plan left the following points open. They were fixed with the script, before any confirmatory record was read, and are copied from the lock. Numbers such as 4.9 or 7.3 in this list are items of that plan, not sections of this paper, and names such as held\_out are functions of the released code.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Order of the cells: records are put in the order of protocol 4.9 before any fit, whatever their order in the file, because the subsampling of the regressor depends on the order of its rows.
+\item Accuracies and B are taken as whole numbers of images divided by 400 (B = (n10 - n01)/400 exactly). The stored single-precision values must agree within $10^{-6}$; only their rounding is removed. The scaled-radius function takes the two accuracies and forms their difference itself; its fit therefore uses B up to about $10^{-16}$.
+\item Rounding check, not named in the protocol, added for disclosure, changes no result; the verdicts of 7.3 use the image counts only: B takes few distinct values, so many tree splits tie and are decided by rounding errors far below one image. The three KGA gates are therefore fitted a second time on the stored single-precision values of B and the accuracies; decisions that differ, and the verdict they would give, are listed.
+\item Rows of the scaled-radius rule: one checkpoint label for all cells; the environment is the rendition type.
+\item On a cell with a non-finite feature KGA has no prediction and no radius: it is listed as `no decision' beside ADAPT, FREEZE and ABSTAIN, and mean radii are over the other cells.
+\item The mean B of the fixed policies (rules 7 and 8) leaves out cells with a non-finite feature, as 3.12 says for all fitting; its sign is taken from whole image counts.
+\item If always adapt and always freeze have equal regret (within $10^{-9}$ points), both are named as the better fixed policy.
+\item `Lower regret' and `a gap changes sign' use the same tolerance of $10^{-9}$ points as `excludes zero'.
+\item For the cost-weighted gate both the regret gap and the gap in weighted loss at its own weight are given.
+\item Of the intervals that the imported function gap returns, only the one over rendition types is kept (6.8).
+\item The by-product D3b of held\_out is switched off (N\_DIV = 0); this does not touch D2 or D3.
+\item The deadline of 9.5 is written in LOCK part 1 as local time; it is read with the UTC offset of the lock's own time stamp.
+\item Fallback of 9.5: the run counts as complete if every planned cell has a record, whatever the form of the record. A record that is present but malformed or doubled is a matter for 9.4 and does not open the fallback.
+\item Overlap of the pools of a type: shared images divided by 400, averaged over all pairs of its conditions.
+\end{itemize}
+
+\subsection{Limits}\label{sec:inr-limits}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The images are natural; the stream compositions are constructed. A stream has 32 or 64 images and is passed over 10 or 50 times. Images of the dominant class are drawn with replacement, so a single-class stream holds as few as 5 distinct images and an imbalanced one as few as 10. This is a stress test and not a deployment.
+\item There is one source model, one dataset and three adapters. All types share one model.
+\item Cells are not independent. The 24 pools of a type overlap, by 79\% on average for sticker, 73\% for origami and 7\% for misc. The intervals take the type as the unit, hold decisions fixed, ignore the variation from refitting the gates, and with 12 types can cover less than 95\%.
+\item The three candidates share streams and pools. In the 74 conditions in which neither EATA nor SAR moved a parameter, the two have identical records. Agreement between candidates is not independent confirmation.
+\item One image of a pool is 0.25 points, so the sign of a small $B$ is partly sampling noise. $|B|$ exceeded 2 points in 220, 205 and 217 of 288 cells for Tent, EATA and SAR.
+\item Rendition is not separated from class mix: only sketch covers all 200 classes. Near-copies that the fixed rule did not detect may remain.
+\item The accuracy is measured among the 200 classes of ImageNet-R with the weights IMAGENET1K\_V1. The statistics of the adapted model come from the pool of 400 images, so the results do not carry over to small serving batches.
+\item No prospective guarantee follows. Interval validity needs exchangeability between calibration and scored cells, which is not established for an unseen rendition type.
+\end{itemize}
+\endgroup

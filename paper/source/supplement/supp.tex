@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\input{preamble}
+% Revision marking: blue by default; "\def\revcolor{black}" before \input gives the clean version.
+\providecommand{\revcolor}{blue}
+\newcommand{\rev}[1]{{\color{\revcolor}#1}}
+% \removednote: one note per block removed in revision. Red, italic and in brackets in the highlighted version; nothing in the clean version.
+\def\revblack{black}\ifx\revcolor\revblack\newcommand{\removednote}[1]{}\else\newcommand{\removednote}[1]{\par\noindent{\color{red}\itshape [#1]}\par}\fi
+% \pendingnote: bold note in brackets in BOTH versions, for a place that waits for a result.
+\newcommand{\pendingnote}[1]{\textbf{[#1]}}
+% The highlighted version carries line numbers; the clean version ("\def\revcolor{black}") does not.
+\def\revblack{black}\ifx\revcolor\revblack\else
+  \usepackage{lineno}\linenumbers
+  % Keep line numbers on the text lines that precede displayed equations (standard lineno patch for amsmath).
+  \newcommand*\patchAmsMathEnvironmentForLineno[1]{%
+    \expandafter\let\csname old#1\expandafter\endcsname\csname #1\endcsname
+    \expandafter\let\csname oldend#1\expandafter\endcsname\csname end#1\endcsname
+    \renewenvironment{#1}%
+      {\linenomath\csname old#1\endcsname}%
+      {\csname oldend#1\endcsname\endlinenomath}}%
+  \newcommand*\patchBothAmsMathEnvironmentsForLineno[1]{%
+    \patchAmsMathEnvironmentForLineno{#1}%
+    \patchAmsMathEnvironmentForLineno{#1*}}%
+  \AtBeginDocument{%
+    \patchBothAmsMathEnvironmentsForLineno{equation}%
+    \patchBothAmsMathEnvironmentsForLineno{align}%
+    \patchBothAmsMathEnvironmentsForLineno{flalign}%
+    \patchBothAmsMathEnvironmentsForLineno{alignat}%
+    \patchBothAmsMathEnvironmentsForLineno{gather}%
+    \patchBothAmsMathEnvironmentsForLineno{multline}%
+  }
+\fi
+\usepackage{tocloft}
+\usepackage{longtable}
+\setlength{\cftsecnumwidth}{3.2em}
+\setlength{\cftsubsecnumwidth}{4.2em}
+\setlength{\cftsubsubsecnumwidth}{5.2em}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\newtheorem{proposition}{Proposition}
+\renewcommand{\theproposition}{S\arabic{proposition}}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\renewcommand{\theremark}{S\arabic{remark}}
+
+\title{\textbf{Supplementary Material for}\\[4pt]
+\textbf{K-Bound: An Exact Frontier for When Label-Free Test-Time Adaptation Is Knowable}}
+\author{Suboh Alkhushayni\textsuperscript{1,*}, Pratik Niroula\textsuperscript{2}, Du'a Al-zaleq\textsuperscript{3}, Ali Al-yousef\textsuperscript{1}\\[4pt]
+\small \textsuperscript{1} Yarmouk University, Irbid, Jordan\\
+\small \textsuperscript{2} Minnesota State University, Mankato, MN, USA\\
+\small \textsuperscript{3} Al-Balqa Applied University, Al-Salt, Jordan\\
+\small \textsuperscript{*} Correspondence: suboh.alkhushayni@yu.edu.jo}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{How to read this document.} Numbered statements, tables, figures, and equations in this Supplementary Material carry the prefix ``S''. References to \rev{Assumption~1, Definitions~1--3,} Theorems~1--3, Lemmas~1--2, Propositions~1--3, \rev{Corollary~1,} Equations~(1)--\rev{(14)}, Tables~1--\rev{13}, \rev{Figures~1--5, Algorithm~1,} and Sections~1--10 without that prefix point to the main text. \rev{Unless a section states otherwise, the experiments use the datasets, candidates, and protocols defined in the main text. The Data Availability Statement of the main text describes the public code, scripts and saved records, and says which tables cannot be regenerated from them. Accuracy, benefit and regret appear on two scales in this document: as a proportion (for example 0.0018) and in percentage points, also written pp (0.18).}
+
+
+\begingroup\def\revblack{black}\ifx\revcolor\revblack\else
+\noindent\textit{Note on the highlighted version.} Added text is blue. Deleted text is not shown; a red note in brackets marks each removed block. Single sentences and clauses on the removed panels were taken out without a note. Sentences in Sections~S7--S19 that were only shortened, joined or lightly reworded are not marked.\par\medskip
+\fi\endgroup
+
+\begingroup\color{\revcolor}
+\noindent\textbf{Reader's guide.} The sections can be read independently. The two tables below list where each main question is answered.
+
+\begin{center}\small
+\begin{tabular}{L{9.4cm} L{5.6cm}}
+\toprule
+Behavior of the rules and of calibration & Sections \\
+\midrule
+What does the frontier rule, or its accuracy-scale version, do on real data, and how does the declared budget change it? & S20.5, S20.6, S20.12 \\
+How do the frontier rule (simulated worlds) and its accuracy-scale version (CIFAR-10-C) compare with KGA on the same data? & S20.7, S20.12 \\
+Why does coverage drop on held-out corruption types? & S20.1, S20.8 \\
+How can the radius be calibrated for an unseen corruption type, and at what cost? & S23.10 \\
+What does the interval buy on single corruption types, and what does it cost? & S23.13 (Table~S58) \\
+Across which factors of the grid does calibration transfer? & S23.5, S23.6 \\
+Does covering a missing severity through other corruption types repair the gate? & S23.13 (Table~S59) \\
+Does calibration transfer to independently trained source models? & S20.13, S2.3.2, \ref{sec:replication}\rev{, \ref{sec:c100-unseen}} \\
+Do the results of the main panel hold on other source models? & \ref{sec:replication} \\
+\rev{Do they hold on a second benchmark (CIFAR-100-C) and a second architecture?} & \rev{\ref{sec:c100}} \\
+\rev{How does KGA compare with tuned margins and with rules built on MORPHEUS, TTA/ALine, AETTA and POEM?} & \rev{\ref{sec:c100-simpler}, \ref{sec:c100-published}} \\
+How far do the primary results depend on the regressor seed and the fold assignment? & S23.7 \\
+How does KGA compare with simpler rules, and at which costs? & S2.3.1, S15, S18.2, S20.2, S20.9, S23.8, S23.11, \ref{sec:addcontrols} \\
+How are published label-free accuracy estimators turned into decision rules and compared with KGA? & \ref{sec:pubbase} \\
+Does a gate that takes the cost of harm into account do better on saved records? & S24.4 (Table~S62) \\
+Which differences survive a $t$ interval over few clusters? & S23.12 \\
+What happens when benefits are small? & S20.4, S23.5 \\
+What is the natural-shift evidence (CCT-20, Office-Home, ImageNet-R, CIFAR-10.1)? & S2.4--S2.6, S7, S20.3, S20.11, S23.9, S23.11, \ref{sec:imagenetr} \\
+Is the predictor's signal real? & S23.4 \\
+\rev{Which detail of Section~8 of the main text was moved here in the revision?} & \rev{\ref{sec:moved8}} \\
+\rev{Does the gate behave the same when it is scored on test images whose labels it did not use?} & \rev{\ref{sec:sepimg}} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\small
+\begin{tabular}{L{9.4cm} L{5.6cm}}
+\toprule
+Theory, assumptions, cost and reproduction & Sections \\
+\midrule
+What does a decision cost to compute? & S20.10\rev{, \ref{sec:c100-cost}} \\
+Proofs for the cell-to-population bridge and the sampled frontier & S1 \\
+The paired-transport certificate & S21 (overview), S16 (proof and numerics) \\
+Do logged records contain an analogue of the theorem's non-identifiable case? & S23.1 \\
+Can a benefit-scale budget be estimated from past labeled deployments? & S2.8, S23.2, S23.3 \\
+What does the frontier say for more than two classes, for restricted classes and for nearly matched evidence? & S24.1--S24.3 \\
+Which model should be served when harm costs more than a missed gain? & S24.4 \\
+Is there a frontier for squared loss and real-valued outcomes? & S24.5 \\
+Where can the bound $\beta$ come from, and what does each source cost? & S24.6 (Table~S63) \\
+Can a budget be computed when the residual is declared to be smooth? & S24.7 \\
+What can a labeled audit establish? & S19 \\
+Which claim rests on which assumption? & S3, S12 \\
+What is known or new? How do the closest works differ? & \ref{sec:known-new} \\
+How do our adapters differ from the published ones? & \ref{sec:adapters} \\
+How are the principal tables reproduced? & S14 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\endgroup
+
+\tableofcontents
+
+\input{suppA}
+\input{suppB}
+\input{suppC_F}
+\input{suppG_K}
+\input{suppL_S}
+\input{suppR}
+\input{suppM}
+\input{suppN}
+\input{suppN2}
+\FloatBarrier
+\input{suppT}
+\input{suppIR}
+\input{suppRep}
+\FloatBarrier
+\input{suppP}
+\FloatBarrier
+\input{suppQ}
+\FloatBarrier
+\input{suppU}
+% Section S30 (CIFAR-100-C), both source models.
+\FloatBarrier
+\input{suppV}
+% Section S31: detail moved from Section 8 of the main text.
+\FloatBarrier
+\input{suppW}
+% Section S32: CIFAR-100-C, calibration and scoring on separate test images (added after the plan).
+\FloatBarrier
+\input{suppX}
+
+\FloatBarrier
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}

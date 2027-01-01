@@ -1,0 +1,248 @@
+\section{Track-Level Provenance and Remaining Evidence}\label{sec:provenance}
+
+\removednote{Removed in revision: the paragraph on FMoW and PovertyMap.}
+
+Table~\ref{tab:provenance} \rev{lists the released records and the remaining limits of the main tracks. The list of source files in the public release gives the checksums of the compact records and of the original archive files.} Where a large original \rev{file} (a raw dataset or an oversized transient checkpoint) is not shipped, the \rev{list of files} still records its \rev{size in bytes and its checksum}, which guards against silent replacement of a result.
+
+These \rev{checksums} verify \rev{the retained files} and arithmetic, not every historical execution environment or model fit. Missing producer logs and checkpoint identities remain \rev{limits on what is known about the origin of the records, which} a checksum cannot reconstruct.
+
+Three upgrades would strengthen the empirical case. First, \rev{repeat the held-out-family evaluation prospectively, with all hyperparameters fixed before the family is opened: Sections~\ref{sec:calib-units}, \ref{sec:add-coverage}, \ref{sec:add-family} and~\ref{sec:fur-severity} hold out complete corruption types and severities, but only on opened records. Section~\ref{sec:c100-unseen} holds out corruption types on CIFAR-100-C under a plan that was fixed in advance according to our records, but not pre-registered.} Second, add independent model and test-session seeds to the natural tracks that currently have one target replay. Third, run the physical protocol with days, devices, and objects assigned at the session level, then score every policy on the same \rev{fixed} streams. These address dependence and transfer; adding more rows from the same grid does not.
+
+\begin{table}[tp]
+\centering\small
+\caption{\rev{Origin of the records} and availability status of experimental tracks in the release. ``Replay'' means the stored quantities suffice to recompute the displayed gate output under the released scorer. \rev{The CIFAR-100-C run is described in Section~\ref{sec:c100}. The 14-candidate Office-Home panel, the 15-type grid, the two further source models and the estimator grid are described in Sections~\ref{sec:add-natural}, \ref{sec:fur-type-radius}, \ref{sec:replication} and~\ref{sec:pubbase} and in the Data Availability Statement of the main text.}}
+\label{tab:provenance}
+\begin{tabularx}{\textwidth}{L{2.6cm} L{2.6cm} X X}
+\toprule
+Track & Released status & Present evidence & Remaining limitation \\
+\midrule
+CIFAR-10-C & replayable & per-condition $\Dcell$, $\Dhat$, radius, action; 5 seeds; 3 candidates & related grid cells; no untouched corruption-family test in \rev{the final} table \\
+\leavevmode\rev{ImageNet-R, constructed streams} & \leavevmode\rev{released with the revised version} & \leavevmode\rev{per-cell records of 288 cells for each of Tent, EATA and SAR (12 rendition types); plan and analysis script fixed, with recorded checksums; validity checks of Table~\ref{tab:inr-valid}} & \leavevmode\rev{one source model; constructed streams; fixed in advance according to our records, not pre-registered (Section~\ref{sec:imagenetr})} \\
+Office-Home & replayable & \rev{final} primary and 54-cell stream-seed records & full-fit-versus-\rev{out-of-fold} transfer-stability premise not predeclared \\
+iWildCam & withheld & archived opened test-split records; metric-mismatched diagnostic & wrong archived metric; population was not \rev{fixed} and overlap \rev{cannot be checked} \\
+CCT-20 & \leavevmode\rev{fixed protocol,} complete & 5 independent checkpoints, 9 target locations, actions, predictions, score, and inference \rev{checksums} & only two fit locations; no \ADAPT{} exposure; trans-target extrapolation \\
+ImageNet-R \rev{backbones} & replayable & 4 seeds, 10 candidate backbones, 12 conditions each & architecture aggregate is diagnostic, not one deployable router\rev{; candidates are other frozen networks, not adapted models} \\
+CIFAR-10.1 & replayable & \leavevmode\rev{fixed} cross-seed condition records & low-margin conservative match; selective routing not exercised \\
+Physical camera & protocol only & dashboard, logging \rev{format}, planned session split & no fresh held-out physical recordings or result table \\
+\bottomrule
+\end{tabularx}%
+\removednote{Removed in revision: the rows on ImageNet-C, Camelyon17, RxRx1, So2Sat and PACS.}
+\end{table}
+
+\subsection{CCT-20 Inference, Location, and Release Ledger}\label{sec:cct-ledger}
+
+\paragraph{Provenance ledger.}\leavevmode\rev{The order of events in this paragraph is taken from our own records and was not registered or time-stamped externally.} Cell-level outcomes were unopened before target execution, but aggregate target label metadata had been inspected during candidate ranking, so this is not a label-unopened study. Item-level target labels were read once, at scoring. Before outcome access, \rev{a numerical correction} replaced an unstable divergence calculation with a stable Gaussian KL computation; it did not change the model, data split, or scoring rule. All primary outcome values and action/effect counts come from the CCT-20 release \rev{record, whose content is identified by a checksum}.
+
+Finite-sample sign-flip validity requires the null joint law of the nine location gaps to satisfy Eq.~(13) of the main text. Independent zero-symmetric location gaps conditional on the evaluated checkpoints would suffice, but that assumption is unverified here; exchangeability alone does not suffice. The sign-flip analysis conditions on the evaluated checkpoints, whereas the two-way bootstrap also resamples checkpoint levels. These are different uncertainty models, and neither establishes distribution-free safety for unseen locations. All nine observed location-level gaps are positive ($\bar G = +0.1819$, two-sided permutation $p = 0.0039$, Wilcoxon signed-rank $W = 0.00$, $p = 0.0039$). This pattern does not verify Eq.~(13); the sign-flip and Wilcoxon reference values remain conditional on their respective assumptions.
+
+\paragraph{Primary result.} KGA exactly matched always-freeze: the contrast was 0 with nominal Bonferroni-adjusted 97.5\% bootstrap interval $[0, 0]$, enumerated location sign-flip $p = 1$, and Holm $p = 1$. Against always-adapt, the contrast was $0.18190227$ with interval $[0.08501071, 0.31066374]$, sign-flip reference $p = 0.00195312$, and Holm $p = 0.00390625$. Measured cell benefit is adapted accuracy minus frozen accuracy: of the 45 cells, 1 was helpful, 0 were exactly zero, and 44 were harmful, and KGA took 0 \ADAPT, 44 \FREEZE, and 1 \ABSTAIN{} actions. These counts explain why freezing was useful here; they do not show that the gate learned when to adapt. The single helpful cell (location 7) received \FREEZE, which is one false \FREEZE{} under the definition of Section~3.3 of the main text ($\FFu = 1/45$, $\FFc = 1/44$). \rev{The result supports utility retention only, not selective routing.}
+
+\begin{table}[t]
+\centering\small
+\caption{CCT-20 primary contrasts \rev{under the fixed protocol}. The estimand is baseline regret minus KGA regret, so positive values mean lower regret for KGA. Intervals use a paired two-way product bootstrap that resamples checkpoint rows and location columns independently. Two nominal 97.5\% per-comparison intervals target a nominal 95\% Bonferroni family level; actual family coverage requires valid marginal coverage. (The unadjusted 95\% intervals used for the utility-retention check in \rev{Table~10} of the main text are $[0.0937, 0.2914]$ and $[0.0000, 0.0000]$.) Reference $p$-values enumerate one-sided sign flips of the nine location means under Eq.~(13). Holm adjusts only these reference values; the threshold flags reproduce the \rev{fixed} calculation, not a verified population guarantee.}
+\label{tab:cct-contrasts}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrlrrc}
+\toprule
+Comparator & Baseline regret $-$ KGA regret & Nominal 97.5\% CI & Sign-flip $p$ & Holm $p$ & Holm flag (.05) \\
+\midrule
+Always adapt & 0.18190227 & $[0.08501071, 0.31066374]$ & 0.00195312 & 0.00390625 & yes \\
+Always freeze & 0 & $[0, 0]$ & 1 & 1 & no \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\rev{\paragraph{Predeclared criteria.} The protocol file, fixed before the target run according to our own records, required four conditions for strong success: (1) both simultaneous intervals (97.5\% per comparison) for baseline regret minus KGA regret lie strictly above zero; (2) both exact sign-flip $p$-values pass a Holm test at 0.05; (3) the \ADAPT{} rate is at least 0.10, the \FREEZE{} rate at least 0.10, and the rate of strict decisions (\ADAPT{} or \FREEZE) at least 0.30; (4) all 45 checkpoint-by-location cells are complete. Strong success failed. Conditions 1 and 2 failed because the gap to always-freeze is zero, and condition 3 failed because the \ADAPT{} rate was 0 of 45, although the other two rates passed at 44 of 45; only condition 4 was met. A separate utility-retention criterion required noninferiority to always-freeze with a margin of $-0.005$ and superiority to always-adapt. The file does not say which interval this check uses; the scoring code uses the lower limits of the pointwise 95\% intervals, and the check passed (Table~\ref{tab:cct-contrasts}). The 11 features of the study are defined in Section~\ref{sec:evidence}.}
+
+\paragraph{Limits and next step.} All 55 development cells showed lower performance after Tent than under the frozen model, so the gate had no helpful \ADAPT{} example. The ridge fit used 10 checkpoint--location rows from only two camera units for 11 recorded features. Calibration used 45 rows collapsed to nine cis-test camera locations, while the targets came from trans-test locations, so coverage needs an unverified cross-split exchangeability assumption. Target Mahalanobis diagnostics ranged from 7.12 to 485.67 (median 28.73), showing strong extrapolation; this diagnostic never changed an action and is not a formal coverage guarantee. \rev{Section~\ref{sec:add-cct} reports the residual aggregation, interval width and observed coverage.} One natural target study cannot establish transfer of selective routing across natural shifts. A new study still needs diverse development units, useful exposure to both \ADAPT{} and \FREEZE, and untouched confirmation environments. Cell-level 16-indicator macro-F1 is archived as a secondary outcome; no post-hoc aggregate or inference claim is made for it.
+
+Table~\ref{tab:cct-locations} describes all nine location clusters. Evaluation $n$ is the number of evaluation images per checkpoint at that location. Each A/F/U triplet and each helpful/zero/harmful triplet has denominator five, one cell per checkpoint. Accuracy differences use one sign throughout: adapted minus frozen for adaptation benefit, and KGA minus the named fixed policy for the two policy columns.
+
+
+
+\begin{table}[t]
+\centering\small
+\caption{Complete \rev{list of the CCT-20 results by location under the fixed protocol}. A/F/U denotes \ADAPT/\FREEZE/\ABSTAIN, and $+/0/-$ counts positive/zero/negative measured-benefit cells. Difference columns are equal-weight means over five checkpoint cells, rounded to four decimals; the release \rev{record} retains full precision. Cells are repeated-model observations, and the inferential cluster unit is the camera location.}
+\label{tab:cct-locations}
+\begin{tabular}{rrcccrr}
+\toprule
+Location & $n$/checkpoint & A/F/U & Benefit $+/0/-$ & Adapt $-$ freeze & KGA $-$ adapt & KGA $-$ freeze \\
+\midrule
+0 & 1302 & 0/5/0 & 0/0/5 & $-0.5418$ & 0.5418 & 0.0000 \\
+7 & 1283 & 0/5/0 & 1/0/4 & $-0.0293$ & 0.0293 & 0.0000 \\
+28 & 911 & 0/5/0 & 0/0/5 & $-0.0562$ & 0.0562 & 0.0000 \\
+40 & 800 & 0/5/0 & 0/0/5 & $-0.1232$ & 0.1232 & 0.0000 \\
+46 & 4432 & 0/4/1 & 0/0/5 & $-0.0723$ & 0.0723 & 0.0000 \\
+78 & 1633 & 0/5/0 & 0/0/5 & $-0.0839$ & 0.0839 & 0.0000 \\
+100 & 3441 & 0/5/0 & 0/0/5 & $-0.2035$ & 0.2035 & 0.0000 \\
+105 & 1540 & 0/5/0 & 0/0/5 & $-0.2892$ & 0.2892 & 0.0000 \\
+130 & 983 & 0/5/0 & 0/0/5 & $-0.2376$ & 0.2376 & 0.0000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Extended KGA Implementation Contract}\label{sec:implcontract}
+
+\subsection{State Isolation}
+The frozen and candidate predictors must not share mutable normalization buffers, optimizer state, or parameter storage during preview. The candidate is created from a checkpoint, adapted on the unlabeled window, and evaluated without overwriting the active state. Only an adapt decision may replace the active checkpoint; freeze and abstain discard the temporary state. A unit test should \rev{compute a checksum of} the active parameters before and after each non-adapt decision and require equality.
+
+\subsection{Evidence Determinism}
+Evidence extraction must define preprocessing, batch order, numerical precision, class ordering, normalization constants, and missing-value behavior. Paired features require frozen and candidate outputs on the same samples in the same order. Source statistics and ATC thresholds are \rev{fixed} calibration \rev{quantities}. \rev{Versions of the feature list} should be explicit, not inferred from vector length: two \rev{lists} can share a dimension while \rev{their entries differ in meaning}.
+
+\subsection{Calibration Identity}
+The calibration identity should \rev{be a checksum over} the source checkpoint, candidate adapter class, adapted parameter names, optimizer and learning rate, update steps, \rev{feature list}, benefit-model hyperparameters, feature scaler, residual construction, $\alpha$, and inference-unit definition. The radius belongs to that identity. Reusing it after a candidate or evidence change alters the random variable whose residual is being covered.
+
+\subsection{Runtime Accounting}
+A deployment report should time capture/preprocessing, frozen inference, candidate adaptation, candidate inference, evidence extraction, benefit prediction, interval decision, copy creation, and rollback separately. Mean and tail latency should be reported at the decision-window level. Peak memory should include both model states and optimizer buffers. These quantities are not reported for the benchmark tracks because the \rev{final} cross-dataset \rev{record} has no comparable runtime measurement, and controller-only latency is not end-to-end cost. \rev{The exceptions are a stage timing on CIFAR-10-C cells on one machine (Section~\ref{sec:add-compute}) and, in Section~\ref{sec:c100-cost}, cell times on CIFAR-100-C and complete-run times with the GPU memory held; tail latency was not measured.}
+
+\section{Evidence Inventory}\label{sec:evidence}
+
+\subsection{Protocol-Specific Feature and Model Schemas}
+
+The controlled-grid implementation records 11 label-free coordinates with algebraic rank at most 9. Two coordinates are deterministic differences: \texttt{entropy\_drop} $=$ \texttt{pre\_entropy} $-$ \texttt{post\_entropy} and \texttt{pbal\_drop} $=$ \texttt{pre\_pbal} $-$ \texttt{post\_pbal}. The panel therefore contains 11 stored values, not 11 independent information sources. Together they describe confidence, class balance, change from the frozen model, and update size. Table~\ref{tab:features} lists the feature families of the maintained implementation.
+
+\begingroup\color{\revcolor}
+\paragraph{Formulas on the controlled grids.} Let $p_0(x)$ and $p_A(x)$ be the softmax outputs of the frozen and the adapted model, $q_0$ and $q_A$ their means over the images, $K$ the number of classes, $\ln$ the natural logarithm, $\eta = 10^{-9}$, and $H(p) = -\sum_c p_c \ln(p_c + \eta)$. The CIFAR-10-C, ImageNet-C and ImageNet-R records store the following features, in this order.
+\begin{center}\small
+\begin{tabular}{r L{3.4cm} L{10.6cm}}
+\toprule
+ & Name & Definition \\
+\midrule
+1 & \texttt{pre\_entropy} & mean of $H(p_0(x))$, in nats and not divided by $\ln K$ \\
+2 & \texttt{pre\_conf} & mean of $\max_c p_{0,c}(x)$ \\
+3 & \texttt{pre\_pbal} & $H(q_0)/\ln K$ \\
+4 & \texttt{post\_entropy} & mean of $H(p_A(x))$, in nats and not divided by $\ln K$ \\
+5 & \texttt{post\_conf} & mean of $\max_c p_{A,c}(x)$ \\
+6 & \texttt{post\_pbal} & $H(q_A)/\ln K$ \\
+7 & \texttt{pbal\_drop} & \texttt{pre\_pbal} $-$ \texttt{post\_pbal} \\
+8 & \texttt{entropy\_drop} & \texttt{pre\_entropy} $-$ \texttt{post\_entropy} \\
+9 & \texttt{frac\_highconf} & share of images with $\max_c p_{A,c}(x) > 0.9$ \\
+10 & \texttt{marginal\_KL} & $\sum_c q_{A,c}\,[\ln(q_{A,c} + \eta) - \ln(q_{0,c} + \eta)]$ \\
+11 & \texttt{update\_norm} & Euclidean norm of the change of all adapted normalization weights and biases \\
+\bottomrule
+\end{tabular}
+\end{center}
+No feature is a rate of disagreement between the two models. The features are computed on the evaluation images without their labels: on CIFAR-10-C on all of them (up to 2,000) in one batch, on ImageNet-R on all 400 images of the evaluation pool in one batch. On CIFAR-10-C accuracy is scored in batches of up to 512 images, so the adapted model's normalization statistics differ between features and accuracy.
+
+\paragraph{Features of the CCT-20 study.} CCT-20 uses 11 other features, fixed in the protocol file. Averages run over the probe images only, there are 16 classes, $p_f$ and $p_t$ are the softmax outputs of the frozen model and of the Tent candidate, and logarithms are natural.
+\begin{center}\small
+\begin{tabular}{r L{4.6cm} L{9.4cm}}
+\toprule
+ & Feature & Definition and scaling \\
+\midrule
+1 & frozen mean entropy & mean entropy of $p_f$, divided by $\log 16$ \\
+2 & Tent mean entropy & mean entropy of $p_t$, divided by $\log 16$ \\
+3 & entropy change & feature 1 $-$ feature 2 \\
+4 & frozen mean confidence & mean of $\max_c p_{f,c}$ \\
+5 & Tent mean confidence & mean of $\max_c p_{t,c}$ \\
+6 & confidence change & feature 5 $-$ feature 4 \\
+7 & prediction disagreement & share of images whose predicted class differs \\
+8 & marginal divergence & Jensen--Shannon divergence between the mean of $p_f$ and the mean of $p_t$, equal weights, divided by $\log 2$ \\
+9 & effective number of predicted classes & exponential of the entropy of the frozen predicted-class frequencies, divided by 16 \\
+10 & relative update norm & Euclidean norm of the change of the BatchNorm weights and biases, divided by the larger of their norm before the update and $10^{-12}$ \\
+11 & BatchNorm statistic divergence & channel-weighted mean over all BatchNorm channels of $\frac12\big[\log\frac{v_s+\epsilon}{v_p+\epsilon} + \frac{v_p+\epsilon+(m_p-m_s)^2}{v_s+\epsilon} - 1\big]$, with $(m_s, v_s)$ the stored source mean and variance, $(m_p, v_p)$ those of the frozen model's inputs on the probe, and $\epsilon$ the constant of the layer \\
+\bottomrule
+\end{tabular}
+\end{center}
+Before the ridge fit each feature is centred and divided by its population standard deviation on the gate-fitting rows only; a constant feature is divided by 1. Location, checkpoint seed, target label, class composition and accuracy were excluded as features. Features 3 and 6 are differences of others, so the rank is again at most 9. The probe was processed in batches of at most 32 images: an addendum fixed before gate fitting and target inference, again according to our own records, lowered the limit from 128.
+\endgroup
+
+Natural-shift \rev{result files} do not all use the same \rev{feature list}. iWildCam \rev{and} most archived tracks use the 11-feature panel. Office-Home uses 18 features\rev{: the 11 of that panel and seven more. These are the share of inputs on which the two models disagree, an energy shift and an ATC-style accuracy estimate (both use source data, the estimate also source labels), a divergence of BatchNorm statistics, the drop in confidence, the KL divergence of the mean prediction from the source prior, and the mean disagreement with the other adapted candidates. The last feature needs the predictions of all 14 candidates, so one decision costs more there than in Section~\ref{sec:add-compute}}. A model and its radius are valid only for the \rev{feature list} on which they were calibrated. Missing, reordered, or invalid features force non-commitment.
+
+The principal CIFAR Protocol-B replay uses scikit-learn's GradientBoostingRegressor \cite{r33} with squared-error loss, 250 trees, depth 2, learning rate 0.05, subsample 0.8, and random seed 0. The fit is specific to each dataset and adapter. CCT-20 instead uses a ridge model (Section~7.2 of the main text). Thus ``adapter agnostic'' describes the interface: any adapter can propose a candidate that is evaluated and either committed or rolled back. It does not mean that a benefit model fitted for Tent transfers validly to EATA, SAR, or another adapter.
+
+These protocol-specific dimensions are part of the \rev{definition of the} fitted estimator and are not universal sufficient statistics: a different shift may hide the benefit direction from all listed features. Feature selection can improve empirical prediction, but cannot defeat the label-kernel construction of Lemma~1 of the main text over an unrestricted target fibre. No feature-importance ranking or mechanism claim is made for individual features, because no matching fitted-tree exports or per-fold ablation records were recovered. \rev{Section~\ref{sec:fur-controls} tests the feature set as a whole against noise; it is not a per-feature ablation.}
+
+\begin{table}[t]
+\centering\small
+\caption{Feature families used by the maintained implementation. All quantities are aggregate statistics of unlabeled inputs, frozen/candidate outputs, or the proposed update.}
+\label{tab:features}
+\begin{tabularx}{\textwidth}{L{2.7cm} X L{3.2cm} L{3.6cm}}
+\toprule
+Family & Representative coordinates & Required state & Failure handling \\
+\midrule
+Predictive uncertainty & mean entropy, confidence, quantiles & frozen/candidate softmax & reject NaN or malformed probabilities \\
+Marginal balance & normalized class-marginal entropy and change & predicted-class marginals & fixed class count and normalization \\
+Model change & entropy gap, confidence drop, prediction disagreement & paired frozen/candidate outputs & require aligned sample order \\
+Collapse signal & fraction above adapted confidence 0.9 & candidate probabilities & threshold fixed before scoring \\
+Distribution shift & free-energy shift, batch/running-statistic divergence & frozen logits and source statistics & missing source statistic forces non-commitment \\
+Update magnitude & parameter-update $\ell_2$ norm & shadow candidate delta & configuration \rev{checksum} must match calibration \\
+Source-calibrated proxy & ATC-style threshold estimate & source-fixed threshold & target labels never used \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Failure-Safe Deployment Checklist}\label{sec:checklist}
+
+The \rev{decision} log should store a timestamp, dataset or stream identifier, checkpoint and adapter \rev{checksums}, \rev{version of the feature list}, evidence vector, benefit estimate, radius, interval endpoints, action, rollback outcome, latency components, and configuration \rev{checksum}. Labels, if later revealed, are joined in a separate offline table, so that the live decision can be verified as target-label-free. Table~\ref{tab:failures} lists the operational failures and the conservative response to each.
+
+\begin{table}[t]
+\centering\small
+\caption{Operational failures and conservative responses.}
+\label{tab:failures}
+\begin{tabular}{lll}
+\toprule
+Failure & Detection & Response \\
+\midrule
+Checkpoint/adapter mismatch & stored \rev{checksum} mismatch & rollback and recalibrate \\
+Evidence outside support & distance or support \rev{check} & abstain \\
+Missing/invalid feature & \rev{feature-list} and finite-value check & retain $f_0$; abstain \\
+Insufficient calibration size & rank $k > n$ & infinite radius \\
+Batch too small & minimum-size \rev{rule} & wait or abstain \\
+Residual transfer concern & group/residual diagnostic & widen or withhold claim \\
+Continual-state drift & state and stream monitor & restore last certified state \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Local Implementation and Workload Measurements}\label{sec:workload}
+
+\removednote{Removed in revision: the calibration, stage and memory measurements of the So2Sat workload. Timings on CIFAR-10-C are in Section~\ref{sec:add-compute}.}
+
+\paragraph{Lifecycle and local API measurements.} The reference lifecycle keeps \rev{the} source checkpoint \rev{unchanged} and binds each decision to source, candidate, input batch, adapter, estimator, calibration, and \rev{feature-list} identities. It rechecks calibration expiry after candidate execution and journal persistence, rejects malformed or outcome-bearing evidence, and preserves the source on failed estimates or journal writes. Retained \rev{records} and \rev{the journal size} are capped; capacity exhaustion permanently closes the session and requires source fallback. Model retention is bounded by the configured assessment count and must be sized to \rev{the checkpoint size}. A validity window and engineering request limits do not establish statistical validity under adaptive repeated use. Callbacks remain trusted application code; content \rev{checksums} verify identities, not the truth of calibration or transfer assumptions. In 1,000 measured byte-fixture requests, median lifecycle overhead was 0.114 ms and p95 was 0.184 ms; all 1,027 journal records, including warmups and fault cases, passed \rev{verification of the chain of checksums}. These figures exclude neural candidate execution. Forty-six lifecycle regressions cover expiry, failed writes, concurrent retries, invalid evidence, and capacity boundaries.
+
+The existing certificate API was also exercised in local Docker production mode, with a read-only root filesystem, a non-root process, authentication, and a loopback-only port. This endpoint processes supplied certificate inputs; it does not execute neural candidates or integrate the new lifecycle automatically. For 100 sequential requests, median latency was 2.40 ms and p95 was 3.78 ms; with four concurrent workers and 100 requests, these were 6.00 ms and 12.90 ms. The image's 54 code and lock-file \rev{checksums} matched the source used for that measurement. This is a short local load test, not a production deployment; it does not measure long-duration availability, energy, field reliability, or independently replicated production utility.
+
+\section{Prospective Natural-Shift Confirmation Protocol}\label{sec:prospective}
+
+The CCT-20 study (Section~\ref{sec:cct-ledger}) is a completed natural-shift target evaluation. KGA matched always-freeze and had lower regret than always-adapt, which is evidence of conservative harm avoidance under natural shift. The predeclared stronger routing criterion was not met: the policy never selected \ADAPT{} and did not select the single helpful cell. The protocol below describes a new versioned confirmation, not a continuation or reinterpretation of \rev{an earlier study}.
+
+\removednote{Removed in revision: the status of the two So2Sat-LCZ42 studies.}
+The design below is not a completed target experiment in this paper.
+
+\subsection{Lock Before Target Labels}
+The protocol should name one source checkpoint, one candidate adapter, one \rev{feature list}, one benefit-model class, one calibration rule, one $\alpha$, and one target-domain family, together with the test unit and the multiplicity family. Adapter hyperparameters must be selected on development domains and then frozen. The \rev{fixed protocol should record checksums of} the checkpoint, code revision, configuration, calibration records, and planned scoring script. \rev{Table~\ref{tab:lock} lists the minimum contents.} A later change creates a new protocol version; it does not overwrite an earlier development-stopped or incomplete arm.
+
+Natural heterogeneity should come from independently defined environments, such as hospitals, camera locations, laboratory batches, acquisition days, physical devices, or visual domains, not from pooling whichever benchmark conditions produce opposite signs. Environment membership may be observed at deployment, but the measured cell-benefit label remains hidden. The target test environments should be absent from estimator fitting, residual calibration, threshold tuning, and candidate selection.
+
+\subsection{Three-Way Data Separation}
+Development data fit $h_\theta$ and select the evidence \rev{procedure}. A separate calibration set produces residuals for Eq.~(11) of the main text. The held-out target set is opened exactly once, after all software and configuration \rev{checksums} match the \rev{fixed protocol}. The split must occur at the environment or session level that defines deployment exchangeability: splitting adjacent frames, patches, or samples from the same session across these stages is leakage even when filenames differ.
+
+The target stream is replayed identically for always-freeze, always-adapt, simple gates, KGA without a radius, and the full certificate, so every policy receives the same ordered windows. Model randomness should either be frozen for paired replay or repeated through independently trained checkpoints declared in advance. Labels are unavailable to the live decision process.
+
+\subsection{Endpoints and Decision Rule}
+The primary endpoint is paired regret against each fixed policy. Success requires both baseline minus KGA regret gaps to be positive and both predeclared intervals to exclude zero, with coverage justified for the declared estimand and sampling model. A claim about population risk rather than measured cells must also justify that transfer. The false-adapt endpoint is $\FAu$, reported with the adapt count. Secondary endpoints are $\FAc$, adapt rate, freeze rate, abstain rate, commitment rate, task accuracy, and latency. Conditional false-adapt is descriptive unless a separate selective-risk result is proved.
+
+The primary certificate rule is unchanged: \adapt{} if $\Dhat - \varepsilon > 0$, \freeze{} if $\Dhat + \varepsilon < 0$, and \abstain{} otherwise. The experiment must not lower $\varepsilon$, change $\alpha$, or select a different benefit regressor after observing target labels. Exploratory sensitivity analyses may be reported outside the primary bar.
+
+\subsection{Interpreting Outcomes}
+Four outcomes are informative. An interval-supported reduction in regret relative to each fixed comparator, with nontrivial \ADAPT{} and \FREEZE{} exposure, supports routing utility under the \rev{declared} natural-shift class. Matching the better fixed policy with few errors supports conservative commitment but not selective routing. High abstention with low error indicates a conservative certificate and motivates better evidence or more calibration data. A comparator shortfall fails the predeclared routing-utility criterion; excess false adaptation challenges the corresponding safety or calibration criterion. Both outcomes must remain in the result family. None of these outcomes alone establishes the population band, which still requires the declared class and its structural assumptions.
+
+\begin{table}[t]
+\centering\small
+\caption{Minimum \rev{set of items to fix before} a confirmatory natural-shift KGA experiment.}
+\label{tab:lock}
+\begin{tabularx}{\textwidth}{L{3cm} X X}
+\toprule
+Component & Must be fixed & \leavevmode\rev{Evidence for checking} \\
+\midrule
+Model and candidate & checkpoint, adapter, optimizer, steps, adapted parameters & \leavevmode\rev{checksums} and \rev{fixed} configuration \\
+Evidence and estimator & \leavevmode\rev{feature list}, normalization, model class, hyperparameters, seed & feature \rev{definition} and \rev{checksum of the fitted model file} \\
+Calibration split & unit, residual construction, exact rank, $\alpha$ & calibration IDs, residuals, radius, no target overlap \\
+Target evaluation & environments, windowing, order, exclusion rules, transductive/inductive candidate semantics & \leavevmode\rev{fixed list of files} and one-time scoring log \\
+Primary inference & two paired regret gaps, cluster unit, interval method & code and random seed fixed before label reveal \\
+Safety & $\FAu$ and adapt exposure & action log joined to labels only offline \\
+Multiplicity & all candidate--track arms in family & time-stamped \rev{list} including failures \\
+Runtime & end-to-end components and peak memory & raw timing rows on the target hardware \\
+\bottomrule
+\end{tabularx}
+\end{table}

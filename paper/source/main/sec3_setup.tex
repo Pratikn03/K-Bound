@@ -1,0 +1,82 @@
+\section{Setup, Notation, and Claim Levels}\label{sec:setup}
+
+\subsection{Model Pair, Evidence, and Evaluation Unit}
+
+Let $P_S$ and $P_T$ be the source and target laws and $R_T(f) = \E_{(X,Y)\sim P_T}[\ell(f(X),Y)]$. A population risk integrates over a fresh draw from $P_T$ while the realized model pair stays fixed. An adapter $\calA$ proposes $f_a$ from $f_0$ and a batch of unlabeled inputs $X_{1:m}$. Everything the decision is allowed to read is collected in
+\[
+Z = \varphi(X_{1:m}, f_0, f_a),
+\]
+which may include predictions, logits, and update statistics, but never the labels of the new evaluation unit. \rev{Table~\ref{tab:notation} lists the notation.}
+
+For an evaluation unit $j$ with records $\calE_j$ and a fixed higher-is-better score $S$, we write
+\[
+\Dcell_j = S(f_a;\calE_j) - S(f_0;\calE_j),
+\]
+where both models are scored on the same records. We treat $\Dcell_j$ as what it is, a measurement on one unit rather than a population risk\del{, and we were careful in the experiments about what kind of measurement it is: for}\rev{. For} accuracy it is a sample average of paired correctness differences\del{, whereas for}\rev{. For} the macro-F1 used on some of the natural-shift tracks it is a difference between two dataset-level scores, which cannot be rewritten as an average of per-example losses. \del{That is why the results sections}\rev{We therefore} report the accuracy scale and the macro-F1 scale separately and never pool them.
+
+\begin{table}[t]
+\centering\small
+\caption{Notation and probability targets. Population and measured-cell quantities are kept separate.}
+\label{tab:notation}
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+Quantity & Level & Meaning \\
+\midrule
+$f_0, f_a$ & both & frozen predictor and realized shadow candidate \\
+$\Delta$ & population & expected risk reduction $R_T(f_0) - R_T(f_a)$ \\
+$D, \mu_T(D)$ & population & disagreement region and its target probability \\
+\rev{$s$} & \rev{population} & \leavevmode\rev{fixed candidate-correctness score} \\
+$M$ & population & label-free mean correctness-score margin on $D$ \\
+$\gamma, \beta$ & population & hidden calibration residual and its externally declared absolute bound\rev{; a superscript $\mathrm{b}$ marks benefit-scale analogues (Section~\ref{sec:frontier-limits})} \\
+\rev{$W$} & \rev{population} & \leavevmode\rev{all evidence available to a label-free audit (Section~\ref{sec:audit})} \\
+$\Dcell$ & empirical & observed score difference on one predeclared evaluation unit \\
+\rev{$B$} & \rev{empirical} & \leavevmode\rev{declared scalar benefit target of Proposition~\ref{prop:cov2act}} \\
+$\Dhat, \varepsilon$ & empirical & predicted cell benefit and residual-based interval radius \\
+$\FAu$ & empirical & probability of \ADAPT{} and a nonpositive cell benefit \\
+$\FAc$ & empirical & probability of nonpositive cell benefit conditional on \ADAPT{} \\
+\rev{$\FFu, \FFc$} & \rev{empirical} & \leavevmode\rev{the corresponding rates for \FREEZE{} and a nonnegative cell benefit} \\
+Commitment rate & empirical & fraction of \ADAPT{} or \FREEZE{} decisions; not interval coverage \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Actions and Their Operational Meaning}
+
+\begin{definition}[Decision semantics]\label{def:semantics}
+\adapt{} commits $f_a$ when the interval supports positive benefit. \freeze{} rejects the candidate when it supports negative benefit. \abstain{} retains $f_0$ when neither strict direction is supported or the assessment is unavailable.
+\end{definition}
+
+We kept the two non-adapt actions separate in every experiment because they carry different information for whoever operates the system. \del{A freeze is a rejection that the evidence supports, whereas an abstention records that the assessment was never resolved, and an}\rev{An} operator could reasonably attach monitoring, label acquisition, or human review to an abstention record\del{; in}\rev{. In} this paper we evaluated only the frozen fallback together with the uncertainty log, not any of those further interventions.\del{ When $f_0$ was retained because evidence was missing, we logged ABSTAIN, since reporting a certified FREEZE in that situation would misstate what happened.}
+
+For scoring we use an observed-cell oracle that simply picks the larger of the two scores. Regret is a policy's shortfall from that oracle, averaged over the named units: always-freeze incurs $\max(\Dcell_j, 0)$ on each unit, always-adapt incurs $\max(-\Dcell_j, 0)$, and KGA is charged the candidate score only on the units where it issued \ADAPT. Lower is better.\del{ Note that a zero-benefit tie costs nothing under either model even though, as discussed below, it supports neither strict sign.}
+
+\subsection{Commitment, Interval Coverage, and Error}
+
+Three quantities that are easy to conflate need to be kept apart:
+\begin{align}
+\text{Commit} &= \PP(g \in \{\adapt, \freeze\}), \label{eq:commit}\\
+\text{Cov}_{\text{cell}} &= \PP(|\Dhat - \Dcell| \le \varepsilon), \label{eq:cov}\\
+\FAu &= \PP(g = \adapt,\ \Dcell \le 0). \label{eq:fau}
+\end{align}
+The conditional false-adaptation rate is $\FAc = \PP(\Dcell \le 0 \mid g = \adapt)$, which only makes sense when $\PP(g=\adapt) > 0$. The operational proposition in Section~\ref{sec:kga} bounds the marginal error under interval coverage\del{ and says nothing about $\FAc$}\rev{; it does not control $\FAc$ at level $\alpha$ (Remark~\ref{rem:marginal})}. Since a gate that never adapts has zero false adaptations by construction, we always report action exposure alongside any error rate. The same logic applies on the other side: a false \FREEZE{} is a \FREEZE{} decision on a unit with $\Dcell \ge 0$, its conditional frequency divides by the number of \FREEZE{} decisions, and it is undefined when that action never occurs.
+
+The population theorem of Section~\ref{sec:frontier} works with binary labels and 0/1 loss, while the empirical gate of Section~\ref{sec:kga} accepts any predeclared scalar score difference, including the multiclass metrics used on \del{ImageNet-C and} the natural-shift tracks. \del{We used that wider interface because it was convenient, and nowhere do we treat it as}\rev{This wider interface is not} an extension of the binary theorem: in general multiclass classification \del{$\Delta = \PP_T(D)(p_a - p_0)$}\rev{$\Delta = \mu_T(D)(p_a - p_0)$} with $p_a = \PP_T(f_a = Y \mid D)$ and $p_0 = \PP_T(f_0 = Y \mid D)$, and the relation $p_0 = 1 - p_a$ that the binary analysis relies on \del{holds}\rev{is guaranteed} only when there are two classes. \rev{Table~\ref{tab:claimlevels} separates the three claim levels.}
+
+\begin{table}[t]
+\centering\small
+\caption{Three claim levels and their validity obligations. This table collects the distinctions used throughout the paper.}
+\label{tab:claimlevels}
+\begin{tabularx}{\textwidth}{L{3.2cm} X X}
+\toprule
+Claim level & Required premise & Conclusion and boundary \\
+\midrule
+Population frontier & binary 0/1 loss, fixed augmented evidence, declared residual class; richness for necessity & exact strict-sign frontier within that class, not a learned residual bound \\
+Operational proposition & marginal interval coverage for a named scalar target and unit & marginal false commitment for that target, not automatic conditional or anytime control \\
+Empirical evaluation & fixed recorded candidates, splits, metric and action rule & measured cell regret, interval inclusion and action exposure; population transfer needs a separate argument \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Machine-Checked Statements}\label{sec:formal}
+
+During the project we formalized the population results of Sections~\ref{sec:frontier} and~\ref{sec:audit}, the coverage-to-action and cell-to-population action rules of Section~\ref{sec:kga}, and the paired-transport decision rule of \del{Section 8.8}\rev{Supplementary Section~S21} in Lean, following the path that Sonoda et al.\ \cite{r42} took for generalization bounds. As of the current audit the kernel checks 238 named declarations\del{, of which 70}\rev{. Of these, 70} are finite, algebraic, deterministic population-transfer results and 168 are probability results, constructions, counterexamples, and conditional extensions\del{; the}\rev{. The} measurable target-law construction among them proves the clipped identified interval and the exact strict \ADAPT/\FREEZE{} frontiers without assuming richness of a restricted subclass. \rev{We are not aware of an earlier machine-checked treatment of the decision to deploy or withhold a test-time-adapted model. The scope of ours is limited. Lemma~\ref{lem:freedom}, Theorem~\ref{thm:interior} and Proposition~\ref{prop:boundary} are formalized for evidence computed from a single input draw. There and in Theorem~\ref{thm:frontier}, $M$ is an arbitrary real number, not the conditional mean of a score. The radius of the full declared class is formalized for $\beta \le \tfrac12$ only, not in the general form given after Theorem~\ref{thm:floor}. The argument of Section~\ref{sec:historical} is not encoded separately. The paired-transport theorem takes the coverage of each confidence box and the transport budget as assumptions.} \del{We want to be precise about what this buys.} The formalization certifies that each conclusion follows from its stated assumptions, and it certifies nothing about whether a benchmark split is exchangeable, whether a restricted deployment class is rich, whether our data preprocessing is correct, or any deployment assumption that we state only in prose. The inventory and its exclusions are in Supplementary Section~S13, and the Lean sources are part of the public code release (Data Availability Statement).

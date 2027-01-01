@@ -1,0 +1,32 @@
+\begin{tabular}{@{}L{3.6cm}L{3.9cm}rrrrrrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{ResNet-18} & \multicolumn{4}{c}{VGG-16} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Rule & Work for one decision & Seconds & $\times$ KGA & False ad. & Regret & Seconds & $\times$ KGA & False ad. & Regret \\
+\midrule
+Always freeze & One pass of the frozen model & 0.07 & 0.1 & 0 & 11.705 & 0.03 & 0.1 & 0 & 10.525 \\
+\addlinespace
+KGA (gate) & One cell: adaptation, prediction of the pool, features & 1.09 & 1.0 & 7 & 0.144 & 0.58 & 1.0 & 25 & 0.102 \\
+Point rule &  & 1.09 & 1.0 & 280 & 0.034 & 0.58 & 1.0 & 298 & 0.029 \\
+Margin tuned for regret &  & 1.09 & 1.0 & 269 & 0.037 & 0.58 & 1.0 & 272 & 0.033 \\
+Margin tuned for few false ad. &  & 1.09 & 1.0 & 53 & 0.072 & 0.58 & 1.0 & 50 & 0.127 \\
+Constant margin, 5 points &  & 1.09 & 1.0 & 0 & 0.374 & 0.58 & 1.0 & 2 & 0.368 \\
+COT, fitted temperature &  & 1.09 & 1.0 & 33 & 0.118 & 0.58 & 1.0 & 30 & 0.049 \\
+Nuclear norm, temperature 0.4 &  & 1.09 & 1.0 & 35 & 0.369 & 0.58 & 1.0 & 37 & 0.344 \\
+ATC, confidence, fitted temperature &  & 1.09 & 1.0 & 33 & 2.470 & 0.58 & 1.0 & 35 & 0.810 \\
+ATC, entropy, fitted temperature &  & 1.09 & 1.0 & 40 & 2.548 & 0.58 & 1.0 & 40 & 0.660 \\
+Difference of confidences &  & 1.09 & 1.0 & 37 & 2.586 & 0.58 & 1.0 & 32 & 0.902 \\
+Average confidence &  & 1.09 & 1.0 & 37 & 2.884 & 0.58 & 1.0 & 34 & 1.805 \\
+POEM-monitor-style &  & 1.09 & 1.0 & 41 & 10.436 & 0.58 & 1.0 & 39 & 9.155 \\
+\addlinespace
+Always adapt & At most one cell (no features) & $\le$ 1.09 & $\le$ 1.0 & 4,864 & 1.539 & $\le$ 0.58 & $\le$ 1.0 & 4,828 & 1.143 \\
+\addlinespace
+MORPHEUS-style, geometry (appendix) & Features of the frozen model on stream and pool; adaptation only after ADAPT & $\le$ 1.24 & $\le$ 1.1 & 36 & 0.426 & $\le$ 0.65 & $\le$ 1.1 & 35 & 0.213 \\
+MORPHEUS-style, geometry (text) &  & $\le$ 1.24 & $\le$ 1.1 & 35 & 0.685 & $\le$ 0.65 & $\le$ 1.1 & 31 & 0.237 \\
+MORPHEUS-style, entropy &  & $\le$ 1.24 & $\le$ 1.1 & 34 & 7.198 & $\le$ 0.65 & $\le$ 1.1 & 34 & 1.911 \\
+\addlinespace
+AETTA & One cell and two AETTA estimates & 2.75 & 2.5 & 34 & 0.189 & 1.34 & 2.3 & 31 & 0.097 \\
+\addlinespace
+TTA/ALine-style & 32 adapted models and 11 training checkpoints & 44.22 & 40.5 & 35 & 4.940 & 22.81 & 39.3 & 34 & 3.953 \\
+\bottomrule
+\end{tabular}

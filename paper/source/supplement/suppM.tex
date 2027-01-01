@@ -1,0 +1,44 @@
+\begingroup\color{\revcolor}\captionsetup{font={small,color=\revcolor}}
+\section{Paired-Transport Certificate: Overview and Synthetic Diagnostics}\label{sec:transport-overview}
+
+The construction, proof and numerical scope are in Section~\ref{sec:transport}.
+
+The population frontier says nothing about which extra structural information could make a decision possible, so here we instantiate one concrete assumption regime for fixed multiclass predictors. Let $r = (f_0(X), f_a(X))$ index the joint prediction bins of the two predictors, let $A_{ry} = P_S(r \mid Y = y)$, and let $q_r = P_T(r)$. With the target prior $\pi$ unknown, we declare
+\begin{equation}\label{eq:transport-budget}
+\sum_y \pi_y \TV\big(P_T(r \mid y), A_{\cdot y}\big) \le \rho .
+\end{equation}
+The budget $\rho$ has to be justified from outside, since unlabeled evidence cannot in general validate it, and both predictors must be fixed independently of the source and target evidence samples. Adapting on the very target examples that are later treated as independent evidence does not meet this requirement.
+
+With $R$ bins and $K$ classes, simultaneous binomial intervals for the $RK + R$ source-conditional and target-marginal probabilities carve out a linear feasible set. Its variables are the target joint masses $t_{ry}$, the transported source masses $s_{ry} = A_{ry}\pi_y$, the priors, and absolute-value slacks for Equation~\eqref{eq:transport-budget}; because the source interval endpoints multiply $\pi_y$, every constraint stays linear. We then minimize and maximize
+\begin{equation}\label{eq:transport-objective}
+\Delta(t) = \sum_{r,y}\big(\mathbf 1\{f_a(r) = y\} - \mathbf 1\{f_0(r) = y\}\big)\, t_{ry} .
+\end{equation}
+On the event that all of the simultaneous intervals hold, the true table is feasible and its benefit lies between the two extrema, so under the stated sampling and transport assumptions strict thresholding of the resulting interval has an unconditional wrong-direction probability of at most $\alpha$. We emphasize that this is the entire guarantee, with no acceptance-conditional error control and no control over repeated use. Our implementation returns \abstain{} whenever it detects infeasibility, whenever the solver fails, and whenever the interval touches zero; the full constraint set, the proof, and the numerical scope are in Section~\ref{sec:transport}.
+
+The construction is an application of existing interval-constrained LP inference \cite{r57} to a paired contrast. Optimizing jointly can keep information that is lost when the two accuracies are bounded separately: in one exact three-class example the paired interval is $[.1, .4]$, whereas subtracting separate extrema over the same feasible set gives $[-.1, .6]$. So a prior that cannot be identified can coexist with a positive action that can. We regard this as a concrete use of dependence, not as the first claim of action identification \cite{r56} and not as new LP machinery.
+
+In the synthetic diagnostics of Table~\ref{tab:transport-synth}, the paired procedure adapted in all 60 cancellation trials while the separate accuracy relaxation abstained in every one of them. Near a small positive benefit at the smaller sample size, the plug-in rule issued 22 wrong \FREEZE{} decisions out of 60, which the paired procedure avoided at the price of abstention, and enlarging the sensitivity budget reduced its commitment in the same way. The row we consider most important is the one with the violated assumption: when transport fails, the same observed evidence is compatible with a true benefit of $-.5$, and in that regime the paired procedure made 60 harmful \ADAPT{} decisions. We draw two conclusions from the table, that the procedure is valuable conditional on its assumption and that the assumption itself cannot be recovered from unlabeled observations that have not changed; useful adaptation under natural shift is not among the things it establishes.
+
+\begin{table}[t]
+\centering\small\color{\revcolor}
+\caption{Selected diagnostic regimes from 81 synthetic configurations (nine scenarios, three sample sizes, three sensitivity budgets; 60 trials each, 4,860 trials in total). A/F/U count \ADAPT/\FREEZE/\ABSTAIN{} over 60 trials. Separate subtracts accuracy extrema on the same polytope; it is not an implementation of MaC-LP. The same-evidence violation row deliberately violates the declared assumption and reuses the paired-cancellation row's observable count streams. These archived outputs retain the earlier numerical qualification described in Section~\ref{sec:transport}.}
+\label{tab:transport-synth}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrccc}
+\toprule
+Synthetic regime & $n$/class & $\rho$ & True $\Delta$ & Paired A/F/U & Separate A/F/U & Plug-in A/F/U \\
+\midrule
+Paired cancellation & 100 & 0.0 & 0.16 & 60/0/0 & 0/0/60 & 60/0/0 \\
+Same evidence, violated assumption & 100 & 0.0 & $-0.50$ & 60/0/0 & 0/0/60 & 60/0/0 \\
+Near null & 100 & 0.0 & 0.02 & 0/0/60 & 0/0/60 & 38/22/0 \\
+Near null & 10000 & 0.0 & 0.02 & 20/0/40 & 0/0/60 & 60/0/0 \\
+Helpful & 1000 & 0.0 & 0.20 & 60/0/0 & 60/0/0 & 60/0/0 \\
+Helpful, wider sensitivity & 1000 & 0.1 & 0.20 & 0/0/60 & 0/0/60 & 60/0/0 \\
+Harmful & 1000 & 0.0 & $-0.20$ & 0/60/0 & 0/60/0 & 0/60/0 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{A Local Deployment Integration}\label{sec:local-integration}
+
+We also implemented a local fail-closed deployment lifecycle around Algorithm~1 of the main text. It keeps the candidate isolated from the active checkpoint, rejects evidence that is malformed or that carries outcomes, falls back to the frozen model whenever an assessment fails, records calibration and model identities, and exercises rollback and persistence failures. The tests we ran against it are tests of software behavior; they say nothing about the statistical validity of the certificate or about reliability in the field. The fault tests, integrity records, and workload-specific latency measurements are described in Section~S10.1.
+\endgroup

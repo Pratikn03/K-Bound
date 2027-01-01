@@ -18,7 +18,8 @@ Manuscript submitted to *AI* (MDPI); under revision. The revised manuscript is i
 ## Revised manuscript (December 2026)
 
 The folder [`paper/`](paper/) holds the revised manuscript and its Supplementary Materials as clean and
-highlighted PDFs. With them are a [table map](paper/TABLE_MAP.md) that names the result files and scripts
+highlighted PDFs. The LaTeX source of both documents, with the figures and the reference file, is in
+[`paper/source/`](paper/source/); each of its two folders has a short build note. With them are a [table map](paper/TABLE_MAP.md) that names the result files and scripts
 behind each of the 132 tables, the table files of the supplement, and
 [`check_tables.py`](paper/check_tables.py), which compares their numbers with the generated tables in this
 repository.

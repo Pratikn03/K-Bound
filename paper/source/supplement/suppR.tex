@@ -1,0 +1,260 @@
+\begingroup\color{\revcolor}\captionsetup{font={small,color=\revcolor}}
+\section{Additional Analyses: Coverage, Thresholds, and Small Effects}\label{sec:additional}
+
+This section reports thirteen additional analyses; Sections~\ref{sec:further} and~S24 report further ones. Those that use real records are retrospective: they reuse opened, dependent benchmark records, so their rates are descriptive. The replays on CIFAR-10-C records were run again on the recomputed records, on macOS/arm64 with NumPy 2.4.4 and scikit-learn 1.8.0, as the primary panel was, and give its action counts exactly. The simulations and the other analyses, except the timing of Section~\ref{sec:add-compute} (its machine and versions are given in Table~\ref{tab:cost}), were run on Linux/x86-64 with the same versions (SciPy 1.17.1). The small Office-Home panel of Section~\ref{sec:add-natural} is more sensitive to the software environment; its tables were refitted on macOS/arm64 with the same versions, as noted there.
+
+\subsection{What Causes the Coverage Drop Between the Two CIFAR-10-C Studies}\label{sec:add-coverage}
+
+The primary panel (Table~8 of the main text) and the held-out-corruption study (Table~12 of the main text) differ in more than the held-out unit. The primary panel fits each stream seed separately, calibrates on a random 30\% of the remaining cells, and uses 250 trees with subsample 0.8. The held-out-corruption study pools the five seeds, splits complete semantic groups 50/25/25 into fitting, tuning and calibration roles, and uses 100 trees without subsampling. We therefore crossed the held-out unit, the fitting pipeline and the regressor on the same 2,160 records per candidate, and repeated every combination over ten split assignments (Table~\ref{tab:add-coverage}). A semantic group collects the cells that share all condition fields except the repeat index and, when seeds are pooled, the stream seed.
+
+\begin{table}[t]
+\centering\small\color{\revcolor}
+\caption{Interval inclusion (\%) at nominal 90\% when only the listed factor changes. Entries are the mean [minimum, maximum] over ten split assignments; 2,160 CIFAR-10-C cells per candidate. The regressor column gives the number of trees and the subsample fraction. $^{\dagger}$Configuration of a study reported in the main text: per-seed/250 trees/random cells is the primary panel, and pooled/100 trees/corruption types is the held-out-corruption study. The split used in the main text for the latter gives 61.53, 53.84 and 48.80 for Tent, EATA and SAR, which this replay reproduces exactly.}
+\label{tab:add-coverage}
+\resizebox{\textwidth}{!}{\input{tab_e1}}
+\end{table}
+
+Holding out complete corruption types accounts for essentially the whole decline. With pipeline, regressor and split assignment matched, moving from random cells to whole corruption types lowers inclusion by 25.5, 31.5 and 40.9 percentage points on average for Tent, EATA and SAR. Averaged over the three hold-out designs, changing the regressor or the pipeline moves inclusion by at most 0.7 points, but these averages hide opposite signs: with corruption types held out, the regressor moves it by up to 1.4 points and the pipeline by up to 3.3 (both for SAR). In each of the 12 matched configurations the corruption-type effect is between 24.9 and 43.1 points. Holding out semantic groups instead of random cells lowers inclusion by at most 1.2 points in any configuration. Single split assignments vary more: across the ten assignments, the inclusion of one configuration ranges over up to 9.5 points, and within one assignment the pipeline changes it by up to 10.2 points.
+
+The mechanism is visible in the errors. The mean calibrated radius is almost the same under random-cell and corruption-type holdout (Tent 0.0237 and 0.0234; EATA 0.0188 and 0.0185; SAR 0.0137 and 0.0135), because calibration residuals come from corruption types that the regressor has seen. The mean absolute error on scored cells rises from 0.0101 to 0.0316, from 0.0082 to 0.0346, and from 0.0061 to 0.0376. The radius cannot register an error increase that is absent from its calibration set. This is a failure of exchangeability across corruption types, not an effect of model configuration. The loss is uneven: in the held-out configuration of the main text, Tent inclusion is 30.6\% on Gaussian noise and 95.3\% on JPEG compression.
+
+Decision errors changed much less than inclusion, because most missed cells have benefits far from zero. Across all corruption-type configurations and splits, $\FAu$ was at most 0.0171, and mean regret was 0.21, 0.16 and 0.16 percentage points against 0.18, 0.16 and 0.16 under random cells. This is an observation about these benchmark cells; an interval with 45--70\% inclusion carries no 90\% guarantee.
+
+\subsection{Calibrated Radii Compared with a Constant Margin}\label{sec:add-margin}
+
+The median-radius margin row of Tables~\ref{tab:nine-rules} and~\ref{tab:nine-rules-err} does not use $\pm 0.02$. For each corruption type it uses the median of KGA's own calibrated radii over the other corruption types, which equals 0.02390 for all six types. The row is thus a smoothed version of KGA, not an independent threshold. It does not reproduce KGA exactly either. It gives 1,096/331/733 actions against 1,094/328/738, differs from KGA on 39 of the 2,160 cells, and makes two false \FREEZE{} decisions ($\FFu = 0.0009$) where KGA makes one. The cell on which only the margin errs has predicted benefit $-0.0254$, measured benefit $+0.0040$ and KGA radius 0.0260. Regret is 0.178 against 0.181 percentage points; both round to 0.0018.
+
+An actual constant margin of $\pm 0.02$ on the same predictions gives 1,119/364/677 actions, one false \ADAPT, two false \FREEZE{} decisions and regret 0.157 percentage points, slightly lower than KGA. It differs from KGA on 65 cells. Table~\ref{tab:add-margin} applies the same margin to the other candidates.
+
+\begin{table}[t]
+\centering\small\color{\revcolor}
+\caption{KGA radii and a constant $\pm 0.02$ margin applied to identical benefit predictions. False A counts \ADAPT{} with $B \le 0$; false F counts \FREEZE{} with $B \ge 0$; regret is in percentage points. The CIFAR-10-C Tent row uses the \rev{cells of the primary panel}; the other rows are replays.}
+\label{tab:add-margin}
+\resizebox{\textwidth}{!}{\input{tab_e2}}
+\end{table}
+
+The KGA counts in Table~\ref{tab:add-margin} belong to one assignment of cells to cross-fitting folds. Over 100 alternative assignments KGA made 0 to 3 false adaptations on CIFAR-10-C for Tent (none in 71\% of them), 0 to 2 for EATA (none in 66\%) and 0 to 2 for SAR (none in 88\%) (Section~S23.7, Table~S50). The same limit applies to the random-cell rows of Table~\ref{tab:add-cost}.
+
+Three conclusions follow. First, residual calibration gives no general accuracy advantage over a constant margin. The margin has lower regret on one of the three panels (Tent) and higher regret on the other two. Second, no single margin suits every panel: median calibrated radii range from 0.014 to 0.024. Third, the $\pm 0.02$ value was not set in advance: it was chosen to match the mean interval half-width that KGA had already produced on the Tent panel. The practical value of calibration is therefore narrower than automatic superiority: it sets the scale from held-out residuals for each candidate and panel, without tuning on decision outcomes, and it gives a finite-sample coverage statement when calibration and deployment cells are exchangeable. When labeled outcomes from the deployment regime are available for tuning, a tuned margin is a reasonable and sometimes better alternative.
+
+\subsection{CCT-20 Calibration Residuals, Width, and Coverage}\label{sec:add-cct}
+
+\paragraph{Aggregation.} The calibration set has nine cis-test camera locations and five source checkpoints, giving 45 cells. For location $\ell$ and checkpoint $k$ the residual is $|\Dhat_{\ell k} - B_{\ell k}|$. Because the five cells at a location share images, the location is treated as the unit, and its residual is the maximum over the five checkpoints. The nine location residuals in increasing order are 0.0442, 0.0634, 0.0673, 0.0733, 0.0817, 0.0873, 0.0927, 0.1010 and 0.1514. The exact rank at $\alpha = 0.10$ is $\lceil 10 \times 0.9\rceil = 9$ of 9, so $\varepsilon$ is the largest of them, 0.1514 (location 51), and the interval width is 0.3029. With nine units, this is the only rank that supports a 90\% level.
+
+\paragraph{Coverage.} On the 45 target cells the interval contained the measured benefit in 35 cells (77.8\%), and in all five cells at six of nine locations. The ten misses fall at three locations. Location 0 (three cells) was more harmful than predicted; locations 7 (five cells) and 28 (two cells) were less harmful. Both rates are below the nominal 90\%, which is consistent with the unverified exchangeability between cis-test and trans-test locations.
+
+\begin{table}[t]
+\centering\small\color{\revcolor}
+\caption{CCT-20 radius, coverage and decisions under the locked residual aggregation and two post hoc alternatives. The last row treats dependent cells as independent and is shown only for comparison. No alternative changes any served prediction, because \FREEZE{} and \ABSTAIN{} both keep the frozen model.}
+\label{tab:add-cct}
+\resizebox{\textwidth}{!}{\input{tab_e3}}
+\end{table}
+
+\paragraph{The missed helpful cell.} The helpful cell is location 7, checkpoint 2, with measured benefit $+0.0164$. Its predicted benefit was $-0.2285$, so the error is 0.2449, or 1.6 times $\varepsilon$, and the interval $[-0.3799, -0.0770]$ lies below zero. The action was a false \FREEZE, not a cautious abstention. Abstaining would have required a radius of at least 0.2285, and \ADAPT{} was impossible at any radius because all 45 predictions were negative, from $-0.5124$ to $-0.1507$. The cause is the benefit predictor. All 55 development cells were harmful, so the ridge model had no example of a helpful update, and its intercept alone ($-0.1934$) would freeze every cell. Predictions still tracked the degree of harm (correlation 0.76 with measured benefit over the 45 dependent cells). Residual calibration can widen an interval but cannot correct the sign of a predictor trained only on harm. Table~\ref{tab:add-cct} shows that other aggregations give narrower intervals, lower coverage and the same served model.
+
+\subsection{Point and Interval Rules at Small Nonzero Benefits}\label{sec:add-small}
+
+In the non-oracle simulation (Table~\ref{tab:nonoracle}) the benefit takes only the values $-0.6$, $0$ and $0.6$, so every point-rule error falls on a tie. We repeated it with $\Delta = \pm\Delta_0$, equally likely, for $\Delta_0$ from 0.01 to 0.60. The fitted linear predictor, 15 development episodes of 32 examples, calibration and levels are unchanged, and there are no ties. Each configuration has 20,000 trials. A wrong decision is \ADAPT{} with $\Delta < 0$ or \FREEZE{} with $\Delta > 0$.
+
+\begin{table}[t]
+\centering\small\color{\revcolor}
+\caption{Small nonzero benefits: $N_{\text{cal}} = 39$, $m = 512$, 20,000 trials per row. Wrong is the wrong-direction rate over all trials. Harm is the mean loss from false \ADAPT; regret adds the benefit forgone by not adapting. Harm and regret are in percentage points. The interval rules had zero harm throughout. The point rule abstains when its prediction is exactly zero (at most 1.3\% of trials in this table), so its regret is slightly larger than Wrong times $|\Delta|$.}
+\label{tab:add-small}
+\resizebox{\textwidth}{!}{\input{tab_e4}}
+\end{table}
+
+The point rule's errors are not confined to ties (Table~\ref{tab:add-small}). Across $N_{\text{cal}} \in \{19, 39, 99\}$ and $m \in \{128, 512, 2048\}$, its wrong-direction rate was 0.427--0.438 at $|\Delta| = 0.01$, 0.370--0.379 at 0.02, 0.215--0.223 at 0.05, 0.063--0.067 at 0.10 and 0.002--0.003 at 0.20. The mean harm from false \ADAPT{} peaks at an intermediate effect ($|\Delta| = 0.05$ in Table~\ref{tab:add-small}), because errors at smaller effects are frequent but cheap. Neither interval rule made a wrong-direction decision in any configuration; zero events in 20,000 trials gives a 95\% upper bound of about $1.5\times 10^{-4}$ per configuration.
+
+This protection is paid for in abstention. At $|\Delta| = 0.05$ the cell interval abstained in 96.5\% of trials and the population interval in all of them, and their regret exceeded that of the point rule at every magnitude up to 0.40. The interval rules thus limit wrong commitments; they do not minimize average regret, and for small symmetric effects the point rule has the better average. In a second design with $\Delta = 0.6z$ and $z$ uniform on $[-1,1]$, run with 100,000 trials per configuration, the point rule at $N_{\text{cal}} = 39$ and $m = 512$ was wrong in 3.1\% of all trials and in 42.4\% of the 3,340 trials with $|\Delta| \le 0.02$, again with no wrong decision by either interval rule.
+
+\subsection{An Empirical Illustration of the Sampled Frontier}\label{sec:add-frontier}
+
+This subsection applies the procedure of Section~\ref{sec:sampled-frontier} first where all quantities are known and then to CCT-20.
+
+\paragraph{Synthetic check.} We set $d = 0.2$ and $\alpha = 0.10$, draw scores from a Bernoulli law with mean $\tfrac12 + M$ (the largest variance on $[0,1]$), and use 20,000 trials per configuration. Table~\ref{tab:add-frontier} shows selected settings. When the declared $\beta$ covered $|\gamma|$, the false-\ADAPT{} rate was at most 0.007 over all configurations, against $\alpha = 0.10$; Hoeffding's radius is conservative. When $\beta$ was understated, more data made the error worse: with $\beta = 0.10$ and $\gamma = -0.20$, false \ADAPT{} rose from 0.064 at $m = 500$ to 0.982 at $m = 10{,}000$. Sampling removes the uncertainty in $M$ but never the uncertainty in $\gamma$, as Theorem~2 of the main text requires.
+
+\begin{table}[t]
+\centering\small\color{\revcolor}
+\caption{Sampled frontier gate on synthetic data ($d = 0.2$, $\alpha = 0.10$, 20,000 trials). Rows with $\Delta < 0$ report false \ADAPT. The last two rows understate the residual budget, so Proposition~\ref{prop:sampled} does not apply to them.}
+\label{tab:add-frontier}
+\input{tab_e5}
+\end{table}
+
+\paragraph{CCT-20 set-up.} The proposition requires two binary predictors, so we use one-versus-rest predictors derived from the recorded 16-way outputs: $f_0$ and $f_a$ indicate whether the frozen and Tent-adapted models assign a class probability above one half. The class was chosen without target data as the one with the largest median number of disagreements on the 45 calibration cells, which is \emph{rabbit} (median 64). The score $s$ is the mean of the two models' probabilities for the prediction made by $f_a$. To reduce dependence we keep the first evaluation frame of each image sequence. The retained frames of a cell still come from one camera location and are not known to be independent draws from the target law, so $\alpha = 0.10$ is a nominal setting here and the guarantee of Proposition~\ref{prop:sampled} is not claimed. The residual $\gamma$ is not identified from unlabeled target data, so $\beta$ must come from outside. We transfer it from the calibration locations with the same aggregation as the KGA gate fixed before the run: the maximum of $|\hat\gamma|$ over checkpoints, then rank 9 of 9 over locations. That $\beta$ transfers to the target locations is an assumption. A first specification, animal versus no animal with a fitted score, was abandoned, according to our own records before any target result was computed, because the models disagreed on at most three sequences in each fitting cell. This analysis is retrospective, since the target labels had already been opened.
+
+\paragraph{CCT-20 result.} The transferred budget is $\beta = 0.447$. The estimated margins on the 45 target cells satisfy $|\Mhat| \le 0.127$ and the sampling radii lie between 0.061 and 0.240, so the gate abstains on all 45 cells. Adaptation was helpful in 9 cells and harmful in 36. The transferred budget did cover the realized residual in all 45 cells, where $|\hat\gamma|$ reached 0.434. Abstention is therefore the correct reading of this evidence: the unidentified residual is larger than the observable margin. Even $\beta = 0$, which would assume a perfectly calibrated score, yields only two decisions, both correct \FREEZE. The other 15 one-versus-rest tasks also give 45 abstentions each; three of them have no disagreements at all.
+
+\paragraph{Relation to KGA.} The two procedures can be connected exactly on this example. Take $\Dhat = 2\hat d\Mhat$ as a plug-in benefit estimate, with $\hat d = n_D/m$. The disagreement identity on the evaluated cell is $B = 2\hat d(\Mhat + \hat\gamma)$, so the KGA residual is
+\begin{equation}
+|\Dhat - B| = 2\hat d\,|\hat\gamma| .
+\end{equation}
+KGA with this estimator calibrates the product $2\hat d|\hat\gamma|$ directly from labeled development cells, whereas the frontier gate needs a bound on $|\gamma|$ itself. This is the sense in which KGA is an empirical counterpart of K-Bound: both compare an observable signal with a residual that the target data do not identify. They differ in the assumption that controls the residual, namely exchangeability of cells for KGA and a declared class $\calC_\beta$ for K-Bound. With this plug-in estimator, the same nine locations give $\varepsilon = 0.176$ while $|\Dhat| \le 0.046$, so KGA also abstains on all 45 cells; its interval contains the measured benefit in 39 of them (86.7\%). The KGA gate fixed before the run can act on CCT-20 because its learned predictor uses additional features and labeled development outcomes, not because the frontier has been circumvented.
+
+\subsection{How the Declared Budget $\beta$ Moves the Three Regions}\label{sec:add-beta}
+
+Theorem~2 of the main text fixes the regions once $\beta$ is given: \ADAPT{} for $M > \beta$, \FREEZE{} for $M < -\beta$, and abstention on $|M| \le \beta$, a band of width $2\beta$. Neither Theorem~2 nor Theorem~3 supplies $\beta$, and Theorem~3 shows that label-free evidence cannot certify a smaller one over the declared class. The useful question is therefore how large a justified $\beta$ is in comparison with the margins that occur. We examined this on the 16 one-versus-rest CCT-20 tasks of Section~\ref{sec:add-frontier}. Thirteen tasks have disagreements, giving 478 task-cells with a defined margin. These cells share images, and the realized residual $\hat\gamma$ of a cell with few disagreements is noisy, so the figures are descriptive.
+
+\begin{table}[t]
+\centering\small\color{\revcolor}
+\caption{Effect of the declared budget on 478 CCT-20 task-cells. The second column is the share of cells whose realized residual is within $\beta$, that is, for which the declared class would have been correct. The margin rule ignores sampling error; the sampled gate is Proposition~\ref{prop:sampled} at $\alpha = 0.10$. Wrong counts \ADAPT{} with non-positive and \FREEZE{} with non-negative measured benefit. The rest of the cells are abstentions.}
+\label{tab:add-beta}
+\input{tab_e6}
+\end{table}
+
+Observed margins are small: the median $|\Mhat|$ is 0.048, the 90th percentile 0.120 and the maximum 0.241. Realized residuals are several times larger: the median $|\hat\gamma|$ is 0.276 and the 90th percentile 0.430. Table~\ref{tab:add-beta} shows the consequence. A budget small enough to permit commitments is rarely correct, and commitments made under it are often wrong. At $\beta = 0$, which asserts that the score remains calibrated on the target disagreement region, every cell is committed and 27.0\% of the commitments are wrong. At $\beta = 0.05$ the assumption holds in 7.1\% of cells and 15.9\% of commitments are wrong. A budget that is usually correct ($\beta \ge 0.3$, correct in at least 57.7\% of cells) permits no commitment at all. The budgets transferred from the calibration locations, 0.40 to 0.72 across tasks, lie in this range. Figure~\ref{fig:add-beta} shows the three quantities together.
+
+\begin{figure}[t]
+\centering
+\input{fig_e6}
+\caption{Declared budget against validity and commitment on 478 CCT-20 task-cells (data of Table~\ref{tab:add-beta}). A budget small enough to permit commitments is rarely valid, and a budget that is usually valid permits none.}
+\label{fig:add-beta}
+\end{figure}
+
+The frontier therefore adds decision value in a specific and limited way. Given a restriction that someone is prepared to defend, it states exactly which margins justify action, and it shows when a claimed restriction is doing all the work. On this natural shift, no restriction supported by the development data is tight enough to act on. Restrictions that could be tight, such as a score known to stay calibrated under pure covariate shift, must come from knowledge about the shift and cannot be checked on unlabeled target data.
+
+\subsection{The Frontier Gate and KGA on the Same Simulated Worlds}\label{sec:add-compare}
+
+To compare the two procedures directly we simulated binary worlds in which the assumptions of both can be made true or false. Each world has disagreement rate $d \sim U(0.1, 0.4)$, margin $M \sim U(-0.3, 0.3)$ and residual $\gamma \sim U(-g, g)$, so that $\Delta = 2d(M+\gamma)$. A target cell has 2,000 inputs. The frontier gate uses unlabeled inputs and a declared $\beta$. KGA uses the plug-in estimate $2\hat d\Mhat$ and a radius calibrated on 99 labeled development worlds. There are 20,000 target worlds per scenario, and errors are scored against the population benefit $\Delta$.
+
+\begin{table}[t]
+\centering\small\color{\revcolor}
+\caption{Frontier gate and KGA on identical simulated worlds (percent of 20,000 worlds; $\alpha = 0.10$). Commit is \ADAPT{} or \FREEZE. Wrong is a commitment against the sign of the population benefit. Inclusion is the share of KGA intervals containing the measured cell benefit. The point rule follows the sign of the plug-in estimate. The two gates never committed in opposite directions.}
+\label{tab:add-compare}
+\resizebox{\textwidth}{!}{\input{tab_e7}}
+\end{table}
+
+When both assumptions hold, the two gates agree on 82--89\% of worlds and never commit in opposite directions (Table~\ref{tab:add-compare}). The frontier gate made no wrong commitment. KGA committed more often (72.5\% against 64.2\% at $g = 0.05$) with 0.15--0.51\% wrong commitments against the population benefit. Against the measured cell benefit, the target to which its 10\% marginal level applies, the rate was 0.37--0.59\%, and its interval inclusion was 90\%. The difference reflects the two guarantees. The frontier gate must control its error in every world of the declared class, so it allows for the worst residual and a separate sampling radius. KGA is calibrated to be right on average over worlds like those it was calibrated on, so it allows for the 90th percentile of the residual actually seen.
+
+The last two rows show how each fails. When the residual grows at deployment, KGA's stale calibration gives 52.7\% inclusion and 3.4\% wrong commitments, and a frontier gate with a stale $\beta$ gives 1.35\%. A frontier gate with a $\beta$ declared for the larger residual makes no error, at the price of committing on 31.5\% of worlds instead of 72.6\%. Neither procedure detects that its own assumption has failed. The theoretical contribution is the exact boundary and the proof that unlabeled data cannot certify a tighter bound than $\beta$ uniformly over the declared class; the empirical contribution is a calibrated rule whose validity rests on exchangeability instead. KGA's benchmark results do not validate Theorem~2, and the simulation above is a numerical check of its sufficiency direction only.
+
+\subsection{Held-Out Corruption Types: Coverage and Decision Errors by Type}\label{sec:add-family}
+
+Table~\ref{tab:add-family} reports, for each held-out corruption type in the held-out configuration of the main text, the interval inclusion with a bootstrap interval, the prediction error, and the decision errors. The bootstrap resamples the 36 semantic groups within a type, each holding ten dependent cells (five stream seeds and two repeats of one condition). All cells come from one source checkpoint, so these intervals reflect variation over conditions and streams only. They do not reflect variation over trained models, and six corruption types are too few for inference about unseen types.
+
+\begin{table}[t]
+\centering\small\color{\revcolor}
+\caption{Held-out corruption types (360 cells each; nominal 90\% intervals). Each type is scored by a predictor and radius that never saw it. Inclusion intervals are 95\% percentile intervals from 2,000 resamples of 36 semantic groups. A/F are \ADAPT{} and \FREEZE{} counts; false A and false F are counts of wrong-direction decisions.}
+\label{tab:add-family}
+\resizebox{\textwidth}{!}{\input{tab_e8}}
+\end{table}
+
+Inclusion is below 90\% for 16 of the 18 candidate--type pairs and ranges from 20.8\% to 95.3\%. The lowest value, SAR on Gaussian noise, is not numerically stable: it was 17--49\% over 100 seeds that only break ties between equally good tree splits. It is far below 90\% in every case. The upper limit of the interval is below 90\% for 15 pairs. Calibration does not hold its nominal level on unseen corruption types (Figure~\ref{fig:add-family}).
+
+\begin{figure}[t]
+\centering
+\input{fig_e8}
+\caption{Interval inclusion by held-out corruption type, with 95\% bootstrap intervals (data of Table~\ref{tab:add-family}). The dashed line is the nominal 90\% level.}
+\label{fig:add-family}
+\end{figure}
+
+The effect on decisions was much smaller. Of the 831, 997 and 1,106 missed cells for Tent, EATA and SAR, only 1, 2 and 1 were wrong-direction commitments; 799, 982 and 1,095 were commitments in the correct direction, and the rest were abstentions. The reason is that the missed cells have large benefits: their median $|B|$ is 0.26--0.29, about 12 to 21 times the radius, so an interval can miss the value and still lie on the correct side of zero. No wrong-direction commitment occurred in a covered cell. Over all 2,160 cells per candidate, $\FAu$ was 0, 0.0005 and 0.0005. By type, false \ADAPT{} decisions occurred for two of the 18 candidate--type pairs: 0.28\% of cells for EATA on JPEG compression and for SAR on pixelate (95\% bootstrap interval 0--0.83\% for each). Conditional on \ADAPT{}, the corresponding rates $\FAc$ are 0.66\% (1 of 152; 0--2.3\%) and 0.45\% (1 of 224; 0--1.6\%), and zero for the other 16 pairs. False \FREEZE{} decisions occurred for two further pairs, at 0.28\% each (0--0.83\%). For the 14 pairs without an error the bootstrap interval is degenerate. Taking the 36 semantic groups of a type as the independent units, zero affected groups gives a one-sided 95\% upper bound of 8.0\% on the share of groups with a wrong decision, so these data cannot rule out error rates of several percent for a single type. The counts are for one development split; Section~S23.7 gives ranges over 30 splits.
+
+These error rates are a property of this benchmark, in which most benefits are far from zero. They are not protected by the calibration guarantee once coverage fails, and Section~\ref{sec:add-small} shows that the point rule often errs when benefits are small. A held-out type whose benefits were small would not be shielded in this way. Section~\ref{sec:fur-severity} gives such a case: with severity~1 held out for SAR, 224 of 1,080 decisions were wrong. Section~S23.10 examines a radius calibrated on corruption types that the fit has not seen.
+
+\subsection{Equal Exposure and Unequal Costs}\label{sec:add-cost}
+
+All rules compared here use the same benefit predictions and therefore have the same computational cost; they differ only in the decision threshold. \rev{At a lower budget, always-adapt needs no gate: KGA took 1.02 to 2.27 times as long as always-adapt, depending on batch size, strength and adapter (Table~\ref{tab:cost}).} Its CIFAR-10-C regret is 0.79, 0.33 and 0.03 percentage points for Tent, EATA and SAR, against 0.18, 0.17 and 0.16 for KGA, so the extra computation lowers mean regret for Tent and EATA (for EATA the interval over corruption types includes zero) and raises it for SAR. \rev{The costs were measured on two conditions of this benchmark. No equal-compute comparison with an external method was made here; Section~\ref{sec:c100-cost} adds one for CIFAR-100-C.} Two comparisons separate ranking from thresholding. First, the point rule is restricted to its $k$ highest predictions, where $k$ is the number of KGA \ADAPT{} decisions. Second, the unrestricted point rule and KGA are compared under the loss $\lambda \times \text{harm} + \text{forgone benefit}$, where harm is the accuracy lost through accepted harmful updates.
+
+\begin{table}[t]
+\centering\small\color{\revcolor}
+\caption{Equal-exposure and cost-weighted comparisons on identical predictions. Regret and losses are in percentage points; false A counts \ADAPT{} with $B \le 0$. $\lambda^{*}$ is the harm weight above which KGA has lower loss than the unrestricted point rule. The lower block holds out complete corruption types and refits within each stream seed, as in Table~\ref{tab:add-realgrid}; Table~\ref{tab:add-family} pools the seeds, so its counts differ.}
+\label{tab:add-cost}
+\resizebox{\textwidth}{!}{\input{tab_e9}}
+\end{table}
+
+At equal exposure KGA has no advantage (Table~\ref{tab:add-cost}). On CIFAR-10-C, at least 98.4\% of KGA's \ADAPT{} cells are among the $k$ highest predictions, and regret is almost identical. KGA made 0 to 4 more false \ADAPT{} decisions than the top-$k$ rule. This is expected: within a fold the radius is constant, so KGA thresholds the same ranking. KGA does not improve the ranking of candidate updates. What it supplies is a rule for where to stop.
+
+Whether that stopping point is preferable depends on the cost of harm. With equal weights ($\lambda = 1$) the unrestricted point rule has lower loss on all six panels, and always-adapt remains better than KGA for CIFAR-10-C SAR until $\lambda$ is about 5. KGA has the lower loss only when a harmful update is weighted more heavily than a missed beneficial one: above $\lambda^{*} = 5.6$--$12.4$ on CIFAR-10-C, for the per-seed fits of Table~\ref{tab:add-cost}; in the pooled-seed study of Table~12 of the main text the CIFAR-10-C range is 1.5--6.9. Section~S23.11 gives intervals for the weighted losses. KGA is therefore a reasonable choice when harmful updates are several times more costly than missed gains, and a poor one when the two are symmetric.
+
+This comparison is with the point rule. Against the constant $\pm 0.02$ margin of Section~\ref{sec:add-margin}, KGA has higher loss on CIFAR-10-C Tent for every $\lambda$ up to 147, lower loss at every $\lambda$ on CIFAR-10-C EATA, and lower loss at every $\lambda$ on CIFAR-10-C SAR (the one false \ADAPT{} of KGA there has a benefit of exactly zero, so it adds no harm). With corruption types held out, KGA has the lower loss only above $\lambda = 56$ for Tent, at no $\lambda$ for EATA, and at every $\lambda$ for SAR. A comparison with a rule built on our port of the AETTA estimator is in Table~\ref{tab:indep-models}, Section~\ref{sec:fur-rules} compares KGA with our own implementations of four generic gates\rev{, two of them fitted on labeled outcomes of other corruption types}, and Section~\ref{sec:pubbase} describes a comparison with published accuracy estimators.
+
+\subsection{Computational Cost}\label{sec:add-compute}
+
+\rev{We timed three policies on cells of the CIFAR-10-C grid: always freeze, always-adapt and KGA. One cell is a stream of four unlabeled batches and a pool of 2,000 images to predict. The mild setting makes 10 passes over the stream and the aggressive setting 50. Always freeze predicts the pool with the frozen model. Always-adapt runs the adapter and predicts the pool with the adapted model. KGA does the same work as always-adapt and then runs the gate, which computes the 11 features, one regressor prediction and the interval test. Table~\ref{tab:cost} gives the times.}
+
+\begin{table}[t]
+\centering\small\color{\revcolor}
+\caption{\rev{Computational cost in seconds per cell (one adaptation stream and 2,000 predicted images). KGA is always-adapt plus the gate's extra cost; Ratio is KGA divided by always-adapt. Entries are medians of 10 readings: five repeats on each of two conditions, Gaussian noise and fog at severity~5 with an independently sampled stream. For each entry, the range of the readings is at most 3.7\% of the median. The gate's extra cost is the same for the three adapters at the precision shown. Hardware: Apple M5 with 10 CPU cores and 16~GiB of memory; the networks ran on the GPU (PyTorch MPS), the regressor on the CPU. Software: Python 3.12.13, PyTorch 2.5.1, torchvision 0.20.1, NumPy 2.4.6 and scikit-learn 1.9.0.}}
+\label{tab:cost}
+\resizebox{\textwidth}{!}{\input{tab_cost}}
+\end{table}
+
+\rev{\paragraph{The gate saves no adaptation time.} Eight of the 11 features need the adapted model: five describe that model or its update, and three compare it with the frozen model. KGA therefore adapts first and decides afterwards. When it keeps the frozen model, by \FREEZE{} or by \ABSTAIN{}, the adaptation has already been computed. KGA was slower than always-adapt in every setting, by a factor of 1.02 to 2.27, and it took 3.8 to 113 times as long as always freeze. The gate's extra cost was 1.35 seconds in every setting. So its share is small when adaptation is long. It is more than one half of the total for Tent with batches of 16 or 8 images at mild strength. Nearly all of it is one pass of the frozen model and one pass of the adapted model over the pool; the regressor prediction and the interval test took 0.23~ms. The table charges every KGA cell for the predictions of the adapted model (0.70 seconds). After \FREEZE{} or \ABSTAIN{} these are not used, and the frozen predictions are needed instead. The gate has already made that frozen pass, but the present code keeps only the features. So the pass would have to be repeated (0.63 seconds).}
+
+\rev{\paragraph{One-time cost.} Fitting the regressor and the radius on 432 saved records took 0.056 seconds per adapter (median of 15 readings). Producing those labeled records takes much longer, because each needs a frozen prediction, an adaptation and the features. From the medians of Table~\ref{tab:cost}, with equal numbers of records in the six settings, we calculate 75 minutes for Tent, 82 for EATA and 134 for SAR. These three values are calculated, not measured, and do not include the cost of the labels.}
+
+\rev{\paragraph{Limits.} The table covers one machine, one architecture (ResNet-18), one checkpoint and images of $32 \times 32$ pixels; the ratios may differ elsewhere. They also depend on the number of images predicted per stream, here 2,000. EATA and SAR skip a batch in which no image is below the entropy limit, so their time depends on the images. The stages were timed one after the other in the same run, after a discarded warm-up, and the policy totals are sums of these stages, not separate runs. Reading files and moving the images to the device are not timed. A second measurement, with each policy timed as its own complete run and with the GPU memory it holds, is in Section~\ref{sec:c100-cost} (Table~\ref{tab:cost-e2e}). Tail latency, energy and maintenance were not measured. The code was not optimized for speed. The stream batches were marked as requiring a gradient (Section~\ref{sec:repro}), and before the timing the entropy gradient on the GPU agreed with a 64-bit CPU computation to a relative difference of 0.002\%.}
+
+
+\rev{\paragraph{External methods.} This is a comparison of KGA with the two fixed policies. It is not an equal-compute comparison with external methods. Section~\ref{sec:c100-cost} adds such a comparison for CIFAR-100-C and times an AETTA-style rule on this machine.}
+
+\subsection{Natural Shift: Held-Out Evaluations on Office-Home}\label{sec:add-natural}
+
+The primary natural-shift study, CCT-20, gave no \ADAPT{} decision, and the Office-Home rows reported so far cover one candidate, which helped on nearly every cell. The saved records allow a broader retrospective test with both helpful and harmful updates. All targets below were already opened, so this is not prospective evidence. According to our own records, the design was fixed in the analysis script before the first execution: one model per candidate, the primary regressor settings, an exact-rank radius at $\alpha = 0.10$ from a calibration set disjoint from the fitting set, and every recorded candidate reported. As a simple comparator we add a fixed policy per candidate, \ADAPT{} if the mean measured benefit on the same development cells is positive and \FREEZE{} otherwise. This comparator was added after the first run; it changes no KGA decision. We turned to these records after searching the saved natural-shift results for panels in which KGA issued \ADAPT{} decisions, so the choice of panel is post hoc; within it, all 14 recorded candidates are reported.
+
+The fitting and calibration sets are very small (12 to 18 cells each), so single runs are sensitive to the random seed of the regressor and to the software environment. The tables show one run (regressor seed 0, scikit-learn 1.8.0, macOS/arm64). We also refitted every model with 100 regressor seeds with scikit-learn 1.9.0 on the same machine, and the text gives the lowest and highest values over these refits. The tabulated run is not one of them: with an Office-Home domain held out, seed 0 of the refits gives 10 wrong decisions among 102 commitments and 79.6\% inclusion, against 5 among 92 and 79.8\% in the table. The ranges reflect the regressor seed only, not the sampling of cells, domains or checkpoints, and they are not confidence intervals.
+
+\paragraph{Office-Home, validation to test.} The records contain 14 candidates on three target domains (Art, Clipart, Product), with a validation and a test split and two stream seeds of one source checkpoint. The model is fitted on validation cells of one stream seed, calibrated on those of the other, and scored once on the 35 test cells per candidate (Table~\ref{tab:add-natural-oh}). The record file behind this panel lacks one of the 36 test conditions (Clipart, stream seed 1, IID composition, tiny batches), and we kept its 490 cells. With that condition added (504 cells) KGA's regret is 1.36 points against 1.87 for always-freeze, 3.72 for always-adapt and 0.10 for the fixed policy, again without a wrong decision.
+
+\begin{table}[t]
+\centering\small\color{\revcolor}
+\caption{Office-Home, validation to test, for all 14 recorded candidates (18 fitting and 18 calibration cells each). $+/-$ counts test cells with positive and negative measured benefit. False A counts \ADAPT{} with $B \le 0$ and false F counts \FREEZE{} with $B \ge 0$. ``Fixed'' is the per-candidate policy chosen from mean validation benefit. ``labelshift'' is the label-shift correction and ``conservative'' its damped version; the other 12 candidates are gradient-based. Retrospective; the test split was already opened. One run (regressor seed 0, scikit-learn 1.8.0, macOS/arm64); the text gives ranges over regressor seeds.}
+\label{tab:add-natural-oh}
+\resizebox{\textwidth}{!}{\input{tab_e10a}}
+\end{table}
+
+Here KGA does adapt selectively. Over 490 test cells it issued 76 \ADAPT, 46 \FREEZE{} and 368 \ABSTAIN{} decisions, none of them wrong. \ADAPT{} decisions fall on the helpful candidates and \FREEZE{} decisions on the two harmful ones (label shift and its damped version), and interval inclusion was 91.2\% against the nominal 90\%. Over the 100 refits there were 54--87 \ADAPT{} and 44--51 \FREEZE{} decisions, 0--4 wrong decisions (median 0.5) and 90.0--93.5\% inclusion; no accepted update reduced accuracy in any of them.
+
+The exposure is low and the utility is not competitive. KGA abstained on 75\% of cells (72--80\% over the refits). Its pooled regret (1.34 percentage points; 1.24--1.48 over the refits) is below always-freeze (1.80). It is below always-adapt (3.76) only because of the label-shift candidate, which is harmful everywhere; without that candidate always-adapt has regret 0.24 and KGA 1.45. The fixed per-candidate policy has much lower regret (0.10), because for most candidates the correct action is the same in nearly every cell. That policy pays in errors: it accepts 49 non-beneficial updates (mean harm 0.96 points per such update, 0.096 points averaged over all 490 cells) and freezes 2 helpful cells. In this run KGA accepted no non-beneficial update and froze no helpful cell, but it left 297 of the 373 helpful cells without the update, all of them by abstaining. Section~S23.9 compares the two at equal exposure. Under the loss of Section~\ref{sec:add-cost}, KGA has lower loss than the fixed policy in the tabulated run only when harm is weighted more than 14.0 times forgone benefit (17.5 with the domain held out). These weights also change with the regressor seed. The trade-off is that of Section~\ref{sec:add-cost}: KGA makes very few wrong commitments and gives up average accuracy.
+
+\paragraph{Held-out domain.} A stricter test removes the scored domain from fitting and calibration altogether (Table~\ref{tab:add-natural-ho}). Each target domain is scored by a model that saw only the other two domains (12 fitting and 12 calibration cells).
+
+\begin{table}[t]
+\centering\small\color{\revcolor}
+\caption{Office-Home evaluation in which the scored domain is absent from fitting and calibration. Columns as in Table~\ref{tab:add-natural-oh}. Retrospective. One run (regressor seed 0, scikit-learn 1.8.0, macOS/arm64); the text gives ranges over regressor seeds.}
+\label{tab:add-natural-ho}
+\resizebox{\textwidth}{!}{\input{tab_e10b}}
+\end{table}
+
+Coverage fails. Inclusion falls to 79.8\% (79.4--82.9\% over the refits described above) and is below the validation-to-test value for every seed. A little under half of the drop comes from the label-shift candidate, whose inclusion falls from 91.4\% to 20.0\% while all of its cells are still correctly frozen. The number of wrong decisions is not stable: it is 5 in the tabulated run (all of them false \ADAPT{} decisions on one candidate, episodic Tent with aggressive updates), but ranges from 1 to 10 over the refits (median 6, against a median of 0.5 and a range of 0--4 for validation to test), and it rises for 99 of the 100 seeds. The median number of \ADAPT{} decisions falls from 71 to 45. With the domain held out, at least one accepted update reduced accuracy in the tabulated run and for 99 of the 100 seeds.
+
+Taken together, the Office-Home evidence is as follows. With calibration data from the deployment domains, KGA accepted no harmful update on Office-Home, at low exposure and without a regret advantage over a per-candidate fixed policy. When the deployment domain was absent from calibration, coverage did not transfer, as on unseen corruption types (Section~\ref{sec:add-family}), and false adaptations appeared. No prospective natural-shift study with useful \ADAPT{} exposure has been run.
+
+\subsection{An Accuracy-Scale Version of the Rule on the CIFAR-10-C Grid}\label{sec:add-realgrid}
+
+The CCT-20 illustration (Section~\ref{sec:add-frontier}) ended in abstention. A second real-data test uses the controlled grid, where benefits are larger. It applies an accuracy-scale version of the rule, with a margin fitted on labeled cells of the other corruption types; it is not the rule of Theorem~2 of the main text, which is binary and defined on the disagreement region. According to our own records, the procedure below was fixed before this analysis was run and was not changed afterwards. It was not chosen blind: an earlier sweep on the same grid, with other margins and a single development-cell percentile as budget, had shown that such budgets are often too small (Section~\ref{sec:fur-proxy}).
+
+For each candidate, stream seed and held-out corruption type, an isotonic map from mean confidence to accuracy is fitted on the cells of the five other corruption types. The margin $M^{\mathrm{b}}$ of a held-out cell is the mapped post-adaptation confidence minus the mapped pre-adaptation confidence. It uses no label from the held-out type and is on the accuracy scale. The superscript b marks quantities on the benefit scale, where $\gamma^{\mathrm{b}} = \Delta - M^{\mathrm{b}}$ and $\Delta$ is here the measured cell benefit. These quantities are not the disagreement-conditional $M$, $\gamma$ and $\beta$ of the main text, and the two scales cannot be compared numerically. The budget is declared before the held-out type is scored: each development type is held out in turn among the five, and $\beta^{\mathrm{b}}$ is the largest of the five 90th-percentile values of $|\gamma^{\mathrm{b}}|$ so obtained. The rule is \ADAPT{} for $M^{\mathrm{b}} > \beta^{\mathrm{b}}$ and \FREEZE{} for $M^{\mathrm{b}} < -\beta^{\mathrm{b}}$. It is sufficient when $|\gamma^{\mathrm{b}}| \le \beta^{\mathrm{b}}$; the exactness result of the main text is for the binary case. Proposition~S7 (Section~S24) gives a benefit-scale statement for any number of classes at population level only, so sampling error within a cell, which is ignored here, and the fitted margin are outside it. KGA is fitted and calibrated on the same five development types.
+
+\begin{table}[t]
+\centering\small\color{\revcolor}
+\caption{Accuracy-scale version of the rule and KGA on 2,160 CIFAR-10-C cells per candidate, each scored with its corruption type held out. The third column is the share of cells for which the stated benefit-scale budget $\beta^{\mathrm{b}}$ covers the realized residual $\gamma^{\mathrm{b}} = \Delta - M^{\mathrm{b}}$. Fixed values of $\beta^{\mathrm{b}}$ are shown for comparison with the declared one. Retrospective.}
+\label{tab:add-realgrid}
+\resizebox{\textwidth}{!}{\input{tab_e11}}
+\end{table}
+
+The margin is informative without being a copy of the benefit: its correlation with the measured benefit is 0.78--0.79 for all three candidates and varies by at most 0.03 across stream seeds. Under the declared budgets, 0.18 to 0.34, the accuracy-scale rule issued 483, 539 and 475 \ADAPT{} decisions for Tent, EATA and SAR and no \FREEZE{} decision (Table~\ref{tab:add-realgrid}). It thus committed on 22--25\% of cells, all at severity 5 and all in the correct direction, and abstained on the rest. The budgets covered the realized residual in 96.4\%, 92.9\% and 97.1\% of all cells. On 78, 153 and 34 of the committed cells they did not. On 215 of those 265 cells the residual was in the direction that favours \ADAPT. The absence of wrong decisions is therefore an observation on this grid and not a guarantee.
+
+The abstentions are costly. The regret of the accuracy-scale rule was 6.14, 5.88 and 7.47 percentage points, against 0.20, 0.16 and 0.19 for KGA and 0.79, 0.33 and 0.03 for always-adapt. On this grid the rule does act, because benefits are large relative to the declared budget, which they were not on CCT-20.
+
+The fixed budgets show the dependence on $\beta^{\mathrm{b}}$ that the theory predicts. With $\beta^{\mathrm{b}} = 0$ the rule commits on most cells and 14.5--31.7\% of all cells receive a wrong decision. Errors fall as $\beta^{\mathrm{b}}$ grows, while the number of commitments falls. They vanish before the budget covers every residual (for EATA at $\beta^{\mathrm{b}} = 0.10$, which covers 69.1\% of cells), so the absence of errors does not by itself validate a budget.
+
+The accuracy-scale rule and KGA never commit in opposite directions under the declared budget. KGA commits on about two and a half to three times as many cells and has far lower regret, with six, three and no wrong decisions for Tent, EATA and SAR. The KGA rows of Table~\ref{tab:add-realgrid} are refitted within each stream seed on the same five development types as the accuracy-scale rule, so they differ from the pooled held-out-type analysis of Table~\ref{tab:add-family}; for Tent, for example, there are four false \ADAPT{} decisions here and none there, and for SAR 1,394 \ADAPT{} decisions here and 1,484 there. The accuracy-scale rule allows for the whole declared budget and pays for it with abstention, and its sufficiency is conditional on that budget. KGA relies on exchangeability, and its intervals reached only 51--65\% inclusion on these held-out types.
+
+\subsection{An Independently Trained Source Model Held Out}\label{sec:add-checkpoint}
+
+The cells of the primary grid derive from one source checkpoint. The mixed-sign panel of Section~\ref{sec:indep-ckpt} has three independently trained ResNet-18 checkpoints with 36 Tent cells each, but the analyses of that section calibrated within the scored checkpoint or used eight calibration residuals with a clipped rank. Here each checkpoint is scored by a benefit model fitted on a second checkpoint and a radius calibrated on the third, so no cell of the scored checkpoint is used and the calibration set has 36 cells (exact rank 34).
+
+\begin{table}[t]
+\centering\small\color{\revcolor}
+\caption{KGA scored on a held-out, independently trained source checkpoint (mixed-sign CIFAR-10-C Tent panel, 36 cells per checkpoint; nominal 90\% intervals). The last row swaps which development checkpoint is used for fitting and which for calibration. Retrospective.}
+\label{tab:add-checkpoint}
+\resizebox{\textwidth}{!}{\input{tab_e12}}
+\end{table}
+
+In this design inclusion stayed near nominal on a held-out source model (Table~\ref{tab:add-checkpoint}). It was 92.6\% over the 108 cells and between 91.7\% and 94.4\% per checkpoint. KGA issued 46 \ADAPT{} decisions with no wrong decision, and its regret was below both fixed policies for every held-out checkpoint (0.38 against 1.14 and 13.50 percentage points overall). Swapping the two development checkpoints gave 93.5\% inclusion (89.8\% when refitted with scikit-learn 1.9.0 on macOS) and the same conclusions. KGA issued no \FREEZE{} decision, so harmful updates were avoided by abstention.
+
+The other two checkpoints supplied the same 36 conditions to fitting and calibration. The checkpoint row of Table~12 of the main text scores the same 108 cells under a stricter split, in which the scored conditions are also absent from development and only 12 cells calibrate each radius; there inclusion was 85.2\%. We did not isolate the cause of the difference. The panel has 108 cells from three checkpoints of one architecture. On the full grid, with predictor and radius both taken from one other model, calibration did not transfer: inclusion was 61.9--79.0\% (Section~\ref{sec:replication}).
+
+Among the CIFAR-10-C and Office-Home analyses of this section that hold out a corruption type, a domain or a source model, this is the only one in which pooled inclusion was near nominal. With a CIFAR-10-C corruption type or an Office-Home domain held out, it was not. On ImageNet-R, with a rendition type held out, pooled inclusion was 69.1--85.4\% with the usual radius (Section~\ref{sec:imagenetr}).
+\endgroup

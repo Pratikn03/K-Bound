@@ -1,0 +1,67 @@
+% Section S31: passages moved out of Section 8 of the main text on 30 December 2026, to shorten it.
+% The passages are those of the main text before the move; only cross-references were adapted.
+\begingroup\color{\revcolor}
+\section{Results Detail Moved from the Main Text}\label{sec:moved8}
+
+To shorten the main text, this revision moved the passages below out of Section~8. Each passage is given as it stood there; cross-references were adapted, and a few openings were completed so that a sentence can be read alone. The main text keeps a summary of a result or a pointer to this section. Tables and sections without the prefix ``S'' are those of the main text. All passages were added in this revision, except the first paragraph on the synthetic diagnostics, which comes from the submitted version.
+
+\paragraph{Section~8.3: an exploratory control with random gates.} This passage followed the comparison of KGA and the point rule at the same number of \ADAPT{} decisions.
+
+In an exploratory control we drew 10,000 random gates with KGA's number of \ADAPT{} decisions. None reached KGA's number of false adaptations or its regret on any of 15 combinations of panel and candidate. KGA's choice of cells is therefore informative, although the point rule had lower regret on all 15 (Section~S23.14). Lowering the threshold for the lower end of the interval from 0 to $-1$ percentage point raised false adaptations from 20 to 155 in total and reduced regret on all 15.
+
+\paragraph{Section~8.3: a loss that weights harm.} These are the two paragraphs in full. Their first three sentences and their last sentence are still in the main text.
+
+Under a loss that weights harm from accepted updates by $\lambda$ and missed gain by one, the point rule has the lower loss at $\lambda = 1$ on all six panels of Table~S37. On CIFAR-10-C, KGA has the lower loss only above $\lambda = 5.6$--$12.4$ in that table's per-seed study and above 1.5--6.9 in the pooled-seed study of Table~12. In the pooled-seed study every CIFAR-10-C interval for KGA against the point rule includes zero at the primary weight of 5. At weight 20 KGA with the scaled radius is lower by 0.90, 0.32 and 0.58 percentage points for Tent, EATA and SAR. Only the EATA gap is resolved, and only just. With the constant radius, which the primary results use, none is resolved (Section~S23.11).
+
+A cost-weighted gate adapts when the prediction exceeds $(\lambda-1)/(\lambda+1)$ times the scaled radius. In retrospect it had lower loss than the point rule and both KGA gates at $\lambda = 5$ and 20 for all three CIFAR-10-C candidates, except for Tent at $\lambda = 20$. Only its gain over the point rule for EATA at $\lambda = 20$ is resolved. For SAR at $\lambda = 5$ a tuned margin was lower still (Table~S62). With a labeled sample from the deployment regime, a tuned margin is a reasonable alternative.
+
+\paragraph{Section~8.5: Office-Home.} The first sentence followed the statement that the point rule and a fixed policy chosen per candidate on the validation cells had lower regret than KGA. The second followed the analysis with the scored domain absent from fitting and calibration.
+
+At harm weight 5 the point rule and the fixed policy chosen per candidate again had lower loss than KGA (Section~S24.4).
+
+The fitting sets hold only 12 cells, so exact counts depend on the regressor seed and the library version; the failure of coverage does not.
+
+\paragraph{Section~8.5: ImageNet-R.} The first passage followed the accuracies with and without the gate. The second was a paragraph of its own.
+
+Always-adapt lowered accuracy in 70, 15 and 21\% of the cells, and in every cell of the worst type (videogame). All of its regret (8.09, 0.48 and 0.79 percentage points) comes from such harm.
+
+Over the three candidates together KGA's regret was 1.18 points against 3.12 for always-adapt and 3.07 for always-freeze, and both gaps have intervals that exclude zero. The plan defines no verdict for these pooled cells, so this result is descriptive. There the point rule (0.47; not resolved) and a cost-weighted gate at weight 5 (0.74; resolved) had lower regret, with more false adaptations (Section~S25.4).
+
+\paragraph{Section~8.6: synthetic diagnostics of the compound population interval.} These are the two paragraphs of that section. The first comes from the submitted version, in the shortened form of this revision.
+
+Table~S3 reports a synthetic diagnostic with an exact Bayes predictor, $\Dhat(Z) = 0.6Z$. Real predictors are imperfect and noisy, so we extended the diagnostic to a non-oracle setting: 1,000 independent trials per configuration across 16 $(N_{\text{cal}}, m)$ pairs, with an imperfect linear predictor fitted on finite development episodes ($m = 32$; Table~S2). The unhedged point rule $\sign(\Dhat)$ never abstains and makes a directional error in 30.9\%--35.6\% of trials. Every one of those errors occurs on a null/tie state ($Z = 0$, $\Delta = 0$). In the configurations with a finite radius neither interval made a wrong-direction decision; the compound interval abstained in 99.9\%--100\% of trials at $m = 32$ and in about one third with $m \ge 128$.
+
+That design contains only ties and large effects. We therefore also ran 20,000 trials per setting with $\Delta = \pm\delta$ and no ties (Section~S20.4). Neither interval made a wrong-direction decision; the point rule did so in 43\% of trials at $\delta = 0.01$. But at $\delta = 0.05$ the cell interval abstained in 96.5\% of trials and the population interval in all of them. Both had higher regret than the point rule for every $\delta$ up to $0.40$. The intervals limit wrong commitments; they do not minimize average regret.
+
+\paragraph{Section~8.7: the cause of the lower inclusion on unseen types.} This sentence followed the statement that holding out complete corruption types lowered inclusion by 25.5, 31.5 and 40.9 percentage points.
+
+With types held out, changing the regressor or the pipeline moved inclusion by at most 1.4 and 3.3 points.
+
+\paragraph{Section~8.7: another source model.} This was a paragraph of its own. Its numbers are in the second group of Table~13.
+
+In a separate analysis, each of the three independently trained checkpoints was scored by a benefit model fitted on a second checkpoint and a radius calibrated on the third. Inclusion was 92.6\% over the 108 cells, with 46 \ADAPT{} decisions, none wrong (Section~S20.13). Under the stricter split of Table~12, in which the scored conditions are also absent from development and only 12 cells calibrate each radius, it was 85.2\% on the same cells. On the full grid, with predictor and radius both from one other model, it was only 61.9--79.0\% (Section~S26).
+
+\paragraph{Section~8.7: the exploratory grid of 15 corruption types.} The first passage followed the statement that the radius from held-out types gave no false adaptation on this grid. The second followed the regret of always-adapt for EATA and SAR.
+
+With the radius from seen types KGA made 3 in 2,602 \ADAPT{} decisions, all for EATA. Always-adapt brought no benefit on 36.8, 19.3 and 4.7\% of these cells for Tent, EATA and SAR, and on 92.2, 62.2 and 23.3\% of those of its worst type.
+
+The SAR update helped in 95.3\% of the cells. KGA with the radius from seen types also had higher regret than always-adapt for both (0.31 and 0.27).
+
+\paragraph{Section~8.7: the point rule with the corruption type held out.} This is the paragraph in full. The main text keeps a shorter form.
+
+With the type held out, the interval gives fewer false adaptations than the point rule (Table~S58). On the six types the point rule made them on 5.4, 3.2 and 6.8\% of cells for Tent, EATA and SAR, and on 13.3, 6.7 and 18.9\% of the cells of its worst type, identified after the fact. On the 15 types it made them on 2.6--3.9\% of cells (52, 35 and 48 false adaptations, with a regret of 0.06, 0.03 and 0.02 percentage points). With the radius from held-out types KGA adapts on a subset of the point rule's cells. It made no false adaptation on any type; the reduction is resolved for Tent and EATA, not for SAR. With the radius from seen types it made at most 4 per panel. The cost is regret: the point rule had lower regret than KGA, both fixed policies and each of the four gates on both grids for all three candidates.
+
+\paragraph{Section~8.8: where calibration transfers.} These sentences stood in the last paragraph of that section. The third is on the work of Zheng et al.\ \cite{r66}.
+
+Two cases are open. Tent on unseen rendition types had 85.4\% inclusion. For cameras inclusion was 77.8\% (6 of 9 locations fully covered), which with nine locations does not establish a failure.
+
+Covering the missing severity through three other corruption types helped only in part (Table~S59). At severity 5, with the missing severity covered through other corruption types (arm B of Table~S59), inclusion stayed below 80\% in every split for all three candidates.
+
+The calibrated rule of Zheng et al.\ exceeded its harm level when the class prior changed on the CIFAR benchmarks (though not on ImageNet-C) and when calibration on corruptions was applied to natural images.
+
+\paragraph{Table~13: further notes.} These notes stood below Table~13. The openings of two sentences were completed so that they can be read alone. The totals 24,343 and 9,695 of the two rows on the full grid are sums over the records of Section~S26. The entry 0 / 44 counts the 43 \ADAPT{} and one \FREEZE{} decisions of the constant-radius arm in the study of Table~12.
+
+In the row on the full grid with one other source model, 70 of the 79 wrong decisions are false \ADAPT{} (Table~S74) and 9 are false \FREEZE{}. The plan of the ImageNet-R study was fixed in advance according to our records (Section~8.5).
+
+The regret of the radius from held-out types is higher (Section~8.7): on ImageNet-R 2.39 points for EATA and 2.53 for SAR, against 1.05 and 1.66 with the radius from seen types (both increases resolved). On two further source models it gave 85.4--89.1\% pooled inclusion and no false adaptation, where the radius from seen types gave 36.7--57.6\% and up to 32 false adaptations per 2,160 cells (Table~S74). With the radius from held-out types the loss to always-adapt is also resolved for EATA on ImageNet-R and for SAR on one of these two models. With fitting and calibration types fully separate (20 random divisions of the six types), mean inclusion was 84.1--85.0\% and mean regret 1.41--2.15 points, above always-adapt for all three candidates (Table~S53). With the radius across two source models, inclusion on single types went down to 50\%.
+\endgroup

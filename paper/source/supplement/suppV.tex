@@ -1,0 +1,239 @@
+% Section S30: the CIFAR-100-C run, complete reading of 30 December 2026 (both source models, all 15 parts of the run).
+% The table files in supp/c100/ are the files written by the analysis program; only their layout was changed (conv_c100_tables.py).
+\begingroup\color{\revcolor}
+\newcommand{\chtab}[1]{\resizebox{\textwidth}{!}{\input{c100/#1}}}
+\newcommand{\chfit}[1]{\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\input{c100/#1}}}
+\section{A Second Benchmark: CIFAR-100-C}\label{sec:c100}
+
+This section reports a run on a second benchmark with 100 classes. It was planned for this revision. The plan, the analysis code and the criteria below were fixed on 28 December 2026, according to our records, before any cell was computed. The plan and the code were uploaded to cloud storage about two hours before the first cell was computed; the storage service records the time of the upload and no later change. The run answers three questions: whether the results of the CIFAR-10-C grid repeat on another data set and on two source models, how the interval behaves on corruption types that the calibration has not seen, and how KGA compares with simpler rules and with published methods on the same cells.
+
+\subsection{Design}\label{sec:c100-design}
+
+\paragraph{Data and conditions.} The 15 standard corruption types of CIFAR-100-C at severities 1 and 5. Streams have batches of 200, 16 or 8 images, one of three class mixes (class-balanced, class-imbalanced with one main class, or a single class), one of two adaptation strengths (10 passes over the stream at learning rate 0.001, or 50 passes at 0.0025) and two repeats. A single-class stream of 800 images repeats the 80 images of its class that are not scored. The class-imbalanced mix is left out for batches of 200: with 100 classes its main class would hold only 10\% of the images. This gives 960 conditions for each stream seed, and five stream seeds, so 4,800 cells for each candidate and each source model. The benefit is measured on images that the adaptation stream does not contain.
+
+\paragraph{Source models.} Model~1 is a ResNet-18 (accuracy on clean test images 75.7\%). Model~2 is a VGG-16 with batch normalization (71.3\%), which has another architecture; we write VGG-16. Both were trained for this run on the CIFAR-100 training images. The candidates Tent, EATA and SAR are our implementations (Section~S29).
+
+\paragraph{Published methods.} We compare with rules built on TTA/ALine (the agreement line with sets of adapted models), a rule in the style of MORPHEUS, POEM, AETTA, and five accuracy estimators of Section~S27, one of them (ATC) in two forms. They are our implementations of the published definitions. For MORPHEUS the paper gives no feature formulas, and its algorithm has no candidate that keeps the frozen model, so we add one; its rows are called ``MORPHEUS-style''. The rows ``POEM-monitor-style'' use only the shift detector of POEM: it runs once over the entropies of the frozen model on the stream, without adaptation; the largest log wealth of its betting test is the score, and its own rule adapts if the wealth reaches 100. The POEM paper does not use its detector as a decision rule.
+
+\paragraph{Words.} A false adaptation is an \ADAPT{} decision for an update that brought no benefit; the tables of this section, which are written by the analysis program, call it ``false ADAPT'' and call KGA ``the gate''.
+
+\paragraph{What was fixed in advance.} Eleven criteria restate the results of the CIFAR-10-C grid for this benchmark (Table~\ref{tab:c100-verdicts}). Each has limits for the verdicts ``replicated'', ``partly replicated'' and ``not replicated''. The main limits for ``replicated'' are these. A regret gap (H1 to H4 and H10) must have the expected sign and a size between one third and three times the gap on CIFAR-10-C; for H1, H2 and H4 it must also be resolved, which means that both 95\% intervals exclude zero. H5 allows false adaptations in at most 0.25\% of the cells. H6 asks that the point rule has lower regret than KGA and at least ten times its false adaptations, with a share of cells between one third and three times that on CIFAR-10-C. Inclusion must be 87 to 93\% for H7, at most 80\% for H8 and at least 84\% for H9. H11 asks for lower regret than all four simple gates. Every comparison has one of four readings: ``gate better'', ``other rule better'', ``trade-off'' (the two rules are better in opposite directions, both resolved) and ``no resolved difference''. One side is ``better'' if at least one of the two differences, in regret (or weighted loss) and in the share of false adaptations, is resolved in its favour and the other is not resolved against it. So ``gate better'' can also stand where the other rule has the lower regret, if that difference is not resolved. A part of the run that is not complete is reported as not run.
+
+\paragraph{What was run and read.} All 15 parts of the run are complete: the grid on both source models with five stream seeds each (28,800 cells for the three candidates), one pass of POEM over the same conditions on both models, AETTA on both models, long streams of 8,000 images at six learning rates on model~1, clean streams on both models, and a replayed POEM-style rule on model~1. The run used one type of graphics card (NVIDIA RTX PRO 6000) and PyTorch 2.14.1 in three sessions; a later session repeated stored cells of an earlier one exactly. The results were read in two stages, and each stage was entered in the plan before its scores were opened. The first reading, of 29 December 2026, contained the grid and POEM on model~1. The second, of 30 December 2026, contains everything. The numbers of model~1 did not change between the two readings. One check of the plan was made late for model~2: the check that a model rebuilt from the stored weights gives the same predictions was run after the long run, on the same type of card, and it passed. The deploy-or-keep rule of Zheng et al., which the plan lists as an optional part, was not computed.
+
+\subsection{Does the Pattern of CIFAR-10-C Repeat?}\label{sec:c100-gate}
+
+It does on both source models, with the types represented in calibration (Tables~\ref{tab:c100-gate}, \ref{tab:c100-gate-m2} and~\ref{tab:c100-short}).
+
+\emph{ResNet-18.} Of 4,800 cells the update brought no benefit in 2,088 (Tent), 1,377 (EATA) and 1,399 (SAR). KGA made 2, 3 and 2 false adaptations. The point rule made 82, 106 and 92, and always-adapt made as many as there are cells without benefit. The regret of KGA was 0.152, 0.127 and 0.154 percentage points. It was below that of always-adapt (2.925, 0.740 and 0.953) and of always-freeze (9.776, 12.788 and 12.553) for all three candidates, and every one of these gaps is resolved. The point rule again had lower regret than KGA (0.037, 0.032 and 0.033).
+
+\emph{VGG-16.} The update brought no benefit in 1,877 (Tent), 1,502 (EATA) and 1,449 (SAR) of 4,800 cells. KGA made 7, 14 and 4 false adaptations; the point rule made 108, 105 and 85. The regret of KGA was 0.121, 0.095 and 0.088 points, below that of always-adapt (1.822, 0.824 and 0.784) and of always-freeze (9.422, 11.003 and 11.151); all these gaps are resolved. The point rule had lower regret (0.037, 0.026 and 0.025). KGA made more false adaptations on this model than on the first. For EATA the 14 decisions are 0.29\% of the cells, which is above the limit of 0.25\% fixed in advance, so the criterion ``almost no false \ADAPT{}'' is only partly replicated for EATA on VGG-16.
+
+\emph{The eleven criteria} (Table~\ref{tab:c100-verdicts}). On both models together, five criteria were replicated for all three candidates: lower regret than always-freeze (H1), inclusion near 90\% with the types represented (H7), inclusion clearly below 90\% on an unseen type (H8), a radius from held-out types that restores pooled inclusion (H9), and lower regret than each of four simple gates (H11; the confidence, entropy, drift and confidence-map gates of Section~\ref{sec:fur-rules}, whose numbers are in the released output of the analysis). For H9, SAR on VGG-16 had one false adaptation. The criterion ``almost no false \ADAPT{}'' (H5) was replicated for Tent and SAR and partly for EATA. Lower regret than always-adapt was replicated only in part for Tent (H2; in part on ResNet-18, where the gap of 2.773 points is above the upper limit of 1.86) and for EATA (H3), and so was the criterion on the point rule (H6) for EATA and SAR. One criterion was not replicated on either model: on CIFAR-10-C the regret of KGA for SAR was above that of always-adapt (H4); here it was below it, by 0.800 points [0.354, 1.250] on ResNet-18 and by 0.696 [0.337, 1.066] on VGG-16. One criterion is contradictory over the two models: under held-out types, the regret of KGA for EATA against always-adapt (H10); for Tent and SAR this criterion was replicated in part. Three criteria describe weaknesses of KGA (H4, H6 and H8). ``Replicated'' there is no success of the method.
+
+\clearpage
+\input{c100/tab_verdicts}
+
+\begin{table}[!ht]\centering\small
+\caption{CIFAR-100-C, ResNet-18: KGA (``Gate'') against the point rule and the two fixed policies, with the corruption types represented in calibration. Difference: other rule minus KGA; a positive value favours KGA. Intervals are 95\% bootstrap intervals over the corruption types; a dagger means that the $t$ interval does not exclude zero, so the difference is not called resolved. Regret in percentage points.}\label{tab:c100-gate}
+\chtab{tab_gate_m1}
+\end{table}
+
+\begin{table}[!ht]\centering\small
+\caption{CIFAR-100-C, VGG-16: KGA (``Gate'') against the point rule and the two fixed policies, with the corruption types represented in calibration. Layout as in Table~\ref{tab:c100-gate}.}\label{tab:c100-gate-m2}
+\chtab{tab_gate_m2}
+\end{table}
+
+\begin{table}[!ht]\centering\small
+\caption{CIFAR-100-C, both source models: false adaptations and regret of KGA and of the rules that use the same predictions, with the types represented (D1) and with the type held out and the radius from held-out types (D3). Inclusion is that of the interval of KGA.}\label{tab:c100-short}
+\input{c100/tab_short}
+\end{table}
+
+\subsection{Corruption Types That the Calibration Has Not Seen}\label{sec:c100-unseen}
+
+The loss of inclusion on unseen types repeats on both models (Tables~\ref{tab:c100-designs} and~\ref{tab:c100-designs-m2}).
+
+\emph{ResNet-18.} With the types represented, the interval contained 90.0\%, 90.6\% and 91.2\% of the benefits (Tent, EATA, SAR), and the lowest single type had 75.9\% to 82.5\%. With the scored type held out and the radius taken from seen types (designs U1 and D2), inclusion fell to 73.0--74.8\% for Tent, 58.4--59.5\% for EATA and 64.4--64.9\% for SAR. KGA then made 3, 17 and 5 to 11 false adaptations.
+
+\emph{VGG-16.} With the types represented, inclusion was 89.6\%, 90.7\% and 90.0\%, and the lowest single type had 75.9\% to 82.8\%. With the scored type held out and the radius from seen types, it fell to 69.0--71.9\% for Tent, 62.6--64.9\% for EATA and 66.8--68.4\% for SAR. KGA then made 12 to 16, 32 to 64 and 19 to 20 false adaptations.
+
+\emph{A radius from held-out types} (design D3) brought pooled inclusion back to 89.3\%, 89.8\% and 89.1\% on ResNet-18 and to 89.1\%, 88.6\% and 88.9\% on VGG-16. KGA then made no false adaptation on ResNet-18 and 0, 0 and 1 on VGG-16. Two limits remain. First, inclusion is not restored for every type: for contrast it stayed near 50\%, on VGG-16 for impulse noise too, and three or four types stayed below 80\% on each model. Second, the larger radius costs regret. The regret of KGA rose to 0.412 (Tent), 1.094 (EATA) and 0.961 (SAR) points on ResNet-18 and to 0.548, 0.688 and 0.639 on VGG-16. For Tent it stayed below that of always-adapt on both models, by 2.513 points [1.346, 3.631] and by 1.275 [0.285, 2.216]. For EATA and SAR the difference to always-adapt is not resolved on either model ($-0.355$ [$-1.255$, $0.484$] and $-0.008$ [$-0.811$, $0.746$] on ResNet-18; $0.136$ [$-0.598$, $0.802$] and $0.145$ [$-0.536$, $0.770$] on VGG-16). With the still larger radii of the designs D3-type and D-split-type, the regret of KGA was above that of always-adapt for EATA and SAR on ResNet-18, resolved in three of these four cases, and for all three candidates on VGG-16, resolved in all six cases. So on unseen types, with the radius from held-out types, KGA keeps its safety, but for EATA and SAR it does not keep a regret advantage over always-adapt.
+
+\emph{A gate fitted on one source model and used on the other} (Table~\ref{tab:c100-transfer}). Inclusion did not carry over. With the gate fitted on the model itself, on cells of another stream seed, the interval contained 90.0\% to 92.9\% of the benefits. Fitted on the other model, it contained 51.4\% to 75.2\%, and 46.9\% to 66.2\% when the scored type was absent too. From VGG-16 to ResNet-18 the gate made 27 to 161 false adaptations, more than the limit of 0.25\% of the cells for all three candidates. From ResNet-18 to VGG-16 it made 0 to 10. With two models this is an example and no general statement. It says that the gate must be calibrated on the source model on which it is used.
+
+These environments are independent only in part. The environments here are corruption types: they test new corruptions of one set of 10,000 test images, not new images.
+
+\begin{table}[!ht]\centering\small
+\caption{CIFAR-100-C, ResNet-18: inclusion, false adaptations and regret by design. D1: types represented; D1-group: types represented, whole condition groups in a fold; U1: type held out, design of the earlier study; D2: type held out, radius from seen types; D3: type held out, radius from held-out types; D3-type: as D3, largest type radius; D-split: disjoint types, pooled residuals (means over the random divisions); D-split-type: disjoint types, largest type radius; D-family: corruption family held out. Last column: regret of always-adapt minus regret of KGA, with a 95\% interval; positive favours KGA.}\label{tab:c100-designs}
+\chtab{tab_designs_m1}
+\end{table}
+
+\begin{table}[!ht]\centering\small
+\caption{CIFAR-100-C, VGG-16: inclusion, false adaptations and regret by design. Layout as in Table~\ref{tab:c100-designs}.}\label{tab:c100-designs-m2}
+\chtab{tab_designs_m2}
+\end{table}
+
+\begin{table}[!ht]\centering\small
+\caption{CIFAR-100-C: the gate fitted on one source model and used on the other. T0: development cells of the scored model itself. T1: of the other model. T2: as T1, and the scored type is absent too. Development cells come from another stream seed. Last column: regret of always-adapt minus regret of KGA, with a 95\% interval.}\label{tab:c100-transfer}
+\chtab{tab_transfer}
+\end{table}
+
+Section~\ref{sec:sepimg} repeats the three designs with the labels for fitting and calibration and the labels for scoring taken from separate test images. It was added after the plan. The results on unseen types hardly changed.
+
+\subsection{Simpler Rules on the Same Predictions}\label{sec:c100-simpler}
+
+With split-conformal calibration the radius is one number for a scoring fold. KGA therefore adapts exactly when the predicted benefit is above that number: it is a margin rule, and its margin is set by calibration. The question of this subsection is what this choice of the margin gives, against margins chosen in other ways on the same predictions (Tables~\ref{tab:c100-simpler-d1} to~\ref{tab:c100-simpler-d3-m2}).
+
+\emph{Types represented, ResNet-18.} A margin tuned for regret on the calibration cells had lower regret than KGA (0.037, 0.036 and 0.039 against 0.152, 0.127 and 0.154 points) and more false adaptations (62, 117 and 90 against 2, 3 and 2). A margin tuned for few false adaptations made 20, 13 and 20 of them, with a regret of 0.062, 0.076 and 0.078. A constant margin of 2 percentage points made 9, 3 and 4 false adaptations with a regret of 0.076, 0.105 and 0.098; the reading is ``other rule better'' for all three candidates. A constant margin of 5 points made none, with a regret of 0.31 to 0.41, above that of KGA. Following the rule fixed in advance, we state: for Tent the calibrated interval shows no advantage over the margin tuned for few false adaptations; for EATA it shows none over either tuned margin; for SAR it shows none over the margin tuned for few false adaptations. Against the margin tuned for regret the reading for Tent and SAR is a trade-off: KGA has fewer false adaptations and higher regret.
+
+\emph{Types represented, VGG-16.} The margin tuned for regret had a regret of 0.041, 0.028 and 0.029 points, against 0.121, 0.095 and 0.088 for KGA, and made 96, 98 and 78 false adaptations against 7, 14 and 4. The margin tuned for few false adaptations made 15, 21 and 14, with a regret of 0.128, 0.167 and 0.086. A constant margin of 2 points made 14, 15 and 4 false adaptations with a regret of 0.092, 0.100 and 0.091. A constant margin of 5 points made 0, 1 and 1, with a regret of 0.34 to 0.41, above that of KGA. Following the rule fixed in advance, we state: for Tent the calibrated interval shows no advantage over the margin tuned for few false adaptations; for EATA it shows none over the margin tuned for regret; for SAR it shows none over either tuned margin. For EATA against the margin tuned for few false adaptations the reading is ``gate better'': KGA had the lower regret, by 0.072 points [0.025, 0.128], with 14 false adaptations against 21.
+
+\emph{Type held out.} With the radius from held-out types, KGA made no false adaptation on ResNet-18 and 0, 0 and 1 on VGG-16. The tuned margins made 11 to 244, and their regret was lower than that of KGA by 0.30 to 0.95 points on ResNet-18 and by 0.37 to 0.63 on VGG-16. Of the twelve readings, nine are ``other rule better'', two are trade-offs and one is not resolved. A constant margin of 5 points made 0, 0 and 2 false adaptations on ResNet-18 and 0, 4 and 1 on VGG-16, with a regret of 0.34 to 0.57 points; for EATA and SAR on ResNet-18 this is below the regret of KGA and the reading is ``other rule better'', and in the other four cases the difference is not resolved.
+
+\emph{What the calibrated margin gives.} With the types represented, KGA made 2 to 14 false adaptations at a regret of 0.09 to 0.15 points. It is not the only rule that is this safe. A constant margin of 5 points made at most one, at two to four times that regret, and a constant margin of 2 points made 3 to 15 at a similar or lower regret. What calibration gives is a margin of a suitable size without a number chosen by hand and without tuning on outcomes, with a coverage statement under exchangeability. It does not give the lowest regret. The harm weight above which KGA has the lower loss than the margin tuned for regret was 9.35 (Tent), 5.43 (EATA) and 9.63 (SAR) on ResNet-18 and 4.96, 5.51 and 6.83 on VGG-16 with the types represented, and 16 to 27 with the type held out. These weights are computed by the analysis program and are in its released output, not in a table here. KGA is therefore the better rule only when one harmful update counts several times a missed gain.
+
+\input{c100/tab_simpler_D1_m1}
+
+\input{c100/tab_simpler_D3_m1}
+
+\input{c100/tab_simpler_D1_m2}
+
+\input{c100/tab_simpler_D3_m2}
+
+\subsection{Published Methods}\label{sec:c100-published}
+
+\paragraph{Decision rules built on published scores.} Each published score was turned into a decision rule in several ways: its own rule, a threshold tuned for regret, a threshold tuned for few false adaptations, and others (Tables~\ref{tab:c100-published} to~\ref{tab:c100-published-rep-m2}). Table~\ref{tab:c100-counts} counts the readings.
+
+With the types represented, 100 of the 153 comparisons on ResNet-18 read ``gate better'', 52 ``no resolved difference'' and one ``other rule better''. On VGG-16 the counts are 92, 56 and 3, with 2 trade-offs. KGA made 2, 3 and 2 false adaptations on ResNet-18 and 7, 14 and 4 on VGG-16; the published scores tuned for few false adaptations made 10 to 16 and 7 to 16. So for EATA on VGG-16 all twelve published scores tuned for few false adaptations made fewer (8 to 13) than KGA (14). Tuned for regret, the best published score on both models was confidence optimal transport (COT) with a fitted temperature, with a regret of 0.019 to 0.051 points, below that of KGA, and with many more false adaptations.
+
+With an unseen type, 62 of the 153 comparisons on ResNet-18 read ``gate better'', 23 ``other rule better'', 15 are trade-offs and 53 are not resolved. On VGG-16 the counts are 59, 16, 9 and 69. These 153 comparisons use thresholds or forests fitted without the scored type (mark (a)); the tables hold 27 further comparisons with the rules' own thresholds. In Table~\ref{tab:c100-counts}, the rows called ``main'' are the planned comparisons: the gate with the types represented against thresholds calibrated on the gate's own fitting and calibration cells (mark (b)), and the gate with the radius from held-out types against mark (a). Rows called ``favours the gate'' compare mark (a) or a rule's own threshold with the gate that knows the scored type; they are shown for continuity with the earlier comparison. ``Sensitivity'' rows repeat the comparison in folds of whole condition groups. KGA made no false adaptation on ResNet-18 and 0, 0 and 1 on VGG-16; the published scores tuned for few false adaptations made 15 to 147 and 6 to 94. COT with a tuned threshold is a strong competitor here: tuned for regret its regret was 0.060 (Tent), 0.038 (EATA) and 0.048 (SAR) points on ResNet-18, against 0.412, 1.094 and 0.961 for KGA, and 0.031, 0.016 and 0.022 on VGG-16, against 0.548, 0.688 and 0.639. The TTA/ALine-style rule had a regret of 0.740 to 5.302 points on ResNet-18 when tuned for regret. The intervals are pointwise and not adjusted for the number of comparisons.
+
+\paragraph{AETTA.} AETTA estimates the accuracy of a model from dropout passes. Its own rule adapts when the estimate for the adapted model is above that for the frozen model. With an unseen type this rule made 111 (Tent), 180 (EATA) and 225 (SAR) false adaptations on ResNet-18 and 89, 219 and 331 on VGG-16, where KGA made 0 or 1. Its regret was 0.045 to 0.086 points, below that of KGA with the radius from held-out types; the readings are trade-offs or ``other rule better''. In its paper AETTA has an error of 20.15 points for EATA on CIFAR-100-C, against 6.89 for Tent and 6.54 for SAR, so a weak row for EATA is in line with the published result.
+
+\paragraph{Choosing among several adapters.} MORPHEUS chooses one of several methods. We therefore also compared rules that choose one of the frozen model, Tent, EATA and SAR in each cell (Tables~\ref{tab:c100-choice} and~\ref{tab:c100-choice-m2}). The two MORPHEUS-style rules with geometry features chose a harmful update in 327 and 319 of 4,800 cells on ResNet-18, with a regret of 0.55 and 0.63 points against the best choice, and in 152 and 213 cells on VGG-16, with a regret of 0.57 and 0.61. Taking the largest prediction of the regressor of KGA, if it is above zero, chose a harmful update in 203 and 192 cells with a regret of 0.30 and 0.23. This last rule is ours, but it is not KGA: it has no interval.
+
+\paragraph{POEM as an adapter.} POEM protects a running adaptation; it does not judge a finished candidate. We ran our implementation of POEM for one pass over the same conditions (Tables~\ref{tab:c100-poem} and~\ref{tab:c100-poem-m2}). POEM starts its updates only after 100 samples. The streams with batches of 16 and 8 hold 64 and 32 images, so POEM makes no step in 3,600 of the 4,800 conditions. In those conditions only the batch statistics change, and they do not test the method. The fair comparison is on the 1,200 conditions with batches of 200. There POEM alone harmed the accuracy in 349 conditions on ResNet-18 and in 363 on VGG-16. A gate of KGA fitted on the POEM cells accepted 776 and 783 of the 1,200 updates and 2 and 4 of the harmful ones. Its mean accuracy gain over the frozen model was 12.73 and 11.20 points, against 11.77 and 10.44 for POEM always applied. So the protection of POEM and the gate of KGA do different work, and the gate still removes harmful updates of a protected adapter. A POEM-style rule that replays the stream, which is not the published method, harmed 4,263 of 4,800 cells on ResNet-18 (Table~\ref{tab:c100-poem-replay}).
+
+\paragraph{Long streams.} The setting of POEM is a long stream. We ran streams of 8,000 images with batches of 16 on ResNet-18, for all 15 types at severities 1 and 5 and for clean images, with five stream seeds. The gate takes no part here (Tables~\ref{tab:c100-long}, \ref{tab:c100-long-rates-poem} and~\ref{tab:c100-long-rates-other}). The learning rate 0.001 was fixed in advance as the main row. At this rate POEM with its full loss lost accuracy on all 75 streams of each severity ($-26.90$ points at severity~5). This row is no fair test of POEM: in the plots of its own paper POEM fails at 0.001, and its best rates there are 0.0001 and 0.00001, read by eye. At the rates 0.00001 and 0.00005 POEM harmed none of the 75 streams of severity~5 and gained 20.75 and 20.97 points online, more than Tent, EATA and SAR at 0.001 (17.98, 18.74 and 19.40). At the rate 0.0005 SAR gained 21.56 and Tent 20.96 points (Table~\ref{tab:c100-long-rates-other}). At 0.0005 and above POEM lost accuracy on nearly all streams. The basic loss of POEM was stable from 0.00001 to 0.001. Tent and SAR also failed at the largest rate, 0.005. No rate was picked on the results. With batches of 4 and the rate 0.001, on one stream seed, Tent and POEM lost accuracy on all streams and SAR on most of them (Table~\ref{tab:c100-long-b4}).
+
+On the long streams of severity~5 a MORPHEUS-style rule chose among six actions (Table~\ref{tab:c100-long-morpheus}). Its regret against the best action was 1.33 to 1.48 points, above that of always using SAR (0.87). The TTA/ALine-style estimate with six models that differ in the learning rate had an error of 0.4 to 9.6 points at severity~5 and gave the right sign of the gain in 49\% to 100\% of the streams (Table~\ref{tab:c100-long-aline}). On iid cells of severity~5, which are closer to its published setting, its own rule made at most 3 false adaptations of 900 cells but had a regret of 4.7 to 8.3 points, because it adapted in only 373 to 592 cells (Tables~\ref{tab:c100-aline-iid} and~\ref{tab:c100-aline-iid-m2}).
+
+\paragraph{Clean streams.} On clean test images every candidate lost accuracy in all 80 settings on both models (Tables~\ref{tab:c100-clean} and~\ref{tab:c100-clean-m2}). The mean loss was 3.7 to 12.5 points on ResNet-18 and 3.7 to 8.4 on VGG-16. On the long clean streams all methods lost online accuracy on all five streams. Adapting without a shift has a cost on this benchmark.
+
+\input{c100/tab_published_unseen_m1}
+
+\input{c100/tab_published_represented_m1}
+
+\input{c100/tab_published_unseen_m2}
+
+\input{c100/tab_published_represented_m2}
+
+\begin{table}[!ht]\centering\small
+\caption{CIFAR-100-C: number of comparisons with each reading, for the published scores against KGA. ``Main'' and ``second'' are the main forms of the published scores and their other forms. The designs with the words ``favours the gate'' and ``sensitivity'' are checks. The full tables of the rows that are not shown in this section are in the output of the analysis in the repository.}\label{tab:c100-counts}
+\chfit{tab_counts}
+\end{table}
+
+\begin{table}[!ht]\centering\small
+\caption{CIFAR-100-C, ResNet-18: rules that choose one of the frozen model, Tent, EATA and SAR in each cell. Harmed: an adapted model was chosen and is not better than the frozen one. Regret against the best of the four, in percentage points, with a 95\% interval over the types.}\label{tab:c100-choice}
+\input{c100/tab_choice_m1}
+\end{table}
+
+\begin{table}[!ht]\centering\small
+\caption{CIFAR-100-C, VGG-16: rules that choose one of the frozen model, Tent, EATA and SAR in each cell. Layout as in Table~\ref{tab:c100-choice}.}\label{tab:c100-choice-m2}
+\input{c100/tab_choice_m2}
+\end{table}
+
+\begin{table}[!ht]\centering\small
+\caption{CIFAR-100-C, ResNet-18: POEM (our implementation), one pass over four batches, next to the other candidates and to KGA fitted on each candidate. ``Conditions with a step'' are those with batches of 200; with batches of 16 and 8 POEM makes no step. Harmed: the update was used and brought no benefit.}\label{tab:c100-poem}
+\chtab{tab_poem_grid_m1}
+\end{table}
+
+\begin{table}[!ht]\centering\small
+\caption{CIFAR-100-C, VGG-16: POEM (our implementation), one pass over four batches. Layout as in Table~\ref{tab:c100-poem}.}\label{tab:c100-poem-m2}
+\chtab{tab_poem_grid_m2}
+\end{table}
+
+\begin{table}[!ht]\centering\small
+\caption{CIFAR-100-C, ResNet-18: a POEM-style rule that replays the stream (not the published method), next to the candidates and to KGA.}\label{tab:c100-poem-replay}
+\chfit{tab_poem_replay_m1}
+\end{table}
+
+\begin{table}[!ht]\centering\small
+\caption{CIFAR-100-C, ResNet-18, long streams of 8,000 images, learning rate 0.001, batches of 16. Online: the stream images, each predicted before the update on its batch. Pool: 2,000 other images after the stream has ended. Harmed: change at or below zero. Changes in percentage points with 95\% intervals over the types; for the five clean streams no interval is given. The gate takes no part. The row of POEM at this rate is no fair test of POEM (see text).}\label{tab:c100-long}
+\chfit{tab_long_m1}
+\end{table}
+
+\begin{table}[!ht]\centering\scriptsize
+\caption{CIFAR-100-C, ResNet-18, long streams: POEM with its full loss and with its basic loss at the six learning rates. Layout as in Table~\ref{tab:c100-long}.}\label{tab:c100-long-rates-poem}
+\chfit{tab_long_rates_poem_m1}
+\end{table}
+
+\clearpage
+\input{c100/tab_long_rates_other_m1}
+
+\begin{table}[!ht]\centering\small
+\caption{CIFAR-100-C, ResNet-18, long streams with batches of 4, stream seed 0. Layout as in Table~\ref{tab:c100-long}.}\label{tab:c100-long-b4}
+\chfit{tab_long_batch4_m1}
+\end{table}
+
+\begin{table}[!ht]\centering\small
+\caption{CIFAR-100-C, ResNet-18, long streams of severity 5: a MORPHEUS-style rule that chooses among six actions. All actions use the rate 0.001, so the action POEM needs the same caution as in Table~\ref{tab:c100-long}.}\label{tab:c100-long-morpheus}
+\chfit{tab_long_morpheus_m1}
+\end{table}
+
+\clearpage
+\input{c100/tab_long_aline_m1}
+
+\begin{table}[!ht]\centering\small
+\caption{CIFAR-100-C, ResNet-18: the TTA/ALine-style rule on iid cells of severity 5, with its own rule. H12 and H32 are two sets of adapted models. Errors of the estimated accuracy in percentage points.}\label{tab:c100-aline-iid}
+\chfit{tab_aline_iid_m1}
+\end{table}
+
+\begin{table}[!ht]\centering\small
+\caption{CIFAR-100-C, VGG-16: the TTA/ALine-style rule on iid cells of severity 5. Layout as in Table~\ref{tab:c100-aline-iid}.}\label{tab:c100-aline-iid-m2}
+\chfit{tab_aline_iid_m2}
+\end{table}
+
+\begin{table}[!ht]\centering\small
+\caption{CIFAR-100-C, ResNet-18: adapting on clean streams. Harmed: settings in which the adapted model was not better than the frozen one.}\label{tab:c100-clean}
+\chfit{tab_clean_m1}
+\end{table}
+
+\begin{table}[!ht]\centering\small
+\caption{CIFAR-100-C, VGG-16: adapting on clean streams. Layout as in Table~\ref{tab:c100-clean}.}\label{tab:c100-clean-m2}
+\chfit{tab_clean_m2}
+\end{table}
+
+\subsection{Cost}\label{sec:c100-cost}
+
+This subsection was added after the results were read. It is a description from the times that the run stored, and it belongs to no criterion of the plan. Each cell of the grid was timed as one unit: the adaptation, the prediction of the 2,000 pool images with the adapted model, and the 11 features of the gate. This is the time of one decision of KGA without the prediction of the regressor, which takes less than a millisecond (Section~\ref{sec:add-compute}). Table~\ref{tab:c100-cost} gives the medians over the cells of the run, next to the time of one pass of the frozen model over the pool.
+
+\begin{table}[!ht]\centering\small
+\caption{CIFAR-100-C: seconds for one cell with the gate (adaptation, prediction of 2,000 images with the adapted model, and the 11 features), by source model, batch size and adaptation strength. Medians over 600 cells (batches of 200) or 900 cells (batches of 16 and 8) of the run. Frozen pass: seconds for one prediction of the 2,000 images with the frozen model, from a short measurement on the same machine. Ratio: cell divided by frozen pass. Hardware: one NVIDIA RTX PRO 6000 graphics card; PyTorch 2.14.1.}\label{tab:c100-cost}
+\chfit{tab_cost_c100}
+\end{table}
+
+A cell with the gate took 0.19 to 6.32 seconds, which is 5 to 88 times one pass of the frozen model. With 50 passes over the stream the adaptation makes up most of this time. With 10 passes and batches of 16 or 8 images its share is smaller, as on CIFAR-10-C (Table~\ref{tab:cost}). The run did not time the adaptation on its own; this follows from comparing the cells of Table~\ref{tab:c100-cost}. KGA saves no adaptation time, because the gate decides after the update is computed. The simpler rules and the accuracy estimators of Section~\ref{sec:c100-published} use the same adapted model and the same predictions, so their time for one decision is the same up to the features. Three compared methods need more. AETTA needs extra dropout passes; one estimate took 0.83 seconds on ResNet-18 and 0.38 on VGG-16, and its rule needs one estimate for the frozen model and one for the adapted model. The TTA/ALine-style rule needs a set of adapted models for each decision. The MORPHEUS-style rule needs features of the frozen model on the stream and the pool, and it adapts only after an \ADAPT{} decision.
+
+\paragraph{Compute next to outcome.} Table~\ref{tab:c100-cost-outcome} puts the work that each rule needs for one decision next to what the rule achieved, so that rules can be compared at equal compute. The point rule, the margins and seven rules built on published scores need the same work as KGA: one adaptation, the prediction of the pool and the features. With this work KGA made 7 false adaptations in 14,400 cells on ResNet-18 and 25 on VGG-16. Only the constant margin of 5 points made fewer (0 and 2), at 2.6 and 3.6 times the regret of KGA. The rules tuned for few false adaptations made 30 to 53. Among them the rule on confidence optimal transport had lower regret than KGA on both models (0.118 against 0.144 points, and 0.049 against 0.102), with 33 and 30 false adaptations. So among the rules of this table that need equal or less compute, none had both fewer false adaptations and lower regret than KGA on either model. One rule outside the table did on VGG-16: the COT score cut at KGA's own number of \ADAPT{} decisions made 0, 2 and 1 false adaptations against 7, 14 and 4, at a regret of 0.108, 0.086 and 0.082 points against 0.121, 0.095 and 0.088 (Table~\ref{tab:c100-published-rep-m2}). It takes that number from KGA, so it is no rule of its own. Always-adapt needs at most the same work and made 4,864 and 4,828 false adaptations. The MORPHEUS-style rule decides before the adaptation and saves the adaptation when it keeps the frozen model; it made 31 to 36 false adaptations. The AETTA rule needs 2.3 to 2.5 times the compute of KGA and made 34 and 31. The TTA/ALine-style rule needs about 40 times the compute for one decision, because it needs 32 adapted models and 11 training checkpoints; when all 32 conditions of a corruption type and severity are decided together, this work is shared.
+
+\begin{table}[!ht]\centering\small
+\caption{CIFAR-100-C: work for one decision and outcome, by rule, with the corruption types represented in calibration. Seconds: mean over Tent, EATA and SAR of the median time of a cell of the run; for the other rows the measured time of one pass of the frozen model, of one AETTA estimate and of the 32 cells of a corruption type and severity are added as the column ``Work for one decision'' says. $\times$ KGA: seconds divided by those of KGA. False ad.: false adaptations in the 14,400 cells of the three candidates. Regret: mean over the three candidates, in percentage points. Rules built on published scores use the threshold tuned for few false adaptations. This table was made after the results were read; it is a description.}\label{tab:c100-cost-outcome}
+\resizebox{\textwidth}{!}{{\setlength{\tabcolsep}{3pt}\input{c100/tab_cost_outcome_c100}}}
+\end{table}
+
+The cost of labels is the same for all rules with a fitted threshold. The gate of each candidate was fitted and calibrated on labeled cells of the same benchmark: 4,800 cells for each candidate and source model, each with 2,000 labeled images, used in cross-fitting. The tuned margins and the tuned thresholds of the published scores used the same labeled cells. The point rule and the constant margins need no labels for their threshold, but they use the predictor of KGA, which is fitted on labeled cells. Only rules that use neither this predictor nor a fitted threshold, such as the own rule of AETTA, need no labeled cells. Energy and latency under load were not measured.
+
+\paragraph{Complete runs and memory (CIFAR-10-C).} In a second measurement each policy was timed as its own complete run, from the unlabeled stream to the served predictions of the 2,000 pool images, on the machine, checkpoint, streams and settings of Section~\ref{sec:add-compute} (Table~\ref{tab:cost-e2e}). KGA runs the adapter, computes the features and the decision, and then predicts the pool with the model it serves. A fourth policy uses our implementation of the AETTA estimator: it runs the adapter, estimates the accuracy of the frozen and of the adapted model, and serves the model with the higher estimate. KGA took 1.02 to 2.28 times as long as always-adapt and 4.0 to 114 times as long as always freeze, which agrees with Table~\ref{tab:cost}. The AETTA rule took 1.2 to 6.9 times as long as KGA, because each of its two estimates needs many passes over the pool. KGA held 3.1~GiB of GPU memory at the end of a run, against 1.2 to 1.3~GiB for the other three policies; its features are computed on many images in one pass. In all 108 runs KGA chose \ADAPT{} and the AETTA rule chose the adapted model, so the time of a run that serves the frozen model was not measured here. Energy, latency under load and maintenance were not measured.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Seconds for one complete run of each policy, from the unlabeled stream to the served predictions of 2,000 images, and the GPU memory held at the end of a run. Entries are medians of six readings: three repeats on each of two conditions (Gaussian noise and fog at severity~5). For each entry the range of the readings is at most 12\% of the median. Hardware and software as in Table~\ref{tab:cost}; other programs were running on the machine during the measurement.}
+\label{tab:cost-e2e}
+\resizebox{\textwidth}{!}{\input{tab_end_to_end}}
+\end{table}
+
+\subsection{Limits}\label{sec:c100-limits}
+
+The run scores benchmark records after the fact and is not a deployment. It uses synthetic corruptions of one set of 10,000 test images; there is no natural shift. Section~\ref{sec:sepimg} scores the gate on test images whose labels it did not use. The benchmark was chosen by the authors, and the same kind of shift had given KGA its clearest results before. KGA was fitted again on labeled cells of this benchmark, about twice as many for a fold as on CIFAR-10-C; no fitted gate was moved between benchmarks, and a gate moved between the two source models lost its inclusion. The source models, candidates and compared methods are our implementations of the published definitions; the MORPHEUS-style and TTA/ALine-style rows describe these versions. The row of POEM at the learning rate 0.001 is no fair test of POEM. The plan was fixed in our own files and was not deposited publicly before the run; the upload record is that of our own storage account. The long streams and the replayed POEM-style rule were run on ResNet-18 only.
+\endgroup

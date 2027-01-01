@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\input{preamble}
+% Revision marking. Default: additions blue, deletions red and struck through.
+% "\def\revclean{1}" before \input gives the clean version.
+\usepackage[normalem]{ulem}
+\ifdefined\revclean
+  % \del prints nothing and drops the second of the two spaces around it.
+  \makeatletter\DeclareRobustCommand{\del}[1]{\@bsphack\@esphack}\makeatother
+  \newcommand{\rev}[1]{#1}\newcommand{\moved}[1]{}
+\else
+  \usepackage{lineno}\linenumbers
+  % Keep line numbers on the text lines that precede displayed equations (standard lineno patch for amsmath).
+  \newcommand*\patchAmsMathEnvironmentForLineno[1]{%
+    \expandafter\let\csname old#1\expandafter\endcsname\csname #1\endcsname
+    \expandafter\let\csname oldend#1\expandafter\endcsname\csname end#1\endcsname
+    \renewenvironment{#1}%
+      {\linenomath\csname old#1\endcsname}%
+      {\csname oldend#1\endcsname\endlinenomath}}%
+  \newcommand*\patchBothAmsMathEnvironmentsForLineno[1]{%
+    \patchAmsMathEnvironmentForLineno{#1}%
+    \patchAmsMathEnvironmentForLineno{#1*}}%
+  \AtBeginDocument{%
+    \patchBothAmsMathEnvironmentsForLineno{equation}%
+    \patchBothAmsMathEnvironmentsForLineno{align}%
+    \patchBothAmsMathEnvironmentsForLineno{flalign}%
+    \patchBothAmsMathEnvironmentsForLineno{alignat}%
+    \patchBothAmsMathEnvironmentsForLineno{gather}%
+    \patchBothAmsMathEnvironmentsForLineno{multline}%
+  }
+  \newcommand{\rev}[1]{{\color{blue}#1}}\newcommand{\del}[1]{{\color{red}\sout{#1}}}\newcommand{\moved}[1]{\par\noindent{\color{red}\itshape [#1]}\par}
+\fi
+% Place that still waits for a result. It prints in BOTH versions, so that an unfinished text is not submitted by mistake.
+\newcommand{\pendingnote}[1]{\textbf{[#1]}}
+
+% Separate counters per statement type, so that Theorem~1, Proposition~1, etc.
+% keep stable numbers that the Supplementary Material refers to by number.
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{K-Bound: An Exact Frontier for When Label-Free Test-Time Adaptation Is Knowable}}
+
+\author{%
+\begin{tabular}{c}
+Suboh Alkhushayni\textsuperscript{1,*},\quad Pratik Niroula\textsuperscript{2},\quad Du'a Al-zaleq\textsuperscript{3},\quad Ali Al-yousef\textsuperscript{1}\\[8pt]
+\begin{minipage}{0.92\textwidth}\small\centering
+\textsuperscript{1} Department of Information Systems, Faculty of Information Technology and Computer Sciences, Yarmouk University, Irbid 21163, Jordan; suboh.alkhushayni@yu.edu.jo; ali.yousef1@yu.edu.jo\\[3pt]
+\textsuperscript{2} Department of Computer Information Science, Minnesota State University, Mankato, MN 56001, USA; pratik.niroula@mnsu.edu\\[3pt]
+\textsuperscript{3} Department of Computer Engineering, Faculty of Engineering, Al-Balqa Applied University, Al-Salt 19117, Jordan; dua.alzaleq@bau.edu.jo\\[3pt]
+\textsuperscript{*} Correspondence: suboh.alkhushayni@yu.edu.jo
+\end{minipage}
+\end{tabular}
+}
+\date{}
+
+% CIFAR-100-C, both source models: rows of Table 6 and paragraphs of Section 8.3.
+\newcommand{\chrow}{CIFAR-100-C, 15 types, ResNet-18 & Tent, EATA, SAR & 2 / 2,379,\newline 3 / 3,063,\newline 2 / 2,977 & 0.15, 0.13, 0.15 & 2.93, 0.74, 0.95 & 9.78, 12.79, 12.55 & KGA below both fixed policies; all gaps resolved & Suppl.\ Table~S86 \\
+\addlinespace[0.5pt]
+Same grid, VGG-16 & Tent, EATA, SAR & 7 / 2,557,\newline 14 / 3,004,\newline 4 / 3,060 & 0.12, 0.09, 0.09 & 1.82, 0.82, 0.78 & 9.42, 11.00, 11.15 & KGA below both fixed policies; all gaps resolved & Suppl.\ Table~S87 \\
+\addlinespace[0.5pt]
+ResNet-18, radius from held-out types & Tent, EATA, SAR & 0 / 2,119,\newline 0 / 2,203,\newline 0 / 2,264 & 0.41, 1.09, 0.96 & 2.93, 0.74, 0.95 & 9.78, 12.79, 12.55 & Tent below always-adapt (resolved); EATA, SAR above (not resolved) & Suppl.\ Tables~S86, S89, S93 \\
+\addlinespace[0.5pt]
+VGG-16, radius from held-out types & Tent, EATA, SAR & 0 / 2,137,\newline 0 / 2,352,\newline 1 / 2,435 & 0.55, 0.69, 0.64 & 1.82, 0.82, 0.78 & 9.42, 11.00, 11.15 & Tent below always-adapt (resolved); EATA, SAR below (not resolved) & Suppl.\ Tables~S87, S90, S95 \\
+\addlinespace[0.5pt]}
+\newcommand{\chpar}{\paragraph{A second benchmark.} \rev{We ran the grid again on CIFAR-100-C, with 15 corruption types and two newly trained source models of different architectures, a ResNet-18 and a VGG-16, under a plan and eleven criteria fixed in advance according to our records (Supplementary Section~S30). KGA was fitted again on labeled cells of this benchmark for each model. Of 4,800 cells per candidate it made 2 (Tent), 3 (EATA) and 2 (SAR) false adaptations on the ResNet-18 and 7, 14 and 4 on the VGG-16; always-adapt made 1,377 to 2,088. The 14 for EATA are 0.29\% of the cells, above the limit of 0.25\% that we had fixed for ``almost no false adaptation'', so this criterion was replicated only in part for EATA. Of the eleven criteria, five were replicated for all three candidates on both models; Supplementary Table~S85 gives every verdict. KGA's regret was below both fixed policies for all three candidates on both models, with every gap resolved. So the earlier result that always-adapt had lower regret for SAR was not replicated here. Inclusion was 90--91\% with the types represented and 58--75\% on an unseen type. In an analysis added after the plan, the gate was fitted and calibrated on the labels of one half of the test images and scored on the other half: on unseen types inclusion and false adaptations hardly changed, and with the types represented inclusion was 0.8 to 2.4 points lower (Supplementary Section~S32). A radius from held-out types restored pooled inclusion to 89--90\%, with no false adaptation on the ResNet-18 and one, for SAR, on the VGG-16; for EATA and SAR the regret was then no longer below always-adapt with a resolved gap. A gate fitted on one of the two models and used on the other lost its inclusion (51--75\%, and 47--66\% when the scored type was unseen too) and made up to 161 false adaptations, so the gate must be calibrated on the model it is used with.}
+
+\rev{KGA is a margin rule (Section~\ref{sec:actionrule}), so we compared it with margins chosen in other ways on the same predictions. A margin tuned for regret on labeled cells had lower regret (0.03--0.04 against 0.09--0.15 percentage points) with 62 to 117 false adaptations. A margin tuned for few false adaptations made 13 to 21, at a regret of 0.06--0.17. By the reading rule fixed in advance, the calibrated interval showed no advantage over at least one of these two margins for every candidate on both models; one of the twelve comparisons favored KGA (EATA on the VGG-16, against the second margin). KGA is the better rule only if a harmful update counts more than about five to ten times a missed gain. Rules built on our implementations of TTA/ALine, MORPHEUS, AETTA and five accuracy estimators (ATC in two forms) mostly made more false adaptations than KGA. Of 153 comparisons per model with the types represented, 100 and 92 favored KGA and one and three the other rule, by the reading rule fixed in advance; on an unseen type 62 and 59 favored KGA and 23 and 16 the other rule (the remaining comparisons showed no resolved difference or a trade-off), with a tuned optimal-transport score \cite{r92} as the strongest competitor. POEM \cite{r14}, in our implementation, takes steps only in the 1,200 conditions with batches of 200. There it harmed accuracy in 349 and 363 conditions; a KGA gate on its updates accepted 2 and 4 harmful ones. On long streams at severity~5, POEM at its two smallest learning rates gained more than Tent, EATA and SAR at the rate 0.001 (SAR at 0.0005 gained slightly more), and it lost accuracy at the rate that we had fixed as the main row, a rate at which its own paper also shows it failing. On clean test images every candidate lowered accuracy in every setting.}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+\del{When test-time adaptation proposes an updated model, someone has to decide whether to serve it, usually with no target labels to check whether the update helped. We studied what such a decision can rest on. For binary classification we held every piece of label-free evidence fixed, declared an external bound $\beta$ on a disagreement-conditional calibration residual, and derived the complete set of population benefits consistent with the evidence (K-Bound, a knowability bound). It yields an exact rule: a strict adapt or freeze decision is sound precisely when the observable margin $|M|$ exceeds $\beta$. An evidence-fibre argument shows that nothing computed from the same observations can certify a smaller $\beta$, so the bound must come from labels, domain knowledge, or a stated transfer assumption. We also built Knowability-Guided Adaptation (KGA), which learns from labeled historical shifts to predict paired benefit and chooses adapt, freeze, or abstain from a calibrated interval. On CIFAR-10-C it reached lower regret than both fixed policies for Tent and EATA with zero observed false adaptations, but not for SAR; its nominal 90\% intervals covered only 50.5--60.7\% of held-out corruption outcomes, and on natural shifts it kept the frozen model. Reliable label-free routing will therefore need calibration that transfers across shift families.}
+
+\noindent
+\rev{Test-time adaptation updates a model without target labels and can lower accuracy; we study when accepting an update is safe. For binary classification, K-Bound fixes all label-free evidence and declares a bound $\beta \le \tfrac12$ on a hidden residual. Following the sign of the observable margin $M$ is sound throughout the declared class precisely when $|M| > \beta$; the same observations cannot certify a smaller $\beta$. Knowability-Guided Adaptation (KGA) predicts benefit from labeled historical shifts; a calibrated interval selects adapt, freeze or abstain. In retrospective studies calibrated on the scored corruption types, KGA made 0, 0 and 1 false adaptations per 2,160 CIFAR-10-C cells for Tent, EATA and SAR, and 2--14 per 4,800 CIFAR-100-C cells (two models); always-adapt in 10--44\%. KGA's regret was below both fixed policies in eight of nine cases (seven resolved), except SAR on CIFAR-10-C. The point rule and regret-tuned margins had lower regret but made 62--137 false adaptations. Pooled 90\% intervals contained 87--91\% of benefits for held-out stream settings and 37--75\% on unseen corruption types. A radius from held-out types restored 85--92\% with at most two false adaptations, at higher regret. On unseen ImageNet-R types (usual radius), 0--5\% of accepted updates brought no benefit (16--72\% of all); KGA kept 72--84\% of EATA's and SAR's gain.}
+\end{abstract}
+
+\noindent\textbf{Keywords:} test-time adaptation; partial identification; abstention; distribution shift; conformal calibration; selective decisions
+
+\input{sec1_intro}
+\input{sec2_related}
+\input{sec3_setup}
+\input{sec4_frontier}
+\input{sec5_audit}
+\input{sec6_kga}
+\input{sec7_protocols}
+\input{sec8_results}
+\input{sec9_limitations}
+\input{sec10_conclusion}
+\input{backmatter}
+
+\bibliographystyle{unsrt}
+{\footnotesize \bibliography{refs}}
+\end{document}

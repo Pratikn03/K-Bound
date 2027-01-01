@@ -1,0 +1,206 @@
+\begingroup\color{\revcolor}\captionsetup{font={small,color=\revcolor}}
+\section{Further Analyses on the Current Panels}\label{sec:further}
+
+Sections~\ref{sec:fur-necessity}--\ref{sec:fur-episode} rerun analyses that already existed in the project records on the panels used elsewhere in this document (the CIFAR-10-C records recomputed for this revision; Section~\ref{sec:repro}). The original scripts were first rerun on their original inputs. The necessity counts and all quantities that do not use a boosted-tree margin were reproduced exactly; boosted-tree quantities differed slightly between software environments. The same analyses were then applied to the current panels. The remaining subsections, from Section~\ref{sec:fur-controls} on, report later analyses, added after the primary results were known. Sections~\ref{sec:fur-controls}--\ref{sec:fur-stability} were run on macOS/arm64 with NumPy 2.3.5 and scikit-learn 1.9.0, not the pinned versions of the primary panel (NumPy 2.4.4 and scikit-learn 1.8.0); on the primary CIFAR-10-C design this changes each action count by at most three per candidate, although up to 8 individual cells receive another action (Section~\ref{sec:fur-stability}). With scikit-learn 1.9.0 KGA makes one false adaptation for EATA, where the primary panel has none. The point rule then makes 90, 69 and 139 false adaptations for Tent, EATA and SAR, against 90, 67 and 137. All of these analyses are retrospective and use opened records, so their rates are descriptive.
+
+\subsection{Is There an Empirical Analogue of the Non-Identifiable Configuration?}\label{sec:fur-necessity}
+
+The necessity part of Theorem~2 of the main text is proved by constructing two target laws with the same label-free evidence and opposite benefit signs. We searched the logged cells for an empirical analogue: conditions whose recorded features are not distinguished by a test but whose benefits have opposite signs. The evidence is the eleven label-free KGA features, of which nine are linearly independent. A \emph{law} is one condition of the grid, observed in ten replicates on CIFAR-10-C (five stream seeds and two repeats; 648 laws). Features were variance-stabilized and compared in the metric of the pooled within-law covariance, so that distance is measured in units of replicate noise. Two laws of the same adaptation method are called \emph{indistinguishable} when a Hotelling test on their mean evidence does not reject at the 5\% level. A benefit sign is called \emph{resolved} when the law's mean benefit differs from zero at the 5\% level and exceeds one accuracy point in magnitude.
+
+\begin{table}[t]
+\centering\small\color{\revcolor}
+\caption{Search for pairs of conditions with indistinguishable label-free evidence and opposite resolved benefit signs. The cell-level rows match individual runs no farther apart than same-law replicates of either run (95th percentile of their within-law distances); the null permutes benefits among cells of the same method. Retrospective.}
+\label{tab:fur-necessity}
+\begin{tabular}{lr}
+\toprule
+ & CIFAR-10-C \\
+\midrule
+Cells / laws & 6,480 / 648 \\
+Indistinguishable law pairs, same method & 1,446 \\
+\quad of which both signs resolved & 1,021 \\
+\quad of which opposite sign & 0 \\
+\midrule
+Matched cell pairs, both signs resolved & 250,604 \\
+\quad opposite sign & 1,489 (0.59\%) \\
+\quad expected under the permutation null & 14.7\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No such pair was found on CIFAR-10-C (Table~\ref{tab:fur-necessity}): no indistinguishable pair of laws with both signs resolved has opposite signs.
+
+Two limits apply to this search. First, among matched cells, opposite signs occur far less often than under the permutation null, about 25 times less on CIFAR-10-C, so on this grid the evidence is informative about the sign. Second, ``indistinguishable'' means not rejected with ten replicates per condition and with these eleven features; it is not equality of the full evidence law of Section~5 of the main text. The paired conditions also have different input laws and different adapted models, whereas the theorem fixes both.
+
+\subsection{A Budget Declared from Development Cells, Rerun}\label{sec:fur-proxy}
+
+Section~\ref{sec:withdrawn-proxy} withdraws an earlier attempt to declare a benefit-scale budget from development cells. Its sweep has been recovered and rerun. As in Section~\ref{sec:add-realgrid}, the superscript b marks quantities on the benefit scale, which are not the disagreement-conditional $M$, $\gamma$ and $\beta$ of the main text. The sweep defines the residual as $\gamma^{\mathrm{b}} = \Delta - M^{\mathrm{b}}$ for three label-free margins $M^{\mathrm{b}}$, each fitted in three ways (with the corruption type left out, with the stream seed left out, or on the development cells alone), and for KGA's stored prediction as a tenth margin. In every case it declares $\beta^{\mathrm{b}}$ as the 90th percentile of $|\gamma^{\mathrm{b}}|$ on the same 1,620 development cells, the mildest ones (severity~1 with mild adaptation). It scores the rule \ADAPT{} for $M^{\mathrm{b}} > \beta^{\mathrm{b}}$, \FREEZE{} for $M^{\mathrm{b}} < -\beta^{\mathrm{b}}$ on all 6,480 cells of CIFAR-10-C, or on the other 4,860 when the margin is fitted on the development cells alone.
+
+On the panel used by an earlier version of this analysis the recorded ranges were reproduced up to small differences between software environments: the declared budget was too small by a factor of 1.4 to 50.1 (49.9 in the rerun) relative to the smallest budget with no wrong commitment, 24.4--72.6\% of cells had a residual larger than the declared budget, and 0.37--16.59\% of commitments had the wrong sign. On the current panel the corresponding ranges are a factor of 1.3 to 6.6, 25.8--68.3\% and 0.32--16.58\%. The factors above 6.6 do not recur. The conclusion of Section~\ref{sec:withdrawn-proxy} is unchanged: a budget taken from the mildest cells of the same grid is violated on a quarter to two thirds of the scored cells, and this route is not used. Section~\ref{sec:fur-episode} shows that a budget from past cells drawn at random from the grid reaches its level. Section~\ref{sec:add-realgrid} differs in that its budget is the largest of five held-out-type percentiles, which is why it covered 93--97\% of cells and committed on fewer.
+
+\subsection{A Budget Estimated from Past Labeled Deployments}\label{sec:fur-episode}
+
+Theorem~3 of the main text rules out certifying, from the current deployment's unlabeled evidence, a bound tighter than the declared one uniformly over the declared class. It does not rule out estimating a budget from past deployments whose labels were eventually observed, which Section~5.5 of the main text names as one admissible source, if the requirement is weakened from every law in the evidence fibre to an average over deployments. The estimate is the split-conformal order statistic \cite{r65,r64} applied to residuals. The three propositions of this subsection are standard results written in the notation of this paper: split conformal prediction, Hoeffding's inequality and an integral-probability-metric bound. We claim no novelty for them, and they are not machine-checked.
+
+\paragraph{Setting.} Deployment $e$ has a target law, a model pair, a score, and hence a residual $\gamma_e$ and label-free observables $W_e$, which include its population margin $M_e$. Write $S_e = |\gamma_e|$. Deployments $1,\ldots,K$ are past ones and deployment $K+1$ is the current one. Probabilities are over the joint draw of all $K+1$ deployments and, where stated, of the label samples and any randomization.
+
+\begin{proposition}[Budget from labeled history]\label{prop:history}
+Let $0 < \alpha < 1$ and let the pairs $(W_e, \gamma_e)$, $e = 1,\ldots,K+1$, be exchangeable.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \emph{Residuals known.} Let $j = \lceil (1-\alpha)(K+1)\rceil$ and suppose $j \le K$, equivalently $K \ge 1/\alpha - 1$. Then $\bhat = S_{(j)}$, the $j$-th smallest of $S_1,\ldots,S_K$, satisfies $\PP(S_{K+1} \le \bhat) \ge 1-\alpha$.
+\item \emph{Residuals estimated from labels.} Let $0 < \delta < 1$. Suppose that, given all $K+1$ deployments, the label samples of the past deployments are independent of one another and give upper bounds $U_1,\ldots,U_K$ with $\PP(S_e > U_e \mid \text{deployments}) \le \delta$ for each $e \le K$. Let $j = \lceil (1-\alpha(1-\delta))(K+1)\rceil$ and suppose $j \le K$, equivalently $K \ge 1/(\alpha(1-\delta)) - 1$. Then $\bhat = U_{(j)}$ satisfies $\PP(S_{K+1} \le \bhat) \ge 1-\alpha$. In particular, if $\widehat\gamma_e$ is the mean of $n_e$ variables that are i.i.d.\ given the deployments, with mean $\gamma_e$ and values in an interval of length $r$, where $n_e$ is fixed given the deployments, one may take
+\[
+U_e = |\widehat\gamma_e| + r\sqrt{\frac{\ln(1/\delta)}{2n_e}} .
+\]
+No label from deployment $K+1$ is used.
+\item \emph{Decision.} In either case the rule that adapts if $M_{K+1} > \bhat$, freezes if $M_{K+1} < -\bhat$ and otherwise abstains satisfies
+\[
+\PP\big(\{\adapt,\ \Delta_{K+1} \le 0\} \cup \{\freeze,\ \Delta_{K+1} \ge 0\}\big) \le \alpha .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) If $S_{K+1} > S_{(j)}$, then at least $j$ of the $K+1$ scores are strictly smaller than $S_{K+1}$. In any list of $K+1$ numbers at most $K+1-j$ entries have at least $j$ entries strictly below them. By exchangeability the probability that the last entry is one of these is at most $(K+1-j)/(K+1) \le \alpha$. Ties are allowed. Finally, $j \le K$ holds exactly when $(1-\alpha)(K+1) \le K$, that is, when $\alpha(K+1) \ge 1$.
+
+(b) Put $a = K+1-j$, so that $1 \le a \le \alpha(1-\delta)(K+1)$. Given the deployments, the events $\{S_e \le U_e\}$, $e \le K$, are independent with probabilities $p_e \ge 1-\delta$. Thinning each with an independent coin of success probability $(1-\delta)/p_e$, and adding an independent coin for $e = K+1$, gives indicators $A_1,\ldots,A_{K+1}$ that are i.i.d.\ Bernoulli$(1-\delta)$ and independent of the deployments, with $S_e \le U_e$ whenever $A_e = 1$ and $e \le K$. Let $T$ be the event that at most $a-1$ indices $e \le K$ have $A_e = 1$ and $S_e \ge S_{K+1}$. If $S_{K+1} > U_{(j)}$, then at most $K-j = a-1$ of the $U_e$ are at least $S_{K+1}$, so $T$ occurs. The pairs $(S_e, A_e)$, $e \le K+1$, are exchangeable, and in any configuration at most $a$ indices $i$ with $A_i = 1$ have at most $a-1$ other indices $e$ with $A_e = 1$ and $S_e \ge S_i$. Hence $\PP(T, A_{K+1} = 1) \le a/(K+1)$. Since $T$ is independent of $A_{K+1}$, $\PP(T) \le a/((K+1)(1-\delta)) \le \alpha$. For the last claim, $|\gamma_e| > U_e$ forces a deviation of $\widehat\gamma_e$ in the one direction opposite to $\sign\gamma_e$, and Hoeffding's inequality bounds its probability by $\delta$.
+
+(c) If $S_{K+1} \le \bhat$ and $|M_{K+1}| > \bhat$, then $|M_{K+1}| > |\gamma_{K+1}|$, so $M_{K+1} + \gamma_{K+1}$ has the sign of $M_{K+1}$, and so has $\Delta_{K+1}$ by Lemma~2 of the main text. A wrong commitment therefore requires $S_{K+1} > \bhat$.
+\end{proof}
+
+The guarantee is an average over deployments. It does not place the current law in $\calC_{\bhat}$, so the rule is not sound in the sense of Definition~3 of the main text. It is also not conditional on the history, on the margin, or on having committed; the error rate among commitments can exceed $\alpha$. At $\alpha = 0.10$, part~(a) needs nine past deployments. With estimated residuals ten past deployments suffice for any $\delta \le 1/11$, but every budget is inflated by the label-noise radius. If each past margin $M_e$ is known, $\widehat\gamma_e$ needs only the correctness of $f_a$ on labeled disagreement examples ($r = 1$), and $\delta = 0.05$ with a radius of at most $0.05$ takes $n = 600$ such examples per deployment, or $2{,}397$ if the score mean is estimated on the same examples ($r = 2$). The labeled examples must be independent of the choice of $f_a$. With equal sample sizes the rule can never commit when $|M_{K+1}|$ is at most the label-noise radius.
+
+\begin{proposition}[Length of the history]\label{prop:history-length}
+Let $K \ge 1$ and $\alpha(K+1) < 1$, that is, $K < 1/\alpha - 1$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \emph{Unbounded scores.} Let $h(S_1,\ldots,S_K;U) \in [0,\infty]$, with $U$ independent randomization, satisfy $\PP(S_{K+1} \le h) \ge 1-\alpha$ for every i.i.d.\ law of nonnegative scores (in particular, this holds if it is valid for every exchangeable law). Then $h$ is infinite with positive probability for at least one history.
+\item \emph{Binary model.} Always $S_{K+1} \le \tfrac12 + |M_{K+1}|$. Here $W_e$ denotes population observables, that is, a function of the input marginal, the model pair and the score of deployment $e$ that determines $M_e$ and contains no sampled batch. Let $h$ be a nonrandomized budget computed from the past pairs $(W_e,\gamma_e)$ and from $W_{K+1}$, unaffected by the order of the past pairs, and suppose $\PP(S_{K+1} \le h) \ge 1-\alpha$ for every exchangeable law of deployments. Then $h \ge \tfrac12 + |M_{K+1}|$ for every history and every current $W_{K+1}$, and the frontier rule with budget $h$ always abstains. If $h$ may be randomized or may use the order, then for every set of $K$ past pairs and every $W_{K+1}$ the probability that $h < \tfrac12 + |M_{K+1}|$, taken over a uniformly random order of the past pairs and over the randomization, is at most $\alpha(K+1)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Suppose $h < \infty$ almost surely for every history. Fix $\epsilon \in (0,1)$ and an integer $N$. Choose $x_1 < x_2 < \cdots < x_N$ in turn: given $x_1,\ldots,x_i$, there are finitely many histories with entries among them, so some $x_{i+1} > x_i$ satisfies $\PP(h(s;U) \ge x_{i+1}) \le \epsilon$ for every such history $s$. Let the $K+1$ scores be i.i.d.\ uniform on $\{x_1,\ldots,x_N\}$. Whenever the last score exceeds all the others, the budget misses it with conditional probability at least $1-\epsilon$. Hence
+\[
+\alpha \ \ge\ (1-\epsilon)\,\frac1N\sum_{i=0}^{N-1}\Big(\frac iN\Big)^{K} \ \longrightarrow\ \frac{1-\epsilon}{K+1} \qquad (N \to \infty),
+\]
+and $\epsilon \to 0$ gives $\alpha(K+1) \ge 1$, a contradiction.
+
+(b) Since $\gamma = \abar - \tfrac12 - M$ with $\abar \in [0,1]$, we have $|\gamma| \le \tfrac12 + |M|$. Fix past pairs $(w_1,g_1),\ldots,(w_K,g_K)$ that deployments can attain and a current $w$ with margin $M(w)$, and set $R = \tfrac12 + |M(w)|$. By Lemma~1 of the main text there is a deployment with observables $w$ and $|\gamma| = R$ (take $\abar = 0$ if $M(w) \ge 0$ and $\abar = 1$ otherwise). Place these $K+1$ deployments in uniformly random order; the resulting law is exchangeable. With probability $1/(K+1)$ the added deployment is the current one, the past pairs are then in uniformly random order, and the budget misses exactly when $h < R$. So the probability of $h < R$ in this case is at most $\alpha(K+1) < 1$. If $h$ is nonrandomized and ignores the order, that probability is $0$ or $1$, hence $0$. Finally $|M(w)| < R \le h$, so the rule abstains.
+\end{proof}
+
+A sampled batch in $W_{K+1}$ can act as randomization, and then only the last statement of~(b), with the probability also taken over the batches, applies.
+
+The same statements hold on the benefit scale used in the rest of this subsection, where $\gamma^{\mathrm{b}} = \Delta - M^{\mathrm{b}}$ for a margin fitted on separate data, with $\tfrac12 + |M|$ replaced by $d + |M^{\mathrm{b}}|$, where $d$ is the disagreement rate and is taken to be one of the observables. On this scale part~(b) of Proposition~\ref{prop:history} applies with $r = 2$ and with $n_e$ counting all labeled examples of a deployment. In the analysis below $\Delta$ is the measured benefit of a cell, so part~(a) of Proposition~\ref{prop:history} applies directly and the coverage refers to measured, not population, benefit.
+
+We measured how far this goes on the recorded cells. Each split has three disjoint pools: one to fit the margin (either a linear regression of the benefit on four confidence, entropy and class-balance features, called the linear margin, or gradient-boosted regression trees, GBRT, on all eleven features), a labeled history, and a deployment pool whose labels are used only for scoring. The random splits use 2,430 cells to fit the margin, 2,430 as labeled history and 1,620 as deployments. With a random split the history and deployment pools are exchangeable, which is the positive control. Every other row of Table~\ref{tab:fur-episode} makes the deployment pool differ from the history in one factor of the grid.
+
+\begin{table}[t]
+\centering\small\color{\revcolor}
+\caption{Coverage (\%) of the benefit-scale residual by a budget estimated from labeled history, nominal 90\%. Entries are means over all scored cells, with the lowest and highest mean over the held-out levels of the factor in brackets (for the random split, over three random deployment sets). The brackets are ranges, not confidence intervals. Yield is the share of deployment cells on which the accuracy-scale rule then commits (GBRT margin). The last two columns use covariate-weighted conformal calibration with label-free weights, also for the GBRT margin. Retrospective.}
+\label{tab:fur-episode}
+\resizebox{\textwidth}{!}{\input{tab_n3}}
+\end{table}
+
+When history and deployment differed in nothing, in the stream seed, in the class-balance protocol or in batch size, average coverage on CIFAR-10-C was 87.5--90.5\%, although it was 81.9\% for the GBRT margin when the large-batch setting was held out. It fell when the deployment came from an unseen adaptation method (84.6--88.0\%), adaptation strength (74.0--82.1\%), corruption type (62.3--77.5\%) or corruption severity (31.8--49.8\%). The averages hide large differences between levels: with severity 5 held out coverage was 8.7\% and 10.6\% for the two margins, and with severity 1 held out 55.0\% and 89.0\%. Lost coverage can cost decisions. On random splits 1.1\% of the commitments with the linear margin and 0.1\% of those with the GBRT margin were wrong (138 of 12,943 and 20 of 15,817, summed over 15 splits that reuse cells). With a severity held out the shares were 19.0\% (3,727 of 19,614, mostly \FREEZE{} decisions, with a regret of 6.69 points) and 0.6\% (109 of 18,960). With an adaptation strength held out, 3.3\% of the commitments with the GBRT margin were wrong (641 of 19,573), all of them false \ADAPT{} decisions. On unseen corruption types the share with the GBRT margin stayed at 0.2\% (33 of 20,847) although coverage was lost. With fewer than nine histories the conformal rank gives no finite budget at this level, and by Proposition~\ref{prop:history-length} no nonrandomized rule that uses only population observables, ignores the order of the histories and is valid for every exchangeable law can return less than the trivial bound; with nine or more the mean coverage on exchangeable splits was 90--94\%.
+
+Two further observations bear on use. Covariate-weighted calibration raised coverage under the larger CIFAR-10-C shifts at the cost of commitments. On unseen severity, coverage was 100\% with no commitment at all. On unseen method and strength it was 90.2\% and 95.2\% with about a third fewer commitments, and regret rose from 0.2 to 4.8 and 4.1 points. On unseen corruption type it stayed below nominal, at 85.5\% on average and 46.8\% for defocus blur, while yield fell from 64.3\% to 24.0\%. And a label-free score of how separable the deployment evidence is from the history evidence was negatively correlated with realized coverage (Pearson $r = -0.42$ over 270 splits), so it can warn that the history is unrepresentative but cannot certify that it is representative.
+
+The pattern matches Table~13 of the main text. Exchangeability of the history with the deployment is sufficient for a budget, like KGA's radius, to be learned from labeled history at its nominal level. It is not necessary, and unlabeled data from the deployment cannot establish it.
+
+A declared relation between one labeled domain and the target is another possible source of a budget. The following bound uses the disagreement-conditional scale of the main text.
+
+\begin{proposition}[Budget from one labeled domain and a declared coupling]\label{prop:threeterm}
+Let a calibration law $P_{\mathrm{cal}}$ and the target law $P_T$ share the fixed binary predictors $f_0, f_a$ and score $s$, hence the region $D$, and let $D$ have positive mass under both. Let $\nu_{\mathrm{cal}}$ and $\nu_T$ be the input laws conditional on $D$, let $\eta_{\mathrm{cal}}, \eta_T : D \to [0,1]$ be the pointwise probabilities that $f_a$ is correct, with $\eta_{\mathrm{cal}}$ a fixed version defined on all of $D$, and put $u_{\mathrm{cal}} = \eta_{\mathrm{cal}} - s$. Let $\gamma_{\mathrm{cal}}$ and $\gamma_T$ be the residuals of the two laws. Let $\mathcal F$ be a class of uniformly bounded measurable functions on $D$ that contains $u_{\mathrm{cal}}$, and define
+\[
+\mathrm d_{\mathcal F}(\nu_{\mathrm{cal}},\nu_T) = \sup_{f \in \mathcal F}\Big|\int f\,d\nu_T - \int f\,d\nu_{\mathrm{cal}}\Big|, \qquad
+\rho = \Big|\int (\eta_T - \eta_{\mathrm{cal}})\,d\nu_T\Big| .
+\]
+Then
+\[
+|\gamma_T| \ \le\ |\gamma_{\mathrm{cal}}| + \mathrm d_{\mathcal F}(\nu_{\mathrm{cal}},\nu_T) + \rho .
+\]
+Consequently, if $\rho \le \bar\rho$ is declared, $P_T \in \calC_\beta$ with $\beta = |\gamma_{\mathrm{cal}}| + \mathrm d_{\mathcal F}(\nu_{\mathrm{cal}},\nu_T) + \bar\rho$. If $|\gamma_{\mathrm{cal}}|$ is replaced by $|\widehat\gamma_{\mathrm{cal}}| + r\sqrt{\ln(1/\delta)/(2n)}$, computed from $n$ labels of the calibration law as in Proposition~\ref{prop:history}(b), membership holds with probability at least $1-\delta$ over those labels.
+\end{proposition}
+
+\begin{proof}
+Since $\gamma_T = \int(\eta_T - s)\,d\nu_T$ and $\gamma_{\mathrm{cal}} = \int u_{\mathrm{cal}}\,d\nu_{\mathrm{cal}}$,
+\[
+\gamma_T = \gamma_{\mathrm{cal}} + \Big(\int u_{\mathrm{cal}}\,d\nu_T - \int u_{\mathrm{cal}}\,d\nu_{\mathrm{cal}}\Big) + \int(\eta_T-\eta_{\mathrm{cal}})\,d\nu_T .
+\]
+The bracket is at most $\mathrm d_{\mathcal F}$ in absolute value because $u_{\mathrm{cal}} \in \mathcal F$, and the last term has absolute value $\rho$. The last claim is the one-sided Hoeffding step of Proposition~\ref{prop:history}(b).
+\end{proof}
+
+The decomposition has the form of domain-adaptation bounds \cite{r20}. Only the middle term is free of labels, and only once $\mathcal F$ has been declared; it is a population quantity. No estimator for it is given here; Proposition~\ref{prop:passa-t4-smooth} gives one for functions that are Lipschitz in a one-dimensional representation. For the class of all measurable functions with values in $[-1,1]$ it equals twice the total variation distance between $\nu_{\mathrm{cal}}$ and $\nu_T$; smaller classes give smaller values but assume more about $u_{\mathrm{cal}}$. Both laws are conditional on $D$: closeness of the full input laws does not suffice when $D$ is rare. The last term cannot be checked without target labels. By Lemma~1 of the main text, the same label-free evidence is compatible with every value of $\int\eta_T\,d\nu_T$ in $[0,1]$, so the largest $\rho$ it allows is $\max\{c,1-c\} \ge \tfrac12$ with $c = \int\eta_{\mathrm{cal}}\,d\nu_T$. The proposition restates the declaration of $\beta$ as a declaration of $\mathcal F$ and $\bar\rho$; it does not remove it.
+
+\subsection{Is the Benefit Predictor's Signal Real? Two Negative Controls}\label{sec:fur-controls}
+
+On CIFAR-10-C the benefit predictor is very accurate ($R^2$ above 0.99 on scored cells), which invites the question of whether the procedure could produce confident decisions from uninformative inputs. Two controls on the primary design (per-seed fits, random cell folds, the primary regressor settings) answer it. Random cell folds are not group-disjoint: the repeat of a scored condition can be in the fitting or calibration set; Section~\ref{sec:add-coverage} shows that group-disjoint folds change inclusion by at most 1.2 points in any matched configuration. In the first, the measured benefits of the fitting and calibration cells were permuted within candidate and stream seed, so that the features carry no information about them; scored cells keep their true benefit. In the second, the eleven features were replaced by independent standard normal noise, or kept and extended by eleven noise columns. Each control was repeated with ten seeds, and Table~\ref{tab:fur-controls} reports means. According to our own records, the designs were written into the scripts before the first run and were not changed.
+
+\begin{table}[t]
+\centering\small\color{\revcolor}
+\caption{Negative controls on the primary CIFAR-10-C design (2,160 cells per candidate; control rows are means over ten seeds). $R^2$ is computed on scored cells against their true benefit. Wrong counts wrong-direction decisions. Regret is in percentage points; always-freeze has regret 12.41, 13.14 and 14.05 for Tent, EATA and SAR. Retrospective.}
+\label{tab:fur-controls}
+\resizebox{\textwidth}{!}{\input{tab_n4}}
+\end{table}
+
+With permuted benefits or noise features the predictor has no skill ($R^2$ between $-0.19$ and $-0.16$), the calibrated radius widens from about 0.02 to about 0.28, and the gate abstains on about 97\% of cells, so its regret is close to that of always-freeze (0.3--0.6 points lower). The calibration step therefore does what it should when the predictor is uninformative: inclusion stays near 90\% and commitments nearly vanish. They do not vanish entirely. The gate still issued \ADAPT{} on 2--3\% of cells, and 12--38\% of those decisions were wrong, against shares of non-beneficial cells of 33.3\%, 25.7\% and 10.4\% for Tent, EATA and SAR. These commitments are therefore no better than uninformed choices. Adding eleven irrelevant columns to the real features changed little: the radius grew by 2--3\%, mean \ADAPT{} and \FREEZE{} counts changed by at most 16 cells and mean abstentions rose by 2 to 16 of 2,160 (at most 22 cells in any count in a single seed). No run had more than two wrong decisions, against one for Tent, two for EATA and one for SAR with the recorded features.
+
+\subsection{Held-Out Corruption Severity}\label{sec:fur-severity}
+
+Section~\ref{sec:add-family} holds out corruption types. This control holds out a severity level instead, with the same settings: the scored severity is absent from fitting and from calibration. The CIFAR-10-C grid has two levels (1 and 5), so each is scored by a model built on the other alone, which is extrapolation in both directions.
+
+\begin{table}[t]
+\centering\small\color{\revcolor}
+\caption{Held-out corruption severity (nominal 90\% intervals). Each severity level is scored by a predictor and radius that never saw it. Inclusion intervals are 95\% percentile intervals from 2,000 resamples of semantic groups. A/F are \ADAPT{} and \FREEZE{} counts. CIFAR-10-C rows have 1,080 cells per level. Retrospective.}
+\label{tab:fur-severity}
+\resizebox{\textwidth}{!}{\input{tab_n5}}
+\end{table}
+
+Calibration did not transfer across severity (Table~\ref{tab:fur-severity}). Pooled inclusion on CIFAR-10-C was 51.7\%, 46.2\% and 9.0\% for Tent, EATA and SAR, lower than with corruption types held out (61.5\%, 53.8\% and 48.8\% in the stored run of Table~\ref{tab:add-family}). When severity 5 was held out, the models under-predicted the benefit by about 0.20 and inclusion fell to 4--12\%, but the sign was usually still right, and six decisions were wrong. When severity 1 was held out, the consequence was different for SAR: a model that had seen only severity 5, where SAR helps on every one of the 1,080 cells, issued \ADAPT{} on all 1,080 severity-1 cells, and 224 of them (20.7\%, 95\% interval 15.9--25.6\%) were not beneficial. The gate did not abstain once.
+
+These are results for one development split. Over 30 other splits, pooled CIFAR-10-C inclusion was 45.8--53.4\%, 26.3--49.0\% and 3.8--9.1\% for Tent, EATA and SAR, and the tabulated 9.0\% for SAR lies near the upper end of its range. SAR adapted on all severity-1 cells every time, EATA made 168--495 false adaptations at severity 1 in three of the 30, and Tent made 1--32 wrong decisions at severity 5. With the pinned library versions the CIFAR-10-C error counts of Table~\ref{tab:fur-severity} are unchanged and one action count differs (Tent, 1,130 instead of 1,128 \ADAPT{} decisions).
+
+SAR's 9.0\% is the lowest pooled inclusion of KGA intervals in the stored runs of this paper. The result also limits what Section~\ref{sec:add-family} shows. There, wrong decisions stayed rare after coverage failed because the missed benefits were large. That protection is a property of the cells and not of the method. On severity-1 SAR cells the mean benefit is small (0.016), and one decision in five was wrong. Section~\ref{sec:fur-heldout-more} tests whether development cells of the missing severity from other corruption types repair the gate; they do so only in part.
+
+\subsection{Calibration Across Every Factor of the Grid}\label{sec:fur-factors}
+
+The procedure of Sections~\ref{sec:add-family} and~\ref{sec:fur-severity} is applied here to every factor of the grid: one level of one factor is absent from fitting and calibration and is then scored. Every condition recurs in every stream seed and replicate, so for these two factors the condition group of the scored cell (the semantic group of Section~\ref{sec:add-coverage}) is also removed. Reference rows hold out random condition groups only. The last columns repeat each analysis over 30 other splits of the development cells into fitting, tuning and calibration roles.
+
+\begin{table}[t]
+\centering\small\color{\revcolor}
+\caption{KGA with one level of each CIFAR-10-C factor held out (2,160 cells per candidate, pooled over levels; nominal 90\% intervals). Brackets are 95\% percentile intervals from 2,000 resamples of condition groups with fitted models and radii held fixed. ``Strict'' means that the scored condition group is also absent from fitting and calibration. Inclusion over splits is the lowest and highest value over 30 other development splits. $^{\dagger}$The range of the reference row comes from the ten stored fold assignments and can differ slightly from Table~\ref{tab:add-coverage}, which uses version 1.8.0. Values were computed with scikit-learn 1.9.0: SAR with the corruption type held out is 49.2\% here and 48.8\% in Table~12 of the main text, which uses version 1.8.0. One source checkpoint. Retrospective.}
+\label{tab:fur-factors-cifar}
+\resizebox{\textwidth}{!}{\input{tab_n6}}
+\end{table}
+
+The severity rows reproduce Table~\ref{tab:fur-severity} exactly. The corruption-type rows agree with Table~\ref{tab:add-family}, which was made with scikit-learn 1.8.0, up to four cells for Tent and one cell for EATA. For SAR one type differs, JPEG compression, where inclusion is 43.9\% here and 41.4\% there. The boosted trees leave ties between equally good splits. Over 100 seeds that only break these ties the value for SAR on Gaussian noise (20.8\% in both runs) ranged from 16.9\% to 49.2\%; it is far below 90\% in every case.
+
+On CIFAR-10-C, inclusion was 88.1--91.1\% when the stream seed, replicate or class-balance protocol was new, which this design cannot distinguish from the reference (Table~\ref{tab:fur-factors-cifar}). For a new batch regime it was 86.9--91.2\%, but with the large-batch level held out it was 73.9\% for Tent and 70.7\% for EATA. It was far below nominal for a new corruption type or severity for all three candidates, and for a new adaptation strength for Tent (35.1\%) and EATA (67.0\%) but not SAR (89.3\%). Wrong decisions were concentrated in a few levels and did not follow inclusion. With severity 1 held out, SAR adapted on all 1,080 cells and 224 were wrong. With aggressive updates held out, Tent had 6.9\% inclusion and 101 wrong decisions in 668 commitments.
+
+Several values depend too much on the split or on ties to be read as point values: SAR on Gaussian noise; the wrong decisions of Tent and EATA with aggressive updates held out (60--232 and 8--52 over splits); EATA with severity 1 held out (no wrong decision in the stored split and up to 495); Tent with severity 5 held out (5 and 1--32). One factor is held out at a time, so joint shifts are not covered. The bootstrap intervals do not include the choice of calibration cells.
+
+\subsection{Sensitivity of the Primary Results to the Regressor Seed and the Fold Assignment}\label{sec:fur-stability}
+
+The tabulated grid results use one regressor seed and one assignment of cells to cross-fitting folds. Table~\ref{tab:fur-seeds} refits the CIFAR-10-C primary design with ten other regressor seeds and, separately, ten other assignments. Table~\ref{tab:fur-folds} repeats the reference procedure on the three CIFAR-10-C panels under 100 other assignments, which change the score folds, the division into fitting and calibration cells, and the order of the fitting rows. All runs reuse the same cells, so the ranges are sensitivity ranges and not confidence intervals.
+
+\begin{table}[t]
+\centering\small\color{\revcolor}
+\caption{Primary CIFAR-10-C design under ten other regressor seeds and ten other fold assignments (2,160 cells per candidate; lowest to highest value). The tabulated run is not part of the ranges. It used scikit-learn 1.8.0, the ranges 1.9.0. A preset check of the script allows a difference of ten cells per action count between the versions. It was applied to 30 refits, the ten stored fold assignments for each candidate; two of them exceeded it, by up to four cells. Regret is in percentage points. One source checkpoint. Retrospective.}
+\label{tab:fur-seeds}
+\resizebox{\textwidth}{!}{\input{tab_n8}}
+\end{table}
+
+\begin{table}[p]
+\centering\small\color{\revcolor}
+\caption{The three CIFAR-10-C panels under other fold assignments of the reference procedure. Regret and differences are in percentage points; positive differences favour KGA. ``Copied cells'' have the same features and the same benefit as another cell of their stream seed; these panels have none. ``Stored'' is the tabulated run, with its percentile among the regrets of the other assignments (a high percentile is unfavourable to KGA). Ranges over assignments are not confidence intervals. The intervals in the lower part are for regret averaged over assignments: 95\% percentile bootstrap, 10,000 resamples of the 432 whole conditions pooled over stream seeds, and of the six corruption types. One source checkpoint. Retrospective.}
+\label{tab:fur-folds}
+\resizebox{\textwidth}{!}{\input{tab_n10}}
+\end{table}
+
+\paragraph{What holds in every run.} In the 20 refits of Table~\ref{tab:fur-seeds} no run had more than four wrong decisions in 2,160, and the order of KGA's regret against the fixed policies never changed. On CIFAR-10-C, KGA had lower regret than both fixed policies in all 100 assignments for Tent and EATA, and higher regret than always-adapt in all 100 for SAR. The averaged difference from always-adapt excludes zero under both resampling units for Tent (in favour of KGA) and SAR (against KGA). For EATA it excludes zero over conditions but not over the six corruption types. A Student $t$ interval over the six types also excludes zero for Tent but not for SAR (Section~\ref{sec:fur-few-clusters}). The point rule had lower mean regret and more false adaptations than KGA on all three panels.
+
+\paragraph{What does not.} The absence of false adaptations is a property of single assignments and not of a panel. On CIFAR-10-C, KGA made 0 to 3 false adaptations for Tent (none in 71\% of assignments), 0 to 2 for EATA (66\%) and 0 to 2 for SAR (88\%); mean inclusion was 90.4\% on all three CIFAR-10-C panels, that is, about 90\% and not at least 90\%.
+
+\paragraph{Held-out analyses.} The failures of Section~\ref{sec:fur-factors} for a new corruption type, a new severity and, for Tent and EATA, a new adaptation strength occurred in every one of the 30 splits on CIFAR-10-C, but their size varied. The wrong decisions, pooled over levels, were 1--37, 0--8 and 0--2 for Tent, EATA and SAR with the corruption type held out, 1--32, 1--499 and 224 in every split with severity held out, and 60--232, 8--52 and 0--3 with adaptation strength held out.
+
+Averaging over assignments was decided after the results were known, so the stored value and its percentile are always given with the average. The stored values are reproduced exactly only with the pinned library versions; with scikit-learn 1.9.0, used for the other assignments, all three panels differ in a few actions (at most 8 of 2,160 cells). The intervals rest on few dependent units, ignore shared fits and are not corrected for multiplicity.
+\endgroup

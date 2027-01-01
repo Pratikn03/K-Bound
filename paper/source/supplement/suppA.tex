@@ -1,0 +1,270 @@
+\section{A Rigorous Bridge from Cell Coverage to Population Coverage}\label{sec:bridge}
+
+The formal theory of K-Bound (Sections~4 and~5 of the main text) characterizes the exact population partial-identification frontier under a declared bound $\beta$ on the hidden disagreement-conditional residual $\gamma$. In contrast, the empirical gate KGA (Section~6 of the main text) predicts measured evaluation-cell benefit $\Dcell$ and constructs a prediction interval $[\Dhat - \varepsilon, \Dhat + \varepsilon]$. This section provides the rigorous mathematical bridge between these two formulations, corrects a common dimensional misconception, provides a formal counterexample to naive transfer, and establishes sufficient conditions under which an enlarged conformal interval provably covers population benefit $\Delta$.
+
+\subsection{Scale and Structural Differences Between Deductive and Inductive Bounds}
+
+It is tempting to conjecture that an empirical gate could directly enforce the population frontier by setting its empirical conformal radius equal to the population residual bound, $\varepsilon = \beta$. This conjecture is false: $\varepsilon$ and $\beta$ represent different mathematical objects living on different scales.
+
+Recall the exact disagreement-region reduction under binary 0/1 loss (Lemma~2 of the main text):
+\begin{equation}
+\Delta = 2d(M+\gamma), \qquad d = P_T(D) > 0,
+\end{equation}
+where $D = \{x : f_0(x) \ne f_a(x)\}$ is the disagreement region, $M = \E[s(X)\mid D] - \tfrac12 \in [-\tfrac12,\tfrac12]$ is the observable disagreement margin, and $\gamma = \E[\eta_a(X) - s(X) \mid D]$ is the hidden calibration residual. Under the externally declared residual class $\calC_\beta = \{P_T : |\gamma(P_T)| \le \beta\}$, the feasible population benefit set satisfies
+\begin{equation}
+|\Delta - 2dM| = 2d|\gamma| \le 2d\beta .
+\end{equation}
+Consequently, the unclipped population-benefit envelope centered at $2dM$ has radius
+\begin{equation}
+r_{\text{pop}} = 2d\beta ,
+\end{equation}
+not $\beta$; the exact population benefit set $\Delta(\calC_\beta)$ in Theorem~2 of the main text includes clipping to $[-d,d]$: $\Delta(\calC_\beta) = 2d[\max(-\tfrac12, M-\beta), \min(\tfrac12, M+\beta)]$. Here $d = P_T(D) \in (0,1]$ is the disagreement probability, so the scaling factor $2d \in (0,2]$ is twice that probability. For example, with typical values $d = 0.20$, $M = 0.15$, and $\beta = 0.05$, the population-benefit interval is
+\[
+2(0.20)[0.15 - 0.05,\ 0.15 + 0.05] = 0.40[0.10, 0.20] = [0.04, 0.08].
+\]
+The interval center is $0.06$ and its half-width on the risk-reduction scale is $0.02$. The declared residual budget is $\beta = 0.05$, whereas the benefit-scale radius is $0.02$. Equating $\varepsilon$ and $\beta$ conflates two different targets: $\beta$ bounds the absolute target disagreement-conditional calibration residual $|\gamma|$, whereas $\varepsilon$ is a calibrated prediction-error radius for the declared empirical cell-benefit target. The audit floor in Theorem~3 of the main text rules out a uniformly tighter bound from the same label-free evidence over the declared class. It does not rule out a conservative bound or a tighter conclusion after adding justified information or restricting the class. KGA calibrates prediction error for measured cell benefit; this empirical radius does not estimate the population residual bound.
+
+\subsection{Counterexample: Perfect Cell Prediction Does Not Imply Population Coverage}
+
+We now prove that even an ideal empirical predictor with zero cell-prediction error ($\varepsilon = 0$) can fail to cover population benefit and can commit to false adaptation with substantial probability.
+
+\begin{proposition}[Failure of automatic cell-to-population transfer]\label{prop:counterexample}
+There exists a data-generating process, a fixed model pair $(f_0, f_a)$, and a benefit predictor $\Dhat$ such that $\PP(|\Dhat - \Dcell| = 0) = 1$ (perfect cell coverage with $\varepsilon = 0$), yet the cell gate selects \adapt{} with probability $0.45$ despite the true population benefit being strictly negative ($\Delta = -0.10$).
+\end{proposition}
+
+\begin{proof}
+Fix binary predictors $f_0(x) \equiv 0$ and $f_a(x) \equiv 1$. Let the target input space consist of two points, $\calX = \{a, b\}$, with input distribution
+\[
+\PP(X = a) = 0.45, \qquad \PP(X = b) = 0.55,
+\]
+and deterministic target labels $Y(a) = 1$ and $Y(b) = 0$. The zero-one population risks are
+\[
+R_T(f_0) = \PP(f_0(X) \ne Y) = \PP(X = a) = 0.45, \qquad
+R_T(f_a) = \PP(f_a(X) \ne Y) = \PP(X = b) = 0.55 .
+\]
+The true population benefit of candidate adaptation is strictly negative:
+\[
+\Delta = R_T(f_0) - R_T(f_a) = 0.45 - 0.55 = -0.10 < 0 .
+\]
+Now consider an evaluation cell consisting of a single independent target sample ($m = 1$). The measured cell benefit is
+\[
+\Dcell = \mathbf 1\{f_a(X) = Y\} - \mathbf 1\{f_0(X) = Y\} = \begin{cases} +1, & X = a, \\ -1, & X = b. \end{cases}
+\]
+Define the fixed label-free cell predictor $h(a) = +1$ and $h(b) = -1$. This predictor observes only the unlabeled input $X$ and achieves perfect prediction of the cell outcome:
+\[
+|\Dhat - \Dcell| = |h(X) - \Dcell| = 0 \quad \text{almost surely.}
+\]
+A conformal interval with radius $\varepsilon = 0$ achieves 100\% marginal coverage of $\Dcell$. However, whenever $X = a$ (which occurs with probability $0.45$), $h(a) - \varepsilon = +1 > 0$, triggering an \adapt{} decision. The probability of false adaptation is therefore
+\[
+\PP(g = \adapt, \Delta \le 0) = \PP(X = a) = 0.45 .
+\]
+Specializing this to residual notation with constant score $s(x) \equiv 1/2$, the disagreement region is $D = \{a, b\}$, $d = 1$, $M = 0$, and $\gamma = \E[\eta_a(X) - s(X) \mid D] = 0.45 - 0.50 = -0.05$. The tightest valid residual bound is $\beta = 0.05$, whereas the empirical cell-prediction radius is $\varepsilon = 0$. Thus $\varepsilon = 0 \ne 0.05 = \beta$.
+\end{proof}
+
+Proposition~\ref{prop:counterexample} demonstrates why empirical cell-level validity cannot be equated with population-level safety: a gate that accurately predicts small-batch or single-cell advantages can repeatedly commit to globally harmful adaptations.
+
+\subsection{Formal Protocol for Cell-to-Population Transfer}\label{sec:protocol-P}
+
+To rigorously bridge cell prediction to population benefit, we specify a formal statistical protocol:
+\begin{enumerate}[label=(P\arabic*),leftmargin=*]
+\item \textbf{Independent estimator fitting.} The benefit predictor $h$ and feature extractor $\phi$ are fitted on historical development episodes $\mathcal D_{\text{dev}}$ and frozen prior to calibration and deployment.
+\item \textbf{Representative episode exchangeability.} Conditional on the frozen development data $\mathcal D_{\text{dev}}$ (which determines the fitted predictor $h$ and feature representation $\phi$), the $N$ calibration episodes $(Z_1, B_1), \ldots, (Z_N, B_N)$ and the deployment episode $(Z_*, B_*)$ \rev{are exchangeable, with common marginal law $Q$ (the deployment meta-distribution)}. Each episode $e$ defines an environment $P_e$.
+\item \textbf{Pre-evaluation candidate isolation.} For each episode $e$, candidate $f_{a,e} = \calA(f_0, X_{e,\text{adapt}})$ is constructed from its unlabeled adaptation window, and its parameter and normalization states are strictly frozen prior to scoring.
+\item \textbf{Fresh evaluation sample.} Evaluation cell $e$ comprises $m$ fresh, conditionally i.i.d.\ draws $(X_{e,j}, Y_{e,j})_{j=1}^m \sim P_e$ that are independent of the adaptation data.
+\item \textbf{Matched risk metric.} The cell outcome is the sample paired accuracy difference $B_e = \Dcell_e = \frac1m\sum_{j=1}^m W_{e,j}$, where $W_{e,j} = \mathbf 1\{f_{a,e}(X_{e,j}) = Y_{e,j}\} - \mathbf 1\{f_0(X_{e,j}) = Y_{e,j}\} \in [-1,1]$, matching the population risk reduction $\Delta_e = R_{P_e}(f_0) - R_{P_e}(f_{a,e})$.
+\end{enumerate}
+
+\subsection{Theorem and Four-Step Proof of Population Risk Control}
+
+Under protocol (P1)--(P5), we prove that an enlarged decision interval achieves finite-sample population-benefit coverage and strict directional error control.
+
+\begin{theorem}[Finite-sample population benefit certificate]\label{thm:popcert}
+Under protocol (P1)--(P5), let $\alpha_{\text{cell}} \in (0,1)$ and $\delta \in (0,1)$ be predeclared error budgets such that $\alpha_{\text{cell}} + \delta < 1$. Let $N \ge 0$ and $m \ge 1$ be integers giving the calibration-episode count and evaluation sample size. Let $\varepsilon$ be the order-statistic split-conformal radius over $N$ calibration residuals:
+\begin{equation}\label{eq:S-rank}
+k = \lceil (N+1)(1-\alpha_{\text{cell}}) \rceil, \qquad
+\varepsilon = \begin{cases} r_{(k)}, & k \le N, \\ +\infty, & k > N. \end{cases}
+\end{equation}
+Define the finite-sample concentration radius
+\begin{equation}\label{eq:S-b}
+b(m,\delta) = \min\Big\{2,\ \sqrt{\tfrac{2\log(2/\delta)}{m}}\Big\}.
+\end{equation}
+Then for a new deployment episode $* \sim Q$, the compound interval $I_{\text{population}} = [\Dhat_* - (\varepsilon+b), \Dhat_* + (\varepsilon+b)]$ satisfies
+\begin{equation}
+\PP\big(\Delta_* \in I_{\text{population}}\big) \ge 1 - \alpha_{\text{cell}} - \delta .
+\end{equation}
+Furthermore, the three-way decision rule
+\begin{equation}
+g_* = \begin{cases}
+\adapt, & \Dhat_* - (\varepsilon+b) > 0, \\
+\freeze, & \Dhat_* + (\varepsilon+b) < 0, \\
+\abstain, & \text{otherwise,}
+\end{cases}
+\end{equation}
+controls the marginal probability of committing to an incorrect strict direction:
+\begin{equation}
+\PP\big(\{g_* = \adapt, \Delta_* \le 0\} \cup \{g_* = \freeze, \Delta_* \ge 0\}\big) \le \alpha_{\text{cell}} + \delta .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The proof proceeds in four discrete steps.
+
+\emph{Step 1: Conformal coverage of measured cell benefit.} By (P1) and (P2), the residuals $r_e = |h(Z_e) - B_e|$ for $e \in \{1,\ldots,N,*\}$ are exchangeable random variables conditional on the frozen development data $\mathcal D_{\text{dev}}$ (and hence conditional on $h$ and $\phi$). By standard split-conformal quantile properties \cite{r36}, the $k$-th order statistic guarantees marginal coverage $\PP(E_{\text{conf}}) \ge 1 - \alpha_{\text{cell}}$, where $E_{\text{conf}} = \{|h(Z_*) - B_*| \le \varepsilon\}$.
+
+\emph{Step 2: Hoeffding concentration of sample benefit to population benefit.} Conditioned on environment $P_*$ and the frozen model pair $(f_0, f_{a,*})$, the variables $W_{*,j} = \mathbf 1\{f_{a,*}(X_{*,j}) = Y_{*,j}\} - \mathbf 1\{f_0(X_{*,j}) = Y_{*,j}\}$ are independent and bounded in $[-1,1]$ with range $c = 1-(-1) = 2$. Their conditional expectation is the true population benefit: $\E[W_{*,j} \mid P_*, f_0, f_{a,*}] = R_{P_*}(f_0) - R_{P_*}(f_{a,*}) = \Delta_*$. By Hoeffding's inequality for the sample average $B_* = \frac1m\sum_{j=1}^m W_{*,j}$,
+\[
+\PP\big(|B_* - \Delta_*| > t \mid P_*, f_0, f_{a,*}\big) \le 2\exp\Big(-\frac{2m^2t^2}{m(2)^2}\Big) = 2\exp\Big(-\frac{mt^2}{2}\Big).
+\]
+Setting the right-hand side equal to $\delta$ yields $t = \sqrt{2\log(2/\delta)/m}$. Since $B_*$ and $\Delta_*$ both lie in $[-1,1]$, their difference cannot exceed 2. Hence, defining $b(m,\delta) = \min\{2, \sqrt{2\log(2/\delta)/m}\}$, we have unconditionally $\PP(E_{\text{conc}}) \ge 1-\delta$, where $E_{\text{conc}} = \{|B_* - \Delta_*| \le b(m,\delta)\}$.
+
+\emph{Step 3: Compound interval coverage.} On the intersection event $E_{\text{conf}} \cap E_{\text{conc}}$, the triangle inequality gives
+\[
+|h(Z_*) - \Delta_*| \le |h(Z_*) - B_*| + |B_* - \Delta_*| \le \varepsilon + b(m,\delta).
+\]
+Applying the union bound to the complements,
+\[
+\PP(\Delta_* \in I_{\text{population}}) \ge \PP(E_{\text{conf}} \cap E_{\text{conc}}) \ge 1 - \PP(E_{\text{conf}}^c) - \PP(E_{\text{conc}}^c) \ge 1 - \alpha_{\text{cell}} - \delta .
+\]
+This step requires no independence assumption between $E_{\text{conf}}$ and $E_{\text{conc}}$.
+
+\emph{Step 4: Strict directional error bound.} Suppose $g_* = \adapt$, which requires $h(Z_*) - (\varepsilon + b) > 0$. On the coverage event $\{\Delta_* \in I_{\text{population}}\}$, this implies $\Delta_* \ge h(Z_*) - (\varepsilon+b) > 0$. Therefore, a false adaptation ($g_* = \adapt$ and $\Delta_* \le 0$) can occur only on the complement event $\Delta_* \notin I_{\text{population}}$. Symmetrically, a false freeze ($g_* = \freeze$ and $\Delta_* \ge 0$) also requires $\Delta_* \notin I_{\text{population}}$. Since the actions \adapt{} and \freeze{} are mutually exclusive, the union of false commitments satisfies
+\[
+\{g_* = \adapt, \Delta_* \le 0\} \cup \{g_* = \freeze, \Delta_* \ge 0\} \subseteq \{\Delta_* \notin I_{\text{population}}\}.
+\]
+Taking probabilities yields the claimed bound $\le \alpha_{\text{cell}} + \delta$.
+\end{proof}
+
+\subsection{Sample Size and Abstention Under the Compound Bound}
+
+Theorem~\ref{thm:popcert} quantifies the additional sampling allowance required to transfer a valid cell interval to population benefit under its stated assumptions. It does not attribute the observed empirical abstentions to population uncertainty. For this transfer construction, the total interval half-width is $\varepsilon + b(m,\delta)$. Table~\ref{tab:hoeffding} computes the Hoeffding sampling radius $b(m,\delta)$ at confidence level $1 - \delta = 0.95$ across representative evaluation sample sizes $m$.
+
+\begin{table}[t]
+\centering\small
+\caption{Sampling error radius $b(m,\delta)$ for paired zero-one accuracy differences at $\delta = 0.05$ (95\% concentration confidence) across evaluation sample sizes $m$.}
+\label{tab:hoeffding}
+\begin{tabular}{rrr}
+\toprule
+Sample size $m$ & Hoeffding radius $b(m, \delta = 0.05)$ & Total radius ($\varepsilon = 0.015$) \\
+\midrule
+64 & \rev{0.3395} & \rev{0.3545} \\
+200 & 0.1921 & 0.2071 \\
+512 & 0.1200 & 0.1350 \\
+1,000 & 0.0859 & 0.1009 \\
+5,000 & 0.0384 & 0.0534 \\
+10,000 & 0.0272 & 0.0422 \\
+20,000 & 0.0192 & 0.0342 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As an illustrative scenario, consider an evaluation cell with $m = 512$ samples (a common benchmark batch size), a forecast benefit of $\Dhat = +0.04$ (\rev{a gain of 4 percentage points}), conformal prediction error $\varepsilon = 0.015$, and concentration risk budget $\delta = 0.05$. Here the Hoeffding radius is $b = 0.1200$, yielding a total half-width $\varepsilon + b = 0.1350$. Even with a positive point prediction, the population lower bound is
+\[
+\Dhat - (\varepsilon + b) = 0.04 - 0.1350 = -0.0950 < 0 .
+\]
+The interval spans zero, forcing the population decision rule to retain the frozen predictor and record \ABSTAIN. Holding the prediction $\Dhat = 0.04$ and cell radius $\varepsilon = 0.015$ fixed, certifying a positive population benefit requires $\Dhat - \varepsilon - b(m,\delta) > 0$, or
+\[
+0.04 - 0.015 - \sqrt{\frac{2\log(2/\delta)}{m}} > 0 \iff m > \frac{2\log(40)}{(0.025)^2} \approx 11{,}804.41 .
+\]
+Thus $m = 11{,}805$ is the smallest integer satisfying this specific condition. We emphasize that this is an illustrative calculation from this particular Hoeffding bound holding the prediction and cell radius fixed, not an experimental finding or a universal sample requirement for certifying a 4\% gain under other procedures or assumptions.
+
+This calculation illustrates the potential commitment cost of the proposed population interval. It does not identify the cause of abstention or freezing in the reported benchmarks, whose gates did not use this sampling correction. Establishing a necessary sample-size requirement would require a separate lower-bound argument. Furthermore, the empirical outcome on CCT-20 was not universal abstention, but conservative retention: KGA issued 44 \FREEZE{} decisions, 1 \ABSTAIN, and 0 \ADAPT. When evidence of positive benefit is insufficient, a prudent gate must retain the frozen baseline and record \ABSTAIN; \FREEZE{} specifically requires a supported negative interval, and uncertainty alone does not justify a directional freeze claim.
+
+\subsection{Alternative Route: Direct Empirical Sampling of the Population Frontier}\label{sec:sampled-frontier}
+
+For completeness, we formalize an alternative operationalization that directly samples the theoretical population frontier $|M| > \beta$ rather than training a learned benefit regressor $\Dhat = h(Z)$.
+
+\begin{proposition}[Sampled population frontier]\label{prop:sampled}
+Let $(f_0, f_a)$ be fixed binary predictors and let $s : \calX \to [0,1]$ be a fixed source-fitted score. For an integer $m \ge 0$, suppose target inputs $X_1, \ldots, X_m \sim \mu_T$ are drawn independently of one another and of the fitting data and randomness used to select this pair and score. Let $D_m = \{i \in \{1,\ldots,m\} : f_0(X_i) \ne f_a(X_i)\}$ be the observed disagreement indices with count $n_D = |D_m|$. If $n_D > 0$, define the empirical disagreement margin
+\begin{equation}
+\Mhat = \frac{1}{n_D}\sum_{i \in D_m} s(X_i) - \frac12 .
+\end{equation}
+For confidence level $1 - \alpha \in (0,1)$, define the margin concentration radius
+\begin{equation}
+r_M(n_D, \alpha) = \sqrt{\frac{\log(2/\alpha)}{2n_D}} .
+\end{equation}
+Under the declared residual class $\calC_\beta = \{P_T : |\gamma(P_T)| \le \beta\}$, the decision rule
+\begin{equation}
+g_{\text{margin}} = \begin{cases}
+\adapt, & \Mhat - r_M > \beta, \\
+\freeze, & \Mhat + r_M < -\beta, \\
+\abstain, & \text{otherwise (or if } n_D = 0),
+\end{cases}
+\end{equation}
+satisfies $\PP(g_{\text{margin}} = \adapt, \Delta \le 0) \le \alpha$ and $\PP(g_{\text{margin}} = \freeze, \Delta \ge 0) \le \alpha$.
+\end{proposition}
+
+\begin{proof}
+For each $k \ge 1$ with $\PP(n_D = k) > 0$, conditional on $n_D = k$, the disagreement samples in their original order are i.i.d.\ draws from $\mu_T \mid D$. Since $s(X) \in [0,1]$, Hoeffding's inequality for variables of range 1 gives
+\[
+\PP\big(|\Mhat - M| > r_M \,\big|\, n_D\big) \le 2\exp\Big(-\frac{2n_D^2 r_M^2}{n_D(1)^2}\Big) = 2\exp\big(-2n_D r_M^2\big) = \alpha .
+\]
+On the coverage event $|\Mhat - M| \le r_M$, the condition $\Mhat - r_M > \beta$ implies
+\[
+M \ge \Mhat - r_M > \beta \ge |\gamma| \ge -\gamma \implies M + \gamma > 0 .
+\]
+By the disagreement reduction (Lemma~2 of the main text), $\Delta = 2d(M+\gamma) > 0$. Thus, conditional on each positive count, a false adaptation requires $|\Mhat - M| > r_M$, which has probability at most $\alpha$. Averaging over the counts preserves the bound, since $n_D = 0$ always gives abstention. The freeze case is identical by symmetry.
+\end{proof}
+
+This direct route demonstrates the additive relationship between uncertainties:
+\[
+\text{decision threshold} = \underbrace{r_M(n_D,\alpha)}_{\text{finite-sample margin uncertainty}} + \underbrace{\beta}_{\text{structural calibration uncertainty}} .
+\]
+This rule controls sampling uncertainty in the observed margin while retaining the externally declared residual budget $\beta$ in Theorem~2 of the main text. It does not tighten the unresolved residual range on the same evidence fibre.
+
+\subsection{Explicit Implementation Boundaries and Operational Scope}\label{sec:scope}
+
+We distinguish three procedures and their evaluation scope.
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Empirical KGA ($\Dhat \pm \varepsilon$).} The cell-benefit prediction interval uses the residual construction specified for each study (Section~6.3 of the main text). Current primary CIFAR results and the 27-cell SAR \rev{check of Table~\ref{tab:sar27}} use Protocol~B's separate fitting, calibration, and scoring roles. Historical pooled leave-one-out analyses retain Protocol~A's outcome-dependence limitation; natural studies retain their separately documented data partitions. These are cell-benefit decisions, not population certificates.
+\item \textbf{Population extension ($\Dhat \pm (\varepsilon + b)$).} The compound decision interval incorporating finite-sample Hoeffding concentration $b(m,\delta)$ (Theorem~\ref{thm:popcert}). This procedure is exercised under controlled synthetic diagnostic simulations with exact ground truth (an observed 100\% empirical population-inclusion rate and zero wrong-direction commitments in the finite trials); it is not a population guarantee for the historical empirical benchmark tables, which evaluate transductive evaluation-cell benefit rather than independent population draws.
+\item \textbf{Sampled frontier gate ($\Mhat \pm r_M$ under external $\beta$).} The direct finite-sample operationalization of the knowability frontier (Proposition~\ref{prop:sampled}). This provides a formal alternative requiring an externally supplied residual bound $\beta$; \rev{Section~\ref{sec:add-frontier} illustrates it on synthetic data and, retrospectively, on CCT-20, where it abstains on every cell. Section~\ref{sec:add-realgrid} applies an accuracy-scale version of the rule, with a margin fitted on labeled cells of the other corruption types, to CIFAR-10-C. No KGA result relies on these runs.}
+\end{enumerate}
+Neither the population transfer theorem nor the sampled frontier retroactively converts the empirical benchmark results into population-safety claims.
+
+\paragraph{Synthetic population simulation protocol and evidence.}\leavevmode\rev{Table~\ref{tab:nonoracle} covers a fitted (non-oracle) predictor and Table~\ref{tab:synthetic-oracle} the exact Bayes predictor described first.} To empirically evaluate the compound interval $I_{\text{population}} = [\Dhat - (\varepsilon+b), \Dhat + (\varepsilon+b)]$ under exact ground truth, we conducted a diagnostic simulation. In each episode, an environment covariate state $Z \in \{-1, 0, 1\}$ is drawn with equal probability ($1/3$ each) and held fixed while $m$ test examples are sampled with conditional label distributions $\PP(Y = 1 \mid Z = -1) = 0.20$ ($\Delta = -0.60$, harmful), $\PP(Y = 1 \mid Z = 0) = 0.50$ ($\Delta = 0.00$, tie/null), and $\PP(Y = 1 \mid Z = 1) = 0.80$ ($\Delta = +0.60$, helpful). The benefit estimator $\Dhat(Z) = 0.6Z$ is the exact Bayes-optimal predictor. Calibration draws $N_{\text{cal}}$ independent episodes to form residual pool \rev{$\{r_c = |\Dhat(Z_c) - B_c|\}$, where $B_c$ is the measured benefit of episode $c$}. Risk parameters are $\alpha_{\text{cell}} = 0.05$ and $\delta_{\text{sampling}} = 0.05$ (total population error budget $\alpha_{\text{pop}} = 0.10$). Across calibration sizes $N_{\text{cal}} \in \{18, 19, 39, 99\}$ and evaluation batch sizes $m \in \{32, 128, 512, 2048\}$ over 300 independent trials per configuration (Table~\ref{tab:synthetic-oracle}), empirical coverage and action distributions confirm: (1) at $N_{\text{cal}} = 18$, exact rank $k = \lceil 19 \times 0.95\rceil = 19 > 18$ is infeasible, setting $\varepsilon = \infty$ and 100\% abstention (\rev{the rule abstains when the rank is unavailable}); (2) at $m = 32$, the sampling radius $b(32, 0.05) = 0.4802$ combined with calibration radius $\varepsilon_{\text{cell}} \approx 0.28$ yields compound width $\varepsilon + b \approx 0.76 > 0.60$, bracketing zero across all three states and producing 100\% abstention under this compound-bound construction; (3) for finite-radius configurations with $m \ge 128$, the gate commits on nonzero-benefit states without observed wrong-direction decisions in these trials; Table~\ref{tab:synthetic-oracle} reports the corresponding abstention rates, while the $N_{\text{cal}} = 18$ configuration continues to abstain throughout; (4) wrong-direction error is $0.0000$ across all 16 configurations ($\le \alpha_{\text{pop}} = 0.10$). An observed 100\% population coverage rate on finite simulation trials reflects consistency under the simulated model, not a mathematical proof of universal coverage.
+
+\paragraph{Non-oracle population diagnostic.} To evaluate the setting where the benefit predictor $\Dhat$ is not an oracle Bayes rule but an imperfect empirical model fitted on finite development episodes, we conducted an extended non-oracle diagnostic (1,000 independent trials per configuration). In each trial, an imperfect linear predictor is fitted on 15 independent development episodes ($m = 32$) subject to estimation noise. We then evaluate three decision mechanisms across the $(N_{\text{cal}}, m)$ grid (Table~\ref{tab:nonoracle}): (1) \emph{Point rule} ($\sign(\Dhat)$): committing to adaptation whenever $\Dhat > 0$ achieves 0\% abstention, but incurs a 31\%--36\% wrong-direction commitment error rate; 100\% of these errors occur on null/tie states ($Z = 0$, $\Delta = 0$) due to random estimation noise around zero, with strictly zero errors on harmful states ($\Delta = -0.6$). (2) \emph{Cell interval} ($\Dhat \pm \varepsilon_{\text{cell}}$): in the finite-radius configurations, conformal residual calibration over the imperfect predictions records empirical cell inclusion near the nominal level (93.9\%--96.5\% against $1 - \alpha_{\text{cell}} = 0.95$) and zero observed wrong-direction decisions in these trials. Observed population inclusion is approximately 100\% in this synthetic model. At $N_{\text{cal}} = 18$, the unbounded interval has inclusion 1.000 and abstains throughout. (3) \emph{Population interval} ($\Dhat \pm (\varepsilon_{\text{cell}} + b)$): incorporating the Hoeffding sampling allowance $b(m,\delta)$ produces additional abstention under this compound-bound construction. The interval records 100\% empirical population inclusion and zero observed wrong-direction decisions in these finite trials. At $m = 32$, abstention is 99.9\%--100\% with $b(32) = 0.4802$. For finite-radius configurations with $m \ge 128$, it commits on nonzero-benefit states without observed wrong-direction decisions; abstention is \rev{31.4\%--34.5\%}, near the 33.3\% null-state frequency. The $N_{\text{cal}} = 18$ configuration abstains throughout. These observations do not prove universal coverage. \rev{Because this design contains only ties and large effects, Section~\ref{sec:add-small} repeats it with small nonzero benefits, where the point rule also errs on harmful and helpful states.}
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{Non-oracle population diagnostic (1,000 trials per cell; $\alpha_{\text{cell}} = \delta = 0.05$, $\alpha_{\text{pop}} = 0.10$). An imperfect benefit predictor is fitted on 15 independent development episodes ($m = 32$). Entries report cell coverage / wrong-direction error / abstention rate. The point rule has 31\%--36\% wrong-direction error, entirely on null states $Z = 0$, and 0\% abstention. In finite-radius configurations, the cell interval records 93.9\%--96.5\% empirical cell inclusion against nominal 95\%, approximately 100\% population inclusion, and zero observed wrong-direction decisions. The compound interval records 100\% empirical population inclusion and zero observed wrong-direction decisions. Its abstention is 99.9\%--100\% at $m = 32$ and approximately one third for finite-radius configurations with $m \ge 128$. At $N_{\text{cal}} = 18$, the unavailable calibration rank gives an unbounded interval, inclusion 1.000, and 100\% abstention at every batch size. These finite-simulation observations do not prove universal coverage.}
+\label{tab:nonoracle}
+\begin{tabular}{lllll}
+\toprule
+$N_{\text{cal}}$ & $m = 32$ ($b = 0.480$) & $m = 128$ ($b = 0.240$) & $m = 512$ ($b = 0.120$) & $m = 2048$ ($b = 0.060$) \\
+\midrule
+\multicolumn{5}{l}{\emph{Point rule ($\sign(\Dhat)$): Err / Abstain}} \\
+All $N$ & 0.309--0.356 / 0.000 & 0.313--0.332 / 0.000 & 0.314--0.353 / 0.000 & 0.326--0.340 / 0.000 \\
+\midrule
+\multicolumn{5}{l}{\emph{Cell interval ($\Dhat \pm \varepsilon_{\text{cell}}$): CellCov / Err / Abstain}} \\
+18 & 1.000 / 0.000 / 1.000 & 1.000 / 0.000 / 1.000 & 1.000 / 0.000 / 1.000 & 1.000 / 0.000 / 1.000 \\
+19 & 0.961 / 0.000 / 0.327 & 0.948 / 0.000 / 0.313 & 0.948 / 0.000 / 0.314 & 0.940 / 0.000 / 0.336 \\
+39 & 0.960 / 0.000 / 0.348 & 0.946 / 0.000 / 0.319 & 0.956 / 0.000 / 0.345 & 0.952 / 0.000 / 0.326 \\
+99 & 0.961 / 0.000 / 0.357 & 0.947 / 0.000 / 0.325 & 0.939 / 0.000 / 0.321 & 0.965 / 0.000 / 0.326 \\
+\midrule
+\multicolumn{5}{l}{\emph{Population interval ($\Dhat \pm (\varepsilon_{\text{cell}} + b)$): PopCov / Err / Abstain}} \\
+18 & 1.000 / 0.000 / 1.000 & 1.000 / 0.000 / 1.000 & 1.000 / 0.000 / 1.000 & 1.000 / 0.000 / 1.000 \\
+19 & 1.000 / 0.000 / 0.999 & 1.000 / 0.000 / 0.342 & 1.000 / 0.000 / 0.314 & 1.000 / 0.000 / 0.336 \\
+39 & 1.000 / 0.000 / 1.000 & 1.000 / 0.000 / 0.338 & 1.000 / 0.000 / 0.345 & 1.000 / 0.000 / 0.326 \\
+99 & 1.000 / 0.000 / 0.999 & 1.000 / 0.000 / 0.340 & 1.000 / 0.000 / 0.321 & 1.000 / 0.000 / 0.327 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Synthetic population diagnostic under exact Bayes-optimal prediction (300 trials per cell; $\alpha_{\text{cell}} = \delta = 0.05$, $\alpha_{\text{pop}} = 0.10$). Entries report empirical cell coverage / abstention rate. Across all 16 cells, the finite simulation observed empirical population inclusion of 1.000 and wrong-direction error of 0.000; this is not a universal coverage guarantee. Sampling radii: $b(32) = 0.4802$, $b(128) = 0.2401$, $b(512) = 0.1200$, $b(2048) = 0.0600$.}
+\label{tab:synthetic-oracle}
+\begin{tabular}{lllll}
+\toprule
+$N_{\text{cal}}$ & $m = 32$ & $m = 128$ & $m = 512$ & $m = 2048$ \\
+\midrule
+18 & 1.000 / 1.000 & 1.000 / 1.000 & 1.000 / 1.000 & 1.000 / 1.000 \\
+19 & 0.953 / 1.000 & 0.963 / 0.330 & 0.950 / 0.333 & 0.973 / 0.333 \\
+39 & 0.963 / 1.000 & 0.977 / 0.370 & 0.953 / 0.340 & 0.973 / 0.353 \\
+99 & 0.967 / 1.000 & 0.967 / 0.397 & 0.950 / 0.397 & 0.960 / 0.347 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\removednote{Removed in revision: the 108-cell ImageNet-C development replay (Table S4 of the submitted version).}

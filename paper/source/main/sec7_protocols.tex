@@ -1,0 +1,57 @@
+\section{Primary Experimental Protocols}\label{sec:protocols}
+
+\subsection{Two Primary Questions and the Evidence Hierarchy}
+
+There are two primary studies, \del{they ask different things, and we wrote down how each would be interpreted before we looked at any result (Table 5).} \rev{and they ask different things; Table~\ref{tab:status} states what each can answer.} The controlled study asks whether the gate can separate useful updates from harmful ones. The CCT-20 study asks less: does a frozen gate avoid the measured harm of a candidate when the camera location shifts naturally?
+
+For the controlled study we used CIFAR-10-C \cite{r23}, which gave us 2,160 recorded cells per candidate: we applied five stream seeds to one archived ResNet-18 source checkpoint and evaluated each seed across 432 corruption/composition/update conditions \rev{(six corruption types at severities 1 and 5)}. \rev{A condition combines a corruption type and severity with a batch size (200, 16 or 8), a stream composition, an adaptation strength and one of two sampled streams. The composition is class-balanced, single-class, or imbalanced (85\% of the stream from one class). Mild adaptation makes 10 passes over the stream at learning rate $10^{-3}$; aggressive adaptation makes 50 at $2.5\times 10^{-3}$. Each cell adapts the source checkpoint on a stream of four batches. It measures frozen and adapted accuracy on a class-balanced pool of 2,000 other images of the same corruption type and severity. The frozen model is evaluated with its stored normalization statistics and the adapted model with those of each evaluation batch. The measured benefit therefore combines this replacement with the gradient update. A statistics-only arm was not run on the full grid, so the two effects are not separated here.} \rev{All records of this panel were recomputed for this revision (Supplementary Section~S14).} The seeds change the order and composition of the stream and nothing about the source training; the independently trained checkpoints are evaluated in a separate study in Supplementary Section~\del{S2.3.3}\rev{S2.3.2} \rev{and, on the full grid, in Supplementary Section~S26}. We refitted the current gate under Protocol~B \rev{(Section~\ref{sec:actionrule})} from the saved label-free features $Z$ and the measured cell outcomes, reusing no historical stored prediction or radius\del{, which in practice meant three-way cell-outcome-disjoint cross-fitting in which every scored fold received its own estimator-fit and residual-calibration subsets so that no cell's outcome could enter its own fitted prediction or its own radius}. \del{We nevertheless describe the panel as a retrospective one that had already been opened, because it had been; it is not a test on an untouched environment, and the historical stored fields were kept for audit only and played no part in the decisions reported in Section 8.1.} \rev{The panel had already been opened, so the analysis is retrospective.}
+
+\subsection{CCT-20 Design and Utility Retention}
+
+For the CCT-20 camera-location study \cite{r48} we crossed 5 independent source checkpoints with 9 target locations, which gave 45 checkpoint--location cells built from 6950 probe images and 16325 evaluation images, 23275 images in all. We scored set-membership top-1 accuracy as the primary metric, counting a prediction as correct when it matched any of the distinct archived categories for the image, so the numbers in Table~\ref{tab:cct20} should not be compared with the official single-label leaderboard. The candidate was the official Tent implementation \del{taking one non-episodic Adam step}\rev{with one Adam step per batch} at learning rate $10^{-3}$\del{, with its state reset at every cell}\rev{. It kept adapting online through the probe and evaluation images and was reset at every cell}.
+
+\del{We sealed the protocol internally before training the source models and before accessing any outcome, although we did not register it publicly.} \rev{According to our own records, we sealed the protocol before training the source models and before accessing any outcome. It was not registered publicly, and protocol and results were first published together, so this order cannot be verified.} During candidate ranking we had looked at aggregate target label metadata, while the cell-level outcomes stayed unopened until the single scoring pass, so the honest description of the study is outcome-blind execution rather than a label-unopened study. The source ridge fit used 10 rows from two camera locations, and the calibration used 45 rows aggregated to nine cis-test locations. Transfer to the trans-test locations was assumed rather than demonstrated: the protocol took camera-location clusters as the population unit and treated the nine trans-test clusters as exchangeable with the declared target population under the locked sampling rule\del{, which was a design decision for this study and not a fact we established about future deployments}.
+
+For each fixed policy $b$ let $G_b$ denote the mean baseline regret minus the KGA regret; positive values favor KGA. The utility-retention rule was \del{declared in advance} \rev{part of that sealed protocol}\del{ and is deliberately modest, a harm-avoidance check and nothing more}. \rev{It is a harm-avoidance check: it tests whether the gate avoids the measured harm of the candidate, not whether it selects helpful updates.} Expressed through nominal pointwise 95\% bootstrap lower endpoints, it passes when
+\begin{equation}\label{eq:retention}
+L_{\text{adapt}} > 0, \qquad L_{\text{freeze}} > -0.005 .
+\end{equation}
+Here the second threshold is a noninferiority margin against the frozen policy on the accuracy-proportion scale. A gate that always keeps $f_0$ can pass this rule, which is why we also state a stronger routing criterion that demands improvement over both fixed policies at the declared inference level along with nontrivial \ADAPT/\FREEZE{} exposure. Neither endpoint is a population-safety guarantee\del{; both measure utility retention under the declared protocol}.
+
+\subsection{Scoring, Dependence, and Statistical Inference}
+
+Every policy is scored on the same evaluation records, and the evaluation labels are joined only once all actions have been fixed. The candidate's TTA step can be transductive, since episodic candidates update on the unlabeled evaluation inputs and online candidates may draw on evaluation-batch BatchNorm statistics; separating development from calibration therefore does not by itself give us independent fresh-sample inference.
+
+We report oracle regret, action counts, commitment rate, and false-commit frequencies, and we report empirical interval inclusion and interval width separately from commitment.\del{ Whenever we give a paired regret contrast it means baseline regret minus KGA regret, so positive values favor KGA. Accuracy regrets and macro-F1 regrets are kept separate rather than pooled.}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{figs/fig3_interval_decisions.png}
+\caption{Illustration of the three interval decisions for measured cell benefit. Only an interval strictly above or below zero supports a commitment. The figure illustrates the rule; coverage must be established for the intended evaluation unit.}
+\label{fig:intervals}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Experiment status and role. Primary presentation does not imply prospective confirmation. \del{All recorded unfavorable outcomes remain disclosed.}}
+\label{tab:status}
+\begin{tabularx}{\textwidth}{L{3.4cm} L{5.2cm} X}
+\toprule
+Evidence & Design and status & Question it can answer \\
+\midrule
+CIFAR-10-C: Tent, EATA, SAR & opened controlled grids; cross-fitted empirical calibration & candidate-specific routing on the evaluated cells \\
+CCT-20: Tent & internally sealed protocol; five checkpoints and nine target camera locations & conservative retention under the stated score and predeclared utility-retention rule \\
+\leavevmode\rev{ImageNet-R: Tent, EATA, SAR} & \leavevmode\rev{plan fixed in advance according to our records; natural images, constructed streams; 12 rendition types} & \leavevmode\rev{false adaptations and regret of KGA on an unseen rendition type; a verdict on selection only for candidates whose benchmark is mixed} \\
+\leavevmode\rev{CIFAR-100-C: Tent, EATA, SAR} & \leavevmode\rev{plan and eleven criteria fixed in advance according to our records; two source models; 15 corruption types at two severities, 32 stream settings and five stream seeds, 4,800 cells per candidate and model} & \leavevmode\rev{whether the CIFAR-10-C results repeat on a second benchmark and a second architecture; comparison with tuned margins and published rules (Supplementary Section~S30)} \\
+Other replayable tracks & opened natural/semantic and candidate-configuration diagnostics & transfer limits and one-sided retention; full results in the Supplementary Material \\
+\leavevmode\del{PACS; }iWildCam; historical ports\del{; focused Office-Home route} & \leavevmode\del{partial replay, }withheld metric\del{,} \rev{or} superseded policy\del{, or invalid route} & audit history only where the corresponding contract is incomplete or invalid \\
+\bottomrule
+\end{tabularx}%
+\moved{Removed in revision: the row on So2Sat-LCZ42 v1/v2 of this table.}
+\end{table}
+
+All bootstrap levels are nominal. The CIFAR sensitivity analysis resamples six corruption families, conditional on an archived checkpoint. \rev{With so few clusters a percentile interval is typically too narrow, so we call a contrast resolved only if a $t$ interval over these clusters also excludes zero (Supplementary Section~S23.12).} CCT-20 uses a paired two-way product bootstrap over checkpoint rows and location columns, whereas the sign-flip calculations work with the nine location means. For a vector $G$ of cluster gaps the sign-flip reference model is
+\begin{equation}\label{eq:signflip}
+G \overset{d}{=} s \odot G \quad \text{for every } s \in \{-1,+1\}^m .
+\end{equation}
+Independent cluster gaps that are symmetric about zero satisfy this model, whereas exchangeability\del{ on its own}, marginal symmetry\del{ on its own}, or a single global sign symmetry \del{on its own}\rev{alone} does not\del{, a point made carefully by Hemerik and Goeman}\rev{. Hemerik and Goeman set out the role of joint invariance under a group of transformations} \cite{r38}. We enumerated every sign pattern, which removes Monte Carlo error but cannot tell us whether the null model is right. We also report a retrospective Holm adjustment over the six \del{prospectively named} \rev{candidate-by-baseline} contrasts, with the usual reservation that Holm presupposes valid input $p$-values, much as nominal family intervals presuppose valid marginal coverage of their constituent intervals. \del{Readers should keep one piece of arithmetic in mind when they reach Section 8.1: with} \rev{With} six corruption families the smallest one-sided sign-flip $p$-value that can occur is $1/64$, so a six-way Holm adjustment can never fall below $6/64 = 0.09375$\del{, and the Tent contrasts land exactly on that floor}. The full inference specification and the status of the retrospective search are in Supplementary Section~S6.

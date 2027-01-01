@@ -1,0 +1,63 @@
+\section{What Label-Free Evidence Cannot Learn}\label{sec:audit}
+
+\subsection{Audit Setup and Evidence Fibres}
+
+To state the audit question we first list what a deployment-time audit may look at, and we write $W$ for all of it: the unlabeled target batch, the fixed models and score function, any label-free statistic that can be computed from them (the eleven KGA features of Section~\ref{sec:actionrule} are an example), and any source or calibration sample whose law does not depend on the target label kernel. An audit is then any nonnegative random quantity $\bhat = g(W, U)$, where $U$ is \del{independent }randomization that the auditor may add\rev{, independent of $W$ and with the same law under every $P$ in the class considered}.
+
+For a declared class $\calC$ and an observable law $z = \Law(W)$, define the evidence fibre
+\[
+\calC(z) = \{P \in \calC : \Law(W \mid P) = z\}
+\]
+and its unresolved residual radius
+\begin{equation}\label{eq:Gamma}
+\Gamma_z(\calC) = \sup_{P \in \calC(z)} |\gamma(P)|.
+\end{equation}
+In words, the fibre consists of the target laws that this particular audit cannot distinguish, and its radius is the smallest residual bound that would hold uniformly across everything the observations leave open.
+
+\subsection{Exact Fibre-Wise Audit Floor}
+
+\begin{theorem}[Exact label-free audit floor]\label{thm:floor}
+Fix a nonempty fibre $\calC(z)$ and $\delta \in [0,1)$. If $\bhat$ \rev{uses randomization $U$ that has the same law under every $P \in \calC(z)$ and is independent of $W$, and }satisfies $\PP_P(|\gamma(P)| \le \bhat) \ge 1-\delta$ for every $P \in \calC(z)$, then
+\[
+\PP\big(\bhat \ge \Gamma_z(\calC)\big) \ge 1 - \delta .
+\]
+The constant audit $\bhat \equiv \Gamma_z(\calC)$ is valid with $\delta = 0$. Consequently, on the high-probability event above, an audited frontier commits only where the frontier using the declared radius $\Gamma_z(\calC)$ already commits.
+\end{theorem}
+
+\begin{proof}
+Every law in the fibre induces the same law for $W$, and hence the same law for $\bhat$. Validity for each fixed $P$ requires \del{that common law to exceed $|\gamma(P)|$}\rev{$\bhat$ to be at least $|\gamma(P)|$ under that common law} with probability at least $1-\delta$. Taking an increasing sequence of attainable absolute residuals approaching the supremum gives the lower bound. The constant audit is valid by the definition of the supremum. If $\bhat \ge \Gamma_z$, then $|M| > \bhat$ implies $|M| > \Gamma_z$.
+\end{proof}
+
+We do not read Theorem~\ref{thm:floor} as saying that useful budgets never exist. What it says is that a label-free fibre cannot produce information about the target label kernel that the definition of the fibre has already removed\del{, so that a}\rev{. A} valid audit must cover the unresolved radius\del{ and}\rev{, and} computing further functions of the same $W$ leaves that radius unchanged. \rev{An additional label-free observable can only shrink the set of worlds compatible with the evidence, so the radius cannot increase. We do not characterize when it strictly decreases. For the full declared class at a given $M$ the radius is $\min\{\beta, \tfrac12 + |M|\}$, because $\gamma$ ranges over $[-\tfrac12 - M, \tfrac12 - M]$.} The constant $\Gamma_z(\calC)$ is an oracle benchmark for one fixed evidence-law fibre; we offer no algorithm that learns the unknown law $z$ or its radius from a finite observed batch, and for that reason we call the result a fibre-wise audit floor and not a minimax estimation result.
+
+\subsection{Declared Budget and Abstention Radius}
+
+For the full declared class $\calC_\beta = \{P : |\gamma(P)| \le \beta\}$ with $0 \le \beta \le \tfrac12$, the label-kernel construction in Lemma~\ref{lem:freedom} gives
+\begin{equation}\label{eq:Gammabeta}
+\Gamma_z(\calC_\beta) = \beta .
+\end{equation}
+For every $\beta \in [0,1/2]$, then, \del{the smallest fibre-wide budget a label-free audit can certify is the budget the class declared to begin with}\rev{a label-free audit that is valid over the fibre at level $1-\delta$ reports, with probability at least $1-\delta$, no budget below the one the class declared to begin with}, and the same number is also the population abstention radius of Theorem~\ref{thm:frontier}:
+\[
+\text{least valid fibre-wide residual bound} = \text{population abstention radius} = \beta \quad (0 \le \beta \le \tfrac12).
+\]
+\del{This equality is the link between the audit problem and the strict-commitment frontier. Since Theorem 3 rules out any uniformly tighter residual budget from the same evidence on the full declared class, we treated $\beta$ throughout the experiments as a sensitivity parameter whose justification has to come from outside the data}\rev{The justification of $\beta$ therefore has to come from outside the current unlabeled data}, much as Rosenbaum's parameter $\Gamma$ for unobserved confounding in observational studies \cite{r55} or the radius of an ambiguity set in distributionally robust optimization has to; we intend these as analogies and not as mathematical equivalences. \del{At earlier stages of the project we explored break-even sensitivity frontiers and continuous selection odds-ratio curves, and we withdrew those formulations from the maintained claims, so the manuscript rests on the exact population frontier $\Delta(\calC_\beta)$ of Theorem 2 alone.}
+
+\paragraph{\rev{Label swap.}} \rev{A related obstruction holds for any number of classes. If the law of the evidence depends on the target only through its inputs, exchanging the probabilities of the two predicted labels on $D$ leaves that law unchanged and reverses the sign of the benefit. Hence an assumption that can be checked from the label-free evidence law alone cannot fix a strict direction (Supplementary Proposition~S8). An assumption that does fix a direction must come from knowledge of the shift. An example is the assumption that the score stays calibrated on $D$ under pure covariate shift. The argument is standard.}
+
+\subsection{Historical Labels Require a Transfer Assumption}\label{sec:historical}
+
+Because KGA calibrates on labeled historical shifts, we \del{wanted to know whether giving the audit}\rev{asked whether} a fully labeled calibration domain would change the picture\del{, in the situation where}\rev{ when} the declared class is silent on how that domain's label kernel relates to the deployment one. It does not. The construction in Lemma~\ref{lem:freedom} moves only the deployment labels on $D$ and never touches the calibration sample, so the augmented evidence law stays the same across the target fibre and Theorem~\ref{thm:floor} goes through with the same radius as before. Labels are useful, then, if they are deployment-domain labels or if some stated assumption links the labeled domain to the deployment domain\del{; this is the reason the protocols of Section 7 spell their assumptions out}.
+
+\subsection{What Additional Structure Can Buy}\label{sec:buy}
+
+The missing information can be supplied in several ways, and each of them changes the problem being solved. Deployment labels estimate target correctness directly; labeled historical deployments can support an episode-marginal budget if one is prepared to assume an exchangeability model, which is the route KGA takes in Section~\ref{sec:kga}; a structural coupling can bound how far the label kernel moves between the calibration and target domains, which is the route of the paired-transport construction in \del{Section 8.8}\rev{Supplementary Sections~S16 and~S21}; and domain knowledge can sometimes declare a physically meaningful limit outright.
+
+\rev{Supplementary Table~S63 collects what each source gives (Supplementary Propositions~S4--S6 and~S14--S17). Fresh labeled target examples from $D$ can settle the sign of the benefit; a number of order $\mu_T(D)^2/\Delta^2$ is enough. Related limits are known for the target conditional law \cite{r67} and for conformal coverage \cite{r79}. For the risk difference of two models, Balachandran \cite{r83} proves upper and lower bounds of the same form, up to logarithmic factors and with a declared tolerance in place of $|\Delta|$.}
+
+\del{Multiclass extensions under entropy-constrained support conditions would need their own assumptions and proofs, and we do not count them among the claims of this manuscript.}
+
+\paragraph{\rev{Procedure for choosing $\beta$.}} \rev{With labeled past deployments, Supplementary Section~S23.3 (Proposition~S4) gives a procedure. Compute each past deployment's residual $|\gamma|$, or an upper confidence bound on it, from its labels. Set $\bhat$ to their conformal order statistic. Then apply the rule of Theorem~\ref{thm:frontier} with bound $\bhat$. If the new deployment is exchangeable with the past ones, a wrong commitment has probability at most $\alpha$ on average over deployments, not for each target law. At $\alpha = 0.10$ this takes at least nine past deployments (ten with estimated residuals). With fewer, no symmetric, nonrandomized valid budget permits a commitment (Supplementary Proposition~S5). In retrospect on CIFAR-10-C, a budget from 2,430 randomly drawn past cells of the same grid covered 90.5\% of residuals. The rule committed on 65.1\% of cells. Coverage fell to 62.3\% on unseen corruption types and 49.8\% on unseen severities (Supplementary Table~S45; benefit scale, boosted-tree margin). Without labels no procedure exists (Theorem~\ref{thm:floor}; Supplementary Proposition~S15).}
+
+\subsection{Implications for K-Bound and KGA}
+
+\del{The practical question that falls out of the evidence-fibre result is what additional information could support an update decision. KGA answers it with}\rev{KGA takes the missing information from} labeled historical shifts, which it uses to predict and calibrate measured benefit. Section~\ref{sec:kga-bridge} states KGA's inferential target and the further assumptions a population interpretation would require.

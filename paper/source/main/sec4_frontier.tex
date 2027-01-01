@@ -1,0 +1,187 @@
+\section{Population Partial-Identification Frontier}\label{sec:frontier}
+
+In this section we fix the label-free evidence law, declare a bound on the hidden residual, and determine which signs of the benefit remain compatible with both. \del{We did the analysis for binary classification under 0/1 loss because that case has a property the general case lacks:}\rev{The analysis is for binary classification under 0/1 loss:} when two binary predictors disagree on an input, exactly one of them is correct, and Lemma~\ref{lem:reduction} and Theorem~\ref{thm:frontier} below are built on this. \del{Readers should keep two qualifications in mind when they reach the impossibility result. It}\rev{The impossibility result} holds inside the declared label-kernel class, so it does not exclude certification under further structural restrictions, and it does not say whether the same frontier holds for general multiclass problems. \del{KGA, the empirical scalar-benefit gate of Section~\ref{sec:kga}, is evaluated on multiclass benchmarks as well, but that is a separate matter from the theorem.}
+
+\subsection{Disagreement-Region Model}
+
+\begin{assumption}[Deployment setup]\label{ass:setup}
+Let $Y \in \{0,1\}$, use 0/1 loss, fix measurable binary predictors $f_0, f_a$, and assume $\mu_T(D) > 0$ for $D = \{x : f_0(x) \ne f_a(x)\}$. Let $s : \calX \to [0,1]$ be a fixed measurable candidate-correctness score, fitted using source information, and let the target law admit the measurable pointwise correctness kernel $\eta_a(x) = \PP_T(f_a(X) = Y \mid X = x)$. On $D$, set
+\begin{equation}\label{eq:Mgamma}
+M = \E[s(X) \mid D] - \tfrac12, \qquad \gamma = \E[\eta_a(X) - s(X) \mid D].
+\end{equation}
+\del{The declared population class is $\calC_\beta = \{P_T : |\gamma(P_T)| \le \beta\}$ for an externally supplied $\beta \ge 0$.} \rev{For fixed $(\mu_T, P_S, f_0, f_a, s)$ with $\mu_T(D) > 0$, the declared population class $\calC_\beta = \{P_T : |\gamma(P_T)| \le \beta\}$ contains every target law with input marginal $\mu_T$ whose residual satisfies the bound, for an externally supplied $\beta \ge 0$. The unlabeled batch is drawn by a scheme whose law depends on the target law only through $\mu_T$ (for example, i.i.d.\ inputs), and the law of any source or calibration sample is held fixed; a batch composed according to the unobserved labels is not covered. When $f_a$ was produced from an unlabeled target batch, all statements are conditional on that batch; the constructions below change only the label kernel, so they are unaffected by this conditioning.} Because $s \in [0,1]$, the feasible margin satisfies $M \in [-\tfrac12, \tfrac12]$. The identities and frontier below do not require a source-calibration property of $s$. \rev{Both $M$ and $\gamma$ depend on the chosen $s$, so a budget $\beta$ is meaningful only for a stated score; the uninformative choice $s \equiv \tfrac12$ gives $M = 0$ and permanent abstention.}
+\end{assumption}
+
+\begin{remark}[Residual identity]\label{rem:identity}
+The definition gives
+\[
+M + \gamma = \big(\E[s(X)\mid D] - \tfrac12\big) + \E[\eta_a(X) - s(X) \mid D] = \E[\eta_a(X) \mid D] - \tfrac12 .
+\]
+This identity is pure algebra, and in particular it is not evidence that calibration transfers from source to target. We chose the name target disagreement-conditional calibration residual for $\gamma$, and avoided the phrase source-to-target drift, because ordinary source calibration can break down once one conditions on $D$, in which case $\gamma$ is nonzero even though $P_T = P_S$; Supplementary Section~S12 constructs exactly such a no-shift counterexample. Reading $\gamma$ literally as a shift in the label kernel would require a further reference point such as the pointwise source correctness $s(x) = \PP_S(f_a(X) = Y \mid X = x)$. The conditioning event matters too: top-label calibration in the sense of Gupta and Ramdas \cite{r43} conditions additionally on the predicted class, and neither it nor plain score calibration gives calibration conditional on $D$ by itself.
+\end{remark}
+
+\begin{definition}[Risk alignment]\label{def:riskalign}
+Evidence $Z$ is risk-aligned on a class $\calP$ if no two laws in $\calP$ with opposite nonzero benefit signs induce the same law of $Z$. This is weaker than uniform strict-sign identification: a fibre containing zero and positive benefit is risk-aligned by this definition, but does not support a uniformly positive claim. Population frontier claims take $M$ to be fixed on each augmented evidence fibre, equivalently by using $\Ztil = (Z, M)$.
+\end{definition}
+
+\begin{definition}[Strict directional soundness]\label{def:sound}
+At a fixed augmented-evidence law, \adapt{} is uniformly directionally sound when $\Delta(P) > 0$ for every compatible $P \in \calC_\beta$; \freeze{} is sound when $\Delta(P) < 0$ for every such law. \rev{\abstain{} makes no directional claim and is sound by convention.} A pointwise maximal three-way rule commits whenever one strict action is sound and abstains otherwise. The strict convention treats $\Delta = 0$ as insufficient for either directional claim, although the actions then have equal task risk.
+\end{definition}
+
+\subsection{Label-Kernel Freedom on the Disagreement Region}
+
+\begin{lemma}[Label-kernel freedom on disagreement]\label{lem:freedom}
+Fix $(\mu_T, P_S, f_0, f_a, s)$, hence $D$ and $M$, and fix the conditional label law outside $D$. For every measurable $\eta : D \to [0,1]$ there is a target law with input marginal $\mu_T$ and $\PP(f_a(X) = Y \mid X = x) = \eta(x)$ on $D$. Every label-free observable formed from the input batch, the fixed models, and their outputs has the same law for all such $\eta$, while
+\[
+\gamma = \E[\eta(X) \mid D] - \tfrac12 - M.
+\]
+\end{lemma}
+
+\begin{proof}
+On $D$, binary predictors disagree, so their outputs are $0$ and $1$. Assign conditional mass $\eta(x)$ to $Y = f_a(x)$ and $1-\eta(x)$ to $Y = f_0(x)$, retaining the fixed kernel outside $D$. This changes no input marginal or model output and therefore changes no label-free evidence law. The expression for $\gamma$ follows from Eq.~\eqref{eq:Mgamma}.
+\end{proof}
+
+\subsection{Benefit Reduction and Matched-Evidence Impossibility}
+
+\begin{lemma}[Disagreement-region reduction]\label{lem:reduction}
+Under Assumption~\ref{ass:setup}, with $\abar := \PP_T(f_a = Y \mid D)$,
+\[
+\Delta = 2\,\mu_T(D)\big(\abar - \tfrac12\big), \qquad \sign\Delta = \sign\big(\abar - \tfrac12\big) = \sign(M + \gamma).
+\]
+The identity $\sign\Delta = \sign(M+\gamma)$ holds for every target law; it does not assume $|\gamma| \le \beta$.
+\end{lemma}
+
+\begin{proof}
+On $D$ exactly one of $f_0, f_a$ is correct under 0/1 loss, so the benefit equals $2\mu_T(D)(\abar - \tfrac12)$. By the definitions of $M$ and $\gamma$,
+\[
+M + \gamma = \Big(\E_{\mu_T\mid D}[s] - \tfrac12\Big) + \E_{\mu_T\mid D}[\eta_a - s] = \E_{\mu_T\mid D}[\eta_a] - \tfrac12 = \abar - \tfrac12,
+\]
+so $\sign\Delta = \sign(\abar - \tfrac12) = \sign(M+\gamma)$.
+\end{proof}
+
+\begin{theorem}[Interior matched-evidence impossibility]\label{thm:interior}
+Fix $\beta > 0$. For any feasible margin $M \in [-\tfrac12,\tfrac12]$ with $|M| < \beta$ there exist $P_T^1, P_T^2 \in \calC_\beta$ such that $\Law(\Ztil \mid P_T^1) = \Law(\Ztil \mid P_T^2)$ for $\Ztil = (Z, M)$, $M(P_T^1) = M(P_T^2) = M$, and $\sign\Delta_1 = -\sign\Delta_2 \ne 0$. (For $\beta = 0$ the class $\calC_0$ forces $\gamma = 0$, so $\sign\Delta = \sign M$ is determined and no such pair exists: matched-evidence ambiguity requires a positive declared residual bound.)
+\end{theorem}
+
+\begin{proof}
+This is Lemma~\ref{lem:freedom} read at one radius. Choose \del{$0 < \delta < \min\{\beta - |M|, \tfrac12\}$}\rev{$0 < \tau < \min\{\beta - |M|, \tfrac12\}$} and apply the lemma with the two constant kernels \del{$\eta \equiv \tfrac12 + \theta\delta$}\rev{$\eta \equiv \tfrac12 + \theta\tau$}, $\theta \in \{+1,-1\}$, holding the off-$D$ kernel $K^\circ$ common to both worlds. The lemma supplies the two laws $P_T^\theta$, and: \emph{class membership}, \del{$\abar_\theta = \tfrac12 + \theta\delta$}\rev{$\abar_\theta = \tfrac12 + \theta\tau$} so \del{$\gamma_\theta = \theta\delta - M$}\rev{$\gamma_\theta = \theta\tau - M$} with \del{$|\gamma_\theta| \le \delta + |M| < \beta$}\rev{$|\gamma_\theta| \le \tau + |M| < \beta$}, hence both worlds lie in $\calC_\beta$; \emph{matched evidence}, \del{$\Law(W \mid P_T^\eta)$ does not depend on $\eta$ by the lemma and $\Ztil = (Z,M)$ is a function of $W$, so}\rev{$Z$ is label-free, so it has the same law in both worlds by the lemma, and $M$ is the same constant in both because it depends only on $(\mu_T, f_0, f_a, s)$; hence} $\Law(\Ztil \mid P_T^+) = \Law(\Ztil \mid P_T^-)$; \emph{opposite signs}, Lemma~\ref{lem:reduction} gives \del{$\Delta_\theta = 2\mu_T(D)\,\theta\delta \ne 0$}\rev{$\Delta_\theta = 2\mu_T(D)\,\theta\tau \ne 0$} with $\sign\Delta_\theta = \theta$.
+\end{proof}
+
+\del{The two worlds in this proof differ only in the target label kernel on $D$, and their label-free evidence laws coincide exactly, which is why we describe the theorem as an exact non-identifiability statement rather than a bound on an estimation rate.}
+
+\begin{corollary}[Matched-evidence abstention lower bound]\label{cor:abstain}
+Fix $\alpha \in (0,\tfrac12)$ \rev{and suppose $|M| < \beta$}. On the shared evidence law constructed in Theorem~\ref{thm:interior}, any possibly randomized label-free rule $g$ satisfying $\PP[g = \adapt, \Delta \le 0] \le \alpha$ in every admissible world and $\PP[g = \freeze, \Delta \ge 0] \le \alpha$ in every admissible world must satisfy $\PP[g = \abstain] \ge 1 - 2\alpha$.
+\end{corollary}
+
+\begin{proof}
+The rule has the same action probabilities in the two evidence-identical worlds. Its adapt probability is at most $\alpha$ in the negative world and its freeze probability is at most $\alpha$ in the positive world. The three action probabilities sum to one.
+\end{proof}
+
+\subsection{Boundary Case}
+
+\begin{proposition}[Boundary case and closed-band abstention]\label{prop:boundary}
+Fix $\alpha \in (0,\tfrac12)$. Under Definition~\ref{def:sound}, abstention is the pointwise maximal sound three-way action throughout the closed band $|M| \le \beta$, and any label-free rule controlling both marginal errors at level $\alpha$ \rev{in every admissible world} abstains there with probability at least $1 - 2\alpha$. Opposite nonzero signs are asserted only in the interior $|M| < \beta$.
+\end{proposition}
+
+\begin{proof}
+For $|M| < \beta$ this is Theorem~\ref{thm:interior} together with Corollary~\ref{cor:abstain}. For $|M| = \beta > 0$, the declared class contains an augmented-evidence-identical zero-benefit world (take $\gamma = -M$, admissible since $|\gamma| = \beta$) and a strict-benefit world of sign $M$ (take $\gamma = 0$). In the zero-benefit world $\Delta = 0$, so both directional error events $\{\adapt, \Delta \le 0\}$ and $\{\freeze, \Delta \ge 0\}$ occur whenever the rule commits; since the rule's action probabilities are identical across the two evidence-identical worlds, dual control at level $\alpha$ gives $\PP[\adapt] \le \alpha$ and $\PP[\freeze] \le \alpha$, hence $\PP[\abstain] \ge 1-2\alpha$, and neither strict action is uniformly directionally sound. For $M = \beta = 0$ the class $\calC_0$ forces $\gamma = 0$, so $\Delta \equiv 0$ and the same conclusion holds directly.
+\end{proof}
+
+\del{We adopted this directional convention knowing that it is stricter than task regret, since at $\Delta = 0$ the two strict actions carry the same risk even though neither certifies a strict sign; the same convention is what produces the zero-benefit directional errors in the synthetic diagnostic of Section~\ref{sec:replay108}.}
+
+\subsection{Exact Strict-Commitment Frontier}
+
+\begin{theorem}[Exact strict-commitment frontier]\label{thm:frontier}
+Under Assumption~\ref{ass:setup}, fix the observables $(\mu_T, P_S, f_0, f_a, s)$ so $M$ is determined, and let $\beta \ge 0$. The necessity and maximality clauses\rev{, and the attainment of every value in (v),} use the full class $\calC_\beta$ and therefore its richness: it contains the evidence-identical label kernels constructed in Theorem~\ref{thm:interior} and the zero-benefit boundary law. For a narrower declared subclass not closed under these constructions, only the \rev{reduction, the }sufficiency clause \del{follows}\rev{and containment in the interval of (v) follow} without an additional richness assumption.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Reduction.} For every $P_T$, $\sign\Delta = \sign(M + \gamma)$ (Lemma~\ref{lem:reduction}).
+\item \emph{Sufficiency.} If $|M| > \beta$ and $P_T \in \calC_\beta$, then $\sign\Delta = \sign M$.
+\item \emph{Necessity.} If $|M| < \beta$ (which requires $\beta > 0$), there exist $P_T^1, P_T^2 \in \calC_\beta$ with the same augmented-evidence law and opposite nonzero benefit signs; at $|M| = \beta > 0$ the admissible residual $\gamma = -\sign(M)\beta$ yields $\Delta = 0$, and in the degenerate case $M = \beta = 0$ the class $\calC_0$ forces $\Delta \equiv 0$. Hence no strict benefit direction is uniformly supported by $\Law(\Ztil)$ over $\calC_\beta$ whenever $|M| \le \beta$.
+\item \emph{Strict-commitment iff.} At the fixed augmented-evidence law, \del{a strict action (adapt or freeze)}\rev{\adapt{}} is uniformly directionally sound in the sense of Definition~\ref{def:sound} if and only if \del{$|M| > \beta$}\rev{$M > \beta$, and \freeze{} if and only if $M < -\beta$, so some strict action is sound if and only if $|M| > \beta$}; on the closed band $|M| \le \beta$ (including $M = \beta = 0$, where $\Delta \equiv 0$) abstention is the pointwise maximal sound action.
+\item \rev{\emph{Feasible benefits.} With $d = \mu_T(D)$, the set of benefits attained on $\calC_\beta$ is the nonempty closed interval $\Delta(\calC_\beta) = 2d\,\big[\max\{-\tfrac12, M-\beta\},\ \min\{\tfrac12, M+\beta\}\big]$.}
+\end{enumerate}
+The population rule $M > \beta \Rightarrow \adapt$, $M < -\beta \Rightarrow \freeze$, $|M| \le \beta \Rightarrow \abstain$ is the pointwise maximal sound certificate on $\calC_\beta$.
+\end{theorem}
+
+\begin{proof}
+Part (i) is Lemma~\ref{lem:reduction}. For (ii), if $M > \beta$ and $|\gamma| \le \beta$, then $M + \gamma > 0$, so $\sign\Delta = \sign(M+\gamma) = +1$; the negative case is symmetric. For (iii), Theorem~\ref{thm:interior} supplies two laws in the same augmented-evidence fibre with opposite nonzero signs whenever $|M| < \beta$. At $|M| = \beta$ the boundary law with $\gamma = -\sign(M)\beta$ gives $\Delta = 0$, still precluding a determined nonzero sign. Part (iv) combines (ii), (iii), and Proposition~\ref{prop:boundary}. Pointwise maximality follows because (ii) certifies the unique strict direction outside the band, while Theorem~\ref{thm:interior} and Proposition~\ref{prop:boundary} rule out both strict directions inside and on the boundary. \rev{For (v), Lemma~\ref{lem:reduction} gives $\Delta = 2dt$ with $t = \abar - \tfrac12 = M + \gamma$, so membership in $\calC_\beta$ is equivalent to $t \in [-\tfrac12,\tfrac12]$ and $|t - M| \le \beta$. Conversely, each $t$ satisfying both constraints is attained by the constant kernel $\eta \equiv \tfrac12 + t$ of Lemma~\ref{lem:freedom}, for which $\gamma = t - M$; $t = M$ satisfies both.}
+\end{proof}
+
+The frontier can also be read directly from \del{the identified benefit set}\rev{part (v)}, which is the form in which the Lean formalization of Section~\ref{sec:formal} states it\del{. With $d = \mu_T(D) > 0$ and the observables held fixed, the full declared class gives $\Delta(\calC_\beta) = 2d\,[\max\{-\tfrac12, M-\beta\}, \min\{\tfrac12, M+\beta\}]$. This holds because $\abar - \tfrac12$ lies in $[-\tfrac12,\tfrac12]$, because $|\abar - \tfrac12 - M| \le \beta$, and because a constant correctness kernel on $D$ attains every value in the intersection of these two constraints;}\rev{:} a strict direction is available exactly when the whole interval \del{sits}\rev{lies} on one side of zero\del{, which is what the table below records}\rev{ (table below and Figure~\ref{fig:frontier})}.
+
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Region & Meaning & Action \\
+\midrule
+$M > \beta$ & strictly positive benefit & \adapt \\
+$M < -\beta$ & strictly negative benefit & \freeze \\
+$|M| < \beta$ & both strict signs are feasible & \abstain \\
+$|M| = \beta > 0$ & zero benefit is feasible & \abstain \\
+$M = \beta = 0$ & benefit is identically zero & \abstain \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\rev{For example, let $d = 0.2$ and $M = 0.10$. With $\beta = 0.05$ the benefit lies between $0.02$ and $0.06$, so \adapt{} is sound. With $\beta = 0.15$ it lies between $-0.02$ and $0.10$, so no strict action is. An analogous frontier holds for squared loss, given a declared bound on a weighted mean drift and a condition on the outcome range (Supplementary Proposition~S12).}
+
+\begin{figure}[t]
+\centering
+% Scaled to the text width so that the right edge is not cropped.
+\resizebox{0.96\linewidth}{!}{%
+\begin{tikzpicture}[x=15cm,y=1cm,font=\small]
+% frontier illustration with beta = 0.1 on M in [-0.5, 0.5]
+\fill[red!12] (-0.5,0) rectangle (-0.1,3.0);
+\fill[orange!25] (-0.1,0) rectangle (0.1,3.0);
+\fill[green!15] (0.1,0) rectangle (0.5,3.0);
+\draw[thick] (-0.5,0) rectangle (0.5,3.0);
+\draw[very thick] (-0.1,0) -- (-0.1,3.0);
+\draw[very thick] (0.1,0) -- (0.1,3.0);
+\draw[dotted] (0,0) -- (0,3.0);
+\node[align=center,red!70!black] at (-0.3,2.0) {\textbf{FREEZE}\\(knowably harmful)};
+\node[align=center,orange!60!black,font=\footnotesize,fill=orange!25,inner sep=1pt] at (0,2.0) {\textbf{ABSTAIN}\\(no sound strict\\commitment)};
+\node[align=center,green!40!black] at (0.3,2.0) {\textbf{ADAPT}\\(knowably helpful)};
+\draw[<->,thick] (-0.1,1.05) -- (0.1,1.05);
+\node[align=center,font=\footnotesize,fill=orange!25,inner sep=1pt] at (0,0.55) {\rev{abstention band,}\\\rev{width $2\beta$}};
+\foreach \x/\l in {-0.5/$-0.5$,-0.1/$-0.1$,0/$0.0$,0.1/$0.1$,0.5/$0.5$} {
+  \draw (\x,0) -- (\x,-0.12); \node[below] at (\x,-0.12) {\l};
+}
+\node[below=0.6cm] at (0,0) {population evidence margin $M$ (illustration: $\beta = 0.1$)};
+\node[above] at (0,3.0) {Population strict-commitment frontier: commit iff $|M| > \beta$};
+\end{tikzpicture}}
+\caption{Population strict-commitment frontier. $M > \beta$ supports \adapt; $M < -\beta$ supports \freeze; and $|M| \le \beta$ supports no uniform strict commitment. Interior ambiguity uses opposite nonzero benefit signs, whereas the boundary uses zero-benefit ambiguity. This population rule is not the numerical KGA rule used on the real-data panels.}
+\label{fig:frontier}
+\end{figure}
+
+\subsection{Interpretation and Limits of the Frontier}\label{sec:frontier-limits}
+
+Everything in Theorem~\ref{thm:frontier} is relative to the declared class\del{, and we found in practice that this is where misunderstandings begin}. Setting $\beta = 0$ looks like the cautious choice, but it assumes that the target disagreement-conditional residual vanishes, which is the strongest assumption of all. Without a credible upper bound on $|\gamma|$ the population frontier cannot support a robust strict action, and\del{ we stress that} collecting more unlabeled samples does not change this, because the information that is missing lives in the target labels rather than in the input batch.
+
+\rev{On 478 binary task-cells derived from CCT-20, a natural camera shift, the median realized residual was 0.276 in absolute value. This is almost six times the median observed margin (0.048). A budget of $\beta = 0.05$ gave \ADAPT{} on 19\%, \FREEZE{} on 28\% and abstention on 53\% of cells. It was valid for 7\% of cells, and 16\% of the commitments it permitted were wrong. Budgets valid for most cells ($\beta \ge 0.3$) permitted no commitment. The figures are descriptive, and residuals are noisy where few inputs disagree (Supplementary Section~S20.6). We are not aware of an earlier measurement of this kind for test-time adaptation.}
+
+\rev{On CIFAR-10-C, where benefits are larger, we ran an accuracy-scale version of the rule (Supplementary Section~S20.12). Its margin $M^{\mathrm{b}}$ is the accuracy change predicted from mean confidence, fitted on labeled cells of the other corruption types. It adapts for $M^{\mathrm{b}} > \beta^{\mathrm{b}}$ and freezes for $M^{\mathrm{b}} < -\beta^{\mathrm{b}}$. The superscript $\mathrm{b}$ marks the benefit scale. There the residual is the prediction error $\gamma^{\mathrm{b}} = \Delta - M^{\mathrm{b}}$, with $\Delta$ the measured cell benefit. These values are not comparable with $\beta$ above. The budget was the largest of the five other types' held-out 90th percentiles of $|\gamma^{\mathrm{b}}|$ (0.18--0.34). According to our records this recipe was fixed before the first run, but after an earlier sweep on the same grid (Supplementary Section~S23.2).}
+
+\rev{The rule committed on only 22--25\% of cells, with 483, 539 and 475 \ADAPT{} decisions for Tent, EATA and SAR and no \FREEZE{} decision. All were at severity~5 and in the correct direction. Its regret was 5.9--7.5 percentage points, against 0.16--0.20 for KGA fitted with the corruption type held out and 0.03--0.79 for always-adapt. The budget covered the realized residual on 93--97\% of all cells. It failed to cover the residual on 78, 153 and 34 of the committed cells. On 215 of those 265 the residual was in the direction that favors \ADAPT{}, so the absence of errors is an observation and not a guarantee. Budgets near zero produced wrong decisions (Figure~\ref{fig:beta-real}). In a synthetic check of the sampled rule, the false-\ADAPT{} rate was at most 0.007 when the declared $\beta$ covered the residual; with an understated $\beta$ it rose from 0.064 to 0.982 as the number of target inputs grew (Supplementary Section~S20.5).}
+
+\rev{We searched the logged CIFAR-10-C records for an analogue of Theorem~\ref{thm:interior}: two conditions with mean benefits of clearly opposite sign whose recorded features a test could not tell apart. We found none (Supplementary Section~S23.1). The frontier therefore adds decision value in a limited way: given a defensible budget, it states exactly which margins justify action, and when none does. A budget can be estimated from labeled past deployments or declared from knowledge of the shift (Section~\ref{sec:buy}). Neither can be confirmed from unlabeled target data (Section~\ref{sec:audit}). On CCT-20 no budget supported by the development data permitted a commitment. Under the frontier rule, \abstain{} marks a decision that unlabeled data cannot settle within the declared class. Labels of fresh target inputs on which the two models disagree can settle the sign (Section~\ref{sec:buy}). We tested this step only in a retrospective CCT-20 simulation, which accepted no update (Supplementary Section~S19).}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}\begin{axis}[width=0.50\linewidth, height=0.36\linewidth, xlabel={declared budget $\beta^{\mathrm{b}}$}, ylabel={wrong decisions (\% of cells)}, xmin=-0.01, xmax=0.21, ymin=-2, xtick={0,0.05,0.10,0.20}, xticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2}, tick label style={font=\footnotesize}, label style={font=\footnotesize}, legend style={font=\footnotesize,draw=none,fill=none}, legend pos=north east]
+\addplot[color=red!70!orange, mark=*, mark size=1.5pt, thick] coordinates {(0.00,15.00) (0.02,9.44) (0.05,4.17) (0.10,0.23) (0.20,0.00)};
+\addlegendentry{Tent}
+\addplot[color=blue!60!black, mark=square*, mark size=1.5pt, thick] coordinates {(0.00,14.54) (0.02,4.07) (0.05,0.37) (0.10,0.00) (0.20,0.00)};
+\addlegendentry{EATA}
+\addplot[color=teal!80!black, mark=triangle*, mark size=1.5pt, thick] coordinates {(0.00,31.71) (0.02,9.44) (0.05,0.00) (0.10,0.00) (0.20,0.00)};
+\addlegendentry{SAR}
+\end{axis}\end{tikzpicture}\hfill
+\begin{tikzpicture}\begin{axis}[width=0.50\linewidth, height=0.36\linewidth, xlabel={declared budget $\beta^{\mathrm{b}}$}, ylabel={cells committed (\%)}, xmin=-0.01, xmax=0.21, ymin=-2, xtick={0,0.05,0.10,0.20}, xticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2}, tick label style={font=\footnotesize}, label style={font=\footnotesize}, legend style={font=\footnotesize,draw=none,fill=none}, legend pos=north east]
+\addplot[color=red!70!orange, mark=*, mark size=1.5pt, thick] coordinates {(0.00,71.71) (0.02,61.25) (0.05,51.62) (0.10,41.48) (0.20,32.82)};
+\addplot[color=blue!60!black, mark=square*, mark size=1.5pt, thick] coordinates {(0.00,84.40) (0.02,58.10) (0.05,46.20) (0.10,40.56) (0.20,30.97)};
+\addplot[color=teal!80!black, mark=triangle*, mark size=1.5pt, thick] coordinates {(0.00,93.19) (0.02,51.06) (0.05,40.42) (0.10,35.74) (0.20,28.15)};
+\end{axis}\end{tikzpicture}
+\caption{\rev{An accuracy-scale version of the frontier rule on 2,160 CIFAR-10-C cells per adapter, each scored with its corruption type held out, as the declared budget $\beta^{\mathrm{b}}$ (benefit scale) varies. Left: cells receiving a wrong-direction decision. Right: cells receiving any \ADAPT{} or \FREEZE{} decision. Budgets declared from the other corruption types were 0.18--0.34; under them the rule abstained on 75--78\% of cells and made no wrong decision on the rest. Retrospective; details are in Supplementary Section~S20.12, and \ADAPT, \FREEZE{} and \ABSTAIN{} counts for every budget shown except 0.02 are in Supplementary Table~S41.}}
+\label{fig:beta-real}
+\end{figure}
+
+\del{A second misunderstanding we encountered is the reverse one, reading an empirical abstention as proof of structural unknowability. When KGA abstains in the experiments of Section 8, the wide finite-sample interval behind the abstention may reflect too little calibration data, estimator error, or a failure of transfer, none of which is the population phenomenon of this section.} \del{What the frontier leaves open is whether the residual bound it requires can be learned from the same label-free evidence, and Section 5 answers that question.}

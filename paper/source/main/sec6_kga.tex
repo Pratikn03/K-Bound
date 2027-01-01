@@ -1,0 +1,164 @@
+\section{KGA: An Empirical Benefit-Interval Gate}\label{sec:kga}
+
+\subsection{From Population Identification to Empirical Decisions}\label{sec:kga-bridge}
+
+Sections~\ref{sec:frontier} and~\ref{sec:audit} were about population benefit over a declared class of target laws. KGA works with a different object. It predicts the measured benefit on an evaluation cell from labeled historical outcomes and then places a separately calibrated residual interval around that prediction\del{; at no point in Algorithm 1 is $|M| > \beta$ computed, and the empirical radius $\varepsilon$ that the algorithm uses is not an estimate of the population residual bound $\beta$, whatever the shared notation might suggest}. \del{Where a credible population budget is available from outside, a direct finite-sample frontier rule can be applied instead, and Supplementary Section S1.6 gives one; KGA exchanges that requirement for a different one, support for its calibration assumptions, which is the requirement the experiments in Section 8 test.} \rev{A frontier rule needs a credible population budget from outside (Supplementary Section~S1.6 gives a finite-sample version). KGA instead needs support for its calibration assumptions, which the experiments in Section~\ref{sec:results} test.}
+
+\rev{The two rules are nevertheless linked. For binary predictors take the plug-in estimate $\Dhat = 2\hat d\,\Mhat$, where $\hat d$ is the observed disagreement rate and $\Mhat$ the observed margin. When $\hat d$, $\Mhat$ and the realized cell residual $\hat\gamma$ are computed on the same scored records, the disagreement identity gives $|\Dhat - \Dcell| = 2\hat d\,|\hat\gamma|$. If calibration and deployment cells are exchangeable, the KGA radius for this estimator covers the scaled realized residual with marginal probability at least $1-\alpha$. The frontier instead uses a declared bound on the population residual $|\gamma|$. KGA's benchmark results do not validate Theorem~\ref{thm:frontier}.}
+
+\rev{Direct comparisons are reported in Supplementary Sections~S20.7 and~S20.12. On simulated binary worlds in which both assumptions hold, the two rules never committed in opposite directions. The frontier rule made no wrong commitment. KGA committed more often, with at most 0.51\% wrong commitments. When the residual grew at deployment in these simulations, KGA's inclusion fell to 53\%, and a frontier rule with a stale budget also erred. On CIFAR-10-C, KGA and the accuracy-scale version of the rule (Section~\ref{sec:frontier-limits}) also never opposed each other. Each rule loses its guarantee when its own assumption fails, and neither detects the failure.}
+
+\rev{A cost weight links the point rule and the frontier. Suppose a harmful update costs $\lambda \ge 1$ times a missed gain, and $\beta \le \tfrac12$. Consider the deterministic rule with the smallest worst-case loss over $\calC_\beta$. At $\lambda = 1$ it follows the sign of $M$, as a point rule does. As $\lambda$ grows, its \adapt{} region shrinks to that of Theorem~\ref{thm:frontier} (Supplementary Proposition~S11). This does not justify KGA's radius. Supplementary Table~S62 applies this weight to KGA's radius, which the proposition does not cover.}
+
+\begin{table}[t]
+\centering\small
+\caption{Correspondence between population theory (K-Bound) and the empirical decision rule (KGA) addressing the same paired deployment choice. Distinct inferential targets do not make the quantities equal.}
+\label{tab:correspondence}
+\begin{tabularx}{\textwidth}{l X X}
+\toprule
+Quantity & Role in population frontier (K-Bound) & Status in empirical rule (KGA) \\
+\midrule
+$M$ & observable margin on disagreement region & not explicitly estimated \\
+$\gamma$ & hidden calibration residual ($M+\gamma = \abar - \tfrac12$) & unobserved / unestimated \\
+$\beta$ & externally declared hidden-residual bound & not a numerical KGA input \\
+$\Delta$ & population benefit $2\mu_T(D)(M+\gamma)$ & target estimand under population transfer \\
+$\Dcell$ & not present in pure population model & measured evaluation-cell benefit $S(f_a;\calE) - S(f_0;\calE)$ \\
+$\Dhat$ & not present in pure population model & fitted prediction $h_\theta(Z)$ of empirical target $\Dcell$ \\
+$\varepsilon$ & not present in pure population model & empirical residual-calibration radius \\
+$b(m,\delta)$ & not present in pure population model & separately justified sampling allowance \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The binary population model gives
+\begin{equation}\label{eq:popbenefit}
+\Delta = 2\mu_T(D)(M+\gamma),
+\end{equation}
+while the observed cell outcome and fitted empirical prediction are
+\begin{equation}\label{eq:cellbenefit}
+\Dcell = S(f_a;\calE) - S(f_0;\calE), \qquad \Dhat = h_\theta(Z).
+\end{equation}
+Table~\ref{tab:correspondence} lays the two sets of quantities side by side.
+
+Reading KGA's output as a statement about the population would require two things at once, cell-level coverage and a separate sampling bound:
+\[
+\PP\big(|\Dhat - \Dcell| \le \varepsilon\big) \ge 1 - \alpha_{\text{cell}}, \qquad
+\PP\big(|\Dcell - \Delta| \le b(m,\delta)\big) \ge 1 - \delta .
+\]
+Put together, the cell-coverage premise and the fresh-sample concentration premise give, by a union bound,
+\[
+\PP\big(|\Dhat - \Delta| \le \varepsilon + b(m,\delta)\big) \ge 1 - \alpha_{\text{cell}} - \delta .
+\]
+If either premise fails, the enlarged interval \del{no longer covers}\rev{is no longer guaranteed to cover the} population benefit; Proposition~\ref{prop:transfer} states the implication formally. We did not establish the sampling assumptions for any of the benchmark panels in Section~\ref{sec:results}\del{, which is one reason Table 4 keeps the population quantities and the empirical quantities in separate columns}\rev{. A candidate that adapts on the evaluation batch also couples the scored examples, so Proposition~\ref{prop:transfer} does not apply to it directly}.
+
+KGA is label-free at deployment but not before it\del{: the historical labeled cell outcomes are what fit $h_\theta$ and supply the residuals, and at the moment of a new decision the algorithm reads $Z$ and the frozen fitted artifacts only}. The interval premise for the empirical target is
+\begin{equation}\label{eq:premise}
+\PP(|\Dhat - \Dcell| \le \varepsilon) \ge 1 - \alpha .
+\end{equation}
+This is a static interval and it relies on the calibration assumptions stated in Section~\ref{sec:actionrule}. \del{We did not develop sequential monitoring, which would need its own null model and validity conditions, so none of the empirical results below carries an anytime guarantee or a guarantee of reacting to every harmful shift .}
+
+\subsection{The Coverage-to-Action Proposition}\label{sec:cov2act}
+
+The proposition below is a standard implication that we include to make the decision semantics of Algorithm~\ref{alg:kga} explicit. It is not a calibration theorem, since coverage is its hypothesis\del{, and establishing coverage under the protocols of Section~\ref{sec:protocols} is where the statistical difficulty of this paper lies}.
+
+\begin{proposition}[Coverage-to-action implication]\label{prop:cov2act}
+Fix the scalar benefit target and its evaluation unit before calibration. Let $B$ and $\Bhat$ be finite real random variables, and let $\varepsilon \in [0,\infty]$ be a measurable random radius on a common probability space containing all calibration, benefit-model fitting, candidate-construction, and evaluation-unit randomness. The prediction $\Bhat$ and radius $\varepsilon$ must be available without reading the new unit's evaluation labels. For $\alpha \in (0,1)$, suppose the interval satisfies marginal coverage
+\[
+\PP\big[|\Bhat - B| \le \varepsilon\big] \ge 1 - \alpha .
+\]
+Define
+\[
+g = \begin{cases}
+\adapt & \Bhat - \varepsilon > 0, \\
+\freeze & \Bhat + \varepsilon < 0, \\
+\abstain & \text{otherwise.}
+\end{cases}
+\]
+Then, marginally over that common probability space,
+\[
+\PP\big[g = \adapt,\ B \le 0\big] \le \alpha, \qquad \PP\big[g = \freeze,\ B \ge 0\big] \le \alpha .
+\]
+\rev{The union of these two events, a wrong commitment in either direction, also has probability at most $\alpha$.}
+\end{proposition}
+
+\begin{proof}
+On the event $\{|\Bhat - B| \le \varepsilon\}$, the condition $\Bhat - \varepsilon > 0$ implies $B > 0$, so a false adapt requires the complement of this event, which has probability at most $\alpha$. The freeze case is symmetric. \rev{Both events lie in this same complement, which bounds their union.}
+\end{proof}
+
+\begin{remark}[Unit scaling: empirical radius versus theoretical budget]\label{rem:scaling}
+The empirical radius $\varepsilon$ and the theoretical residual bound $\beta$ are not even measured on the same scale. From the population identity $\Delta = 2d(M+\gamma)$ with \del{$d = P_T(D) > 0$}\rev{$d = \mu_T(D) > 0$} the disagreement probability, we have $|\Delta - 2dM| = 2d|\gamma| \le 2d\beta$, so on the benefit scale the unclipped population envelope around $2dM$ has radius $2d\beta$ rather than $\beta$, and the exact population benefit set of Theorem~\ref{thm:frontier} clips this further to $[-d,d]$, giving $\Delta(\calC_\beta) = 2d[\max(-\tfrac12, M-\beta), \min(\tfrac12, M+\beta)]$. The two quantities are also defined differently, since $\beta$ caps the absolute target disagreement-conditional residual while $\varepsilon$ is calibrated from prediction errors on the empirical target by Eq.~\eqref{eq:rank}. \del{The two may coincide numerically on a given panel, and we caution against reading anything into such a coincidence; it does not make them interchangeable.}
+\end{remark}
+
+\begin{proposition}[Cell-to-population transfer via compound bound]\label{prop:transfer}
+Let $m \ge 1$ be an integer and let $\Dcell = \frac1m\sum_{j=1}^m W_j$ be the measured cell benefit on $m$ fresh, conditionally i.i.d.\ evaluation draws \rev{(not the adaptation batch $X_{1:m}$ of Section~\ref{sec:setup})}, where $W_j = \mathbf 1\{f_a(X_j) = Y_j\} - \mathbf 1\{f_0(X_j) = Y_j\} \in [-1,1]$, with conditional mean $\Delta$. \rev{Here $\Delta = R_{P_*}(f_0) - R_{P_*}(f_{a,*})$ is the population benefit of the deployment episode's own law $P_*$ and realized candidate $f_{a,*}$ (written $\Delta_*$ in Supplementary Section~S1). It is random across episodes, the evaluation draws are i.i.d.\ conditionally on $(P_*, f_{a,*})$, and all probabilities below are joint over calibration episodes, the deployment episode and its evaluation draws.} Suppose an independently fitted benefit predictor $h$ and split-conformal radius $\varepsilon$ achieve marginal cell coverage $\PP(|\Dhat - \Dcell| \le \varepsilon) \ge 1 - \alpha_{\text{cell}}$ over exchangeable deployment episodes. For a sampling budget $\delta \in (0,1)$, define $b(m,\delta) = \min\{2, \sqrt{2\log(2/\delta)/m}\}$. Then the compound interval $I_{\text{population}} = [\Dhat - (\varepsilon + b), \Dhat + (\varepsilon + b)]$ satisfies
+\[
+\PP\big(\Delta \in I_{\text{population}}\big) \ge 1 - \alpha_{\text{cell}} - \delta .
+\]
+The corresponding population decision rule $g_{\text{pop}}$ using radius $\varepsilon + b$ satisfies
+\[
+\PP\big(\{g_{\text{pop}} = \adapt, \Delta \le 0\} \cup \{g_{\text{pop}} = \freeze, \Delta \ge 0\}\big) \le \alpha_{\text{cell}} + \delta .
+\]
+\end{proposition}
+
+\begin{proof}
+By Hoeffding's inequality for bounded variables in $[-1,1]$ of range 2, $\PP(|\Dcell - \Delta| \le b) \ge 1 - \delta$. On the intersection of cell coverage and concentration, the triangle inequality yields $|\Dhat - \Delta| \le |\Dhat - \Dcell| + |\Dcell - \Delta| \le \varepsilon + b$. A union bound proves coverage at level $1 - \alpha_{\text{cell}} - \delta$. Event containment (as in Proposition~\ref{prop:cov2act}) immediately bounds the probability of an incorrect strict direction by $\alpha_{\text{cell}} + \delta$.
+\end{proof}
+
+\begin{remark}[Direct empirical sampling of the population frontier]\label{rem:direct}
+An alternative route directly operationalizes the population frontier $|M| > \beta$. Fix the predictor pair and score independently of a fresh i.i.d.\ sample of unlabeled target inputs, and let \del{$n_D > 0$}\rev{$n_D$} of those inputs fall in $D$\rev{, with abstention if $n_D = 0$}. The empirical disagreement margin $\Mhat = \frac{1}{n_D}\sum_{X_i \in D} s(X_i) - \tfrac12$ concentrates with radius $r_M = \sqrt{\log(2/\alpha)/(2n_D)}$. Under the externally declared bound $|\gamma| \le \beta$, the rule $\Mhat - r_M > \beta \Rightarrow \adapt$, $\Mhat + r_M < -\beta \Rightarrow \freeze$, and \abstain{} otherwise, guarantees directional error at most $\alpha$. This couples sampling uncertainty $r_M$ additively with structural uncertainty $\beta$.
+\end{remark}
+
+\begin{remark}[Marginal vs.\ conditional error]\label{rem:marginal}
+Proposition~\ref{prop:cov2act} controls the marginal, unconditional probability of a false commitment for the declared target $B$, whose false-adapt rate is $\FAu = \PP[g = \adapt, B \le 0]$, and \del{it says nothing about}\rev{it gives no level-$\alpha$ control of} the conditional rate $\FAc = \PP[B \le 0 \mid g = \adapt]$, which is defined whenever $\PP[g = \adapt] > 0$ and which \del{Tables 7 and 8 report}\rev{Table~\ref{tab:inclusion} reports} descriptively for $B = \Dcell$. \rev{The marginal bound implies only $\FAc \le \min\{1, \alpha/\PP[g = \adapt]\}$, where $\PP[g = \adapt]$ is the population adaptation probability; with $\alpha = 0.10$ and an adaptation probability of 0.25 this is 0.40.} Coverage conditional on selection would need a construction built for that purpose such as the one of Jin and Ren \cite{r52}, conditional guarantees over specified shift classes would need the calibration procedure of Gibbs et al.\ \cite{r53}, and simultaneous protection across candidates or time-uniform protection would each need a further guarantee; the marginal premise above supplies none of these. Risk alignment in the sense of Definition~\ref{def:riskalign} is a separate question about population sign identifiability, and coverage for $B$ by itself gives the interval implication above and no more.
+\end{remark}
+
+\begin{remark}[Fallback when assumptions are unsupported]\label{rem:fallback}
+When interval coverage for the declared target and evaluation unit, or the assumptions behind it, cannot be justified, Proposition~\ref{prop:cov2act} gives no level-$\alpha$ protection for either strict action, and the fallback we implemented in the local integration of \del{Section 8.10}\rev{Supplementary Section~S22} is to keep the frozen model and record an abstention. \del{Serving the frozen model in that situation is not a certified freeze, because no valid negative interval stands behind it, and the fallback does not make the retained model safe or optimal; in the same way, an intended population sign claim stays unsupported whenever risk alignment in the sense of Definition 2 cannot be justified. Where coverage for the declared $B$ has been established, the interval implication of Proposition 2 holds as stated (compare Theorem 1).}
+\end{remark}
+
+\del{Proposition 3 is the conditional bridge from a cell to the population risk $\Delta$: with independent fresh evaluation draws, adding the Hoeffding concentration radius $b(m,\delta)$ to the empirical radius $\varepsilon$ yields a compound population interval of radius $\varepsilon + b$ with error budget $\alpha_{\text{cell}} + \delta$, and Supplementary Section S1 gives the protocol, a counterexample, and the proof. We could not establish a sampling-error bound of this kind for the panels reported in Section 8, and one obstacle was concrete rather than technical, namely that a candidate which adapts on the evaluation inputs themselves is coupled across batches through transductive normalization. What the formalized action rule proves is that a strict decision has the correct sign whenever the compound interval contains the population benefit; it supplies neither the sampling nor the calibration premises for the benchmarks, and Supplementary Section S13 gives the scope and the theorem mapping.} In Section~\ref{sec:replay108} we applied the compound interval \rev{of Proposition~\ref{prop:transfer} (protocol and proof: Supplementary Section~S1)} \del{to 108 existing ImageNet-C benchmark records and} to synthetic data to see how much abstention the extra radius induces.
+
+\subsection{Evidence, Calibration, and the Action Rule}\label{sec:actionrule}
+
+In the controlled implementation we stored 11 label-free features per cell as the evidence $Z$, describing confidence, class balance, \del{model disagreement}\rev{the divergence between the two models' mean predictions}, and update size; two of them are deterministic differences of other features, so the algebraic rank is at most 9. All candidates were produced with the PyTorch \cite{r32} implementations of the adapters\rev{; apart from CCT-20, which uses the official Tent implementation, ours differ from the published methods (Supplementary Section~S29)}. For the \del{current principal CIFAR replay}\rev{primary CIFAR-10-C panel} we fitted a separate GradientBoostingRegressor from scikit-learn \cite{r33} for every combination of adapter, stream seed, and score fold, with squared-error loss, 250 trees, depth 2, learning rate 0.05, subsample 0.8, and model seed 0. The shared-predictor comparison of Section~\ref{sec:calib-value} used a separately specified estimator configuration, recorded in Supplementary Section~S14.1, and each natural-shift protocol kept its own fitted model and feature schema, CCT-20 for instance using a ridge model; Supplementary Section~S9 has the details. \rev{Negative controls with permuted benefits and noise features are in Supplementary Section~S23.4.} \del{We note that a common interface across these settings does not mean that an estimator or a radius transfers from one adapter to another, and Section 8.7 shows that in general it does not.}
+
+Given residuals $r_i = |\Dhat_i - \Dcell_i|$, ordered as $r_{(1)} \le \cdots \le r_{(n)}$, the order-statistic rule is
+\begin{equation}\label{eq:rank}
+k = \lceil (n+1)(1-\alpha) \rceil, \qquad
+\varepsilon = \begin{cases} r_{(k)}, & k \le n, \\ +\infty, & k > n. \end{cases}
+\end{equation}
+Split-conformal coverage holds when the calibration scores and the score of the next unit are jointly exchangeable under the fitting and candidate-construction protocol \cite{r36,r37}\rev{; split conformal prediction goes back to \cite{r64,r65}}. One sufficient way to get there is an independently fitted predictor combined with exchangeable calibration and deployment units. \del{Note that the}\rev{The} rank in Eq.~\eqref{eq:rank} counts evaluation units\del{; the images inside a unit do not count separately}\rev{, not images}.
+
+\rev{With this rule the radius $\varepsilon$ is one number for a scoring fold. KGA then adapts exactly when $\Dhat > \varepsilon$ and freezes exactly when $\Dhat < -\varepsilon$. It is therefore a margin rule on the point prediction, and calibration sets the margin. Calibration does not change the order of the cells. What it adds is a margin that is set from held-out residuals, not chosen to minimize a decision loss, and that carries the coverage statement of Proposition~\ref{prop:cov2act}.}
+
+\del{Two calibration protocols appear in the paper, and we name them to avoid confusion: the current outcome-disjoint calibration is Protocol B, and the historical leave-one-cell-out replay is Protocol A.}
+
+\begin{algorithm}[t]
+\caption{KGA for one proposed update}
+\label{alg:kga}
+\begin{algorithmic}[1]
+\Require Frozen $f_0$, adapter $\calA$, unlabeled $X$, frozen $h_\theta$ and calibration artifacts
+\State Create $f_a \leftarrow \calA(f_0, X)$ in isolated shadow state
+\State Extract $Z = \varphi(X, f_0, f_a)$ and validate the assessment inputs
+\If{the assessment is unavailable}
+  \State retain $f_0$, log the reason, and \Return \abstain
+\EndIf
+\State Obtain $\varepsilon$ from the calibrated residual rule in Eq.~\eqref{eq:rank}
+\State $\Dhat \leftarrow h_\theta(Z)$; $L \leftarrow \Dhat - \varepsilon$; $U \leftarrow \Dhat + \varepsilon$
+\If{$L > 0$}
+  \State commit $f_a$ and \Return \adapt
+\ElsIf{$U < 0$}
+  \State discard $f_a$ and \Return \freeze
+\Else
+  \State retain $f_0$, log uncertainty, and \Return \abstain
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Protocol B: three-way cell-outcome-disjoint cross-fitting} (used in the current primary CIFAR table, interval diagnostics, \del{the 108-cell ImageNet-C population replay,} and the 27-cell audit in Supplementary Section~S2.3). Take any score fold. Its entire complement is divided into an estimator-fit subset and a residual-calibration subset that share no cells, so the outcomes of the scored cells reach neither the predictor's training nor the conformal calibration. \del{None of the saved historical leave-one-out predictions or radii enters these current CIFAR results.}
+
+\paragraph{Protocol A: leave-one-cell-out empirical order-statistic calibration} (used in historical controlled grids). In the older scheme each benefit prediction $\Dhat_i$ was cross-fitted on the remaining $n-1$ cells, and the scored residual $r_i = |\Dhat_i - \Dcell_i|$ was left out of the pool from which its own radius $\varepsilon_i$ was computed. \del{When we audited this construction we found it to be peer-dependent, in the sense that for $j \ne i$ the model $h_{-j}$ had been trained on data containing $\Dcell_i$, so the outcome of the scored cell could reach the other residuals $r_j$ in its calibration pool indirectly through the model fit.}\rev{This construction is peer-dependent: for $j \ne i$ the model $h_{-j}$ was trained on data containing $\Dcell_i$, so the outcome of the scored cell could reach its own calibration pool.} Wherever a historical stress grid in the Supplementary Material retains pooled leave-one-out residuals we therefore label it Protocol~A, attach this caveat, and make no claim of full outcome disjointness for it. The natural-shift protocols keep development, calibration, and target partitions separate wherever the archived design records that separation.
+
+\del{Figure 3 illustrates the three outcomes with a radius of $0.01$: a prediction of $0.04$ gives the interval $[0.03, 0.05]$ and the action ADAPT, a prediction of $-0.04$ gives $[-0.05, -0.03]$ and FREEZE, and a prediction of $0.005$ gives $[-0.005, 0.015]$, which contains zero and so leads to ABSTAIN. The values in the figure were chosen for illustration and are not measurements from any panel.}\rev{Figure~\ref{fig:intervals} illustrates the three outcomes with invented values.}
+
+\del{A word about cost. Adapting the candidate, running inference with both the frozen and the candidate model, extracting the evidence, and storing the shadow state all contribute to runtime, and although the tree prediction and the interval comparison are cheap, the procedure as a whole costs more than one extra forward pass.} We did not measure comparable end-to-end deployment latencies across the benchmark tracks\del{; the workload-specific timings we did record, for the So2Sat calibration study and for the local deployment integration, are in Supplementary Section S10.1.}\rev{. Timings of the local deployment integration are in Supplementary Section~S10.1. On CIFAR-10-C cells with a ResNet-18, on one machine, the gate added 1.35 seconds per 2,000 predicted images. KGA therefore took 1.02--2.27 times as long as always-adapt and 3.8--113 times as long as always-freeze (Supplementary Section~S20.10, Table~S38). Eight of the 11 features need the adapted model, so KGA adapts first and decides afterwards. It saves no adaptation time when it keeps the frozen model. Energy, maintenance and the cost of calibration labels were not measured.}

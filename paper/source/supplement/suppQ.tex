@@ -1,0 +1,209 @@
+% What is known, what is a special case of a known principle, and what is new; comparison with the three closest works.
+\begingroup\color{\revcolor}\captionsetup{font={small,color=\revcolor}}
+\section{What Is Known, What Is a Special Case, and What Is New}\label{sec:known-new}
+
+Table~\ref{tab:known-new} gives most formal results of the paper one of three statuses. It makes no new claim: every status repeats what the main text (Sections~1.1, 2.4, 2.5, 5.3 and~6.2) or this supplement already says. \emph{Known} means that the statement is standard or is in earlier work, in the same or a more general form. \emph{Special case of a known principle} means that a known argument is applied to the decision studied here. \emph{New to our knowledge} means that we searched and found no earlier statement; this is not proof that none exists. Table~\ref{tab:jhawar-wang} compares this paper point by point with the paper of Jhawar and Wang \cite{r56}. Section~\ref{sec:closest-two} does the same for two other works.
+
+\begin{table}[p]
+\color{\revcolor}\centering\footnotesize
+\caption{Status of the formal results of the main text. The third column names four fields of earlier work where they apply. They are impossibility results under distribution shift, partial identification, robust decisions, and identifiability of test-time adaptation. The last column refers to the Lean formalization (scope: Section~3.4 of the main text and Section~\ref{sec:formal}). Four results have no row: Proposition~3, and Theorem~\ref{thm:popcert} and Propositions~\ref{prop:counterexample} and~\ref{prop:sampled} of this supplement. The paper states no status for them and claims none of them as a contribution.}
+\label{tab:known-new}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{L{2.35cm} L{1.6cm} X X L{1.6cm}}
+\toprule
+Result & Status & Closest earlier statement & What this paper adds & Machine-checked \\
+\midrule
+Lemma~1: labels on the disagreement region $D$ are free & special case of a known principle & \emph{Shift impossibility:} adaptation problems that cannot be told apart \cite{r49}. Labels reassigned at fixed inputs and predictions \cite{r84,r12,r56}. & The form for two binary classifiers on $D$, with $\gamma = \E[\eta(X) \mid D] - \tfrac12 - M$. & yes, for one input draw \\
+\addlinespace
+Lemma~2: the benefit comes from $D$ only & known & The risk difference of two models comes only from their disagreements, for every loss fixed by output and label \cite{r83}; also \cite{r69,r84,r66}. & Only the notation $\sign\Delta = \sign(M+\gamma)$, for two classes and 0/1 loss. & yes \\
+\addlinespace
+Theorem~1: the same evidence, opposite signs of the benefit & special case of a known principle & \emph{Shift impossibility:} \cite{r49,r15,r67}. With no assumption on the labels, the accuracy difference of two fixed classifiers on a finite batch can be anywhere in $[-d,d]$ \cite{r84,r66}. \emph{Test-time adaptation:} worlds with equal evidence and different best actions \cite{r56}. & Both laws lie in the declared class $\calC_\beta$ whenever $|M| < \beta$. Neither this statement nor the interval $[-d,d]$ contains the other. & yes, for one input draw; $M$ is a free real number \\
+\addlinespace
+Theorem~2, with the boundary case of Proposition~1: the exact frontier & new to our knowledge, for this residual class & \emph{Partial identification:} identified sets \cite{r63}; sharp bounds on a risk difference, read as one system, the other or neither \cite{r69,r68}; policies under confounding \cite{r70,r78}; breakdown frontiers \cite{r71}. \emph{Robust decisions} over an identified set \cite{r54}. \emph{Test-time adaptation:} a deployment frontier under a bound on odds \cite{r66}; sufficient certificates \cite{r12}; an exact condition for a family of worlds \cite{r56}. & For a declared bound $\beta$ on the mean residual over $D$: the exact set of attainable benefits. \ADAPT{} is sound if and only if $M > \beta$, and \FREEZE{} if and only if $M < -\beta$. This includes the boundary $|M| = \beta$. Thresholding an interval is not new. The ``only if'' part needs the full class. & yes; $M$ is a free real number; Proposition~1 for one input draw \\
+\addlinespace
+Theorem~3 with Eq.~(7): the floor for a label-free audit & special case of a known principle & Unlabeled data cannot certify an unrestricted change in the target label law \cite{r12}. In a drift class they cannot narrow the identified set of the target conditional law \cite{r67}. For declared function classes that are convex and centrosymmetric, tuning from the data cannot shorten an interval and keep its coverage \cite{r75}. & The exact value for this class. A valid label-free audit reports no bound below the radius of the fibre, with probability at least $1-\delta$. The radius is $\beta$ for $\beta \le \tfrac12$. It is a floor for one evidence law, not a minimax result, and it follows in part from how the fibre is defined. & yes; the radius for $\beta \le \tfrac12$ only \\
+\addlinespace
+Section~5.4, Propositions~\ref{prop:passa-t3-domain}, \ref{prop:passa-t3-unlabeled}: labels from another domain; unlabeled history & special case of a known principle & \emph{Shift impossibility:} a bound on the target error with a term that needs target labels \cite{r20}. Limits of unlabeled data for the target conditional law \cite{r67} and for conformal coverage \cite{r79}. & The statement for this decision. Without a declared link to the target, neither source lowers the floor of Theorem~3. & no; Section~5.4 is not encoded separately \\
+\addlinespace
+Proposition~2: from coverage to action & known & Ordinary interval logic applied to a coverage or risk-control guarantee \cite{r36,r37,r40,r41}. The radius is that of split conformal prediction \cite{r64,r65}. & Nothing beyond it. It bounds the probability of a false \ADAPT{} and of a false \FREEZE{} by $\alpha$ each when the interval has its coverage. Coverage is the hypothesis. & yes, with coverage as a premise \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[p]
+\ContinuedFloat
+\color{\revcolor}\centering\footnotesize
+\caption{(continued) Statements of this supplement.}
+\setlength{\tabcolsep}{4pt}\setlength{\defaultaddspace}{0.22em}\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{L{2.35cm} L{1.6cm} X X L{1.6cm}}
+\toprule
+Result & Status & Closest earlier statement & What this paper adds & Machine-checked \\
+\midrule
+Propositions~\ref{prop:history}--\ref{prop:threeterm}: a budget from labeled history or one labeled domain & known & Split conformal prediction \cite{r65,r64}, Hoeffding's inequality, and a bound of the form used in domain adaptation \cite{r20}. & Standard results in the notation of this paper. For Propositions~\ref{prop:history} and~\ref{prop:history-length} the budget needs nine past labeled deployments at $\alpha = 0.10$, and the guarantee is an average over deployments. Proposition~\ref{prop:threeterm} needs a declared coupling instead. & no \\
+\addlinespace
+Proposition~\ref{prop:mcfrontier}: any number of classes, benefit scale & special case of a known principle & The interval $[-d,d]$ with no assumption on the labels \cite{r84,r66}; labels reassigned as for Lemma~1. & The analogue of Theorem~2 for any number of classes, by the same argument and at population level only. We make no separate claim for it. & no \\
+\addlinespace
+Proposition~\ref{prop:definable}: the label swap & special case of a known principle & Labels reassigned at fixed inputs, as for Lemma~1. The argument is standard (Section~5.3 of the main text). & For any number of classes: an assumption that the label-free evidence law can decide cannot fix a strict direction. & in part (note a) \\
+\addlinespace
+Remark~\ref{rem:restricted}: a narrower declared class & special case of a known principle & \emph{Partial identification:} restrictions on the compatible laws, such as label shift \cite{r44,r45}, can shrink the identified set (Section~2.4 of the main text). & The condition under which a narrower class keeps the frontier of Theorem~2. We do not show that a realistic class meets it. & no \\
+\addlinespace
+Proposition~\ref{prop:approx}: evidence that nearly matches & special case of a known principle & The standard two-point total-variation argument. \emph{Test-time adaptation:} Corollary~1 of \cite{r56} is a version of it for the error of selecting an action. & The form for abstention: a rule with both errors at most $\alpha$ abstains with probability at least $1 - 2\alpha - t$. & no; Corollary~1: yes \\
+\addlinespace
+Proposition~\ref{prop:passa-t5-regret}: regret inside the band & special case of a known principle & The standard two-point argument (Le Cam's method). The case of one common lower bound on both benefits follows from Corollary~1 of \cite{r56}. & The floor $\frac{ab}{a+b}(1-t)$ for the choice between adapting and not adapting. For $|M| < \beta$ every label-free rule has positive regret under some law of $\calC_\beta$. & no \\
+\addlinespace
+Proposition~\ref{prop:passa-t1}, Remark~\ref{prop:passa-t1-rand}: a cost-weighted rule & special case of a known principle & \emph{Robust decisions:} an action chosen by its worst case over an identified set \cite{r54}. & The threshold in closed form for two actions, when harm costs $\lambda$ times a missed gain. It does not justify the radius of KGA. & no \\
+\addlinespace
+Propositions~\ref{prop:passa-t2}, \ref{prop:passa-t2-pointwise}: squared loss & special case of a known principle & \emph{Partial identification:} sharp bounds on risk differences of two fixed prediction models in related settings \cite{r68}. & The analogue of the frontier for real-valued outcomes, under a condition on the outcome range. No experiment uses it. & no \\
+\addlinespace
+Propositions~\ref{prop:passa-t3-sign}, \ref{prop:passa-t3-floor}: sample sizes with target labels & special case of a known principle & Labels only where two models disagree: of order $\rho^2/\eta^2$ labels up to logarithmic factors, with a matching lower bound \cite{r83}. & The same order for a fixed number of labels and a rule that may abstain. A bound computed from $k$ target labels is precise to order $1/\sqrt{k}$. & no \\
+\addlinespace
+Proposition~\ref{prop:passa-t4-smooth}: a budget under a declared smooth residual & special case of a known principle & Standard tools: Hoeffding's inequality, the Dvoretzky--Kiefer--Wolfowitz inequality \cite{massart1990}, the one-dimensional Wasserstein distance. & A computable budget from one labeled domain. Its declared defect cannot be confirmed without target labels. It was not applied to the recorded panels. & no \\
+\addlinespace
+Proposition~\ref{prop:transport}: the paired-transport certificate & special case of a known principle & Inference with interval constraints and linear programs under label shift \cite{r57}. \emph{Test-time adaptation:} identification of an action \cite{r56}. & The use for a paired contrast of two predictors on one shared table. The transport budget is declared, and the tests are synthetic only. & in part (note b) \\
+\bottomrule
+\end{tabularx}
+
+\vspace{2pt}
+\parbox{\textwidth}{\footnotesize Note a: the exchange of the two labels and the existence of the opposite-benefit law in part~(i), for evidence from one input draw. Note b: the decision rule, with the coverage of each confidence box and the transport budget as assumptions. Corollary~1 of the main text is the case $t = 0$ of Proposition~\ref{prop:approx}.}
+\end{table}
+
+\begin{table}[p]
+\color{\revcolor}\centering\footnotesize
+\caption{Point-by-point comparison with Jhawar and Wang \cite{r56}. Their column describes version~1 of their paper (arXiv, 10 September 2026) in our words, with their theorem numbers. We read the full text and did not check their proofs line by line.}
+\label{tab:jhawar-wang}
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{L{2.0cm} X X}
+\toprule
+Point & Jhawar and Wang \cite{r56} & This paper \\
+\midrule
+Question asked & When does unlabeled evidence identify the best action of a fixed menu? & When does label-free evidence, with a declared bound on a hidden residual, justify serving one fixed adapted candidate? When does it show that the candidate is worse? \\
+\addlinespace
+Setting and action set & A fixed source model and a finite menu of actions; one action keeps the model. The experiments use five actions. The selector reads a summary of the unlabeled batch before any action is run. & One frozen model and one realized candidate, both binary classifiers, under 0/1 loss. Three verdicts: \ADAPT, \FREEZE{} and \ABSTAIN. The candidate is produced before the decision. KGA accepts any declared scalar score. \\
+\addlinespace
+What is held fixed & The source model, the menu and the summary of the evidence. A world varies: the target law and the way the batch is built and ordered. Risk is averaged over the adaptation batch and a fresh point. & The input law, both predictors, the score and all label-free evidence. Only the target labels on the disagreement region vary, within $|\gamma| \le \beta$. Risk is that of a fresh draw. \\
+\addlinespace
+Main theoretical results & Two worlds with equal evidence laws and different unique best actions force an average selection error of at least one half and a regret of at least half the smallest gap (Theorem~1). The bound weakens with the total-variation distance of the evidence laws (Corollary~1). A zero-regret action that depends only on the evidence law exists exactly when the compatible worlds share a best action (Theorem~2). & The same evidence with opposite signs of the benefit inside the class when $|M| < \beta$ (Theorem~1). The exact set of attainable benefits; \ADAPT{} is sound if and only if $M > \beta$ and \FREEZE{} if and only if $M < -\beta$ (Theorem~2). No label-free audit certifies a bound below $\beta \le \tfrac12$ (Theorem~3). Machine-checked within the scope of Section~3.4 of the main text. \\
+\addlinespace
+Kind of boundary & An exact condition for any family of worlds and any menu. In a one-dimensional Gaussian model, keeping wins below a critical shift and recentering above it. This shift shrinks like one over the square root of the batch size (Theorem~3). & The answer computed for one residual class, at population level. The boundary is in the margin and the hidden residual: $|M| = \beta$. The batch size does not enter. \\
+\addlinespace
+What is assumed about labels & No target labels at selection. The general condition holds for any family of worlds. The explicit results assume a model, such as a pure change of class priors. The selectors are fitted on labeled worlds. & No target labels at the decision. The theory needs a declared bound $\beta$ on the mean residual over the disagreement region; unlabeled data cannot supply it (Theorem~3). KGA is fitted and calibrated on labeled historical shifts. \\
+\addlinespace
+Treatment of ties & An action counts as identified if it is best, or tied for best, in every compatible world. A separate, stronger condition asks for a positive margin in all of them. & A strict verdict needs a strictly positive or strictly negative benefit (Definition~3). At $|M| = \beta$ the rule abstains (Proposition~1). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[p]
+\ContinuedFloat
+\color{\revcolor}\centering\footnotesize
+\caption{(continued) Comparison with Jhawar and Wang \cite{r56}: batch size and stream order, experiments and differences.}
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{L{2.0cm} X X}
+\toprule
+Point & Jhawar and Wang \cite{r56} & This paper \\
+\midrule
+Role of batch size and stream order & Central. Evidence that ignores order fails when reordering changes the best action (Proposition~1). The Gaussian boundary depends on the batch size. In their two benchmarks, reordering the same images changed the best action in 157 of 270 pairs and in 33 of 36 pairs. & None in the theorems. They are conditional on the batch that produced the candidate. A batch composed according to the unobserved labels is not covered (Assumption~1). Batch size and stream composition are factors of the experimental grid. \\
+\addlinespace
+Empirical part and benchmarks & They claim no new adaptation method. They test selectors on evidence of growing detail, including an 11-number summary of the stream. The choice needs no action to be run; for scoring, all were run. CIFAR-100-C (675 worlds) and DomainNet-126 (90 worlds). Measures: regret against the best action, and how often it is chosen. Order-aware evidence lowered the regret with corruption types held out, but not under random streams. & A gate, KGA, with a calibrated interval for one executed candidate. CIFAR-10-C, CIFAR-100-C, CCT-20, Office-Home and ImageNet-R. Measures: false adaptations, regret, and how often the interval contains the measured benefit. Selective adaptation under natural shift is not established (Section~9.2 of the main text). \\
+\addlinespace
+What each has that the other lacks & Several actions; the effect of batch size and stream order; the Gaussian boundary; order-aware features; a choice made before any action is run; low regret on held-out corruption types and on held-out transfers of DomainNet-126, with stream-aware evidence. & The set of attainable benefits and the condition $|M| > \beta$; the audit floor; a calibrated interval with abstention and a supported \FREEZE; results on how far the calibration transfers. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+\paragraph{Reading of Table~\ref{tab:known-new}.} Only Theorem~2 is listed as new to our knowledge, and only for this residual class. It holds for two classes and 0/1 loss, and its bound $\beta$ must be declared. Theorem~3 gives the exact value of a known limit for the same class. Every other row is known or applies a known argument to this decision.
+
+\paragraph{Notes on Table~\ref{tab:jhawar-wang}.} Their paper already has a two-world example of the kind used in Theorem~1. The two frontiers differ exactly on the boundary $|M| = \beta$ under their basic definition. There every law in $\calC_\beta$ has a benefit that is zero or has the sign of $M$. So one action is best or tied for best in all of them. By our reading, their definition then identifies this action; under Definition~3 our rule abstains. They also state a stronger condition: the action must win by a positive worst-case margin. For our class and two actions, it holds exactly when $|M| > \beta$ (our algebra). Propositions~\ref{prop:approx} and~\ref{prop:passa-t5-regret} share the two-point total-variation argument of their Corollary~1 (Section~\ref{sec:ff-approx}).
+
+\subsection{Comparison with the Two Other Closest Works}\label{sec:closest-two}
+
+Table~\ref{tab:zheng} compares this paper with the deploy-or-keep rule of Zheng et al.\ \cite{r66}. Table~\ref{tab:ariq} compares it with the certificates of Ariq et al.\ \cite{r12}.
+
+\begin{table}[p]
+\color{\revcolor}\centering\footnotesize
+\caption{Point-by-point comparison with Zheng et al.\ \cite{r66}. Their column describes version~1 of their paper (arXiv, 21 December 2026) in our words, with their theorem numbers. It was posted after the submission of this manuscript. We read the full text and did not check their proofs line by line.}
+\label{tab:zheng}
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{L{2.0cm} X X}
+\toprule
+Point & Zheng et al.\ \cite{r66} & This paper \\
+\midrule
+Question asked & Should an update from a menu be used on this batch, and on which points, so that harmful deployments stay rare? & When does label-free evidence, with a declared bound on a hidden residual, justify serving one fixed adapted candidate? When does it show that the candidate is worse? \\
+\addlinespace
+Setting and action set & A deployed model, a finite menu of updates and one unlabeled batch; any number of classes. The rule picks one update. It may apply the update only to changes that it expects to be corrections. Otherwise it keeps the deployed model. All updates in the menu must be run. The gain is measured on the batch that the update was fitted on. & One frozen model and one realized candidate, judged as a whole. The theory is for two classes and 0/1 loss. Three verdicts: \ADAPT, \FREEZE{} and \ABSTAIN. On CIFAR-10-C, CIFAR-100-C and ImageNet-R the benefit is measured on other images than the adaptation stream. \\
+\addlinespace
+What is held fixed or learned & Learned on labeled shift domains: how likely a changed prediction is a correction, and the level of the rule. The candidate is fixed before the level is varied. The sharp bounds let the outcome odds of each change differ from the learned law by a factor of at most $\Gamma^2$. & Theory: the inputs, both predictors and all label-free evidence are fixed. Only the target labels on the disagreement region vary, within $|\gamma| \le \beta$. KGA: a predictor of the benefit and a radius are learned on labeled historical shifts. \\
+\addlinespace
+Main theoretical results & With no assumption the gain can be anything between minus and plus the share of changed predictions (Proposition~1). The sharp range of the expected outcome of a change under the odds bound (Theorem~2), and when its lower end is positive (Corollary~3). They also have a deployment frontier (Theorem~S3). It assumes the odds bound and independent labels. If the averaged lower bound on the changes is negative, every valid label-free rule deploys the update with probability at most $\alpha$ plus a term that shrinks exponentially with the number of changes. Suppose the bound stays positive while the changes and the reference data grow. Then the probability that their certificate rule deploys this update, or one with a larger certificate, tends to one. & The same evidence with opposite signs of the benefit inside the class when $|M| < \beta$ (Theorem~1). The exact set of attainable benefits; \ADAPT{} is sound if and only if $M > \beta$ and \FREEZE{} if and only if $M < -\beta$ (Theorem~2). No label-free audit certifies a bound below $\beta \le \tfrac12$ (Theorem~3). \\
+\addlinespace
+Relation of the thresholds (our algebra) & Take two classes, and one learned law for all changes with correction probability $\tfrac12 + M$. Their condition is then $M > (\Gamma^2-1)/(2(\Gamma^2+1))$. & In this special case the two sign thresholds can be translated into each other. The classes of laws still differ. Theirs bounds each change, and the allowed deviation depends on $M$. Ours bounds one average by a fixed $\beta$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[p]
+\ContinuedFloat
+\color{\revcolor}\centering\footnotesize
+\caption{(continued) Comparison with Zheng et al.\ \cite{r66}: guarantee, labels and experiments.}
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{L{2.0cm} X X}
+\toprule
+Point & Zheng et al.\ \cite{r66} & This paper \\
+\midrule
+Kind of guarantee & On the harm of the rule itself. A deployment with zero or negative gain has probability at most $\alpha$ if calibration and deployment domains are exchangeable (Theorem~4). The bound holds on average over calibration draws and concerns the batch the update was fitted on. A second calibration bounds the harm rate with high probability over the calibration draw. The learned law need not be right. The authors say that this does not cover held-out corruption types. A finite-sample lower bound on the gain holds under further assumptions (Theorem~S2). & Theory: exact at population level, for a declared $\beta$. KGA: a false \ADAPT{} and a false \FREEZE{} each have probability at most $\alpha$ if the interval has its coverage (Proposition~2). KGA calibrates the error of a predicted benefit, not the harm of the rule. \\
+\addlinespace
+What is assumed about labels & No target labels at deployment. Random splits use 20 to 240 labeled shift domains, and held-out corruption types use 280, half for learning and half for calibration. Every update was run on them. They can be corrupted copies of labeled source data. The authors count 64,000 to 160,000 labels on CIFAR, which by our arithmetic is for 64 to 160 domains. The size of $\Gamma$ cannot be checked without target labels. & No target labels at the decision. Unlabeled data cannot supply $\beta$ (Theorem~3). KGA is fitted and calibrated on labeled historical shifts. \\
+\addlinespace
+Empirical part and benchmarks & CIFAR-10-C, CIFAR-100-C and ImageNet-C with 300 domains each, and ten methods or nine learning rates. Also ImageNet-R, ImageNet-V2, DomainNet-126, census data and further models and streams. Measures: share of domains harmed, and mean gain. With corruption types held out, harm was 0 to 6.7\%, and the mean gain was 1.5 to 4.9 points above the best label-free baseline. It also exceeded that of the best whole update chosen with test labels. A rule that judges whole updates, like KGA, cannot do this. With natural groups held out and a ResNet-50, harm was 3.6 to 5.7\%, with a gain on ImageNet-R and DomainNet-126. Reported failures: with zero-shot CLIP and natural groups held out, 22.1\% harm on ImageNet-R and 16.0\% on DomainNet-126; with the learning-rate menu, about 74\% on both CIFAR benchmarks when the batch size went from 128 to 16; 69\% harm on CIFAR-10-C and 24\% on CIFAR-100-C when the class priors changed from uniform to skewed (at most 9.8\% once calibration included skewed domains); 29.5\% on ImageNet-R and 69.2\% on ImageNet-V2 after calibration on corruptions. & CIFAR-10-C, CIFAR-100-C, CCT-20, Office-Home and ImageNet-R. Measures: false adaptations, regret, and how often the interval contains the measured benefit. On held-out corruption types this inclusion fell far below its nominal level (Section~8.7 of the main text). Selective adaptation under natural shift is not established (Section~9.2 of the main text). \\
+\addlinespace
+What each has that the other lacks & Action on single predictions; a choice from a menu that the calibration covers; a harm level calibrated directly on the decisions of the rule, without an interval for the benefit; a finite-sample bound; sharp bounds with both ends (Theorem~2; by our algebra the upper end also gives a condition for harm, which the authors do not state); any number of classes; many update methods; an optional check for unfamiliar domains; tests of transfer from corruptions to natural shifts, and a tested repair for a change of class priors; gains on held-out natural groups. & The exact condition for both strict directions for a declared bound on the mean residual, with \FREEZE{} as a separate verdict; the audit floor; an interval for the benefit; tests with source model, stream seed or adaptation strength held out; machine-checked proofs within the scope of Section~3.4 of the main text. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[p]
+\color{\revcolor}\centering\footnotesize
+\caption{Point-by-point comparison with Ariq et al.\ \cite{r12}. Their column describes version~2 of their paper (arXiv, 18 October 2026) in our words, with their theorem numbers. We read the full text and did not check their proofs line by line.}
+\label{tab:ariq}
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{L{2.0cm} X X}
+\toprule
+Point & Ariq et al.\ \cite{r12} & This paper \\
+\midrule
+Question asked & Can it be certified that a candidate has lower target risk than a fixed baseline? & When does label-free evidence, with a declared bound on a hidden residual, justify serving one fixed adapted candidate? When does it show that the candidate is worse? \\
+\addlinespace
+Setting and action set & Labeled source data, unlabeled target data and a loss in $[0,1]$. The candidate may be a randomized mixture over a model class fixed on pilot data. It may be chosen with the source sample and the unlabeled target data. Two actions: accept the candidate, or keep the baseline. & One frozen model and one realized candidate, both binary classifiers, under 0/1 loss. Three verdicts: \ADAPT, \FREEZE{} and \ABSTAIN. KGA accepts any declared scalar score. \\
+\addlinespace
+What is held fixed or learned & The baseline, the model class and the prior are fixed on an independent pilot sample. The input shift is measured by a kernel distance or state by state. The change in the label law is a separate term. & Theory: the inputs, both predictors and all label-free evidence are fixed. Only the target labels on the disagreement region vary, within $|\gamma| \le \beta$. KGA: a predictor of the benefit and a radius are learned on labeled historical shifts. \\
+\addlinespace
+Main theoretical results & With no assumption, unlabeled inputs give no informative upper bound on the change of the label law (Proposition~1). A bound on the target excess risk that holds with high probability for all candidates at once (Theorem~1). It adds terms for input shift, approximation and label shift to a PAC-Bayes bound on the source. A directional bound can accept an update that is worse on the source and better on the target (Proposition~2). For finite binary domains, penalties apply only where candidate and baseline disagree (Propositions~4, 5 and~9). The audited label-law term keeps its sign, so a helpful label shift can support acceptance (Proposition~5). & The same evidence with opposite signs of the benefit inside the class when $|M| < \beta$ (Theorem~1). The exact set of attainable benefits; \ADAPT{} is sound if and only if $M > \beta$ and \FREEZE{} if and only if $M < -\beta$ (Theorem~2). No label-free audit certifies a bound below $\beta \le \tfrac12$ (Theorem~3). Machine-checked within the scope of Section~3.4 of the main text. \\
+\addlinespace
+Shared identity (our algebra) & Take a finite binary domain, deterministic predictors, and as score $s$ the source probability that the candidate is correct. Their exact decomposition of the excess risk has three terms. The source term and the input-shift term add up to $-2dM$; the label-law term is $-2d\gamma$. & This is the identity $\Delta = 2d(M+\gamma)$. So this paper does not add the decomposition. It adds the bound on the mean residual, the exact attainable set, the ``only if'' direction and the audit floor. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[p]
+\ContinuedFloat
+\color{\revcolor}\centering\footnotesize
+\caption{(continued) Comparison with Ariq et al.\ \cite{r12}: guarantee, labels and experiments.}
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{L{2.0cm} X X}
+\toprule
+Point & Ariq et al.\ \cite{r12} & This paper \\
+\midrule
+Kind of guarantee & Finite-sample and sufficient. The candidate is accepted only if the bound is below a negative margin (Corollary~1). When the bounds hold jointly, deployment never raises the target risk. & Theory: necessary and sufficient, at population level, for a declared $\beta$; no sampling error. KGA: a false \ADAPT{} and a false \FREEZE{} each have probability at most $\alpha$ if the interval has its coverage (Proposition~2). \\
+\addlinespace
+What is assumed about labels & Labeled source samples, and no labeled historical shifts. The label-shift term must be known or assumed. If it is not known, an audit needs target labels. & No target labels at the decision. Unlabeled data cannot supply $\beta$ (Theorem~3). KGA is fitted and calibrated on labeled historical shifts. \\
+\addlinespace
+Empirical part and benchmarks & Two-state constructions: with 10,000 samples per set, both certificates always accepted an update that also helped on the source. Only the directional one accepted an update that hurt on the source. Eight-state libraries: two useful updates were accepted in every repetition, a smaller one was not. Covertype: harmful updates were blocked and no beneficial one was accepted. Tent on CIFAR-10-C (27 runs) and ImageNet-C (9 runs): the certificate rejected every run, including many large improvements. A version without error margins accepted 3 of the 9 ImageNet-C runs and no CIFAR-10-C run. The authors call this last panel a diagnostic outside their theorems. & CIFAR-10-C, CIFAR-100-C, CCT-20, Office-Home and ImageNet-R, with adapted image networks. These are measurements without a guarantee under shift. KGA accepted many useful updates on CIFAR-10-C, but it was fitted on labeled cells of the scored corruption types. So the results are not like for like. \\
+\addlinespace
+What each has that the other lacks & A finite-sample guarantee for one target law without labeled historical shifts. Sampling error, choice of the candidate and input shift are handled in one bound. The bounds are checked against exact population risk. & The attainable set and necessity for the whole declared class (they give a necessity remark for one set of laws, in their Appendix~B.5); a sound \FREEZE{} kept apart from \ABSTAIN; the audit floor; results on how far the calibration transfers. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+\paragraph{Reading of Tables~\ref{tab:zheng} and~\ref{tab:ariq}.} Both works are stronger than this paper in important points. Zheng et al.\ evaluate more broadly, report gains on natural shifts, act on single predictions and bound the harm of the rule itself. Ariq et al.\ give finite-sample certificates without labeled historical shifts. This paper adds the exact population condition for both strict directions for a declared bound on the mean residual, and the audit floor. It contains no head-to-head run with either work. So we make no claim about which rule is safer or better. The numbers in the two columns come from different panels, candidates and measures and must not be compared.
+\endgroup

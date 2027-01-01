@@ -1,0 +1,11 @@
+\begin{tabular}{L{4.4cm} L{3.7cm} L{3.7cm} L{4.6cm}}
+\toprule
+Check & Scope & Limit & Result \\
+\midrule
+1. Frozen model, CPU against saved values & 288 confirmatory conditions & at most 1 of 400 images; features at most 0.001 & 0 conditions differ; frozen accuracy identical; largest feature difference $9.5 \times 10^{-7}$ \\
+\quad the same on development conditions & 18 conditions & same & 0 conditions differ; frozen accuracy identical; largest feature difference $6.0 \times 10^{-7}$ \\
+2. GPU against CPU, five models per condition & 45 passes on 9 development conditions & logits of every image within 1\% & 0 passes over the limit; largest relative logit difference $2.3 \times 10^{-6}$; 0 images with another class \\
+3. Second run of saved cells & 39 cells (13 confirmatory conditions) & values that do not depend on adaptation agree; at most 4 cells off by more than 0.5 points in $B$ & 39 of 39 cells identical in every number \\
+Gradient check, CPU against GPU, before every run & first gradient at the source weights, 106 parameters & at most 2\% per parameter & largest difference 0.31\% at batch size 16 and 0.41\% at 8 \\
+\bottomrule
+\end{tabular}

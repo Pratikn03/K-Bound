@@ -1,0 +1,124 @@
+% Published label-free accuracy estimators as decision rules.
+\begingroup\color{\revcolor}\captionsetup{font={small,color=\revcolor}}
+\section{Published Label-Free Accuracy Estimators as Decision Rules}\label{sec:pubbase}
+
+The simple gates of Sections~\ref{sec:cifar-rules} and~\ref{sec:fur-rules} are our own versions of generic rules. This section uses published estimators of accuracy from unlabeled data. Each one estimates the accuracy of the frozen model and of the adapted model on the same images, and the difference of the two estimates decides between \ADAPT{} and \FREEZE. The comparison measures the false adaptations and the regret of these rules and of KGA on the same cells.
+
+\subsection{Cells and Data}\label{sec:pubbase-data}
+
+The saved records of the main CIFAR-10-C panel keep eleven summary numbers per cell, but the estimators need the model output for every evaluation image. So the comparison uses a new computation of the whole grid, with the original source checkpoint and the unchanged generator. The grid has six corruption types, severities 1 and 5, three batch sizes, three stream compositions, two adaptation strengths and two repeats (432 conditions). With five stream seeds and the candidates Tent, EATA and SAR this gives 6,480 cells. Every estimate for a cell is computed on the 2,000 evaluation images on which the accuracies and KGA's features are measured. The model outputs are obtained in the same way as for the measured accuracies: in blocks of 512 images, with evaluation mode for the frozen model and batch statistics for the adapted model.
+
+Several estimators need labeled source data that the model was not trained on. The source checkpoint was most likely trained on the whole CIFAR-10 training set (Section~\ref{sec:replication}), so we use 2,000 class-balanced clean test images per stream seed. No label of the evaluation images of a cell is passed to an estimator.
+
+\subsection{Estimators}\label{sec:pubbase-methods}
+
+Table~\ref{tab:pubbase-methods} lists the estimators. All are our implementations of the published definitions. We compared the formulas with the text of each paper and, for ATC, COT and AETTA, with the public code of the authors. We did not run that code. We found no public author code for the difference of confidences or the nuclear norm.
+
+\begin{table}[htbp]
+\color{\revcolor}\centering\small
+\caption{Published estimators and the form used here. $p$ is the matrix of softmax outputs of one model on the $N = 2{,}000$ evaluation images, with $K = 10$ classes; confidence is the largest value in a row. ``Source'' means the labeled clean images, passed through the same model in the same mode. $T$ is a temperature fitted by maximum likelihood on the source images for each model separately. The primary form was fixed before the run; the other forms are a sensitivity check.}
+\label{tab:pubbase-methods}
+\begin{tabularx}{\textwidth}{L{3.3cm} X L{2.7cm} L{2.4cm}}
+\toprule
+Estimator & Estimate for one model & Primary form & Other forms \\
+\midrule
+Average confidence (baseline in \cite{r60,r15}) & mean confidence & outputs as they are & fitted $T$ \\
+Difference of confidences, without regression model \cite{r60} & source accuracy minus the drop in mean confidence from source to evaluation images & outputs as they are & fitted $T$ \\
+ATC, maximum confidence \cite{r15} & share of images whose confidence reaches the threshold below which the share of source images equals the source error & fitted $T$ & outputs as they are \\
+ATC, negative entropy \cite{r15} & the same with $\sum_j p_j \log p_j$ in place of the confidence & fitted $T$ & outputs as they are \\
+COT \cite{r92} & one minus the optimal-transport cost between the softmax rows and one-hot labels with the class shares of the source images; the cost of a pair is the largest coordinate difference & fitted $T$ & outputs as they are \\
+Nuclear norm \cite{r35} & sum of the singular values of $p$ divided by $\sqrt{\min(N,K)\,N}$; a score, not an accuracy & fixed temperature 0.4 & outputs as they are; fitted $T$ \\
+AETTA \cite{r18} & one minus the error $d\,(E/\log K)^{-3}$, clipped to $[0, 1-1/K]$; $d$ is the share of predictions with dropout that differ from the prediction without it, and $E$ is the entropy of the softmax output averaged over the images of a block and the dropout passes & outputs as they are & none \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The primary forms are those closest to each paper. The ATC and COT papers calibrate the model outputs by temperature scaling on source data. The nuclear-norm paper uses a temperature of 0.4. That paper does not print the softmax formula; dividing the logits by 0.4 is our reading.
+
+The implementations differ from the published procedures as follows. For ATC the threshold follows the definition in the paper; the search in the authors' code places it one source image lower. The difference of confidences is used without the regression on calibration shifts that is the best variant in its paper. For COT the class shares are those of the source images, as the paper defines them; they are uniform here, as in the authors' code for CIFAR-10. We use COT and not its thresholded variant COTT, which has the lower error in 14 of the 17 rows of the paper's main table. The nuclear-norm paper reports how strongly the score correlates with accuracy over shifted data sets and fits a line on synthetic sets; we do not. For AETTA, dropout with rate 0.4 follows each of the four residual stages, with ten dropout passes, as in the authors' code. The clipping is in that code, not in the paper. The authors estimate the error on each batch of 64 images before the model adapts to it, and smooth the estimates over time. Their Tent code uses batch statistics in evaluation mode too. Here the model is fixed. The estimate is computed in blocks of 512 images, in the mode in which the accuracy is measured, and the block errors are averaged. This implementation is not the one of Section~\ref{sec:baseline-audit}, which has a single dropout layer before the classifier and also applies the reset threshold of the AETTA paper.
+
+\subsection{Decision Rules and Folds}\label{sec:pubbase-rules}
+
+For an estimator $s$ and a cell with frozen model $f_0$ and adapted model $f_a$, let $D_s = s(f_a) - s(f_0)$. Neither rule abstains.
+
+\paragraph{Native rule.} \ADAPT{} if $D_s > 0$, otherwise \FREEZE. It uses no labeled shifted data. Average confidence at temperature 1, the nuclear norm at a fixed temperature and AETTA use no labels at all. For the nuclear norm this rule is our heuristic, because its paper relates the score to accuracy across data sets for one model and not across two models.
+
+\paragraph{Calibrated rule.} \ADAPT{} if $D_s \ge \tau$, otherwise \FREEZE. The threshold $\tau$ is chosen on calibration cells with measured benefits, by the search used for the drift gate of Section~\ref{sec:fur-rules}: the most permissive observed value at which at most 10\% of the accepted calibration cells have a negative benefit. If no value qualifies, the rule never adapts. Two fold schemes are used:
+\begin{enumerate}[leftmargin=*,label=(\alph*)]
+\item \emph{Type held out.} For each corruption type, $\tau$ is chosen on the cells of the other five types, over all stream seeds.
+\item \emph{KGA's folds.} For each score fold of KGA's cross-fitting, $\tau$ is chosen on the cells of the same stream seed that KGA uses for fitting and calibration. The scored corruption type is present among them.
+\end{enumerate}
+Scheme (b) gives an estimator the labeled resource that KGA has. Scheme (a) is the harder test; KGA itself does not face it in the main panel.
+
+A cell in which $D_s$ is not finite is decided \FREEZE{} under both rules, and the number of such cells is reported. Such a cell is also left out of the calibration cells when $\tau$ is chosen. The plan did not state this second point; it was fixed later in the analysis script, before any result of the run was seen. KGA, the point rule, always-adapt and always-freeze are evaluated on the same new records. KGA is refitted on them with the cross-fitting procedure of the main panel and scikit-learn 1.9.0 (the main panel uses 1.8.0), so its values need not equal those of the main text; its stored decisions are not used.
+
+\subsection{What Was Fixed Before the Run}\label{sec:pubbase-plan}
+
+According to our dated records, the following was written down before any cell of the run was computed: the grid, the seven estimators and their primary forms, both decision rules, both fold schemes, the decision for a cell whose estimate is not finite, and the quantities to report. These are, for each candidate and rule, the number of \ADAPT{} decisions, the number of false \ADAPT{} decisions ($B \le 0$), the regret against the per-cell oracle, and the difference in regret to KGA with a 95\% interval over the six corruption types. All seven estimators are reported in their primary form under both rules, and all other forms in a second table. None is dropped after the results are seen. The new accuracies and features are compared with the saved records of the main panel. If the run is incomplete it is reported as incomplete, and only stream seeds with all 1,296 cells are analyzed.
+
+The plan was not registered publicly. The accuracies of the three candidates on this grid and KGA's results on it were known when the plan was written. A few cells were computed beforehand to test the code.
+
+\subsection{Results}\label{sec:pubbase-results}
+
+The run is complete. All 6,480 cells were computed, on one NVIDIA GPU model with PyTorch 2.14.1, and the gradient check of Section~\ref{sec:repro} was passed on this machine before the first cell. No estimate of any form was missing or not finite, and every fold had a threshold. For each of the four ATC forms, the estimates for the frozen and the adapted model were equal in 8 to 22 cells per candidate (8 to 16 for the two primary forms); the native rule decides such a cell as \FREEZE.
+
+The new records were compared with those of the main panel. The accuracy of the frozen model is equal in all 6,480 cells. The benefit is equal in every cell of stream seeds 1 to 4. For stream seed 0, where 466 of the 1,296 main-panel records were computed on other GPU models, it is equal in 91.7\% (Tent), 90.3\% (EATA) and 99.5\% (SAR) of the cells. Every cell that differs is one of these 466. The largest difference there is 0.8 percentage points, and the sign changes in two Tent cells. The eleven features are equal in every cell of stream seeds 1 to 4; in stream seed 0 the largest difference of a feature is 0.019, and 0.045 for the update norm. Against the earlier records of the original model (Section~\ref{sec:repro}), of the 5,616 cells that serve as a reference, 85.5\% have the same benefit; the largest difference is 1.05 percentage points, and the sign changes in 6 cells.
+
+Table~\ref{tab:pubbase-regret} gives the regret and the decisions of every rule in its primary form, and Table~\ref{tab:pubbase-gaps} the difference in regret to KGA. Tables~\ref{tab:pubbase-other-regret} and~\ref{tab:pubbase-other-gaps} give the same for the other forms.
+
+\paragraph{False adaptations.} On these cells KGA made 0, 0 and 1 false \ADAPT{} decisions for Tent, EATA and SAR. In their primary forms the estimator rules made many more for Tent and EATA:
+\begin{itemize}[leftmargin=*]
+\item native rule: 84 to 705 for Tent and 91 to 556 for EATA;
+\item threshold calibrated on the other types: 108 to 183 and 152 to 221;
+\item threshold calibrated in KGA's folds: 99 to 162 and 142 to 191.
+\end{itemize}
+For SAR two native rules made as few as KGA: average confidence made none and the nuclear norm one. Both had higher regret than KGA (0.394 and 0.181 against 0.165 percentage points). The other five native rules made 135 to 224 for SAR, and the calibrated rules 205 to 223. The point rule on KGA's predictions made 91, 67 and 138. The other forms made 57 to 497 for Tent, 66 to 218 for EATA and 0 to 223 for SAR.
+
+\paragraph{Regret.} The price of KGA's caution is regret. KGA's regret was 0.186, 0.169 and 0.165 percentage points for Tent, EATA and SAR. There are 21 pairs of estimator and candidate. Under the native rule KGA had the lower regret in 7 pairs and the higher regret in 14. With the threshold calibrated on the other types it had the lower regret in 3 pairs and the higher regret in 18. The counts are the same with the threshold calibrated in KGA's folds. Among the native rules in primary form, COT with a fitted temperature had the lowest regret for all three candidates (0.035, 0.025 and 0.030), with 112, 111 and 180 false \ADAPT{} decisions.
+
+No difference against KGA is resolved: where a bootstrap interval excludes zero, the $t$ interval over the six corruption types does not. Three differences in favor of KGA are resolved. These are average confidence and AETTA for Tent under the native rule, and average confidence for EATA with the threshold calibrated in KGA's folds. The native AETTA rule adapted in 2,144 of the 2,160 Tent cells; its estimate favors the adapted model in this use (Section~\ref{sec:pubbase-limits}). For the other forms KGA had the lower regret in 4, 2 and 3 of the 21 pairs under the three rules. One of these differences is resolved in its favor (the nuclear norm without temperature for Tent, native rule), and none against it.
+
+\paragraph{Reading.} The estimator rules decide every cell and accept more updates than KGA in most cases. For Tent they made 946 to 2,144 \ADAPT{} decisions, where KGA made 1,090 and abstained on 742 cells. So the result agrees with the one for the point rule (Section~8.3 of the main text). KGA made far fewer false adaptations than 61 of the 63 rules, and most rules without an abstention band had lower regret on this grid. Which is preferable depends on the cost of a harmful update. The limits of Section~\ref{sec:pubbase-limits} apply. In particular, the AETTA estimate favors the adapted model in this use, and the native rule for the nuclear norm is our heuristic.
+
+\paragraph{Computation.} Like KGA's features, the estimates need the adapted model, so these rules save no adaptation time either. In the timing test at the start of the run, with one worker, computing all 14 estimator forms took 46\% of the time of a cell. AETTA alone needs 11 forward passes for each model. The estimators were not timed one by one.
+
+\begin{table}[htbp]
+\color{\revcolor}\centering\footnotesize
+\caption{Published label-free accuracy estimators as decision rules on the main CIFAR-10-C grid, primary forms. AC: average confidence. DoC: difference of confidences. ATC-MC and ATC-NE: ATC with the maximum confidence and with the negative entropy. Fitted $T$: outputs scaled with the fitted temperature of Table~\ref{tab:pubbase-methods}. Regret is in percentage points against the per-cell oracle. ``ADAPT / wrong'' is the number of \ADAPT{} decisions and of false ones (benefit at or below zero), of 2,160 cells per candidate. All rows, KGA included, use the records of the same run. KGA keeps the frozen model when it abstains. Calibrated (a): threshold chosen on the other corruption types. Calibrated (b): threshold chosen in the folds of KGA, in which the scored type is present. The AETTA estimate favors the adapted model in this use, and the native rule for the nuclear norm is our heuristic.}
+\label{tab:pubbase-regret}
+\resizebox{\textwidth}{!}{\input{tab_p1_regret}}
+\end{table}
+
+\begin{table}[htbp]
+\color{\revcolor}\centering\scriptsize
+\caption{Regret of each rule minus the regret of KGA, in percentage points, with the 95\% percentile bootstrap interval over the six corruption types; primary forms. Positive values favor KGA. Calibrated (a) and (b), the abbreviations and the cautions for AETTA and the nuclear norm as in Table~\ref{tab:pubbase-regret}. A dagger marks a bootstrap interval that excludes zero while the $t$ interval over the types does not; such a difference is not called resolved. The intervals are pointwise and not adjusted.}
+\label{tab:pubbase-gaps}
+\resizebox{\textwidth}{!}{\input{tab_p2_gaps}}
+\end{table}
+
+\begin{table}[htbp]
+\color{\revcolor}\centering\footnotesize
+\caption{As Table~\ref{tab:pubbase-regret}, for the forms that are not primary (sensitivity check).}
+\label{tab:pubbase-other-regret}
+\resizebox{\textwidth}{!}{\input{tab_p3_other_regret}}
+\end{table}
+
+\begin{table}[htbp]
+\color{\revcolor}\centering\scriptsize
+\caption{As Table~\ref{tab:pubbase-gaps}, for the forms that are not primary (sensitivity check).}
+\label{tab:pubbase-other-gaps}
+\resizebox{\textwidth}{!}{\input{tab_p4_other_gaps}}
+\end{table}
+
+\subsection{Limits}\label{sec:pubbase-limits}
+
+Except for the fourth point, these limits were stated in the plan or in the description of the estimators before the run.
+\begin{itemize}[leftmargin=*]
+\item \emph{AETTA favors the adapted model in this use.} With dropout switched on, the frozen model normalizes with its stored statistics and the adapted model with the statistics of the block. In one check on the source checkpoint (512 clean images, one dropout seed), replacing only the normalization statistics lowered the accuracy from 0.881 to 0.877 and raised the estimate from 0.842 to 0.895. So the difference of two AETTA estimates leans toward \ADAPT. The calibrated rule can remove only a constant offset. The AETTA paper evaluates models under adaptation. It gives no result for a frozen model with stored statistics, so this use is ours.
+\item \emph{Narrow scope.} The comparison covers one architecture, one source checkpoint and one benchmark with synthetic corruptions. It gives no result on natural shift.
+\item \emph{Overlap of images.} The evaluation images are corrupted CIFAR-10 test images. About 400 of the 2,000 evaluation images of a cell have their clean versions among the source images, whose labels set the ATC thresholds, the fitted temperatures and the source accuracy.
+\item \emph{The evaluation images are class-balanced.} COT assumes equal class shares in source and target, the nuclear norm assumes no strong imbalance, and the correction of AETTA treats uniform predictions as healthy. Our evaluation images are class-balanced by construction, which suits all three. The results say nothing about these estimators on evaluation images with a skewed class mix.
+\item \emph{Estimators, not complete methods.} The published estimators were designed to estimate accuracy. AETTA also has a published reset rule, which we did not run. The decision rules here are ours, and a result for a rule does not measure how accurate the estimator is.
+\item \emph{Retrospective for KGA.} As in the main panel, the grid had already been opened when KGA was evaluated, and the scored corruption types are present among its fitting and calibration cells.
+\end{itemize}
+\endgroup
